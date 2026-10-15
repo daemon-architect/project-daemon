@@ -20,6 +20,6 @@ Follow-on components are a dedicated Range packet sensor, isolated exercise logg
 6. Return temporarily started guests to their prior stopped state after maintenance.
 
 ## Current evidence
-Both existing BSD guests have completed cold backups. Both have been started for assessment. FreeBSD answers SSH from the hypervisor; the operator-workstation path is not yet usable. OpenBSD management access remains under investigation. No new PF rules, jails, ZFS datasets, sensor or scenario-controller capabilities are claimed.
+Both BSD guests have verified controller SSH administration. OpenBSD native TLS proxy and scoped port-access checks passed. FreeBSD has a separate healthy ZFS exercise pool and a successful disposable file snapshot/restore test. Both guests were gracefully stopped and post-change cold backups succeeded. See the phase-one runbook and evidence for scope and limitations. No application jails, dedicated sensor or scenario controller are claimed.
 
 This document contains no live addresses or authentication material.

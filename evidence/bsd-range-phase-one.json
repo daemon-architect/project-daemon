@@ -15,5 +15,9 @@
     "zfs_pool_healthy": true,
     "test_file_snapshot_restore_passed": true,
     "application_jails_deployed": false
+  },
+  "closeout": {
+    "guests_gracefully_stopped": true,
+    "post_change_cold_backups_succeeded": true
   }
 }
