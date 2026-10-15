@@ -1,0 +1,14 @@
+{
+  "test": "Git workstation isolated backup restore",
+  "date": "2026-10-15",
+  "result": "verified",
+  "network_interfaces_attached": false,
+  "isolation_verified": true,
+  "guest_agent_responded": true,
+  "operating_system": "Debian GNU/Linux 13 (trixie)",
+  "temporary_guest_removed": true,
+  "limits": [
+    "Boot and guest-agent validation only; application-level GitHub authentication and repository recovery were not tested.",
+    "Backup predates the newly created project scaffold."
+  ]
+}
