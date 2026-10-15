@@ -1,0 +1,54 @@
+set -eu
+umask 077
+test ! -e /etc/relayd.conf
+mkdir -p /root/daemon-range-before
+cp -p /etc/pf.conf /root/daemon-range-before/pf.conf
+cat > /root/daemon-range-before/cert-request.conf <<'EOF'
+[req]
+distinguished_name = dn
+x509_extensions = server
+prompt = no
+[dn]
+CN = openbsd.range.example.invalid
+[server]
+subjectAltName = DNS:openbsd.range.example.invalid
+basicConstraints = critical,CA:FALSE
+keyUsage = critical,digitalSignature,keyEncipherment
+extendedKeyUsage = serverAuth
+EOF
+openssl req -x509 -newkey rsa:3072 -nodes -days 30 -config /root/daemon-range-before/cert-request.conf -keyout /etc/ssl/private/daemon-range.key -out /etc/ssl/daemon-range.crt >/dev/null 2>&1
+chmod 600 /etc/ssl/private/daemon-range.key
+chmod 644 /etc/ssl/daemon-range.crt
+cat > /etc/relayd.conf <<'EOF'
+log connection
+http protocol range_tls {
+ tls keypair "daemon-range"
+ return error
+}
+relay range_frontend {
+ listen on <OPENBSD_RANGE_IP> port 8443 tls
+ protocol range_tls
+ forward to <OPENBSD_RANGE_IP> port 80
+}
+EOF
+mkdir -p /etc/pf.anchors
+cat > /etc/pf.anchors/daemon_range_tls <<'EOF'
+pass in quick on vio0 inet proto tcp from { <RANGE_SUBNET>, <CONTROLLER_IP> } to (vio0) port 8443 keep state
+block return in quick on vio0 proto tcp to port 8443
+EOF
+printf '\nanchor "daemon_range_tls"\nload anchor "daemon_range_tls" from "/etc/pf.anchors/daemon_range_tls"\n' >> /etc/pf.conf
+if ! relayd -n || ! pfctl -nf /etc/pf.conf; then
+ cp -p /root/daemon-range-before/pf.conf /etc/pf.conf
+ mv /etc/relayd.conf /root/daemon-range-before/relayd.rejected
+ exit 1
+fi
+pfctl -f /etc/pf.conf
+if ! rcctl enable relayd || ! rcctl start relayd; then
+ rcctl disable relayd
+ cp -p /root/daemon-range-before/pf.conf /etc/pf.conf
+ pfctl -f /etc/pf.conf
+ exit 1
+fi
+rcctl check relayd sshd httpd
+logger -t daemon-range 'Range TLS frontend enabled; exercise certificate is self-signed and expires after 30 days'
+echo RANGE_TLS_READY

@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-15",
+  "openbsd": {
+    "ssh_admin_verified": true,
+    "http_healthy": true,
+    "relayd_config_valid": true,
+    "tls_certificate_and_hostname_verified": true,
+    "denied_source_test_passed": true,
+    "certificate_type": "local self-signed training certificate"
+  },
+  "freebsd": {
+    "ssh_admin_verified": true,
+    "ufs_boot_preserved": true,
+    "new_disk_gib": 32,
+    "zfs_pool_healthy": true,
+    "test_file_snapshot_restore_passed": true,
+    "application_jails_deployed": false
+  }
+}
