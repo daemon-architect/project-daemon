@@ -1,14 +1,65 @@
 [
   {
     "file": "phoenix-atlas.png",
-    "sha256": "861549ec74d09e353c8463eb2ac02df74b2b28182fd48a669927a97e03c977c9",
+    "title": "Observed Network Atlas",
+    "route": "/#topology",
     "captured_at_utc": "2026-10-16T02:39:15.200603+00:00",
-    "review": "Visual review passed: no WAN/VPN addresses, credentials, identities, account details or personal media; operational machine names intentionally retained."
+    "caption": "All environments, Topology layer. Actual configured systems and observed power/reachability; not a security certification.",
+    "sha256": "861549ec74d09e353c8463eb2ac02df74b2b28182fd48a669927a97e03c977c9",
+    "review": "Visually reviewed; no WAN/VPN addresses, credentials, API keys, accounts or personal media titles. Operational machine names retained. PNG text/EXIF metadata absent."
   },
   {
     "file": "caladan-storage-paths.png",
-    "sha256": "6ac528d2015d694257af2c92e10b8dde53d8f29c11371aa35436efe763e82a17",
+    "title": "Caladan storage connectivity",
+    "route": "/#topology",
     "captured_at_utc": "2026-10-16T02:39:14.264596+00:00",
-    "review": "Visual review passed: no WAN/VPN addresses, credentials, identities, account details or personal media; operational machine names intentionally retained."
+    "caption": "Expanded storage view. Four negotiated 1 Gb LACP members, per-flow capacity limit and logical storage dependency.",
+    "sha256": "6ac528d2015d694257af2c92e10b8dde53d8f29c11371aa35436efe763e82a17",
+    "review": "Visually reviewed; no WAN/VPN addresses, credentials, API keys, accounts or personal media titles. Operational machine names retained. PNG text/EXIF metadata absent."
+  },
+  {
+    "file": "phoenix-services.png",
+    "title": "Service directory",
+    "route": "/#services",
+    "captured_at_utc": "2026-10-16T02:54:06.834528+00:00",
+    "caption": "Grouped service access and current listener observations. Reachability counts do not prove application health.",
+    "sha256": "5f2d387b04373b7f538c2a2147a73a81f3d0ea95a552bcfd8eae1c66956c118a",
+    "review": "Visually reviewed; no WAN/VPN addresses, credentials, API keys, accounts or personal media titles. Operational machine names retained. PNG text/EXIF metadata absent."
+  },
+  {
+    "file": "phoenix-operations.png",
+    "title": "Operations intelligence",
+    "route": "/#operate",
+    "captured_at_utc": "2026-10-16T02:54:07.866535+00:00",
+    "caption": "Dependency and attention overview. Actual degraded findings are retained; no operation was executed for this capture.",
+    "sha256": "5a65528a96392a171498e7093ca4023577b4ad9f843c2a4efaf6c4437081570b",
+    "review": "Visually reviewed; no WAN/VPN addresses, credentials, API keys, accounts or personal media titles. Operational machine names retained. PNG text/EXIF metadata absent."
+  },
+  {
+    "file": "phoenix-investigations.png",
+    "title": "Automated investigation evidence",
+    "route": "/#investigations",
+    "captured_at_utc": "2026-10-16T02:54:09.194543+00:00",
+    "caption": "Selected populated case with collection counts, explicit inconclusive result, checks and source timeline. No compromise verdict is implied.",
+    "sha256": "b55450feab869dff096c710823395bd212da8c117e9c0045ef6fd003ae6708af",
+    "review": "Visually reviewed; no WAN/VPN addresses, credentials, API keys, accounts or personal media titles. Operational machine names retained. PNG text/EXIF metadata absent."
+  },
+  {
+    "file": "phoenix-recovery.png",
+    "title": "Recovery evidence",
+    "route": "/#operate",
+    "captured_at_utc": "2026-10-16T02:54:09.402545+00:00",
+    "caption": "Backup providers and isolated restore evidence. Systems without established restore evidence remain labeled as such.",
+    "sha256": "3bd4913b1d2f3b350e5972d339d0fa9ebce50758c6a0ca548e5c37532020b431",
+    "review": "Visually reviewed; no WAN/VPN addresses, credentials, API keys, accounts or personal media titles. Operational machine names retained. PNG text/EXIF metadata absent."
+  },
+  {
+    "file": "phoenix-media.png",
+    "title": "Media operations",
+    "route": "/#plex",
+    "captured_at_utc": "2026-10-16T02:54:10.114549+00:00",
+    "caption": "Queue/storage summary and active playback telemetry. Viewer identity, personal title and address are redacted. Bandwidth is a Plex estimate.",
+    "sha256": "38f5796fffcf7f44bda22768bf16caefa25dbd50e1a56c042eb66b1a3dce39a9",
+    "review": "Visually reviewed; no WAN/VPN addresses, credentials, API keys, accounts or personal media titles. Operational machine names retained. PNG text/EXIF metadata absent."
   }
 ]
