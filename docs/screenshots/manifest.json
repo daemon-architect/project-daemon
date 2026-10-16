@@ -1,0 +1,14 @@
+[
+  {
+    "file": "phoenix-atlas.png",
+    "sha256": "861549ec74d09e353c8463eb2ac02df74b2b28182fd48a669927a97e03c977c9",
+    "captured_at_utc": "2026-10-16T02:39:15.200603+00:00",
+    "review": "Visual review passed: no WAN/VPN addresses, credentials, identities, account details or personal media; operational machine names intentionally retained."
+  },
+  {
+    "file": "caladan-storage-paths.png",
+    "sha256": "6ac528d2015d694257af2c92e10b8dde53d8f29c11371aa35436efe763e82a17",
+    "captured_at_utc": "2026-10-16T02:39:14.264596+00:00",
+    "review": "Visual review passed: no WAN/VPN addresses, credentials, identities, account details or personal media; operational machine names intentionally retained."
+  }
+]
