@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-15",
+  "official_release": "FreeBSD 15.1-RELEASE amd64",
+  "official_manifest_sha256": "3768988b151c20f965679062b065c63a977d6bbb9f47fd83695ec2c40790c18f",
+  "integrity_verified_before_and_after_transfer": true,
+  "antivirus_exit": 0,
+  "antivirus_detections": 0,
+  "initial_scan_limit_failure_preserved": true,
+  "jails": [
+    "range_web",
+    "range_app",
+    "range_db"
+  ],
+  "each_started_verified_stopped": true,
+  "network_enabled": false,
+  "autostart": false,
+  "service_workloads_installed": false,
+  "clean_base_readonly": true,
+  "clone_quota_gib": 6,
+  "limitation": "No detached signature verified; scan success does not prove malware absence."
+}
