@@ -4,6 +4,8 @@
 
 | Artifact | What it supports |
 |---|---|
+| [Security workbench operational verification](security-workbench-health-2026-10-16.json) | Service state, per-registration recent indexed events, active-host log freshness and live browser controls. |
+| [Recovery and media acceptance](recovery-and-media-20261015.json) | Dated aggregate Wazuh recovery, checkpoint repair and media delivery observations. |
 | [IOC browser acceptance](phoenix-ioc-browser-2026-10-15.json) | Authenticated details, anonymous denial, evidence presentation and tested viewport widths. |
 | [BSD phase one](bsd-range-phase-one.json) | Recorded OpenBSD/FreeBSD exercise-foundation acceptance. |
 | [Jail foundations](range-jail-foundations.json) | Recorded FreeBSD jail and exercise-storage foundations. |
