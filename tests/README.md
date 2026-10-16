@@ -1,3 +1,15 @@
-# Tests
+# Tests and verification
 
-Add meaningful checks alongside implemented functionality. No application test suite exists yet.
+[Project home](../README.md)
+
+Run the published IOC tests without network or lab access:
+
+```bash
+python3 -m unittest discover -s tests/investigations -p 'test_*.py'
+```
+
+The five tests verify bounded structured queries, rejection of invalid addresses, inconclusive empty results, alert/verdict limits, and playbook selection. They use synthetic documentation addresses.
+
+[Recorded live-browser acceptance](../evidence/phoenix-ioc-browser-2026-10-15.json) covers authenticated case access, anonymous denial, visible evidence and responsive layouts. A saved receipt is evidence of that run, not a continuously passing test.
+
+No production credentials, active scans, reset operations or network targets are needed to run the offline suite.

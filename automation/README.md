@@ -1,3 +1,13 @@
 # Automation
 
-No production scripts have been imported. Add scripts only after review of scope, authentication, failure handling, idempotency and validation.
+[Project home](../README.md)
+
+## Inspectable implementation
+
+[Enterprise IOC evidence worker](investigations/README.md): bounded historical searches, deterministic checks, structured evidence receipts, fair scheduling and explicit incomplete results. Includes offline tests.
+
+## Recorded operational automation
+
+The project also operates certificate renewal, source-health collection, guarded update checks, backup verification, media delivery/reclamation and traffic-simulation schedules. Their capabilities and verification scope are documented in the [delivery record](../docs/showcase/delivery-record.md). Their complete deployment source is not yet imported here.
+
+No code in this repository should be treated as permission to execute against production. Deployment requires the documented host prerequisites, protected configuration and rollback path. GitHub is not a secret store or a production control plane.
