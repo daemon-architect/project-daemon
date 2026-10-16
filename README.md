@@ -78,6 +78,12 @@ flowchart TB
 
 *Logical responsibilities and integrations; arrows do not represent a complete firewall rule set or unrestricted network reachability.*
 
+## Enterprise security visibility
+
+![Security Onion coverage in Phoenix](docs/screenshots/phoenix-soc-coverage.png)
+
+*Agent registration, host logging and network observations are tracked separately. [Explore the workbench and packet-evidence implementation →](docs/showcase/security-workbench.md)*
+
 ## Engineering you can inspect
 
 - **Protected management access:** preserve the operator's management VPN path through routing and firewall changes.
@@ -116,7 +122,7 @@ These are dated implementation/acceptance observations, not continuous service g
 
 *Dependencies and measured symptoms lead to inspectable evidence. Warnings remain visible in the showcase because identifying gaps is part of the work.*
 
-[View all seven capability screenshots →](docs/screenshots/README.md)
+[View all ten capability screenshots →](docs/screenshots/README.md)
 
 ## Where to go next
 
@@ -145,3 +151,5 @@ AI tools assisted engineering and documentation. The investigation workflow desc
 ## Contributing and operating boundaries
 
 Use a topic branch and pull request. Review the staged content for secrets and accuracy. Tests and documentation checks must not execute production operations. This repository is not a credential store or an unattended deployment channel.
+
+[Publication acceptance and maintenance procedure](docs/showcase/maintenance.md) explains what is complete, what is intentionally excluded, and how to update this showcase safely.

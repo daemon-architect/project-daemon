@@ -34,7 +34,7 @@ A new scheduled worker gathers historical Security Onion records for Enterprise 
 
 **Current result types:** review required, inconclusive, or collection failed. Zero matching records does not mean clean. Endpoint context may be incomplete; historical Wazuh query integration remains pending. No automatic blocking, host isolation or file deletion is performed by this workflow.
 
-**Implementation:** `phoenix-foundation/security_cases.py`, `investigation.js`, and the new IOC worker. Source import into Git is being curated. **Evidence:** E248 and the 15 October IOC acceptance record.
+**Implementation:** `phoenix-foundation/security_cases.py`, `investigation.js`, and the new IOC worker. The [IOC worker and offline tests](../../automation/investigations/README.md) are published; the legacy case-model source is still being curated. **Evidence:** E248 and the 15 October IOC acceptance record.
 
 ## 4. Check whether detection is actually functioning
 
@@ -101,3 +101,7 @@ Private PKI supports service HTTPS and verified logging identities. The recorded
 **Limits:** an enabled timer is not proof that its last run succeeded. Email notification delivery is deferred. The project has no UPS-backed power guarantee.
 
 **Evidence:** E67, E78, E90, E96, certificate-renewal records and later automation checks.
+
+## Inspect the Security Onion workbench
+
+[Coverage, packet evidence and local CyberChef](security-workbench.md) explains the implemented workflow, reference code, bounds and acceptance limits.

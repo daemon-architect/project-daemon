@@ -61,5 +61,32 @@
     "caption": "Queue/storage summary and active playback telemetry. Viewer identity, personal title and address are redacted. Bandwidth is a Plex estimate.",
     "sha256": "38f5796fffcf7f44bda22768bf16caefa25dbd50e1a56c042eb66b1a3dce39a9",
     "review": "Visually reviewed; no WAN/VPN addresses, credentials, API keys, accounts or personal media titles. Operational machine names retained. PNG text/EXIF metadata absent."
+  },
+  {
+    "file": "phoenix-soc-coverage.png",
+    "title": "Security Onion coverage",
+    "route": "/soc/",
+    "captured_at_utc": "2026-10-16T03:17:33.019140+00:00",
+    "caption": "Enterprise inventory, Fleet registration, host logs and network evidence are distinct dimensions. Actual coverage gaps remain visible.",
+    "sha256": "d643156112aec29b09a66a74283b54fef72b548569c031d9f018a36d0f4a56e7",
+    "review": "Visual review passed; sensitive text redacted before capture; no PNG textual/EXIF metadata."
+  },
+  {
+    "file": "phoenix-range.png",
+    "title": "Range inventory",
+    "route": "/#topology",
+    "captured_at_utc": "2026-10-16T03:17:34.915152+00:00",
+    "caption": "Range scope, Topology layer. The configured Windows, Linux and BSD exercise systems were powered off at capture; none were started for documentation.",
+    "sha256": "403fd7d54aee0d2e8ca7bc65e5fa76a01367ef87b1e7ee607171504703f8ee11",
+    "review": "Visual review passed; sensitive text redacted before capture; no PNG textual/EXIF metadata."
+  },
+  {
+    "file": "phoenix-live-tv.png",
+    "title": "Public live-TV operations",
+    "route": "/#livetv",
+    "captured_at_utc": "2026-10-16T03:17:37.051165+00:00",
+    "caption": "Source/tuner health and public broadcaster integration. This capture shows 15 of 16 channels responding, including one reported failure; earlier acceptance results do not imply continuous availability.",
+    "sha256": "3af2aed0fcafca8c0a30fc9df5e04a313976852401367e941ac1026013750111",
+    "review": "Visual review passed; sensitive text redacted before capture; no PNG textual/EXIF metadata."
   }
 ]

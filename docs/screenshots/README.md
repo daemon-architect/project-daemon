@@ -46,6 +46,24 @@ Genuine screenshots of the deployed interface, captured 15 October 2026 (America
 
 **Route:** `/#plex`. Queue/storage summary and active playback telemetry. Viewer identity, personal title and address are redacted. Bandwidth is a Plex estimate.
 
+## Security Onion coverage
+
+![Security Onion coverage](phoenix-soc-coverage.png)
+
+**Route:** `/soc/`. Enterprise inventory, Fleet registration, host logs and network evidence are distinct dimensions. Actual coverage gaps remain visible.
+
+## Range inventory
+
+![Range inventory](phoenix-range.png)
+
+**Route:** `/#topology`. Range scope, Topology layer. The configured Windows, Linux and BSD exercise systems were powered off at capture; none were started for documentation.
+
+## Public live-TV operations
+
+![Public live-TV operations](phoenix-live-tv.png)
+
+**Route:** `/#livetv`. Source/tuner health and public broadcaster integration. This capture shows 15 of 16 channels responding, including one reported failure; earlier acceptance results do not imply continuous availability.
+
 ## Capture limits
 
 These images demonstrate actual interfaces and observed state at capture time. They do not establish continuous health, exhaustive detection coverage or successful operation of every visible control. Console and terminal sessions were not opened for photography. Infrastructure-native dashboards and additional Range workflows remain candidates for future reviewed captures.
