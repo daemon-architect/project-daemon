@@ -1,0 +1,23 @@
+{
+  "native_catalog_signature_verification": "accepted using installed FreeBSD fingerprints",
+  "official_catalog_packages": 38333,
+  "selected_packages": 20,
+  "download_bytes": 416731017,
+  "antivirus_exit": 0,
+  "installer_exit": 0,
+  "host_package_inventory_unchanged": true,
+  "roles": {
+    "range_web": "nginx-lite 1.30.5_2,3",
+    "range_app": "Python 3.13.15",
+    "range_db": "PostgreSQL 17.11"
+  },
+  "runtime_checks": {
+    "nginx": "temporary Unix-socket configuration passed; default TCP config intentionally unusable with ip4/ip6 disabled",
+    "python": "JSON and TLS module imports passed",
+    "postgresql": "binary version executed successfully"
+  },
+  "all_test_jails_stopped": true,
+  "service_networking": false,
+  "database_initialized": false,
+  "application_deployed": false
+}
