@@ -1,0 +1,37 @@
+{
+  "scope": "Project DAEMON verified recovery and media improvements",
+  "completed": [
+    "Enterprise Wazuh root filesystem repaired after preserving original disk; manager databases checked; indexer green and fresh alert ingestion restored.",
+    "Filebeat credential mismatch repaired using protected local store; no credentials exported or interactive passwords changed.",
+    "Plex copy checkpoints now fully rehash destinations on metadata drift before reuse; mutation and symlink checks retained.",
+    "Stuck 45-file import completed; 23466908023 bytes of duplicate staging copies safely reclaimed.",
+    "Phoenix dotted storage path and cleanup backlog labels clarified.",
+    "NHK WORLD-JAPAN enabled as channel 117; 16-channel tuner lineup verified."
+  ],
+  "validation": {
+    "checkpoint_regression_tests": 8,
+    "wazuh_database_checks_passed": 13,
+    "wazuh_primary_shards_active_at_verification": 31,
+    "phoenix_workspace_routes_checked": 10,
+    "phoenix_viewport_widths": [
+      1600,
+      1280,
+      390
+    ],
+    "nhk_transport_packets_checked": 2000,
+    "nhk_stream_types": [
+      "H.264",
+      "AAC"
+    ]
+  },
+  "limits": [
+    "Underlying Wazuh corruption cause is unconfirmed; seven orphaned objects preserved.",
+    "Plex backlog continues automatically; not all jobs cleared.",
+    "Full Samsung TV Plus US lineup not imported.",
+    "Generic live guide blocks are not programme-level EPG.",
+    "System FFprobe decoder initialization issue remains; tuner validation used transport packets and program maps.",
+    "No user-TV playback test was performed."
+  ],
+  "automation": "Existing importer, cleanup, supervisor and six-hour IPTV timers remain enabled.",
+  "sanitization": "Manually reviewed allowlisted source and aggregate evidence only; no credentials, API keys, tokens, WAN/VPN addresses, private keys, media titles or credential-bearing notes."
+}
