@@ -14,6 +14,22 @@ Those are different measurements. A router or switch can provide logs and observ
 
 The screenshot is a genuine capture of `/soc/`. It reports the collected state at that time; it is not a promise that all Enterprise machines have agents or that every source is complete.
 
+## Operational verification supporting the capture
+
+The [16 October UTC health receipt](../../evidence/security-workbench-health-2026-10-16.json) records live checks performed alongside these screenshots:
+
+- Elasticsearch green with zero unassigned shards; seven required collection, detection and UI containers running.
+- All 12 online Fleet registrations produced indexed events in the preceding 15 minutes. Eleven inventory systems match online agents; Argus has an additional Fleet Server registration.
+- All 16 active Enterprise inventory systems had host-log evidence newer than 15 minutes. The other four are a stopped root CA and cold recovery images.
+- Phoenix's API and collector timer were active; its coverage snapshot was 84 seconds old at verification.
+- Live browser tests exercised inventory, online, host-log and offline filters plus host detail inspection, with no JavaScript errors.
+
+The six offline Argus Fleet Server registrations are historical records, retained for provenance. Cerberus, RelayX and TrueNAS provide supported remote logs rather than native Fleet agents. Enterprise Wazuh has recent forwarded logs but no native Fleet registration; its manager, indexer, dashboard and Filebeat were separately confirmed active.
+
+![Online systems and Forge evidence detail](../screenshots/phoenix-soc-agent-evidence.png)
+
+These checks verify services and observed delivery at that time. They do not prove every detection rule works, eliminate capture loss or certify all endpoint coverage. The UI was not cosmetically changed to hide gaps for the screenshots.
+
 ## Investigation and evidence workflow
 
 The workbench exposes investigation context and a bounded retained-packet export workflow. Export requests specify a source, destination, time window and optional protocol/port. The server validates scope and request shape; an independent worker reads retained capture files and produces an expiring result.

@@ -1,0 +1,391 @@
+{
+  "verified_at_utc": "2026-10-16T03:32:27.894829+00:00",
+  "method": "Read-only container/service state, Fleet registrations, exact agent-ID indexed-event aggregations over 15 minutes, current Phoenix snapshot and live browser interactions. No synthetic event injection or active scan.",
+  "checks": {
+    "elasticsearch_green": true,
+    "required_containers_running": true,
+    "all_online_registrations_have_recent_events": true,
+    "coverage_fresh": true,
+    "active_inventory_hosts_have_recent_logs": true,
+    "workbench_timer_active": true,
+    "api_active": true
+  },
+  "argus": {
+    "observed_at": 1792121547.4399183,
+    "cluster": {
+      "status": "green",
+      "timed_out": false,
+      "unassigned_shards": 0
+    },
+    "required_containers": {
+      "so-elasticsearch": true,
+      "so-kibana": true,
+      "so-elastic-fleet": true,
+      "so-logstash": true,
+      "so-suricata": true,
+      "so-zeek": true,
+      "so-soc": true
+    },
+    "query_complete": true,
+    "registrations": [
+      {
+        "name": "daemon-git-01",
+        "status": "online",
+        "recent_records": 598,
+        "latest": "2026-10-16T03:31:35.029Z",
+        "datasets": [
+          "endpoint.events.file",
+          "endpoint.events.process",
+          "system.syslog",
+          "elastic_agent.filebeat",
+          "elastic_agent.endpoint_security",
+          "system.auth",
+          "endpoint.events.network"
+        ]
+      },
+      {
+        "name": "daemon-ops-01",
+        "status": "online",
+        "recent_records": 2757,
+        "latest": "2026-10-16T03:31:59.491Z",
+        "datasets": [
+          "endpoint.events.file",
+          "endpoint.events.process",
+          "elastic_agent.filebeat",
+          "elastic_agent.endpoint_security",
+          "endpoint.events.network",
+          "system.syslog",
+          "elastic_agent"
+        ]
+      },
+      {
+        "name": "MEDIA-DOWNLOAD-01",
+        "status": "online",
+        "recent_records": 52793,
+        "latest": "2026-10-16T03:32:18.000Z",
+        "datasets": [
+          "system.syslog",
+          "endpoint.events.file",
+          "endpoint.events.process",
+          "system.auth",
+          "endpoint.events.network",
+          "elastic_agent.endpoint_security",
+          "elastic_agent.filebeat",
+          "elastic_agent"
+        ]
+      },
+      {
+        "name": "MEDIA-OPS-01",
+        "status": "online",
+        "recent_records": 16592,
+        "latest": "2026-10-16T03:32:11.000Z",
+        "datasets": [
+          "endpoint.events.file",
+          "endpoint.events.process",
+          "system.syslog",
+          "system.auth",
+          "endpoint.events.network",
+          "elastic_agent.endpoint_security",
+          "elastic_agent"
+        ]
+      },
+      {
+        "name": "PLEX-01",
+        "status": "online",
+        "recent_records": 9365,
+        "latest": "2026-10-16T03:32:03.000Z",
+        "datasets": [
+          "endpoint.events.file",
+          "endpoint.events.process",
+          "system.syslog",
+          "system.auth",
+          "endpoint.events.network",
+          "elastic_agent.endpoint_security",
+          "elastic_agent"
+        ]
+      },
+      {
+        "name": "forge-01",
+        "status": "online",
+        "recent_records": 38468,
+        "latest": "2026-10-16T03:32:19.303Z",
+        "datasets": [
+          "endpoint.events.file",
+          "endpoint.events.process",
+          "endpoint.events.network",
+          "system.auth",
+          "system.syslog",
+          "elastic_agent.endpoint_security"
+        ]
+      },
+      {
+        "name": "ctrl-01",
+        "status": "online",
+        "recent_records": 30731,
+        "latest": "2026-10-16T03:32:21.427Z",
+        "datasets": [
+          "endpoint.events.process",
+          "endpoint.events.file",
+          "system.syslog",
+          "endpoint.events.network",
+          "system.auth",
+          "elastic_agent.endpoint_security"
+        ]
+      },
+      {
+        "name": "daemon-ca-issuing",
+        "status": "online",
+        "recent_records": 1388,
+        "latest": "2026-10-16T03:32:03.166Z",
+        "datasets": [
+          "endpoint.events.file",
+          "endpoint.events.process",
+          "system.syslog",
+          "system.auth",
+          "elastic_agent.endpoint_security",
+          "elastic_agent.filebeat"
+        ]
+      },
+      {
+        "name": "daemon-mon-01",
+        "status": "online",
+        "recent_records": 11637,
+        "latest": "2026-10-16T03:32:03.306Z",
+        "datasets": [
+          "endpoint.events.file",
+          "endpoint.events.process",
+          "system.syslog",
+          "system.auth",
+          "elastic_agent.endpoint_security"
+        ]
+      },
+      {
+        "name": "log-01",
+        "status": "online",
+        "recent_records": 1467,
+        "latest": "2026-10-16T03:32:18.011Z",
+        "datasets": [
+          "endpoint.events.file",
+          "endpoint.events.process",
+          "system.syslog",
+          "elastic_agent.endpoint_security",
+          "system.auth",
+          "elastic_agent.filebeat"
+        ]
+      },
+      {
+        "name": "FleetServer-argus-01",
+        "status": "online",
+        "recent_records": 7,
+        "latest": "2026-10-16T03:30:18.442Z",
+        "datasets": [
+          "elastic_agent.fleet_server"
+        ]
+      },
+      {
+        "name": "argus-01",
+        "status": "online",
+        "recent_records": 4881,
+        "latest": "2026-10-16T03:32:22.000Z",
+        "datasets": [
+          "system.syslog",
+          "soc.server",
+          "soc.sensoroni",
+          "system.auth",
+          "soc.detections",
+          "redis.log",
+          "elasticsearch.server"
+        ]
+      }
+    ],
+    "historical_offline_registrations": 6
+  },
+  "phoenix": {
+    "coverage_age_seconds": 84,
+    "inventory_age_seconds": 107,
+    "fleet_available": true,
+    "ingest_available": true,
+    "units": {
+      "phoenix-soc.service": {
+        "Result": "success",
+        "LoadState": "loaded",
+        "ActiveState": "inactive"
+      },
+      "phoenix-soc.timer": {
+        "Result": "success",
+        "LoadState": "loaded",
+        "ActiveState": "active"
+      },
+      "phoenix-api.service": {
+        "Result": "success",
+        "LoadState": "loaded",
+        "ActiveState": "active"
+      },
+      "daemon-ioc-workflow.timer": {
+        "Result": "success",
+        "LoadState": "loaded",
+        "ActiveState": "active"
+      }
+    },
+    "hosts": [
+      {
+        "name": "Cerberus",
+        "power_observation": "Inventory member",
+        "online_agent_matches": 0,
+        "latest_host_log_age_seconds": 107,
+        "latest_network_age_seconds": 145
+      },
+      {
+        "name": "RelayX",
+        "power_observation": "Inventory member",
+        "online_agent_matches": 0,
+        "latest_host_log_age_seconds": 276,
+        "latest_network_age_seconds": 189
+      },
+      {
+        "name": "Forge-01",
+        "power_observation": "Inventory member",
+        "online_agent_matches": 1,
+        "latest_host_log_age_seconds": 97,
+        "latest_network_age_seconds": 108
+      },
+      {
+        "name": "Arrakis",
+        "power_observation": "Inventory member",
+        "online_agent_matches": 0,
+        "latest_host_log_age_seconds": 108,
+        "latest_network_age_seconds": 355
+      },
+      {
+        "name": "Caladan",
+        "power_observation": "Inventory member",
+        "online_agent_matches": 0,
+        "latest_host_log_age_seconds": 108,
+        "latest_network_age_seconds": 253
+      },
+      {
+        "name": "ARGUS-01",
+        "power_observation": "running",
+        "online_agent_matches": 1,
+        "latest_host_log_age_seconds": 94,
+        "latest_network_age_seconds": 106
+      },
+      {
+        "name": "DAEMON-CA-ROOT",
+        "power_observation": "stopped",
+        "online_agent_matches": 0,
+        "latest_host_log_age_seconds": null,
+        "latest_network_age_seconds": null
+      },
+      {
+        "name": "DAEMON-CA-ISSUING",
+        "power_observation": "running",
+        "online_agent_matches": 1,
+        "latest_host_log_age_seconds": 111,
+        "latest_network_age_seconds": 245
+      },
+      {
+        "name": "DAEMON-LOG-01",
+        "power_observation": "running",
+        "online_agent_matches": 1,
+        "latest_host_log_age_seconds": 111,
+        "latest_network_age_seconds": 177
+      },
+      {
+        "name": "DAEMON-MON-1",
+        "power_observation": "running",
+        "online_agent_matches": 1,
+        "latest_host_log_age_seconds": 96,
+        "latest_network_age_seconds": 123
+      },
+      {
+        "name": "DAEMON-CTRL-01",
+        "power_observation": "running",
+        "online_agent_matches": 1,
+        "latest_host_log_age_seconds": 95,
+        "latest_network_age_seconds": 97
+      },
+      {
+        "name": "DAEMON-WAZUH-01",
+        "power_observation": "running",
+        "online_agent_matches": 0,
+        "latest_host_log_age_seconds": 106,
+        "latest_network_age_seconds": 295
+      },
+      {
+        "name": "PLEX-R9-RECOVERY",
+        "power_observation": "stopped",
+        "online_agent_matches": 0,
+        "latest_host_log_age_seconds": null,
+        "latest_network_age_seconds": null
+      },
+      {
+        "name": "MEDIA-OPS-R9-RECOVERY",
+        "power_observation": "stopped",
+        "online_agent_matches": 0,
+        "latest_host_log_age_seconds": null,
+        "latest_network_age_seconds": null
+      },
+      {
+        "name": "MEDIA-DOWNLOAD-R9-RECOVERY",
+        "power_observation": "stopped",
+        "online_agent_matches": 0,
+        "latest_host_log_age_seconds": null,
+        "latest_network_age_seconds": null
+      },
+      {
+        "name": "PLEX-01",
+        "power_observation": "running",
+        "online_agent_matches": 1,
+        "latest_host_log_age_seconds": 94,
+        "latest_network_age_seconds": 225
+      },
+      {
+        "name": "MEDIA-OPS-01",
+        "power_observation": "running",
+        "online_agent_matches": 1,
+        "latest_host_log_age_seconds": 88,
+        "latest_network_age_seconds": 147
+      },
+      {
+        "name": "MEDIA-DOWNLOAD-01",
+        "power_observation": "running",
+        "online_agent_matches": 1,
+        "latest_host_log_age_seconds": 90,
+        "latest_network_age_seconds": 119
+      },
+      {
+        "name": "daemon-ops-01",
+        "power_observation": "running",
+        "online_agent_matches": 1,
+        "latest_host_log_age_seconds": 97,
+        "latest_network_age_seconds": 107
+      },
+      {
+        "name": "DAEMON-GIT-01",
+        "power_observation": "running",
+        "online_agent_matches": 1,
+        "latest_host_log_age_seconds": 102,
+        "latest_network_age_seconds": 204
+      }
+    ]
+  },
+  "browser": {
+    "online": 11,
+    "logs": 16,
+    "offline": 1,
+    "all": 20,
+    "freshness": "Sources responding",
+    "detail_drawer": true,
+    "javascript_errors": []
+  },
+  "limits": [
+    "Running containers and recent events do not prove lossless capture or every detection rule.",
+    "Known sensor capture loss remains unresolved.",
+    "Six historical offline Argus registrations were retained; no enrollment was deleted for screenshots.",
+    "Four stopped inventory machines are offline root CA and cold recovery images; they were not powered on.",
+    "Wazuh has recent forwarded host logs but no native Fleet registration.",
+    "No new retained-PCAP export was initiated."
+  ],
+  "status": "PASS"
+}

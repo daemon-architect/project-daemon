@@ -52,6 +52,14 @@ Genuine screenshots of the deployed interface, captured 15 October 2026 (America
 
 **Route:** `/soc/`. Enterprise inventory, Fleet registration, host logs and network evidence are distinct dimensions. Actual coverage gaps remain visible.
 
+The current Security Onion captures are supported by a [live service and ingestion verification receipt](../../evidence/security-workbench-health-2026-10-16.json), not registration counts alone.
+
+## Agent evidence drilldown
+
+![Online systems and Forge evidence](phoenix-soc-agent-evidence.png)
+
+**Route:** `/soc/`, online filter, Forge details. Shows live check-in, individual host fields and network observations. Overlapping counts are labeled; six old offline registrations remain retained.
+
 ## Range inventory
 
 ![Range inventory](phoenix-range.png)

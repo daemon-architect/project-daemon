@@ -7,11 +7,11 @@
 The current showcase release includes:
 
 - A visual landing page, logical architecture diagram and navigable capability guide.
-- Ten genuine interface captures with routes, timestamps, captions, hashes and manual review.
+- Eleven genuine interface captures with routes, timestamps, captions, hashes and manual review.
 - Four engineering case studies separating evidence from interpretation.
 - A delivery/provenance register covering the numbered project history and later work.
-- Two inspectable implementation modules, with explicit deployment/reference status.
-- Seven offline test methods and a repeatable documentation/image-integrity checker.
+- Four inspectable implementation modules, with explicit deployment/reference status.
+- Fifteen offline test methods and a repeatable documentation/image-integrity checker.
 - Scope and limitations: pending capabilities are not represented as completed work.
 
 This completes the current showcase release. It does not complete the lab's engineering backlog or turn the repository into a comprehensive rebuild package.
@@ -28,6 +28,7 @@ This completes the current showcase release. It does not complete the lab's engi
 ```bash
 python3 -m unittest discover -s tests/investigations -p 'test_*.py'
 python3 -m unittest discover -s tests/packet-evidence -p 'test_*.py'
+python3 -m unittest discover -s automation/media-checkpoints -p 'test_*.py'
 python3 tests/verify_documentation.py
 git diff --check
 ```
