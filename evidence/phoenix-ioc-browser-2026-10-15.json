@@ -1,0 +1,13 @@
+{
+  "authenticated_details": true,
+  "unauthenticated_denied": true,
+  "automated_result_visible": true,
+  "evidence_receipt_visible": true,
+  "enriched_cases": 23,
+  "javascript_errors": [],
+  "responsive_widths": [
+    1600,
+    1280,
+    390
+  ]
+}
