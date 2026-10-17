@@ -8,6 +8,6 @@
   "watchdog_live_tested": false,
   "wifi_rule_runtime_verified": true,
   "dns_maintenance_scheduled": true,
-  "website_browser_acceptance": "pending",
+  "website_browser_acceptance": "user-confirmed successful on 2026-10-17",
   "range_menu_entry_verified": true
 }

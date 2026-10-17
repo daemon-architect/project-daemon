@@ -22,7 +22,7 @@ Before changing wg4, the controller publishes a media hold and requires acknowle
 
 A logged IPv4 TCP/UDP HTTPS rule sends the approved retail hostnames through the existing ISP gateway before the Wi-Fi Proton rule. It does not apply to the home or management WireGuard interfaces or acquisition hosts. Initial hostname-alias snapshots missed rotating DNS answers. A native scheduled job now refreshes the exact two hostnames every minute, keeps recently observed public IPv4 answers for at most one hour, and caps the table at 256 entries. Private addresses are rejected. DNS failure adds no new addresses; expired addresses are removed. The native scheduled entry and a fresh automatic status timestamp were verified. One existing Wi-Fi destination connection was reset to allow the changed route to take effect; no global state flush occurred.
 
-This remains an IP-based exception: shared CDN addresses can cover other sites, alternate browser DNS may return different answers, and a website may independently deny the ISP address. It does not guarantee browser access. User browser acceptance is still pending. Traffic inside a device’s WireGuard tunnel does not enter on the Wi-Fi interface and cannot match this Wi-Fi-only rule.
+This remains an IP-based exception: shared CDN addresses can cover other sites, alternate browser DNS may return different answers, and a website may independently deny the ISP address. It does not guarantee browser access. The user confirmed successful browser access on 2026-10-17. Traffic inside a device’s WireGuard tunnel does not enter on the Wi-Fi interface and cannot match this Wi-Fi-only rule.
 
 ## Source and recovery
 
