@@ -12,10 +12,10 @@ Before changing wg4, the controller publishes a media hold and requires acknowle
 
 ## Verification and limits
 
-- Sixteen local tests passed across profile intake, metadata/location handling, activation API boundaries, protected-configuration comparison and mocked rollback.
+- Seventeen local tests passed across profile intake, metadata/location handling, activation API boundaries, protected-configuration comparison and mocked rollback.
 - The deployed saved profile passed read-only receiver preflight. The separately saved original profile also passed preflight.
 - Authenticated browser checks verified the enabled control, existing profiles, desktop/mobile layout, and simulated confirmation/queue feedback with no JavaScript errors.
-- No live activation request was submitted by those tests. A real tunnel switch, timed watchdog recovery and reboot recovery have NOT been acceptance-tested. The implementation is available, but those outcomes are not claimed as verified.
+- The initial browser tests submitted no live activation. A subsequent user-selected profile switch was completed and verified after correcting two false-negative checks. Guard-triggered rollback to the original profile was observed, then successful activation produced a fresh handshake, passing tunnel probe, unchanged protected configuration, and both media gates permitted. Timed watchdog and reboot recovery remain untested.
 - A saved profile’s provider location is metadata, not independently established provider ownership.
 
 ## Wi-Fi-only website exception
@@ -33,3 +33,10 @@ Disable the website rule and native DNS refresh job, apply, then remove its unus
 ## Range tester interface clarification
 
 Read-only inspection confirmed an enabled Range/Sandbox tester assignment on wg3 and an existing native dynamic menu entry. Its absence from the static menu cache was normal; dynamic entries are generated separately. Browser visibility and a remote tester’s connectivity were not verified. No Range policy changed as part of this work.
+
+
+## Live activation follow-up
+
+The initial switch rolled back after the new peer handshake and tunnel probe had already passed. The final other-tunnel check compared complete runtime strings; this was too strict for peer ordering and learned roaming endpoints. It now compares normalized interface/key/allowed-network invariants while ignoring learned peer endpoints. Exact configured protection remains separately checked. A regression test verifies that ordering and roaming do not fail the guard, while key and allowed-network changes still do. Failure receipts identify the failed stage without exposing keys or addresses.
+
+The selected endpoint then activated successfully. Its higher latency produced a gateway `delay` warning with zero packet loss, which the observer incorrectly treated as an outage before attempting its tunnel probe. The observer now accepts `none` or `delay` only when the existing tunnel-bound probe succeeds and the handshake is fresh. Loss, down, unavailable or failed-probe conditions remain non-permissive. Gateway thresholds and firewall failover policy were not relaxed. Both media gates subsequently returned permitted. Higher latency remains a performance characteristic of the selected location.
