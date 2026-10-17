@@ -1,0 +1,87 @@
+{
+  "verified_at": 1792209705.2870967,
+  "exercises": [
+    {
+      "exercise": "access",
+      "vulnerability_reproduced": true,
+      "remediation_retested": true,
+      "reset_verified": true,
+      "stopped": true
+    },
+    {
+      "exercise": "configuration",
+      "vulnerability_reproduced": true,
+      "remediation_retested": true,
+      "reset_verified": true,
+      "stopped": true
+    },
+    {
+      "exercise": "supply",
+      "vulnerability_reproduced": true,
+      "remediation_retested": true,
+      "reset_verified": true,
+      "stopped": true
+    },
+    {
+      "exercise": "crypto",
+      "vulnerability_reproduced": true,
+      "remediation_retested": true,
+      "reset_verified": true,
+      "stopped": true
+    },
+    {
+      "exercise": "injection",
+      "vulnerability_reproduced": true,
+      "remediation_retested": true,
+      "reset_verified": true,
+      "stopped": true
+    },
+    {
+      "exercise": "design",
+      "vulnerability_reproduced": true,
+      "remediation_retested": true,
+      "reset_verified": true,
+      "stopped": true
+    },
+    {
+      "exercise": "authentication",
+      "vulnerability_reproduced": true,
+      "remediation_retested": true,
+      "reset_verified": true,
+      "stopped": true
+    },
+    {
+      "exercise": "integrity",
+      "vulnerability_reproduced": true,
+      "remediation_retested": true,
+      "reset_verified": true,
+      "stopped": true
+    },
+    {
+      "exercise": "logging",
+      "vulnerability_reproduced": true,
+      "remediation_retested": true,
+      "reset_verified": true,
+      "stopped": true
+    },
+    {
+      "exercise": "exceptions",
+      "vulnerability_reproduced": true,
+      "remediation_retested": true,
+      "reset_verified": true,
+      "stopped": true
+    }
+  ],
+  "anonymous_denied": true,
+  "mutation_header_required": true,
+  "arbitrary_target_rejected": true,
+  "viewports": [
+    1500,
+    390
+  ],
+  "javascript_errors": [],
+  "limits": [
+    "Fixture lifecycle acceptance; external Wazuh relay correlation is verified separately in wazuh-relay-verification.json. Native three-event frequency behavior remains unresolved.",
+    "Administrator pilot; delegated learners not implemented."
+  ]
+}

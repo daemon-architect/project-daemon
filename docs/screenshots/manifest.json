@@ -97,5 +97,14 @@
     "caption": "Online-system filter with Forge detail panel. Live check-in, host-field observations and network evidence are inspectable; overlapping counts are not unique events.",
     "sha256": "18c0e14f76d7245f28333542885fd7da6d226e091aa1f5ae849cd55130927b2f",
     "review": "Manually reviewed pixels; addresses, domains and identities redacted. No credentials, personal media or PNG text/EXIF metadata. Clock times preserved."
+  },
+  {
+    "file": "phoenix-range-exercises-pilot.png",
+    "title": "OWASP exercise pilot and lab detection evidence",
+    "route": "/range-exercises/",
+    "captured_at_utc": "2026-10-16T10:29:16.757076+00:00",
+    "caption": "Historical three-scenario pilot with a stopped corrected logging session. It shows individual and relay-correlated lab Wazuh receipts. The subsequent ten-category expansion is supported by separate live acceptance evidence; this image is not a current catalog capture.",
+    "sha256": "d354a1c2785e36e23944d98825a9beda83cd2c00a2f9c42daba917b46475d6b5",
+    "review": "Manually reviewed all pixels; synthetic identities and session identifiers only. No network addresses, credentials, personal media or private browser chrome. PNG metadata checked by repository validation."
   }
 ]

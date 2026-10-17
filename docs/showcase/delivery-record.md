@@ -67,3 +67,8 @@ The table groups engineering work into coherent outcomes rather than counting ev
 ## Evidence publication backlog
 
 Expand reviewed screenshots for investigations, Security Onion coverage, operations/audit, recovery, media and Range workflows. Curate implementation modules and tests alongside their documentation. Retain dates and state whether a screenshot is current, historical or superseded. Never substitute a mockup for a genuine capability capture.
+
+
+## Range curriculum and Proton profile staging
+
+Ten synthetic OWASP-category lifecycles passed live acceptance; fourteen Range regression tests and four location-matching tests accompany this release. Added evidence-backed lab Wazuh correlation, bounded retention, authenticated VPN upload staging and dynamic profile-location matching. See the [implementation record and limits](range-and-vpn.md). Profile activation, full learner-network integration and native Wazuh frequency semantics remain incomplete.

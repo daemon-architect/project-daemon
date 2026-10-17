@@ -75,3 +75,10 @@ The current Security Onion captures are supported by a [live service and ingesti
 ## Capture limits
 
 These images demonstrate actual interfaces and observed state at capture time. They do not establish continuous health, exhaustive detection coverage or successful operation of every visible control. Console and terminal sessions were not opened for photography. Infrastructure-native dashboards and additional Range workflows remain candidates for future reviewed captures.
+
+
+## OWASP exercise pilot — historical capture
+
+![Range exercise with lab Wazuh evidence](phoenix-range-exercises-pilot.png)
+
+The initial three-category pilot shows a stopped, corrected logging session and actual relay-correlated lab alerts. The catalog has since expanded to ten categories; see the [curriculum and acceptance](../../automation/range-exercises/README.md). The screenshot does not claim native endpoint-agent coverage.

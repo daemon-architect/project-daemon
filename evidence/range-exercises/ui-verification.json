@@ -1,0 +1,13 @@
+{
+  "verified_at": 1792209581.871096,
+  "scope": "Read-only catalog and browser acceptance; lifecycle checks are recorded separately.",
+  "catalog_count": 10,
+  "anonymous_denied": true,
+  "mutation_header_required": true,
+  "arbitrary_target_rejected": true,
+  "viewports": [
+    1500,
+    390
+  ],
+  "javascript_errors": []
+}
