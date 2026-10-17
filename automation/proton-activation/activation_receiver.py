@@ -38,6 +38,18 @@ def signature(root):
   if n.text is not None:n.text=n.text.strip() or None
  return ET.tostring(root)
 
+def runtime_invariants(text):
+ """Peer order and learned roaming endpoints are observations, not policy."""
+ interface=[];peers=[];current=interface;is_peer=False
+ for raw in text.splitlines():
+  line=raw.strip()
+  if line=='[Interface]':current=interface;is_peer=False
+  elif line=='[Peer]':current=[];peers.append(current);is_peer=True
+  elif '=' in line:
+   key,value=(x.strip() for x in line.split('=',1))
+   if not (is_peer and key=='Endpoint'):current.append((key,value))
+ return tuple(sorted(interface)),tuple(sorted(tuple(sorted(p)) for p in peers))
+
 PHP=r'''set_include_path(get_include_path().PATH_SEPARATOR.'/usr/local/etc/inc');require_once('config.inc');
 $v=json_decode(stream_get_contents(STDIN),true);$c=\OPNsense\Core\Config::getInstance();$c->lock();
 try{$x=$c->object();$s=null;$p=null;foreach($x->OPNsense->wireguard->server->servers->server as $a)if((string)$a['uuid']===$v['server'])$s=$a;foreach($x->OPNsense->wireguard->client->clients->client as $a)if((string)$a['uuid']===$v['peer'])$p=$a;if($s===null||$p===null||(string)$s->instance!=='4')throw new Exception();
@@ -61,6 +73,7 @@ def activate(p,root):
  atomic(d/'runtime.conf',run(['/usr/bin/wg','showconf','wg4']));atomic(d/'generated.conf',CONF.read_text());atomic(d/'state','pending')
  subprocess.Popen([sys.executable,__file__,'--watch',d.name],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True,close_fds=True)
  others={i:run(['/usr/bin/wg','showconf',i]) for i in run(['/usr/bin/wg','show','interfaces']).split() if i!='wg4'}
+ stage='save_profile';samples=[]
  try:
   pub=run(['/usr/bin/wg','pubkey'],p['private_key']+'\n').strip()
   save_settings({'privkey':p['private_key'],'pubkey':pub},{'pubkey':p['public_key'],'serveraddress':p['endpoint'],'serverport':str(p['port'])})
@@ -69,18 +82,20 @@ def activate(p,root):
   for key,value in [('PrivateKey',p['private_key']),('PublicKey',p['public_key']),('Endpoint',p['endpoint']+':'+str(p['port']))]:
    candidate,count=re.subn(r'(?m)^'+key+r'\s*=.*$',key+' = '+value,candidate)
    if count!=1:raise RuntimeError('Unexpected runtime configuration')
-  atomic(d/'candidate.conf',candidate);atomic(CONF,candidate);run(['/usr/bin/wg','syncconf','wg4',str(d/'candidate.conf')])
-  healthy=False
+  stage='apply_runtime';atomic(d/'candidate.conf',candidate);atomic(CONF,candidate);run(['/usr/bin/wg','syncconf','wg4',str(d/'candidate.conf')])
+  stage='validate_tunnel';healthy=False
   for _ in range(5):
    time.sleep(3)
    obs=json.loads(run(['/usr/local/bin/php','/usr/local/sbin/daemon-phoenix-observe.php'],timeout=15));v=obs.get('vpn_egress') or {}
    rows=run(['/usr/bin/wg','show','wg4','latest-handshakes']).split();peer_ok=len(rows)==2 and rows[0]==p['public_key'] and 0<=time.time()-int(rows[1])<60
+   samples.append({'peer_handshake_fresh':peer_ok,'probe_passed':v.get('tunnel_probe_passed') is True,'proton_reachable':v.get('proton_reachable') is True})
    if peer_ok and v.get('tunnel_probe_passed') is True and v.get('proton_reachable') is True:healthy=True;break
   if not healthy:raise RuntimeError('Tunnel validation failed')
-  if any(run(['/usr/bin/wg','showconf',i])!=v for i,v in others.items()):raise RuntimeError('Other tunnel configuration changed')
+  stage='verify_other_tunnels'
+  if any(runtime_invariants(run(['/usr/bin/wg','showconf',i]))!=runtime_invariants(v) for i,v in others.items()):raise RuntimeError('Other tunnel configuration changed')
   atomic(d/'state','committed');return {'state':'activated','transaction':d.name,'protected_configuration_unchanged':True,'tunnel_probe_passed':True}
  except Exception:
-  rollback(d);return {'state':'rolled_back','transaction':d.name,'message':'Activation checks failed; previous wg4 profile restored.'}
+  rollback(d);return {'state':'rolled_back','transaction':d.name,'failure_stage':stage,'checks':samples,'message':'Activation checks failed at '+stage+'; previous wg4 profile restored.'}
 
 def main():
  os.umask(0o077);ROOT.mkdir(mode=0o700,exist_ok=True)
