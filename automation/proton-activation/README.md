@@ -46,3 +46,6 @@ Follow-up: [Dynamic Monit monitoring and connection colors](../proton-monitoring
 
 
 [Profile switch feedback](SWITCH-FEEDBACK.md) documents current operator indicators.
+
+
+[Safe upload validation](UPLOAD-VALIDATION.md) documents rejection diagnostics.
