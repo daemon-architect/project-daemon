@@ -7,6 +7,12 @@ class ActivationTests(unittest.TestCase):
  def root(self):
   return ET.fromstring('<opnsense><OPNsense><wireguard><server><servers><server uuid="'+receiver.SERVER+'"><instance>4</instance><enabled>1</enabled><tunneladdress>192.0.2.1/32</tunneladdress><privkey>x</privkey><pubkey>x</pubkey></server></servers></server><client><clients><client uuid="'+receiver.PEER+'"><pubkey>x</pubkey><serveraddress>x</serveraddress><serverport>1</serverport><psk/></client></clients></client></wireguard></OPNsense><interfaces><wg1>protected</wg1></interfaces><revision>old</revision></opnsense>')
  def profile(self):return {'private_key':base64.b64encode(b'a'*32).decode(),'public_key':base64.b64encode(b'b'*32).decode(),'endpoint':'8.8.8.8','port':51820,'address':'192.0.2.1/32'}
+ def test_runtime_roaming_and_peer_order_are_not_policy_changes(self):
+  a='[Interface]\nPrivateKey = fixture\n[Peer]\nPublicKey = first\nAllowedIPs = 192.0.2.1/32\nEndpoint = 192.0.2.10:1\n[Peer]\nPublicKey = second\nAllowedIPs = 192.0.2.2/32\n'
+  b='[Interface]\nPrivateKey = fixture\n[Peer]\nPublicKey = second\nAllowedIPs = 192.0.2.2/32\n[Peer]\nPublicKey = first\nAllowedIPs = 192.0.2.1/32\nEndpoint = 192.0.2.11:2\n'
+  self.assertEqual(receiver.runtime_invariants(a),receiver.runtime_invariants(b))
+  self.assertNotEqual(receiver.runtime_invariants(a),receiver.runtime_invariants(b.replace('192.0.2.1/32','192.0.2.0/24')))
+  self.assertNotEqual(receiver.runtime_invariants(a),receiver.runtime_invariants(b.replace('fixture','changed')))
  def test_refuse_address_change_and_private_endpoint(self):
   for key,value in [('address','192.0.2.2/32'),('endpoint','127.0.0.1')]:
    p=self.profile();p[key]=value

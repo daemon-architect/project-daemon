@@ -1,13 +1,15 @@
 {
   "date": "2026-10-17",
-  "offline_tests": 16,
+  "offline_tests": 17,
   "activation_control_enabled": true,
   "saved_profiles_preflight_passed": 2,
   "desktop_mobile_ui_passed": true,
-  "live_switch_tested": false,
+  "live_switch_tested": true,
   "watchdog_live_tested": false,
   "wifi_rule_runtime_verified": true,
   "dns_maintenance_scheduled": true,
   "website_browser_acceptance": "user-confirmed successful on 2026-10-17",
-  "range_menu_entry_verified": true
+  "range_menu_entry_verified": true,
+  "guard_failure_rollback_tested": true,
+  "media_gates_permitted_after_switch": 2
 }
