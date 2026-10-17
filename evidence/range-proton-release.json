@@ -1,0 +1,74 @@
+{
+  "scope": "Curated Range and Proton release; excludes transport/deployment secrets and live profiles",
+  "files": [
+    {
+      "path": "automation/range-exercises/exercise_api.py",
+      "sha256": "8d252caf5180fa3b81f7341a02d828298ce84442627261043f6f78b87bec9c9b"
+    },
+    {
+      "path": "automation/range-exercises/README.md",
+      "sha256": "ed0d94a1061a1708045d3fca751a10507c5bbb2b83c3dfc6646c51a3357c1ce1"
+    },
+    {
+      "path": "automation/range-exercises/test_scenarios.py",
+      "sha256": "2c4c9d504ac747b890aa8794f0da648c31045d796eb99a1a4ef4c41bd248e540"
+    },
+    {
+      "path": "automation/range-exercises/test_retention.py",
+      "sha256": "27c71a75f70e9aca80e9fcc11eaa26b92cc086bb15ce294e65c7a99ac974c2f6"
+    },
+    {
+      "path": "automation/range-exercises/test_academy.py",
+      "sha256": "d8c7f87b809298233621d8baa6fe43164e0e632bfb786474ce2572eb585d9a1e"
+    },
+    {
+      "path": "automation/range-exercises/scenarios.py",
+      "sha256": "5c6dd015b48c2c59d0f8ea2d2b385b672502fdabca0ce48c55dca0dd81f125d9"
+    },
+    {
+      "path": "automation/range-exercises/retention.py",
+      "sha256": "576b9bc25bcf4d4a588d93a468503353199c52f0087fca1a1fc40cccc6b4f4e5"
+    },
+    {
+      "path": "automation/range-exercises/academy.py",
+      "sha256": "60cb5fe30a8e985dc0f7a195e35498ce0c8e7800a1e5ed2b30a11e7cb7fc6149"
+    },
+    {
+      "path": "automation/range-exercises/test_wazuh_bridge.py",
+      "sha256": "ddf235571a655cfbfd8f7f69e7006aff956e424257d3ee5c7408a53c7ac9e1dc"
+    },
+    {
+      "path": "automation/range-exercises/wazuh_bridge.py",
+      "sha256": "b23a18f73a2e4c4dfe55b5eb60b38e89bb9b1c3609f84275cb4b579a9edf2b45"
+    },
+    {
+      "path": "automation/proton-location/README.md",
+      "sha256": "a24a8196f81cb8e54910bc467fba3ce231a90938e105fd04b52948eef8538ccd"
+    },
+    {
+      "path": "automation/proton-location/test_location.py",
+      "sha256": "60fa933ccd0dfe63a340f96384369864cdfe69e9f37cdbcf15958fdb37f8fc03"
+    },
+    {
+      "path": "automation/proton-location/location.py",
+      "sha256": "dcd4458a330dd5d20275a2246520e0ed330d2b115ab1fac958bf69b48a6f7e00"
+    },
+    {
+      "path": "evidence/range-exercises/live-verification.json",
+      "sha256": "c914e4814ebca2a610b7f598ebf4c07753ee0eddbb3c78853187108567fb1236"
+    },
+    {
+      "path": "evidence/range-exercises/ui-verification.json",
+      "sha256": "042dac77d199db462a3300c3199997b423357e6e7a9104bc31311d0bfb6087eb"
+    },
+    {
+      "path": "evidence/range-exercises/wazuh-relay-verification.json",
+      "sha256": "efa135c7675821d3b696960a75cbda1be051d9ab61f4bee05fd10e1afeaa3a84"
+    },
+    {
+      "path": "evidence/proton/staging-ui-verification.json",
+      "sha256": "ca97ad07000a34298daa898f0258f60180fe2bb4a85d338346196c6c74b9f734"
+    }
+  ],
+  "review": "New text/code reviewed; screenshot pixels reviewed; address and credential scans supplemental. Synthetic teaching key/PIN are deliberately non-secret fixture values."
+}
