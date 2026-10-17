@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh verified Proton public exit every minute
+[Timer]
+OnBootSec=30
+OnUnitActiveSec=60
+AccuracySec=5
+Unit=daemon-proton-exit.service
+[Install]
+WantedBy=timers.target
