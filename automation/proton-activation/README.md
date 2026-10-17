@@ -49,3 +49,6 @@ Follow-up: [Dynamic Monit monitoring and connection colors](../proton-monitoring
 
 
 [Safe upload validation](UPLOAD-VALIDATION.md) documents rejection diagnostics.
+
+
+[Dual-stack intake](DUAL-STACK-INTAKE.md) documents IPv4 selection and limits.

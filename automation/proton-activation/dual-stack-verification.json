@@ -1,0 +1,6 @@
+{
+  "tests_passed": 22,
+  "deployed_parser_verified": true,
+  "vpn_changed": false,
+  "exact_user_profile_cause": "Address/endpoint/routes rejection observed; dual-stack suspected, awaiting retry"
+}
