@@ -1,0 +1,14 @@
+{
+  "authenticated_page": true,
+  "anonymous_denied": true,
+  "mutation_guard": true,
+  "invalid_config_rejected": true,
+  "viewports": [
+    1500,
+    390
+  ],
+  "javascript_errors": [],
+  "live_tunnel_changed": false,
+  "activation_available": false,
+  "verified_at": 1792209984.1743636
+}

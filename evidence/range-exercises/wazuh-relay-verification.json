@@ -1,0 +1,14 @@
+{
+  "verified_at": 1792146368.4609923,
+  "lab_wazuh_available": true,
+  "observed_rule_ids": [
+    "100420",
+    "100422"
+  ],
+  "correlation_verified": true,
+  "correlation_engine": "bounded exercise relay plus Wazuh rule 100422",
+  "native_frequency_threshold_verified": false,
+  "native_agent_coverage": false,
+  "transport": "Hypervisor evidence relay from the Range fixture to lab Wazuh",
+  "enterprise_wazuh_changed": false
+}

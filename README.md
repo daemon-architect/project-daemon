@@ -19,6 +19,10 @@ The objective is practical: **understand what is happening, inspect the evidence
 
 This repository is the project's showcase and technical documentation home. It contains curated implementation evidence—not a raw export of private operations notes. Documentation distinguishes deployed capabilities, historical acceptance results, and unfinished work.
 
+## Recent engineering delivery
+
+[Ten-category OWASP exercises and protected Proton operations](docs/showcase/range-and-vpn.md): inspectable source, eighteen new offline tests, live acceptance receipts, and a reviewed historical exercise screenshot. VPN profile activation and full Range integration remain explicitly unfinished.
+
 ## See the environment
 
 ![Phoenix observed Atlas: Enterprise, Range, Sandbox and DMZ](docs/screenshots/phoenix-atlas.png)
