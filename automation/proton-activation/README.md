@@ -43,3 +43,6 @@ The selected endpoint then activated successfully. Its higher latency produced a
 
 
 Follow-up: [Dynamic Monit monitoring and connection colors](../proton-monitoring/README.md).
+
+
+[Profile switch feedback](SWITCH-FEEDBACK.md) documents current operator indicators.

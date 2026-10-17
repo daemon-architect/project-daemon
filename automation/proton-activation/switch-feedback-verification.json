@@ -1,0 +1,13 @@
+{
+  "verified_at": 1792246922.3315654,
+  "activation_button_enabled": true,
+  "existing_profile_visible": true,
+  "confirmation_and_queue_ui_simulated": true,
+  "live_activation_requests_sent": 0,
+  "viewports": [
+    1500,
+    390
+  ],
+  "javascript_errors": 0,
+  "vpn_changed": false
+}
