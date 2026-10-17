@@ -158,3 +158,6 @@ AI tools assisted engineering and documentation. The investigation workflow desc
 Use a topic branch and pull request. Review the staged content for secrets and accuracy. Tests and documentation checks must not execute production operations. This repository is not a credential store or an unattended deployment channel.
 
 [Publication acceptance and maintenance procedure](docs/showcase/maintenance.md) explains what is complete, what is intentionally excluded, and how to update this showcase safely.
+
+
+Latest implementation: [Guarded Proton activation and Wi-Fi exceptions](automation/proton-activation/README.md), including source snapshots, tests, rollback design and explicit live-test limits.
