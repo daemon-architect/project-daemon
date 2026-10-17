@@ -1,0 +1,35 @@
+--- a/web/command.js
++++ b/web/command.js
+@@ -200,13 +200,13 @@
+  const tunnelFailed=fresh&&(v.proton_reachable===false||v.interface_up===false||v.tunnel_probe_passed===false||fallback);
+  const gatewayTone=!fresh?'warn':v.interface_up===false?'bad':'good';
+- const protonTone=!fresh?'warn':tunnelFailed?'bad':online?(degraded?'warn':'good'):'warn';
++ const protonTone=!fresh?'warn':tunnelFailed?'bad':online?'good':'warn';
+  const internetTone=!fresh?'warn':protonTone==='good'?'good':online?'warn':isp?'warn':tunnelFailed?'bad':'warn';
+  const tone=protonTone==='bad'?'failed':protonTone==='warn'?'degraded':'connected';
+- const title=tunnelFailed?'Proton connection lost':online?(degraded?'Proton connection degraded':'Proton connected'):'Connection status unverified';
++ const title=tunnelFailed?'Proton connection lost':online?'Proton connected':'Connection status unverified';
+  const summary=tunnelFailed?(isp?'Proton is unavailable. General Internet access can use ISP fallback; media downloads must remain blocked.':'Proton is unavailable and no ISP fallback is verified.'):online?'Internet access is configured through Proton, with automatic ISP fallback.':fallback?'Proton is unavailable. General Internet traffic is configured to fall back to your ISP.':'Current connection evidence is unavailable. The last observation cannot confirm the active route.';
+- const metric=(label,value,note)=>'<button class="egress-fact indicator-button" data-source="protonEgress" data-focus="'+esc(label)+'"><span>'+label+'</span><strong>'+esc(value)+'</strong><small>'+esc(note)+'</small></button>';
++ const metric=(label,value,note)=>'<button class="egress-fact indicator-button'+(label==='PROTON LATENCY'&&degraded?' egress-performance-warning':'')+'" data-source="protonEgress" data-focus="'+esc(label)+'"><span>'+label+'</span><strong>'+esc(value)+'</strong><small>'+esc(note)+'</small></button>';
+  return `<section class="egress-hero egress-${tone}" aria-labelledby="egress-title">
+   <div class="egress-topline"><span class="eyebrow">PHOENIX / INTERNET CONNECTION</span><div class="egress-actions" role="group" aria-label="Connection actions"><button class="egress-inspect" data-source="protonEgress">Connection details ↗</button><a class="egress-inspect" href="/proton-profiles/">Proton locations ↗</a></div></div>
+-  <div class="egress-heading"><div class="egress-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 39 11v12c0 10-8 16-15 20C17 39 9 33 9 23V11Z"/><path d="m17 24 5 5 10-11"/></svg></div><div><div class="egress-state" role="status"><i aria-hidden="true"></i>${tunnelFailed?(isp?'ISP FALLBACK AVAILABLE':'TUNNEL DOWN'):online?(degraded?'TUNNEL DEGRADED':'TUNNEL ONLINE'):'AWAITING VERIFICATION'}</div><h1 id="egress-title">${title}</h1><p>${summary}</p></div></div>
++  <div class="egress-heading"><div class="egress-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 39 11v12c0 10-8 16-15 20C17 39 9 33 9 23V11Z"/><path d="m17 24 5 5 10-11"/></svg></div><div><div class="egress-state" role="status"><i aria-hidden="true"></i>${tunnelFailed?(isp?'ISP FALLBACK AVAILABLE':'TUNNEL DOWN'):online?'TUNNEL ONLINE':'AWAITING VERIFICATION'}</div><h1 id="egress-title">${title}</h1><p>${summary}</p></div></div>
+   <div class="egress-route" aria-label="Configured Internet route with current gateway status">
+    <div class="egress-hop route-${fresh?'good':'warn'}" data-route-state="${fresh?'good':'warn'}"><span>01 / SOURCE</span><strong>Your network</strong><small>${fresh?'Route configured':'Status unverified'}</small></div>
+@@ -214,5 +214,5 @@
+    <div class="egress-hop route-${gatewayTone}" data-route-state="${gatewayTone}"><span>02 / GATEWAY</span><strong>Cerberus · tunnel origin</strong><small>${!fresh?'Status unverified':v.interface_up===false?'VPN interface down':'Gateway reporting'}</small></div>
+    <span class="egress-wire route-${protonTone}" data-route-state="${protonTone}" aria-hidden="true">→</span>
+-   <div class="egress-hop egress-hop-proton route-${protonTone}" data-route-state="${protonTone}"><span>03 / PRIMARY</span><strong>Proton VPN</strong><small data-proton-location>${esc(fresh&&v.location?.label?v.location.label:'Location not verified')}${fresh&&v.location?.server?' · '+esc(v.location.server):''}</small><small>${!fresh?'Status unverified':tunnelFailed?'Tunnel unavailable':degraded?'Latency or packet loss':online?'Tunnel reachable':'Not verified'}</small></div>
++   <div class="egress-hop egress-hop-proton route-${protonTone}" data-route-state="${protonTone}"><span>03 / PRIMARY</span><strong>Proton VPN</strong><small data-proton-location>${esc(fresh&&v.location?.label?v.location.label:'Location not verified')}${fresh&&v.location?.server?' · '+esc(v.location.server):''}</small><small>${!fresh?'Status unverified':tunnelFailed?'Tunnel unavailable':degraded?'Connected · performance warning':online?'Tunnel reachable':'Not verified'}</small></div>
+    <span class="egress-wire route-${internetTone}" data-route-state="${internetTone}" aria-hidden="true">→</span>
+    <div class="egress-hop route-${internetTone}" data-route-state="${internetTone}"><span>04 / DESTINATION</span><strong>Internet</strong><small>${!fresh?'Route unverified':protonTone==='good'?'Via Proton':online&&!tunnelFailed?'Proton degraded':isp?'ISP fallback available':tunnelFailed?'No verified route':'Route unverified'}</small></div>
+--- a/web/command.css
++++ b/web/command.css
+@@ -122,2 +122,5 @@
+ /* Keep related connection actions together. */
+ .egress-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.egress-actions .egress-inspect{margin:0;white-space:nowrap;text-decoration:none}@media(max-width:650px){.egress-topline{flex-wrap:wrap}.egress-topline .eyebrow{max-width:none}.egress-actions{justify-content:flex-start;gap:8px}}
++
++/* Performance warnings do not imply loss of the verified VPN path. */
++.egress-fact.egress-performance-warning strong{color:#f3c879}
