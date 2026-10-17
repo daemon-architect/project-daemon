@@ -1,6 +1,6 @@
 """Authenticated staging and bounded activation queue; keys never enter responses."""
 import pathlib,json,time,uuid,os,fcntl
-from proton_profile import parse
+from proton_profile import parse,ProfileValidationError
 ROOT=pathlib.Path('/var/lib/phoenix-proton-profiles');WEB=pathlib.Path('/opt/daemon/phoenix-proton-profiles')
 def route(h,post=False):
  path=h.path.split('?')[0]
@@ -55,5 +55,8 @@ def route(h,post=False):
    tmp.replace(p)
   h.security_event('proton_profile_upload','accepted','Profile staged for validation: '+ident)
   h.send_json({'id':ident,'state':'queued','message':'Received for protected staging. The live tunnel is unchanged.'},202)
+ except ProfileValidationError as e:
+  h.security_event('proton_profile_upload','rejected',str(e))
+  h.send_json({'error':'Profile rejected: '+str(e)},400)
  except (ValueError,KeyError,TypeError):h.send_json({'error':'Profile rejected. Use one unmodified Proton WireGuard configuration and a plain server/location label.'},400)
  return True
