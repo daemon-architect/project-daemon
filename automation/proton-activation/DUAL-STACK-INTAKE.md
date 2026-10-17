@@ -1,0 +1,4 @@
+# Dual-stack profile intake
+Proton profiles containing one IPv4 and one IPv6 tunnel address can now be staged. Only the IPv4 address is selected for the existing IPv4 Cerberus deployment. Uploaded IPv6 routes are not applied. IPv6-only addresses, multiple addresses of either family and IPv6 server endpoints remain unsupported. Hook rejection and existing activation safety checks remain unchanged.
+
+Address, endpoint and route errors now have separate fixed safe messages. Upload audits narrowed the user's rejection to those fields; the rejected configuration was not retained, so the exact cause remains unconfirmed pending retry. All 22 tests passed and deployed parser was verified using a synthetic dual-stack profile. No tunnel changes were made. Existing API was restarted to load the parser; rollback copies are retained locally.

@@ -19,7 +19,7 @@ class IntakeTests(unittest.TestCase):
    with patch.object(proton_api,'ROOT',root):proton_api.route(h,post=True)
    self.assertEqual(h.response[0],202);self.assertEqual(len(list((root/'incoming').glob('*.json'))),1);self.assertEqual(list((root/'incoming').glob('*.pending')),[])
  def test_rejection_reason_excludes_input(self):
-  for conf,reason in [(CONF.replace('Address = 10.2.0.2/32','Address = 10.2.0.2/32, fd00::2/128'),'Invalid address, endpoint or route format.'),(CONF.replace('[Peer]','PostUp = SECRET_SENTINEL\n[Peer]'),'Unsupported settings or executable hooks are not accepted.')]:
+  for conf,reason in [(CONF.replace('Address = 10.2.0.2/32','Address = SECRET_SENTINEL'),'Address must contain valid IPv4 or IPv6 interface addresses.'),(CONF.replace('[Peer]','PostUp = SECRET_SENTINEL\n[Peer]'),'Unsupported settings or executable hooks are not accepted.')]:
    h=Handler({'label':'US - Miami #85','configuration':conf});proton_api.route(h,True)
    self.assertEqual(h.response[0],400);self.assertIn(reason,h.response[1]['error']);self.assertNotIn('SECRET_SENTINEL',str(h.response));self.assertNotIn('fd00',str(h.response))
  def test_malformed_payload_does_not_echo_input(self):
