@@ -8,4 +8,4 @@ python3 -m unittest discover -s automation/proton-location -p 'test_*.py'
 
 The deployed collector uses this logic for the primary Proton hop. It describes profile-provided location information; it is not independent geolocation or cryptographic proof of provider ownership. An arbitrary manual peer change requires a matching known profile; otherwise the location remains unverified. No production profiles, addresses, keys or peer fingerprints are included here.
 
-Phoenix also has authenticated upload/staging. Profile activation and verified rollback are unfinished and disabled. The live tunnel was not switched to test this feature.
+Phoenix now also exposes guarded profile activation and a saved return profile. See [activation implementation and verification limits](../proton-activation/README.md). The control and read-only preflight are verified; live tunnel switching and watchdog recovery have not been acceptance-tested.
