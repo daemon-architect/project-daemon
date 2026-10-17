@@ -1,0 +1,18 @@
+--- a/supervisor.py
++++ b/supervisor.py
+@@ -5,6 +5,7 @@
+ from proton_location import resolve as resolve_location
+ from datetime import datetime,timezone
+ from pathlib import Path
++from exit_identity import read as read_exit_identity
+ ROOT=Path('/opt/daemon/state/phoenix')
+ KEY='/opt/daemon/secrets/cerberus-observer'
+ GUESTS=['192.168.20.26','192.168.70.26']
+@@ -36,6 +37,7 @@
+  location=resolve_location(vpn.get('peer_identity'),records)
+  if location:location={**location,'observed_at':now}
+  record={'observed_at':now,'status':status,'proton_reachable':status=='online','wan_fallback_available':vpn.get('wan_fallback_available') is True,'gateway_status':vpn.get('gateway_status','Unknown'),'gateway_loss':vpn.get('gateway_loss'),'gateway_delay':vpn.get('gateway_delay'),'handshake_age_seconds':vpn.get('handshake_age_seconds'),'tunnel_probe_passed':vpn.get('tunnel_probe_passed'),'interface_up':vpn.get('interface_up'),'message':detail,'location':location,'management_vpn':'WG1 remains independent','media_acquisition':'permitted' if status=='online' else 'paused'}
++ record['exit_identity']=read_exit_identity(vpn.get('peer_identity'),status=='online',now)
+  previous={}
+  target=ROOT/'proton-egress-current.json'
+  try:previous=json.loads(target.read_text())
