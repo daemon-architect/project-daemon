@@ -1,0 +1,14 @@
+[Unit]
+Description=Verify Proton public exit through wg4
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B /opt/daemon/phoenix/execution/proton_exit_collector.py
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/daemon/state/phoenix
+MemoryMax=128M
+TimeoutStartSec=55
