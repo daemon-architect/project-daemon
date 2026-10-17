@@ -20,11 +20,18 @@ def parse(text,label):
  if set(i)-{'PrivateKey','Address','DNS','MTU'} or set(q)-{'PublicKey','AllowedIPs','Endpoint','PersistentKeepalive'}:raise ProfileValidationError('Unsupported settings or executable hooks are not accepted.')
  if not key(i.get('PrivateKey')) or not key(q.get('PublicKey')):raise ProfileValidationError('Invalid WireGuard key encoding.')
  try:
-  address=ipaddress.ip_interface(i['Address'])
-  endpoint,port=q['Endpoint'].rsplit(':',1);ip=ipaddress.ip_address(endpoint);port=int(port)
-  allowed={str(ipaddress.ip_network(x.strip())) for x in q['AllowedIPs'].split(',')}
- except (KeyError,ValueError):raise ProfileValidationError('Invalid address, endpoint or route format.') from None
- if address.version!=4 or address.network.prefixlen!=32 or ip.version!=4 or not ip.is_global or not 1<=port<=65535:raise ProfileValidationError('An IPv4 /32 tunnel address and public IPv4 endpoint are required.')
+  addresses=[ipaddress.ip_interface(x.strip()) for x in i['Address'].split(',')]
+ except (KeyError,ValueError):raise ProfileValidationError('Address must contain valid IPv4 or IPv6 interface addresses.') from None
+ ipv4=[x for x in addresses if x.version==4];ipv6=[x for x in addresses if x.version==6]
+ if len(ipv4)!=1 or len(ipv6)>1:raise ProfileValidationError('This Cerberus deployment requires exactly one IPv4 tunnel address; IPv6-only profiles are not supported.')
+ address=ipv4[0]
+ if address.network.prefixlen!=32:raise ProfileValidationError('The IPv4 tunnel address must use a /32 prefix.')
+ try:
+  endpoint,port=q['Endpoint'].rsplit(':',1);ip=ipaddress.ip_address(endpoint.strip('[]'));port=int(port)
+ except (KeyError,ValueError):raise ProfileValidationError('Endpoint must be a numeric public IPv4 address followed by a valid port; hostname endpoints are not supported.') from None
+ if ip.version!=4 or not ip.is_global or not 1<=port<=65535:raise ProfileValidationError('This Cerberus deployment requires a public IPv4 server endpoint and port 1–65535; IPv6 endpoints are not supported.')
+ try:allowed={str(ipaddress.ip_network(x.strip())) for x in q['AllowedIPs'].split(',')}
+ except (KeyError,ValueError):raise ProfileValidationError('AllowedIPs must contain valid network prefixes.') from None
  if not allowed<= {'0.0.0.0/0','::/0'} or '0.0.0.0/0' not in allowed:raise ProfileValidationError('Expected a full-tunnel IPv4 provider profile.')
  if 'MTU' in i and (not i['MTU'].isdigit() or not 1280<=int(i['MTU'])<=1500):raise ProfileValidationError('Unsupported MTU.')
  if 'PersistentKeepalive' in q and (not q['PersistentKeepalive'].isdigit() or not 0<=int(q['PersistentKeepalive'])<=120):raise ProfileValidationError('Invalid keepalive.')
