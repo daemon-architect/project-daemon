@@ -1,0 +1,4 @@
+# Safe upload validation diagnostics
+The upload API previously replaced every parser failure with a generic error and did not retain rejected configurations. The exact cause of an earlier rejected upload cannot be recovered. The parser now uses a dedicated exception containing only fixed safe messages; the authenticated API returns and audits that reason. Unexpected payload errors remain generic. The protected staging worker also preserves safe validation reasons. No raw parser exception or configuration is echoed.
+
+All 19 local tests passed, including input disclosure checks. The deployed authenticated endpoint returned the expected specific reason for a synthetic malformed configuration. No live tunnel or firewall settings changed. A repeat user upload is required to establish its actual failure. IPv4-only intake constraints remain unchanged.
