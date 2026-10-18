@@ -1,4 +1,4 @@
-import json,time,subprocess,fcntl,os,signal
+import json,time,subprocess,fcntl,os,signal,shlex
 from pathlib import Path
 from core import ROOT,resolve,command,parse_xml,read,catalog,NSE_SCRIPTS
 
@@ -11,7 +11,7 @@ def main():
   for p in sorted((ROOT/'requests').glob('*.json'))[:1]:
    ident=p.stem
    if len(ident)!=32 or any(c not in '0123456789abcdef' for c in ident):p.unlink();continue
-   result={'id':ident,'state':'failed'};xml=ROOT/'scratch'/(ident+'.xml');proc=None
+   result={'id':ident,'state':'failed','execution':{'launched':False}};xml=ROOT/'scratch'/(ident+'.xml');proc=None
    try:
     if p.is_symlink() or p.stat().st_size>8192:raise ValueError('Invalid queued request')
     job=read(p,{});result.update({k:job[k] for k in ('request','requested_at','actor')})
@@ -28,7 +28,11 @@ def main():
     else:
      deadline=time.monotonic()+(25 if diagnostic else 180)
      argv=['/usr/bin/python3','/opt/daemon/phoenix-tools/diagnostics.py',job['request']['target'],str(xml),json.dumps(job['service'])] if diagnostic else command(job['request']['profile'],addresses,xml)
+     if not diagnostic:result['execution'].update(argv=argv,command=shlex.join(argv))
+     save(ROOT/'results'/(ident+'.json'),result)
      proc=subprocess.Popen(argv,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+     result['execution']['launched']=True
+     save(ROOT/'results'/(ident+'.json'),result)
      while proc.poll() is None:
       if (ROOT/'cancel'/ident).exists() or time.monotonic()>deadline:
        result['state']='cancelled' if (ROOT/'cancel'/ident).exists() else 'timed_out'
