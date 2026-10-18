@@ -1,0 +1,9 @@
+{
+  "stop_control_visible": true,
+  "stop_targets_one_job": true,
+  "cancel_confirmation_rendered": true,
+  "browser_cancellation_simulated": true,
+  "real_cancel_requests_sent": 0,
+  "nse_results_view_verified": true,
+  "javascript_errors": 0
+}

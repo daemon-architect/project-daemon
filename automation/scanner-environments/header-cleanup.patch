@@ -1,0 +1,8 @@
+--- a/command.js
++++ b/command.js
+@@ -78 +78 @@
+-function title(kicker,name,description){return '<div class="headline"><div><span class="eyebrow">'+esc(kicker)+'</span><h1>'+esc(name)+'</h1><p class="lead">'+esc(description)+'</p></div><span class="count">'+esc(environments[state.scope])+'</span></div>'}
++function title(kicker,name,description){return '<div class="headline"><div><h1>'+esc(name)+'</h1></div><span class="count">'+esc(environments[state.scope])+'</span></div>'+(description?'<details class="view-help"><summary>About this view</summary><p>'+esc(description)+'</p></details>':'')}
+@@ -210 +210 @@
+-  <div class="egress-topline"><span class="eyebrow">PHOENIX / INTERNET CONNECTION</span><div class="egress-actions" role="group" aria-label="Connection actions"><button class="egress-inspect" data-source="protonEgress">Connection details ↗</button><a class="egress-inspect" href="/proton-profiles/">Proton locations ↗</a></div></div>
++  <div class="egress-topline"><span class="eyebrow">INTERNET CONNECTION</span><div class="egress-actions" role="group" aria-label="Connection actions"><button class="egress-inspect" data-source="protonEgress">Connection details ↗</button><a class="egress-inspect" href="/proton-profiles/">Proton locations ↗</a></div></div>
