@@ -1,0 +1,13 @@
+{
+  "applied": true,
+  "ipad_ip": "192.168.2.51",
+  "reservation_matches_observed_wifi_identity": true,
+  "dynamic_pool_excludes_reserved_ip": true,
+  "rules_added": 4,
+  "firewall_syntax_valid": true,
+  "dhcp_syntax_valid": true,
+  "dhcp_running": true,
+  "unrelated_config_preserved": true,
+  "checkpoint": "/conf/daemon-checkpoints/ipad-dashboard-20261018GMT2014080",
+  "scope": "Routed IPv4; same-Wi-Fi layer-2 traffic is outside this firewall policy"
+}
