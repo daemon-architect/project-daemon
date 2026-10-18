@@ -1,7 +1,14 @@
 {
-  "observed_at": 1792337020.10322,
+  "observed_at": 1792345578.7515686,
   "scope": "Snapshot root ACLs only; not recursive file-content or full restore verification",
   "results": [
+    {
+      "dataset": "VM",
+      "source_readable": true,
+      "destination_readable": true,
+      "acltype": "NFS4",
+      "matches": true
+    },
     {
       "dataset": "ISO",
       "source_readable": true,
