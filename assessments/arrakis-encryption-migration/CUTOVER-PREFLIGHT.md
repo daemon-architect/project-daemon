@@ -30,3 +30,9 @@ Observed 2026-10-18 while the encrypted Caladan recovery copy remains active. No
 - The media-host kernel activation and broader security remediation remain separate open work. They must not silently replace this migration.
 
 RelayX/Wi-Fi redesign remains deferred until migration acceptance, as requested.
+
+## Local encrypted-copy rehearsal — verified 2026-10-18
+
+A disposable Arrakis-local rehearsal passed initial and incremental recursive ZFS transfers from an unencrypted source into an independently encrypted destination. Checks passed for full synthetic-file content, ownership, mode, user extended attributes, NFSv4 ACLs, read-only target state and explicit 1 MiB child record size. The synthetic datasets and ephemeral root-readable test key were removed. Production data, shares and recovery tasks were not modified by the rehearsal.
+
+Evidence: rehearse_local_encryption.py and local-encryption-rehearsal.json. The rehearsal does not prove production key escrow, boot-time unlocking, full application recovery or final-cutover acceptance. Those gates remain required. Four production recovery tasks remain active; four are complete. Production Arrakis encryption is not yet deployed.

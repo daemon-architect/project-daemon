@@ -100,3 +100,9 @@ Live media checks show the reviewed updates installed, but Plex, Media Ops and M
 ## Additional acceptance and capacity evidence
 
 A complete 792 MB ISO passed cross-host snapshot checksum, ownership and mode comparison. Current Arrakis allocation supports investigating a current-data-only encrypted working copy while retaining originals and historical snapshots; duplicating all history would breach the 2 TiB reserve. See CUTOVER-PREFLIGHT.md for measurements, dependency limits and the gated sequence. This is planning evidence, not a performed cutover.
+
+## Local encrypted-copy rehearsal — verified 2026-10-18
+
+A disposable Arrakis-local rehearsal passed initial and incremental recursive ZFS transfers from an unencrypted source into an independently encrypted destination. Checks passed for full synthetic-file content, ownership, mode, user extended attributes, NFSv4 ACLs, read-only target state and explicit 1 MiB child record size. The synthetic datasets and ephemeral root-readable test key were removed. Production data, shares and recovery tasks were not modified by the rehearsal.
+
+Evidence: rehearse_local_encryption.py and local-encryption-rehearsal.json. The rehearsal does not prove production key escrow, boot-time unlocking, full application recovery or final-cutover acceptance. Those gates remain required. Four production recovery tasks remain active; four are complete. Production Arrakis encryption is not yet deployed.
