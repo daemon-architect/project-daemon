@@ -1,0 +1,9 @@
+{
+  "observed_at": 1792297110.8819933,
+  "host": "DAEMON-WAZUH-01",
+  "fleet_status": "online",
+  "enterprise_policy_assigned": true,
+  "policy_changed": true,
+  "indexed_events_15m": 9243,
+  "latest_indexed_at": "2026-10-18T04:18:03.265Z"
+}

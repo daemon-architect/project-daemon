@@ -1,0 +1,1 @@
+{"scan_state": "assessed", "assessed_hosts": 11, "scan_timer": true, "notification_delivery": {"available": true, "observed_at": 1792297774.1392226, "submitted": 11, "pending": 0, "receiver": "existing Alertmanager route", "delay_seconds": 300}, "guards_healthy": 10}

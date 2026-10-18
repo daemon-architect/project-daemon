@@ -1,0 +1,10 @@
+{
+  "table_evidence_modal": true,
+  "outside_click_and_escape_close": true,
+  "scroll_position_preserved": true,
+  "workspace_width_preserved": true,
+  "desktop_and_mobile_viewport_bounds": true,
+  "recovery_evidence_visible": true,
+  "javascript_errors": 0,
+  "candidate": false
+}

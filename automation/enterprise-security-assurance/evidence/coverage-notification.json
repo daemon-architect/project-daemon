@@ -1,0 +1,11 @@
+{
+  "receiver_records": [
+    {
+      "unit": "daemon-alertmanager-syslog.service",
+      "tag": "daemon-alertmanager",
+      "timestamp": "1792295326921241"
+    }
+  ],
+  "resolution_submitted": true,
+  "token": "daemon-delivery-1792295316"
+}
