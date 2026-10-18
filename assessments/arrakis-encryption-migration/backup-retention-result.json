@@ -1,0 +1,306 @@
+{
+  "observed_at": 1792344778.228046,
+  "apply": true,
+  "policy": "ten newest successful backups per VM; preserve protected/baseline groups and unindexed archives",
+  "groups": [
+    {
+      "vmid": 100,
+      "candidate_count": 8,
+      "candidate_bytes": 813103162808,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 101,
+      "candidate_count": 5,
+      "state": "SKIPPED_INSUFFICIENT_SUCCESS_EVIDENCE"
+    },
+    {
+      "vmid": 103,
+      "candidate_count": 8,
+      "candidate_bytes": 135697578945,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 500,
+      "candidate_count": 7,
+      "candidate_bytes": 5892177238,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 501,
+      "candidate_count": 7,
+      "candidate_bytes": 5982910869,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 521,
+      "candidate_count": 7,
+      "candidate_bytes": 10850915762,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 522,
+      "candidate_count": 7,
+      "candidate_bytes": 23619413109,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 523,
+      "candidate_count": 6,
+      "candidate_bytes": 23941928587,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 525,
+      "candidate_count": 4,
+      "candidate_bytes": 20096974111,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 526,
+      "candidate_count": 4,
+      "candidate_bytes": 7752840678,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 527,
+      "candidate_count": 4,
+      "candidate_bytes": 33622261611,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 528,
+      "candidate_count": 2,
+      "candidate_bytes": 2495003806,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 530,
+      "candidate_count": 6,
+      "candidate_bytes": 26462550205,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 540,
+      "candidate_count": 5,
+      "candidate_bytes": 17387624150,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 600,
+      "candidate_count": 6,
+      "candidate_bytes": 2766435422,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 602,
+      "candidate_count": 6,
+      "candidate_bytes": 96370535412,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 604,
+      "candidate_count": 5,
+      "candidate_bytes": 79654900988,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 610,
+      "candidate_count": 5,
+      "candidate_bytes": 102021853832,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 611,
+      "candidate_count": 5,
+      "candidate_bytes": 101826746654,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 620,
+      "candidate_count": 6,
+      "candidate_bytes": 4923394733,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 621,
+      "candidate_count": 6,
+      "candidate_bytes": 6231066306,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 622,
+      "candidate_count": 6,
+      "candidate_bytes": 6053987896,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 630,
+      "candidate_count": 6,
+      "candidate_bytes": 5659383033,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 640,
+      "candidate_count": 5,
+      "candidate_bytes": 123672270804,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 641,
+      "candidate_count": 5,
+      "candidate_bytes": 97277738057,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 642,
+      "candidate_count": 6,
+      "candidate_bytes": 6246678016,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 650,
+      "candidate_count": 6,
+      "candidate_bytes": 6242520813,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 660,
+      "candidate_count": 6,
+      "candidate_bytes": 5446823933,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 670,
+      "candidate_count": 5,
+      "candidate_bytes": 19426211826,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 680,
+      "candidate_count": 5,
+      "candidate_bytes": 26765352094,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 681,
+      "candidate_count": 5,
+      "candidate_bytes": 3204720257,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 682,
+      "candidate_count": 5,
+      "candidate_bytes": 4351372181,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 700,
+      "candidate_count": 5,
+      "candidate_bytes": 2271191473,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 701,
+      "candidate_count": 5,
+      "candidate_bytes": 2562092205,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 702,
+      "candidate_count": 5,
+      "candidate_bytes": 2775981625,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 703,
+      "candidate_count": 5,
+      "candidate_bytes": 4202246843,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    },
+    {
+      "vmid": 992,
+      "candidate_count": 2,
+      "candidate_bytes": 354105569380,
+      "state": "PRUNED",
+      "remaining": 10,
+      "retained_success_evidence": 10
+    }
+  ],
+  "deleted": 196,
+  "removed_logical_bytes": 2190964415662,
+  "snapshots_modified": false,
+  "remaining_archives": 429,
+  "limits": "Success log and size checks are not full restore tests. Held migration snapshot retains removed live-file blocks; no immediate physical-space reclaim claimed.",
+  "migration_snapshot_unchanged": true
+}
