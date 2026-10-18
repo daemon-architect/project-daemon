@@ -1,0 +1,11 @@
+{
+  "source_pool_health": "ONLINE",
+  "current_data_allocation_bytes": 10235921721432,
+  "snapshot_allocation_bytes": 4727348226480,
+  "available_bytes": 16589553747848,
+  "estimated_free_after_current_only_copy": 6353632026416,
+  "reserve_bytes": 2199023255552,
+  "estimate_only": true,
+  "cutover_approved": false,
+  "observed_at": 1792345579.7892234
+}
