@@ -1,0 +1,19 @@
+# Dedicated iPad Phoenix dashboard
+
+Deployed on 2026-10-18. The user identified a freshly erased iPad mini 4, 128 GB, at 192.168.2.51 on the Wi-Fi network.
+
+Cerberus reserves 192.168.2.51 for the observed Wi-Fi client identity. The original 192.168.2.10–100 dynamic range was split into .10–50 and .52–100; the existing .2–9 pool was retained. The device stays on DHCP. Its current Wi-Fi private address must remain stable; changing or forgetting that identity requires updating the reservation.
+
+Four native interface rules, before broad Wi-Fi permits, allow gateway DNS TCP/UDP 53, gateway NTP UDP 123, and Phoenix TCP 9400 at 192.168.80.23; then block other routed RFC1918 access from the iPad. Runtime PF expands DNS into two rules, so five compiled rules are expected. Public Internet behavior is unchanged. This is routed IPv4 control; same-subnet Wi-Fi traffic and IPv6 are not isolated by this policy. This is not a read-only Phoenix application role.
+
+Verified: native firewall validation; live PF source/destination/port and block rules; complete RFC1918 table; native DHCP syntax and running service; generated reservation with no overlapping pool; unchanged unrelated configuration after canonical comparison. Config checkpoints stay protected on Cerberus. A chroot-path validation error caused an automatic rollback during the first activation; corrected validation uses /var/dhcpd/etc/dhcpd.conf. Final deployment passed. Earlier XML integrity checks correctly stopped before saving until option cloning was corrected.
+
+DNS on 192.168.2.1 resolves phoenix.daemon.home.arpa to 192.168.80.23. Phoenix listens on TCP 9400. Its valid certificate has the target DNS SAN and is issued by the lab CA. An HTTPS request with the intended root CA returned 200 with certificate validation enabled. The generic management trust store does not include that CA; no TLS bypass is part of the device setup.
+
+The public root certificate is prepared locally as daemon-root-ca.cer, excluded from this publication. Root certificate SHA-256: 9E:FA:2E:E6:4C:6B:9A:8A:39:09:7B:59:44:F5:CD:C4:87:15:F7:B0:C0:8A:31:99:AF:2E:41:5E:5C:F6:01:0F. No private key or credential is required for the iPad.
+
+Device acceptance remains pending: transfer the verified public certificate to the iPad, install its profile and enable full trust in Settings > General > About > Certificate Trust Settings. Open https://phoenix.daemon.home.arpa:9400/#topology in Safari, verify no certificate warning and confirm Atlas loads. Apple guidance: https://support.apple.com/en-us/102390. Certificate installation and a real iPad browser test cannot be established solely by tests from management. No iPad-to-Phoenix connection was observed at verification time.
+
+Encryption migration remained running with six tasks complete and BACKUP/MEDIA still active. This change does not alter storage, replication, WG1 configuration or the management computer.
+
+Files: configure.php is the guarded one-time deployment; deployment.json and verification.json contain allowlisted receipts. It stops on an existing reservation/policy and is not a recurring automation. Raw configuration, MAC identity, DHCP leases, passwords, WAN/VPN addresses and tokens remain inside their original hosts and are not exported.
