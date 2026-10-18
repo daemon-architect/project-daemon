@@ -1,5 +1,5 @@
 {
-  "observed_at": 1792336874.7499309,
+  "observed_at": 1792345553.863493,
   "read_only": true,
   "source_manifest_sha256": "45a06b7cd1a932b7f6d7c967ff7961e8f02cc710cb9ea5d3a64f68a1c2fcd4b0",
   "destination_pool_healthy": true,
@@ -8,8 +8,8 @@
       "dataset": "BACKUP",
       "task_state": "RUNNING",
       "expected_snapshots": 30,
-      "matched_snapshot_guids": 1,
-      "missing_snapshots": 29,
+      "matched_snapshot_guids": 9,
+      "missing_snapshots": 21,
       "mismatched_snapshot_guids": 0,
       "property_differences": [],
       "not_readonly_datasets": 0,
@@ -21,8 +21,8 @@
       "dataset": "MEDIA",
       "task_state": "RUNNING",
       "expected_snapshots": 60,
-      "matched_snapshot_guids": 37,
-      "missing_snapshots": 23,
+      "matched_snapshot_guids": 52,
+      "missing_snapshots": 8,
       "mismatched_snapshot_guids": 0,
       "property_differences": [],
       "not_readonly_datasets": 0,
@@ -34,17 +34,10 @@
       "dataset": "TIME_MACHINE_X",
       "task_state": "RUNNING",
       "expected_snapshots": 76,
-      "matched_snapshot_guids": 40,
-      "missing_snapshots": 36,
+      "matched_snapshot_guids": 46,
+      "missing_snapshots": 30,
       "mismatched_snapshot_guids": 0,
-      "property_differences": [
-        {
-          "dataset": "Datastore00/TIME_MACHINE_X/tmachine",
-          "property": "casesensitivity",
-          "source": "insensitive",
-          "destination": "-"
-        }
-      ],
+      "property_differences": [],
       "not_readonly_datasets": 0,
       "encryption_unavailable_datasets": 0,
       "partial_receive_datasets": 1,
@@ -52,23 +45,16 @@
     },
     {
       "dataset": "VM",
-      "task_state": "RUNNING",
+      "task_state": "FINISHED",
       "expected_snapshots": 30,
-      "matched_snapshot_guids": 0,
-      "missing_snapshots": 30,
+      "matched_snapshot_guids": 30,
+      "missing_snapshots": 0,
       "mismatched_snapshot_guids": 0,
-      "property_differences": [
-        {
-          "dataset": "Datastore00/VM",
-          "property": "casesensitivity",
-          "source": "sensitive",
-          "destination": "-"
-        }
-      ],
-      "not_readonly_datasets": 1,
+      "property_differences": [],
+      "not_readonly_datasets": 0,
       "encryption_unavailable_datasets": 0,
-      "partial_receive_datasets": 1,
-      "metadata_verification": "WAITING_FOR_TRANSFER"
+      "partial_receive_datasets": 0,
+      "metadata_verification": "PASS"
     },
     {
       "dataset": "ISO",
