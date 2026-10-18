@@ -1,0 +1,12 @@
+{
+  "observed_at": 1792329946.170328,
+  "dataset": "caladan/enterprise/arrakis-recovery",
+  "created": true,
+  "encrypted": true,
+  "locked": false,
+  "readonly": true,
+  "quota_bytes": 19791209299968,
+  "shared": false,
+  "data_copy_started": false,
+  "retention_review_required_before_copy": true
+}

@@ -1,0 +1,58 @@
+{
+  "restore-verification/current.json": {
+    "fields": [
+      "run_id",
+      "source_vmid",
+      "test_vmid",
+      "started_at",
+      "state",
+      "network_connected",
+      "cleanup",
+      "backup",
+      "backup_created_at",
+      "task",
+      "isolation_verified",
+      "guest_checks",
+      "verified_at",
+      "scope",
+      "finished_at"
+    ],
+    "safe_fields": {
+      "state": "verified",
+      "source_vmid": 522,
+      "finished_at": 1791770036.961654
+    }
+  },
+  "caladan-restore-test/current.json": {
+    "fields": [
+      "started_at",
+      "vmid",
+      "source_vmid",
+      "network_attached",
+      "state",
+      "isolation_verified",
+      "guest_agent_responded",
+      "os_info",
+      "temporary_vm_removed",
+      "finished_at"
+    ],
+    "safe_fields": {
+      "state": "verified",
+      "vmid": 993,
+      "source_vmid": 521,
+      "finished_at": 1791521241.7513454
+    }
+  },
+  "controller_archives": [
+    {
+      "name": "vzdump-qemu-523-2026_10_15-04_02_52.vma.zst",
+      "bytes": 10904840820,
+      "modified": 1792071195.7824688
+    },
+    {
+      "name": "vzdump-qemu-523-2026_10_14-04_05_39.vma.zst",
+      "bytes": 10717898711,
+      "modified": 1791984796.6973374
+    }
+  ]
+}
