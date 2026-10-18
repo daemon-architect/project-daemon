@@ -2,7 +2,7 @@
 
 Deployed on 2026-10-18. The user identified a freshly erased iPad mini 4, 128 GB, at 192.168.2.51 on the Wi-Fi network.
 
-Current configuration: Cerberus preserves the user-created reservation at 192.168.2.6. Wi-Fi dynamic ranges are .2–5, .7–9, and .10–51. Only the Wi-Fi secondary .2–9 pool was split to exclude the reservation; other networks were untouched. The device stays on DHCP. Its current Wi-Fi private address must remain stable; changing or forgetting that identity requires updating the reservation.
+Current configuration: the iPad reservation is 192.168.2.151 after resolving a confirmed duplicate at .6. Wi-Fi dynamic ranges are .2–5, .7–9, and .10–51. Only the Wi-Fi secondary .2–9 pool was split to exclude the reservation; other networks were untouched. The device stays on DHCP. Its current Wi-Fi private address must remain stable; changing or forgetting that identity requires updating the reservation.
 
 Four native interface rules, before broad Wi-Fi permits, allow gateway DNS TCP/UDP 53, gateway NTP UDP 123, and Phoenix TCP 9400 at 192.168.80.23; then block other routed RFC1918 access from the iPad. Runtime PF expands DNS into two rules, so five compiled rules are expected. Public Internet behavior is unchanged. This is routed IPv4 control; same-subnet Wi-Fi traffic and IPv6 are not isolated by this policy. This is not a read-only Phoenix application role.
 
@@ -25,3 +25,7 @@ The user subsequently confirmed the iPad was using 192.168.2.52. Its active leas
 ## Current user-selected reservation
 
 The user selected and confirmed .6. align-user-reservation.php preserved that reservation and its identity, aligned all four existing dashboard rules to .6/32, and excluded .6 from the Wi-Fi dynamic pool. Canonical configuration comparison confirmed unrelated settings were preserved. Native validation passed; independent verification confirmed the generated fixed address, no overlapping Wi-Fi pool, four configured rules, five runtime rules, and a running DHCP server. Authentication remains unchanged. The user reports access is open; authenticated Atlas rendering has not been independently verified. See user-reservation.json and user-reservation-verification.json. Earlier receipts describe historical addresses, not the current configuration.
+
+## Duplicate-address repair
+
+DHCP history proves a different client had received .6 before the iPad reservation. The iPad repeatedly accepted then declined .6. The occupant supplies no DHCP hostname or reverse-DNS name; its device type remains unknown. The guarded repair checked .151 was outside Wi-Fi pools, unreserved, nonresponsive and without a resolved neighbor, then changed only the iPad reservation and four rules. Native DHCP/PF validation passed and authentication is unchanged. User browser acceptance remains pending. Earlier .6 receipts are superseded. See fix-conflict.php and conflict-repair.json.
