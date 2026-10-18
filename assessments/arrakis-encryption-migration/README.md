@@ -10,13 +10,15 @@
 - Read Forge storage configuration, disk attachment fields and NAS mounts without collecting VM notes or credentials. At inspection, running guests' Arrakis VM references were unused disk entries; active Arrakis-backed VM disks belonged to stopped guests/templates. Plex playback and importer mounts actively depend on Arrakis SMB. Backups, ISO and VM storage retain NFS paths. This inventory is not proof that all other clients or writers are absent.
 - Dry-run recursive compressed ZFS sends from the existing 2026-10-18 midnight snapshots succeeded for BACKUP, DATA, HOME, ISO, MEDIA, TIME_MACHINE_X, VM and daemon-logs. Combined estimated stream size: 14,291,655,413,008 bytes, approximately 13.0 TiB. This fits the provisional 18 TiB cap with room for growth, but stream size is not an exact destination allocation guarantee. No source snapshot was created, no data sent, and no snapshots held or deleted.
 
-## Recovery dependency still requiring proof
+## Recovery dependency — verified through isolated restore
 
-Forge has controller VM523 backup archives from October 14 and 15. Existing inspected restore receipts apply to other VMs, not to CTRL. The Forge recovery directory contains Caladan's encrypted key copy but no standalone recipient private key was found there. A recovery method for the decryption private key after loss of CTRL must be verified, for example by isolated restoration of a suitable controller backup. A raw decryption key was not newly copied onto Forge's unencrypted filesystem merely to declare redundancy. Do not describe this gate as passed.
+Forge's October 15 CTRL VM523 backup was restored into disposable VM994 on local storage. Before boot, network interfaces and host passthrough were removed and verified absent. The restored guest booted and its recovered recipient private key successfully decrypted the current Caladan escrow copy on Forge. No secret material was output. The temporary VM was shut down and destroyed after verification. Production CTRL remained running.
+
+This proves this backup contains a usable decryption key and that the observed escrow can be recovered without the running controller. It is not a full Phoenix application-restore test or an offline backup. Loss of both Forge and the controller still requires another surviving recovery copy. No new plaintext recipient-key copy was placed on Forge solely to claim redundancy.
 
 ## Next gates before bulk copy
 
-1. Prove independent controller/decryption-key recovery, without attaching an isolated restore to production networking.
+1. COMPLETED: independent controller/decryption-key recovery was verified using an isolated backup restore, with no production network attachment.
 2. Rehearse the supported replication path on disposable data, including encryption inheritance, ACL/property preservation, source-snapshot scope and interrupted-transfer behavior. Use least-privilege temporary transfer access, pinned host keys and bounded throughput. Do not guess a production receive command or use forced destructive receive flags.
 3. Review existing Caladan recursive snapshot policies and explicitly define migration retention. The new empty dataset currently sits under an existing recursively snapshotted parent; resolve policy before bulk data is introduced. Do not change unrelated retention.
 4. Refresh capacity, source snapshot age, pool health and backup evidence immediately before starting. Use a current consistent snapshot for live writers and a controlled final synchronization later.
@@ -29,3 +31,21 @@ Only after these gates pass should production encrypted Arrakis destinations and
 `caladan-key-verification.json`, `config-backup-verification.json`, `destination.json`, `transfer-estimates.json`, `forge-dependencies.json` and `controller-recovery-inventory.json` contain allowlisted non-secret results. `stage_destination.py` and `estimate.py` preserve the actual staging/dry-run implementation. The protected key intake/validation orchestration and credentials are not published. The staging helper fails closed on unexpected destination properties; do not reuse it as a bulk-copy worker.
 
 [TrueNAS native key validation API](https://api.truenas.com/v25.10/api_methods_pool.dataset.encryption_summary.html) documents `valid_key` as the relevant field even when a dataset is already unlocked.
+
+## Continuation: recovery and transfer rehearsal
+
+An isolated controller VM restore was launched from the October 15 backup on Forge, using disposable VM994 and local storage. Restore is bandwidth-limited to 50 MiB/s; start-on-restore is disabled. Before boot, the worker removes network, PCI/USB/virtiofs passthrough, hooks and custom QEMU arguments, asserts local disk sources, disables automatic startup and limits guest resources. It will validate decryption of the current Forge escrow using the recipient key recovered inside the guest. Success requires explicit guest verification and removal of the temporary VM. Consult the final receipt; launching a restore alone is not success.
+
+The first cross-server synthetic rehearsal failed when the read-only staging parent prevented mount-directory creation. Its synthetic source and destination were removed. The corrected rehearsal briefly permits staging-parent directory creation while setting received datasets explicitly read-only, then restores the parent's read-only setting. This passed for a parent and child dataset: checksums, POSIX ownership/mode, user extended attributes, AES encryption inheritance and recursive snapshot preservation. Test datasets, disabled one-shot cron jobs and temporary staging directories were removed. No production files were used. A subsequent synthetic NFSv4 rehearsal also preserved exact ACL entries for parent and child files. Actual production ACLs and application behavior still require verification after copying.
+
+A separate 4 MiB synthetic test intentionally truncated an encrypted receive. ZFS rejected the truncated stream and created a resume token. Sending from that token completed the receive, cleared the token and produced the expected checksum on an encrypted, read-only destination. Both disposable datasets and their temporary encryption key were removed. This tests ZFS receive resumption locally; it does not prove recovery from every cross-host/network failure.
+
+Four existing recursive Enterprise snapshot tasks now exclude only caladan/enterprise/arrakis-recovery in addition to their prior exclusions. Enabled settings and existing dataset retention remain unchanged. Migration snapshots will be controlled explicitly and not automatically expired until their validation/retention policy is satisfied.
+
+Bulk transfer transport, fresh source snapshots, capacity/health rechecks, NFSv4 ACL verification and complete copy validation remain before production cutover. No production transfer task has been activated.
+
+## Continuation result
+
+Recovery, synthetic POSIX/NFSv4 transfer and interrupted encrypted receive tests passed. All test datasets, temporary test keys, one-shot jobs, stream staging directories and the isolated test VM were removed. Caladan staging is encrypted, unshared and read-only, and its pool remained healthy. The initial mount failure is retained as evidence of a rehearsal finding, with the corrected behavior and passing result recorded separately.
+
+Production data transfer has NOT started. The next work is to establish and validate the production transport with bounded credentials and throughput, refresh source snapshots and capacity, then perform a monitored copy and restore verification before any Arrakis dataset cutover. Do not equate the successful low-level synthetic rehearsal with validation of an unconfigured native production replication job.

@@ -1,0 +1,18 @@
+{
+  "started_at": 1792330318.626847,
+  "source": "Datastore00/daemon-encryption-rehearsal-1792330318",
+  "destination": "caladan/enterprise/arrakis-recovery/rehearsal-1792330318",
+  "synthetic_data_only": true,
+  "state": "failed",
+  "result": {
+    "started_at": 1792330326.0635495,
+    "state": "failed",
+    "synthetic_data_only": true,
+    "reason": "Command '['zfs', 'mount', 'caladan/enterprise/arrakis-recovery/rehearsal-1792330",
+    "error_type": "CalledProcessError",
+    "destination_removed": true,
+    "finished_at": 1792330329.117652
+  },
+  "source_removed": true,
+  "finished_at": 1792330335.2296796
+}

@@ -1,0 +1,19 @@
+{
+  "started_at": 1792330452.0026011,
+  "synthetic_data_only": true,
+  "state": "verified",
+  "truncated_stream_rejected": true,
+  "resume_token_created": true,
+  "resume_completed": true,
+  "resume_token_cleared": true,
+  "checksum_matches": true,
+  "encrypted_destination": true,
+  "readonly_destination": true,
+  "bytes": 4194304,
+  "cleanup": {
+    "encrypted": true,
+    "source": true
+  },
+  "temporary_key_removed": true,
+  "finished_at": 1792330464.1133406
+}

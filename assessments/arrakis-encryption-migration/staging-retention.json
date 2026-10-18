@@ -1,0 +1,71 @@
+{
+  "observed_at": 1792330416.4217868,
+  "excluded_migration_staging_only": true,
+  "changes": [
+    {
+      "id": 1,
+      "dataset": "caladan/enterprise",
+      "previous_exclude": [
+        "caladan/enterprise/backups/forge",
+        "caladan/enterprise/operations/phoenix-archives",
+        "caladan/enterprise/media"
+      ],
+      "current_exclude": [
+        "caladan/enterprise/arrakis-recovery",
+        "caladan/enterprise/backups/forge",
+        "caladan/enterprise/media",
+        "caladan/enterprise/operations/phoenix-archives"
+      ],
+      "enabled_unchanged": true
+    },
+    {
+      "id": 2,
+      "dataset": "caladan/enterprise",
+      "previous_exclude": [
+        "caladan/enterprise/backups/forge",
+        "caladan/enterprise/operations/phoenix-archives",
+        "caladan/enterprise/media"
+      ],
+      "current_exclude": [
+        "caladan/enterprise/arrakis-recovery",
+        "caladan/enterprise/backups/forge",
+        "caladan/enterprise/media",
+        "caladan/enterprise/operations/phoenix-archives"
+      ],
+      "enabled_unchanged": true
+    },
+    {
+      "id": 3,
+      "dataset": "caladan/enterprise",
+      "previous_exclude": [
+        "caladan/enterprise/backups/forge",
+        "caladan/enterprise/operations/phoenix-archives",
+        "caladan/enterprise/media"
+      ],
+      "current_exclude": [
+        "caladan/enterprise/arrakis-recovery",
+        "caladan/enterprise/backups/forge",
+        "caladan/enterprise/media",
+        "caladan/enterprise/operations/phoenix-archives"
+      ],
+      "enabled_unchanged": true
+    },
+    {
+      "id": 4,
+      "dataset": "caladan/enterprise",
+      "previous_exclude": [
+        "caladan/enterprise/backups/forge",
+        "caladan/enterprise/operations/phoenix-archives",
+        "caladan/enterprise/media"
+      ],
+      "current_exclude": [
+        "caladan/enterprise/arrakis-recovery",
+        "caladan/enterprise/backups/forge",
+        "caladan/enterprise/media",
+        "caladan/enterprise/operations/phoenix-archives"
+      ],
+      "enabled_unchanged": true
+    }
+  ],
+  "retention_policy": "Manually controlled source snapshot copies; no automatic staging expiry during migration; no production retention changes."
+}

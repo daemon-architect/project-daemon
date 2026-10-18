@@ -1,0 +1,10 @@
+{
+  "observed_at": 1792330757.4867141,
+  "pool_online": true,
+  "pool_healthy": true,
+  "remaining_rehearsal_datasets": [],
+  "remaining_one_shot_jobs": 0,
+  "staging_readonly": true,
+  "staging_encrypted": true,
+  "temporary_stream_directory_removed": true
+}
