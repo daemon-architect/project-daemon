@@ -95,7 +95,6 @@ flowchart TB
 - **Privilege separation:** a dedicated web identity, protected request/result ownership, and separate broker authorization.
 - **Evidence-aware security:** source severity is not a compromise verdict; forwarded duplicates are not independent corroboration.
 - **Recovery beyond backup counts:** isolated boot tests, service checks, ownership checks, and cleanup receipts.
-- **Inspectable media processing:** [deployed checkpoint code, regression tests and runbook](automation/media-checkpoints/README.md), with exact source hashes and explicit dependency gaps.
 - **Storage-aware automation:** dedicated staging, progress checkpoints, verified reclamation, and explicit dependency mapping.
 - **Honest networking:** four 1 Gb LACP members mean aggregate capacity across flows—not a 4 Gb single connection.
 
