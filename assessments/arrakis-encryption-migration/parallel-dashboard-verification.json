@@ -1,0 +1,7 @@
+{
+  "task_count": 8,
+  "aggregate_state": "RUNNING",
+  "multi_task_progress_tracking": true,
+  "guard_state": "healthy",
+  "migration_incident_count": 0
+}

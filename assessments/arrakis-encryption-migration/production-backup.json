@@ -1,9 +1,9 @@
 {
   "started_at": 1792331448.8701706,
-  "state": "running",
+  "state": "parallel_copy_running",
   "cutover": false,
   "originals_preserved": true,
-  "speed_limit_bytes_per_second": 31457280,
+  "speed_limit_bytes_per_second": null,
   "target_dataset": "caladan/enterprise/arrakis-recovery/production",
   "container_unshared": true,
   "received_children_readonly": true,
@@ -27,10 +27,54 @@
   "sizing_note": "Fresh send dry run exceeded controller timeout. Capacity gate uses current allocated source pool bytes plus 20% margin and prior complete stream estimate.",
   "prior_estimated_stream_bytes": 14291655413008,
   "task_id": 2,
-  "job_id": 11337,
+  "job_id": 11536,
   "destination_available_before_bytes": 19791208204800,
   "capacity_margin_factor": 1.2,
   "automatic_schedule": false,
   "destination_retention": "NONE",
-  "allow_from_scratch": false
+  "allow_from_scratch": false,
+  "initial_job_id": 11337,
+  "rate_change_at": 1792334926.102615,
+  "parallel_tasks": [
+    {
+      "dataset": "BACKUP",
+      "task_id": 2,
+      "job_id": 11536
+    },
+    {
+      "dataset": "MEDIA",
+      "task_id": 3,
+      "job_id": 11537
+    },
+    {
+      "dataset": "TIME_MACHINE_X",
+      "task_id": 4,
+      "job_id": 11538
+    },
+    {
+      "dataset": "VM",
+      "task_id": 5,
+      "job_id": 11539
+    },
+    {
+      "dataset": "ISO",
+      "task_id": 6,
+      "job_id": 11540
+    },
+    {
+      "dataset": "daemon-logs",
+      "task_id": 7,
+      "job_id": 11541
+    },
+    {
+      "dataset": "HOME",
+      "task_id": 8,
+      "job_id": 11542
+    },
+    {
+      "dataset": "DATA",
+      "task_id": 9,
+      "job_id": 11543
+    }
+  ]
 }
