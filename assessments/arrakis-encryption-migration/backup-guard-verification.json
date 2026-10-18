@@ -1,0 +1,11 @@
+{
+  "checked_at": 1792331744.1300848,
+  "task_name": "Arrakis encrypted recovery copy",
+  "minimum_free_bytes": 2199023255552,
+  "actions": [],
+  "destination_available_bytes": 19787788340352,
+  "pool_healthy": true,
+  "task_state": "RUNNING",
+  "reasons": [],
+  "state": "healthy"
+}

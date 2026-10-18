@@ -1,0 +1,27 @@
+{
+  "observed_at": 1792331250.4052434,
+  "credential_id": 2,
+  "private_key_exported": false,
+  "host_key_verified_via_existing_access": true,
+  "user_id": 78,
+  "username": "arrakis-replication",
+  "administrator": false,
+  "sudo": false,
+  "password_authentication": false,
+  "source_restricted": true,
+  "delegated_permissions": [
+    "send"
+  ],
+  "datasets": [
+    "Datastore00/BACKUP",
+    "Datastore00/DATA",
+    "Datastore00/HOME",
+    "Datastore00/ISO",
+    "Datastore00/MEDIA",
+    "Datastore00/TIME_MACHINE_X",
+    "Datastore00/VM",
+    "Datastore00/daemon-logs"
+  ],
+  "native_ssh_verified": true,
+  "dataset_count": 21
+}
