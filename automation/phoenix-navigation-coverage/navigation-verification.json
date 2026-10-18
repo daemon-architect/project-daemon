@@ -1,0 +1,9 @@
+{
+  "visible_destinations": 16,
+  "direct_security_coverage": true,
+  "systems_resets_to_inventory": true,
+  "expanded_evidence_preserved_across_refresh": true,
+  "sidebar_collapse": true,
+  "mobile_javascript_errors": 0,
+  "deployed_test": true
+}
