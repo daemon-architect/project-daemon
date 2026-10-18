@@ -1,0 +1,50 @@
+"""Unattended read-only replication metadata gate. Never changes data or cuts over."""
+import json,subprocess,time,os
+from pathlib import Path
+from truenas_api_client import Client
+BASE=Path('/mnt/caladan/enterprise/operations/arrakis-migration')
+TARGET='caladan/enterprise/arrakis-recovery/production/'
+PROPS=['acltype','aclmode','aclinherit','recordsize','xattr','casesensitivity']
+def run(*args):return subprocess.check_output(args,text=True,stderr=subprocess.PIPE,timeout=45).strip()
+def collect():
+ source=json.loads((BASE/'source-verification-manifest.json').read_text())
+ with Client(log_py_exceptions=False) as c:
+  tasks=c.call('replication.query',[['name','^','Arrakis encrypted recovery copy']])
+  assert len(tasks)==8,'Expected eight tasks'
+  pool=c.call('pool.query',[['name','=','caladan']])[0]
+  assert pool['healthy'] and pool['status']=='ONLINE','Destination pool unhealthy'
+ snapshots={}
+ for line in run('zfs','list','-H','-p','-r','-t','snapshot','-o','name,guid',TARGET.rstrip('/')).splitlines():
+  n,g=line.split('\t');snapshots[n]=g
+ properties={}
+ for line in run('zfs','get','-H','-p','-r','-t','filesystem,volume','-o','name,property,value',','.join(PROPS+['encryption','keystatus','readonly','receive_resume_token']),TARGET.rstrip('/')).splitlines():
+  n,k,v=line.split('\t');properties.setdefault(n,{})[k]=('present' if v!='-' else 'absent') if k=='receive_resume_token' else v
+ rows=[]
+ for task in tasks:
+  assert len(task['source_datasets'])==1
+  src=task['source_datasets'][0];assert src.startswith('Datastore00/')
+  name=src.removeprefix('Datastore00/');dst=TARGET+name;assert task['target_dataset']==dst
+  expected={n:v for n,v in source['snapshots'].items() if n.startswith(src+'@') or n.startswith(src+'/')}
+  assert expected and src+'@'+source['migration_snapshot'] in expected
+  state=task['state'].get('state')
+  if state!='FINISHED':
+   rows.append({'dataset':name,'state':'TRANSFER_FAILED' if state in ['ERROR','FAILED','ABORTED','HOLD'] else 'WAITING_FOR_TRANSFER'});continue
+  missing=sum(TARGET+n.removeprefix('Datastore00/') not in snapshots for n in expected)
+  mismatched=sum(snapshots.get(TARGET+n.removeprefix('Datastore00/'))!=v['guid'] for n,v in expected.items() if TARGET+n.removeprefix('Datastore00/') in snapshots)
+  differences=[]
+  for n,values in source['properties'].items():
+   if n!=src and not n.startswith(src+'/'):continue
+   actual=properties.get(TARGET+n.removeprefix('Datastore00/'))
+   if actual is None:differences.append('missing_dataset');continue
+   differences.extend(k for k in PROPS if values[k]!=actual.get(k))
+   if actual['encryption']=='off' or actual['keystatus']!='available':differences.append('encryption')
+   if actual['readonly']!='on':differences.append('readonly')
+   if actual['receive_resume_token']!='absent':differences.append('partial_receive')
+  rows.append({'dataset':name,'state':'FAIL' if missing or mismatched or differences else 'PASS','expected_snapshots':len(expected),'missing_snapshots':missing,'mismatched_snapshot_guids':mismatched,'property_issues':sorted(set(differences))})
+ state='FAIL' if any(x['state'] in ['FAIL','TRANSFER_FAILED'] for x in rows) else 'READY_FOR_CONTENT_VERIFICATION' if all(x['state']=='PASS' for x in rows) else 'WAITING_FOR_TRANSFER'
+ return {'observed_at':time.time(),'state':state,'datasets':rows,'cutover_approved':False,'scope':'Snapshot GUIDs, filesystem properties, encryption, readonly and resume-state checks only. Content and isolated restore acceptance remain required.'}
+def main():
+ try:r=collect()
+ except Exception as e:r={'observed_at':time.time(),'state':'CHECK_FAILED','error_type':type(e).__name__,'cutover_approved':False}
+ p=Path('/var/run/daemon-arrakis-verification.json');tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(r,indent=2)+'\n');tmp.chmod(0o644);os.replace(tmp,p)
+if __name__=='__main__':main()
