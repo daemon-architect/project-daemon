@@ -1,0 +1,130 @@
+{
+  "observed_at": 1792336874.7499309,
+  "read_only": true,
+  "source_manifest_sha256": "45a06b7cd1a932b7f6d7c967ff7961e8f02cc710cb9ea5d3a64f68a1c2fcd4b0",
+  "destination_pool_healthy": true,
+  "datasets": [
+    {
+      "dataset": "BACKUP",
+      "task_state": "RUNNING",
+      "expected_snapshots": 30,
+      "matched_snapshot_guids": 1,
+      "missing_snapshots": 29,
+      "mismatched_snapshot_guids": 0,
+      "property_differences": [],
+      "not_readonly_datasets": 0,
+      "encryption_unavailable_datasets": 0,
+      "partial_receive_datasets": 1,
+      "metadata_verification": "WAITING_FOR_TRANSFER"
+    },
+    {
+      "dataset": "MEDIA",
+      "task_state": "RUNNING",
+      "expected_snapshots": 60,
+      "matched_snapshot_guids": 37,
+      "missing_snapshots": 23,
+      "mismatched_snapshot_guids": 0,
+      "property_differences": [],
+      "not_readonly_datasets": 0,
+      "encryption_unavailable_datasets": 0,
+      "partial_receive_datasets": 1,
+      "metadata_verification": "WAITING_FOR_TRANSFER"
+    },
+    {
+      "dataset": "TIME_MACHINE_X",
+      "task_state": "RUNNING",
+      "expected_snapshots": 76,
+      "matched_snapshot_guids": 40,
+      "missing_snapshots": 36,
+      "mismatched_snapshot_guids": 0,
+      "property_differences": [
+        {
+          "dataset": "Datastore00/TIME_MACHINE_X/tmachine",
+          "property": "casesensitivity",
+          "source": "insensitive",
+          "destination": "-"
+        }
+      ],
+      "not_readonly_datasets": 0,
+      "encryption_unavailable_datasets": 0,
+      "partial_receive_datasets": 1,
+      "metadata_verification": "WAITING_FOR_TRANSFER"
+    },
+    {
+      "dataset": "VM",
+      "task_state": "RUNNING",
+      "expected_snapshots": 30,
+      "matched_snapshot_guids": 0,
+      "missing_snapshots": 30,
+      "mismatched_snapshot_guids": 0,
+      "property_differences": [
+        {
+          "dataset": "Datastore00/VM",
+          "property": "casesensitivity",
+          "source": "sensitive",
+          "destination": "-"
+        }
+      ],
+      "not_readonly_datasets": 1,
+      "encryption_unavailable_datasets": 0,
+      "partial_receive_datasets": 1,
+      "metadata_verification": "WAITING_FOR_TRANSFER"
+    },
+    {
+      "dataset": "ISO",
+      "task_state": "FINISHED",
+      "expected_snapshots": 30,
+      "matched_snapshot_guids": 30,
+      "missing_snapshots": 0,
+      "mismatched_snapshot_guids": 0,
+      "property_differences": [],
+      "not_readonly_datasets": 0,
+      "encryption_unavailable_datasets": 0,
+      "partial_receive_datasets": 0,
+      "metadata_verification": "PASS"
+    },
+    {
+      "dataset": "daemon-logs",
+      "task_state": "FINISHED",
+      "expected_snapshots": 30,
+      "matched_snapshot_guids": 30,
+      "missing_snapshots": 0,
+      "mismatched_snapshot_guids": 0,
+      "property_differences": [],
+      "not_readonly_datasets": 0,
+      "encryption_unavailable_datasets": 0,
+      "partial_receive_datasets": 0,
+      "metadata_verification": "PASS"
+    },
+    {
+      "dataset": "HOME",
+      "task_state": "FINISHED",
+      "expected_snapshots": 30,
+      "matched_snapshot_guids": 30,
+      "missing_snapshots": 0,
+      "mismatched_snapshot_guids": 0,
+      "property_differences": [],
+      "not_readonly_datasets": 0,
+      "encryption_unavailable_datasets": 0,
+      "partial_receive_datasets": 0,
+      "metadata_verification": "PASS"
+    },
+    {
+      "dataset": "DATA",
+      "task_state": "FINISHED",
+      "expected_snapshots": 60,
+      "matched_snapshot_guids": 60,
+      "missing_snapshots": 0,
+      "mismatched_snapshot_guids": 0,
+      "property_differences": [],
+      "not_readonly_datasets": 0,
+      "encryption_unavailable_datasets": 0,
+      "partial_receive_datasets": 0,
+      "metadata_verification": "PASS"
+    }
+  ],
+  "all_metadata_verified": false,
+  "content_restore_verified": false,
+  "cutover_approved": false,
+  "limits": "Snapshot GUID/property checks do not replace representative content, ACL and isolated recovery checks. Source applications were not quiesced."
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "caladan/enterprise/arrakis-recovery/production",
+  "properties": [
+    [
+      "acltype",
+      "nfsv4",
+      "local"
+    ],
+    [
+      "aclinherit",
+      "passthrough",
+      "local"
+    ],
+    [
+      "recordsize",
+      "131072",
+      "local"
+    ]
+  ],
+  "checkpoint": "/mnt/caladan/enterprise/operations/arrakis-migration/staging-properties-before.json",
+  "file_acls_rewritten": false,
+  "source_modified": false,
+  "observed_at": 1792336583.780242
+}

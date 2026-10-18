@@ -1,0 +1,10 @@
+{
+  "cron_id": 53,
+  "initial_job_id": 11619,
+  "every_minutes": 5,
+  "read_only": true,
+  "automatic_cutover": false,
+  "script_sha256": "dc43ae67feb8727db73c392218addfde75a141e62eaf9251d1ff0187e9226b88",
+  "manifest_sha256": "45a06b7cd1a932b7f6d7c967ff7961e8f02cc710cb9ea5d3a64f68a1c2fcd4b0",
+  "installed_at": 1792336962.5988646
+}

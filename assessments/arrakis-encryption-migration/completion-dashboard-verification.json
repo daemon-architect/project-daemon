@@ -1,0 +1,62 @@
+{
+  "observer_updated": true,
+  "task_state": "RUNNING",
+  "verification": {
+    "observed_at": 1792336963.0272167,
+    "state": "WAITING_FOR_TRANSFER",
+    "datasets": [
+      {
+        "dataset": "BACKUP",
+        "state": "WAITING_FOR_TRANSFER"
+      },
+      {
+        "dataset": "MEDIA",
+        "state": "WAITING_FOR_TRANSFER"
+      },
+      {
+        "dataset": "TIME_MACHINE_X",
+        "state": "WAITING_FOR_TRANSFER"
+      },
+      {
+        "dataset": "VM",
+        "state": "WAITING_FOR_TRANSFER"
+      },
+      {
+        "dataset": "ISO",
+        "state": "PASS",
+        "expected_snapshots": 30,
+        "missing_snapshots": 0,
+        "mismatched_snapshot_guids": 0,
+        "property_issues": []
+      },
+      {
+        "dataset": "daemon-logs",
+        "state": "PASS",
+        "expected_snapshots": 30,
+        "missing_snapshots": 0,
+        "mismatched_snapshot_guids": 0,
+        "property_issues": []
+      },
+      {
+        "dataset": "HOME",
+        "state": "PASS",
+        "expected_snapshots": 30,
+        "missing_snapshots": 0,
+        "mismatched_snapshot_guids": 0,
+        "property_issues": []
+      },
+      {
+        "dataset": "DATA",
+        "state": "PASS",
+        "expected_snapshots": 60,
+        "missing_snapshots": 0,
+        "mismatched_snapshot_guids": 0,
+        "property_issues": []
+      }
+    ],
+    "cutover_approved": false,
+    "scope": "Snapshot GUIDs, filesystem properties, encryption, readonly and resume-state checks only. Content and isolated restore acceptance remain required."
+  },
+  "guard_state": "healthy",
+  "migration_incident_ids": []
+}
