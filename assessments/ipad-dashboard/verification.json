@@ -1,0 +1,57 @@
+{
+  "rules": [
+    {
+      "sequence": "301",
+      "source": "192.168.2.51/32",
+      "destination": "192.168.2.1/32",
+      "port": "53",
+      "action": "pass",
+      "gateway": ""
+    },
+    {
+      "sequence": "302",
+      "source": "192.168.2.51/32",
+      "destination": "192.168.2.1/32",
+      "port": "123",
+      "action": "pass",
+      "gateway": ""
+    },
+    {
+      "sequence": "303",
+      "source": "192.168.2.51/32",
+      "destination": "192.168.80.23/32",
+      "port": "9400",
+      "action": "pass",
+      "gateway": ""
+    },
+    {
+      "sequence": "304",
+      "source": "192.168.2.51/32",
+      "destination": "RFC1918_NETS",
+      "port": "",
+      "action": "block",
+      "gateway": ""
+    }
+  ],
+  "reservation_present": true,
+  "dynamic_ranges": [
+    [
+      "192.168.2.10",
+      "192.168.2.50"
+    ],
+    [
+      "192.168.2.2",
+      "192.168.2.9"
+    ],
+    [
+      "192.168.2.52",
+      "192.168.2.100"
+    ]
+  ],
+  "dns_resolves_correctly": true,
+  "observed_ipad_phoenix_states": 0,
+  "runtime_pf_rule_count": 5,
+  "runtime_phoenix_pass": true,
+  "runtime_private_block": true,
+  "private_alias_complete": true
+}
