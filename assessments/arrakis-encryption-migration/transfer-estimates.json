@@ -1,0 +1,51 @@
+{
+  "observed_at": 1792329982.447326,
+  "existing_snapshot": "auto-2026-10-18_00-00",
+  "snapshot_created_at": 1792296000,
+  "estimates": [
+    {
+      "dataset": "Datastore00/BACKUP",
+      "exit": 0,
+      "estimated_stream_bytes": 9948450691536
+    },
+    {
+      "dataset": "Datastore00/DATA",
+      "exit": 0,
+      "estimated_stream_bytes": 123232
+    },
+    {
+      "dataset": "Datastore00/HOME",
+      "exit": 0,
+      "estimated_stream_bytes": 66736
+    },
+    {
+      "dataset": "Datastore00/ISO",
+      "exit": 0,
+      "estimated_stream_bytes": 61395150520
+    },
+    {
+      "dataset": "Datastore00/MEDIA",
+      "exit": 0,
+      "estimated_stream_bytes": 2471649030776
+    },
+    {
+      "dataset": "Datastore00/TIME_MACHINE_X",
+      "exit": 0,
+      "estimated_stream_bytes": 1285711984800
+    },
+    {
+      "dataset": "Datastore00/VM",
+      "exit": 0,
+      "estimated_stream_bytes": 517502760760
+    },
+    {
+      "dataset": "Datastore00/daemon-logs",
+      "exit": 0,
+      "estimated_stream_bytes": 6945604648
+    }
+  ],
+  "data_sent": false,
+  "new_snapshot_created": false,
+  "complete": true,
+  "total_stream_bytes": 14291655413008
+}

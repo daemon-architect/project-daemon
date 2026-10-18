@@ -1,0 +1,475 @@
+{
+  "observed_at": 1792329927.1478825,
+  "storage": [
+    {
+      "storage": "backup-caladan",
+      "type": "cifs",
+      "server": "192.168.80.13",
+      "export": null,
+      "share": "backup-caladan",
+      "path": "/mnt/pve/backup-caladan",
+      "content": "backup",
+      "disable": null
+    },
+    {
+      "storage": "lab-baselines-caladan",
+      "type": "cifs",
+      "server": "192.168.80.13",
+      "export": null,
+      "share": "lab-baselines-caladan",
+      "path": "/mnt/pve/lab-baselines-caladan",
+      "content": "backup",
+      "disable": null
+    },
+    {
+      "storage": "BACKUP",
+      "type": "nfs",
+      "server": "192.168.80.11",
+      "export": "/mnt/Datastore00/BACKUP",
+      "share": null,
+      "path": "/mnt/pve/BACKUP",
+      "content": "backup",
+      "disable": null
+    },
+    {
+      "storage": "VM",
+      "type": "nfs",
+      "server": "192.168.80.11",
+      "export": "/mnt/Datastore00/VM",
+      "share": null,
+      "path": "/mnt/pve/VM",
+      "content": "images",
+      "disable": null
+    },
+    {
+      "storage": "ISO",
+      "type": "nfs",
+      "server": "192.168.80.11",
+      "export": "/mnt/Datastore00/ISO",
+      "share": null,
+      "path": "/mnt/pve/ISO",
+      "content": "iso",
+      "disable": null
+    }
+  ],
+  "vm_disks": [
+    {
+      "vmid": 100,
+      "name": "ARGUS-01",
+      "status": "running",
+      "disks": [
+        {
+          "slot": "unused0",
+          "volume": "VM:100/vm-100-disk-0.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 500,
+      "name": "DAEMON-CA-ROOT",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "ide2",
+          "volume": "ISO:iso/debian-13.7.0-amd64-netinst.iso"
+        },
+        {
+          "slot": "scsi0",
+          "volume": "VM:500/vm-500-disk-0.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 501,
+      "name": "DAEMON-CA-ISSUING",
+      "status": "running",
+      "disks": [
+        {
+          "slot": "unused0",
+          "volume": "VM:501/vm-501-disk-0.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 521,
+      "name": "DAEMON-LOG-01",
+      "status": "running",
+      "disks": [
+        {
+          "slot": "unused0",
+          "volume": "VM:521/vm-521-disk-0.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 522,
+      "name": "DAEMON-MON-1",
+      "status": "running",
+      "disks": [
+        {
+          "slot": "unused0",
+          "volume": "VM:522/vm-522-disk-0.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 523,
+      "name": "DAEMON-CTRL-01",
+      "status": "running",
+      "disks": [
+        {
+          "slot": "unused0",
+          "volume": "VM:523/vm-523-disk-1.raw"
+        },
+        {
+          "slot": "unused1",
+          "volume": "VM:523/vm-523-disk-0.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 530,
+      "name": "RANGE-CTL-01",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "ide2",
+          "volume": "VM:530/vm-530-cloudinit.qcow2"
+        },
+        {
+          "slot": "scsi0",
+          "volume": "VM:530/vm-530-disk-0.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 540,
+      "name": "daemon-ops-01",
+      "status": "running",
+      "disks": [
+        {
+          "slot": "unused0",
+          "volume": "VM:540/vm-540-disk-0.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 600,
+      "name": "RANGE-TPL-DEBIAN13",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "volume": "VM:600/base-600-disk-0.raw"
+        },
+        {
+          "slot": "ide2",
+          "volume": "VM:600/vm-600-cloudinit.qcow2"
+        },
+        {
+          "slot": "scsi0",
+          "volume": "VM:600/base-600-disk-1.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 602,
+      "name": "RANGE-TPL-WINSERVER",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "sata0",
+          "volume": "VM:602/base-602-disk-0.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 604,
+      "name": "RANGE-TPL-WIN11",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "sata0",
+          "volume": "VM:604/base-604-disk-0.raw"
+        },
+        {
+          "slot": "sata1",
+          "volume": "ISO:iso/virtio-win.iso"
+        }
+      ]
+    },
+    {
+      "vmid": 610,
+      "name": "RANGE-DC-01",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "volume": "VM:610/vm-610-disk-0.raw"
+        },
+        {
+          "slot": "sata0",
+          "volume": "VM:610/vm-610-disk-1.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 611,
+      "name": "RANGE-DC-02",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "volume": "VM:611/vm-611-disk-0.raw"
+        },
+        {
+          "slot": "sata0",
+          "volume": "VM:611/vm-611-disk-1.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 620,
+      "name": "RANGE-SRV-APP01",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "volume": "VM:620/vm-620-disk-0.raw"
+        },
+        {
+          "slot": "ide2",
+          "volume": "VM:620/vm-620-cloudinit.qcow2"
+        },
+        {
+          "slot": "scsi0",
+          "volume": "VM:620/vm-620-disk-1.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 621,
+      "name": "RANGE-SRV-DB01",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "volume": "VM:621/vm-621-disk-0.raw"
+        },
+        {
+          "slot": "ide2",
+          "volume": "VM:621/vm-621-cloudinit.qcow2"
+        },
+        {
+          "slot": "scsi0",
+          "volume": "VM:621/vm-621-disk-1.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 622,
+      "name": "RANGE-SRV-FILE01",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "volume": "VM:622/vm-622-disk-0.raw"
+        },
+        {
+          "slot": "ide2",
+          "volume": "VM:622/vm-622-cloudinit.qcow2"
+        },
+        {
+          "slot": "scsi0",
+          "volume": "VM:622/vm-622-disk-1.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 630,
+      "name": "RANGE-DMZ-WEB01",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "volume": "VM:630/vm-630-disk-0.raw"
+        },
+        {
+          "slot": "ide2",
+          "volume": "VM:630/vm-630-cloudinit.qcow2"
+        },
+        {
+          "slot": "scsi0",
+          "volume": "VM:630/vm-630-disk-1.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 640,
+      "name": "RANGE-WKS001",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "sata0",
+          "volume": "VM:640/vm-640-disk-0.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 641,
+      "name": "RANGE-WKS002",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "sata0",
+          "volume": "VM:641/vm-641-disk-0.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 642,
+      "name": "RANGE-LNX001",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "volume": "VM:642/vm-642-disk-0.raw"
+        },
+        {
+          "slot": "ide2",
+          "volume": "VM:642/vm-642-cloudinit.qcow2"
+        },
+        {
+          "slot": "scsi0",
+          "volume": "VM:642/vm-642-disk-1.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 650,
+      "name": "RANGE-RED01",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "volume": "VM:650/vm-650-disk-0.raw"
+        },
+        {
+          "slot": "ide2",
+          "volume": "VM:650/vm-650-cloudinit.qcow2"
+        },
+        {
+          "slot": "scsi0",
+          "volume": "VM:650/vm-650-disk-1.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 660,
+      "name": "RANGE-SENSOR01",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "volume": "VM:660/vm-660-disk-0.raw"
+        },
+        {
+          "slot": "ide2",
+          "volume": "VM:660/vm-660-cloudinit.qcow2"
+        },
+        {
+          "slot": "scsi0",
+          "volume": "VM:660/vm-660-disk-1.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 681,
+      "name": "RANGE-SRV-OPENBSD01",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "ide2",
+          "volume": "ISO:iso/install79.iso"
+        },
+        {
+          "slot": "scsi0",
+          "volume": "VM:681/vm-681-disk-0.raw"
+        }
+      ]
+    },
+    {
+      "vmid": 682,
+      "name": "RANGE-SRV-FREEBSD01",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "ide2",
+          "volume": "ISO:iso/phoenix-freebsd-seed.iso"
+        },
+        {
+          "slot": "scsi0",
+          "volume": "VM:682/vm-682-disk-0.qcow2"
+        }
+      ]
+    },
+    {
+      "vmid": 992,
+      "name": "SO3-REHEARSAL-ISOLATED",
+      "status": "stopped",
+      "disks": [
+        {
+          "slot": "ide2",
+          "volume": "ISO:iso/securityonion-3.3.0-20260911.iso"
+        }
+      ]
+    }
+  ],
+  "nas_mounts": [
+    {
+      "target": "/mnt/pve/BACKUP",
+      "source": "192.168.80.11:/mnt/Datastore00/BACKUP",
+      "fstype": "nfs"
+    },
+    {
+      "target": "/mnt/pve/VM",
+      "source": "192.168.80.11:/mnt/Datastore00/VM",
+      "fstype": "nfs"
+    },
+    {
+      "target": "/mnt/pve/ISO",
+      "source": "192.168.80.11:/mnt/Datastore00/ISO",
+      "fstype": "nfs"
+    },
+    {
+      "target": "/mnt/daemon-media-download-ro",
+      "source": "//192.168.80.11/MEDIA_DOWNLOAD_RO",
+      "fstype": "cifs"
+    },
+    {
+      "target": "/mnt/daemon-plex-media",
+      "source": "//192.168.80.11/PLEX_MEDIA",
+      "fstype": "cifs"
+    },
+    {
+      "target": "/mnt/daemon-media-import",
+      "source": "//192.168.80.11/MEDIA_IMPORT",
+      "fstype": "cifs"
+    },
+    {
+      "target": "/mnt/daemon-media-download-rw",
+      "source": "//192.168.80.11/MEDIA_DOWNLOAD_RW",
+      "fstype": "cifs"
+    },
+    {
+      "target": "/mnt/pve/lab-baselines-caladan",
+      "source": "//192.168.80.13/lab-baselines-caladan",
+      "fstype": "cifs"
+    },
+    {
+      "target": "/mnt/pve/backup-caladan",
+      "source": "//192.168.80.13/backup-caladan",
+      "fstype": "cifs"
+    }
+  ]
+}
