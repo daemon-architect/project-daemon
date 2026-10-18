@@ -27,3 +27,18 @@ Primary references:
 - https://manual.mikrotik.com/docs/bridging-and-switching/
 
 No claim that every security setting or switch feature has been audited. Protection, throughput and operational simplicity take precedence over enabling every feature.
+
+## Operator decision — deferred until migration acceptance
+
+On 2026-10-18, the operator requested documentation only and deferred the RelayX improvements until the current Arrakis encryption migration is complete. Do not begin Wi-Fi/TAP bridge consolidation during the recovery copy, verification or cutover.
+
+Revisit after replication completes, snapshot/content/ACL/encryption coverage and recovery checks pass, and the controlled Arrakis encrypted cutover has passed service acceptance. Completion of a replication job alone does not satisfy this gate. Review the proposal with the operator before scheduling the switch change.
+
+Before any bridge migration:
+- Trace physical ports, VLAN membership, DHCP/DNS, routing, TAP/mirror paths and the Wi-Fi → WireGuard → management dependency chain.
+- Verify independent recovery access and prepare a timed automatic rollback with an explicit cancellation/acceptance check.
+- Preserve the storage bond and production VLAN paths; verify affected systems and performance before and after the change.
+- Define acceptance checks for Wi-Fi connectivity, Internet/DNS, WG1 management, storage/VM traffic and security capture visibility.
+- Plan for an interruption. A brief Wi-Fi-only outage is the intended scope, not a guarantee; a configuration mistake can prolong loss of access or affect other traffic.
+
+Status: DEFERRED by operator. No switch configuration changed for this proposal. Existing replication and monitoring continue independently.
