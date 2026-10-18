@@ -1,0 +1,12 @@
+{
+  "observed_at": 1792329776.4899855,
+  "checks": [
+    {
+      "name": "caladan",
+      "valid_key": true,
+      "locked": false,
+      "key_present_in_database": true
+    }
+  ],
+  "no_lock_or_unlock_performed": true
+}
