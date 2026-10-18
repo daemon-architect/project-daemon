@@ -1,0 +1,22 @@
+{
+  "phase": "upgraded",
+  "started_at": 1792297990.1875865,
+  "target_version": "4.14.9",
+  "reboot_performed": false,
+  "completed_at": 1792298316.9696035,
+  "versions": [
+    "wazuh-indexer 4.14.9",
+    "wazuh-manager 4.14.9",
+    "wazuh-dashboard 4.14.9"
+  ],
+  "index_health": "green",
+  "protected_configuration_preserved": true,
+  "filebeat_output_verified": true,
+  "services": {
+    "wazuh-indexer": true,
+    "wazuh-manager": true,
+    "wazuh-dashboard": true,
+    "filebeat": true,
+    "elastic-agent": true
+  }
+}
