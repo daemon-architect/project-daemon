@@ -1,0 +1,13 @@
+/* Navigation destinations remain visible; no accordion state to discover. */
+#navigation .nav-section-title{font-size:.69rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted,#9aaaba);margin:15px 12px 5px;font-weight:650}
+#navigation .nav-family{margin:0;padding:0;border:0}
+#navigation .nav-destinations{display:grid;gap:2px}
+#navigation .nav-destination{display:flex;align-items:center;gap:9px;padding:8px 12px;min-height:35px;border-radius:7px;text-decoration:none;color:inherit;line-height:1.25;white-space:normal;overflow-wrap:normal;word-break:normal}
+#navigation .nav-destination:hover{background:rgba(135,172,205,.10)}
+#navigation .nav-destination.active{background:rgba(77,170,211,.16);box-shadow:inset 3px 0 #59c9e5;color:#d6f8ff}
+#navigation .nav-destination:focus-visible{outline:2px solid #59c9e5;outline-offset:-2px}
+#navigation .nav-icon{flex:0 0 16px;text-align:center}
+#navigation .nav-label{min-width:0}
+body[data-sidebar="collapsed"] #navigation .nav-section-title{font-size:0;margin:8px 0;border-top:1px solid #283944}
+body[data-sidebar="collapsed"] #navigation .nav-label{display:none}
+body[data-sidebar="collapsed"] #navigation .nav-destination{justify-content:center;padding:9px 3px}
