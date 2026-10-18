@@ -1,0 +1,34 @@
+{
+  "started_at": 1792330371.016357,
+  "source": "Datastore00/daemon-encryption-rehearsal-1792330371",
+  "destination": "caladan/enterprise/arrakis-recovery/rehearsal-1792330371",
+  "synthetic_data_only": true,
+  "state": "verified",
+  "result": {
+    "started_at": 1792330377.6632464,
+    "state": "verified",
+    "synthetic_data_only": true,
+    "file_checks": [
+      {
+        "relative": "synthetic.bin",
+        "checksum": true,
+        "ownership_mode": true,
+        "xattr": true
+      },
+      {
+        "relative": "child/synthetic.bin",
+        "checksum": true,
+        "ownership_mode": true,
+        "xattr": true
+      }
+    ],
+    "encrypted": true,
+    "readonly": true,
+    "recursive_snapshot_preserved": true,
+    "destination_removed": true,
+    "staging_parent_readonly_restored": true,
+    "finished_at": 1792330381.6009007
+  },
+  "source_removed": true,
+  "finished_at": 1792330386.1092658
+}
