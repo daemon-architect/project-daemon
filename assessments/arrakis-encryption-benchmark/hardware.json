@@ -1,0 +1,20 @@
+{
+  "cpu": {
+    "CPU(s)": "64",
+    "Model name": "Intel(R) Xeon(R) CPU E5-2698 v3 @ 2.30GHz",
+    "Core(s) per socket": "16",
+    "Socket(s)": "2"
+  },
+  "aes_acceleration": true,
+  "memory_bytes": 270356332544,
+  "truenas_version": "TrueNAS-25.10.7",
+  "zfs_version": [
+    "zfs-2.3.9-1",
+    "zfs-kmod-2.3.9-1"
+  ],
+  "load": [
+    1.27734375,
+    0.66552734375,
+    0.52783203125
+  ]
+}

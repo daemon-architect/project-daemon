@@ -1,0 +1,29 @@
+{
+  "write": {
+    "plain": {
+      "median_mib_s": 69.63,
+      "min_mib_s": 63.33,
+      "max_mib_s": 76.76
+    },
+    "encrypted": {
+      "median_mib_s": 57.13,
+      "min_mib_s": 42.33,
+      "max_mib_s": 67.24
+    },
+    "observed_median_reduction_percent": 18.0
+  },
+  "read": {
+    "plain": {
+      "median_mib_s": 432.2,
+      "min_mib_s": 386.46,
+      "max_mib_s": 497.45
+    },
+    "encrypted": {
+      "median_mib_s": 399.57,
+      "min_mib_s": 396.46,
+      "max_mib_s": 440.56
+    },
+    "observed_median_reduction_percent": 7.5
+  },
+  "conclusion": "Observed median differences on a live pool; variability prevents attribution of the full difference to encryption. Not a forecast for all workloads."
+}
