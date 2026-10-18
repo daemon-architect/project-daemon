@@ -1,0 +1,11 @@
+{
+  "observed_at": 1792341770.6716335,
+  "dataset_count": 13,
+  "current_dataset_allocation_bytes": 12426624629496,
+  "snapshot_allocation_bytes": 2536636095048,
+  "available_bytes": 16590373891040,
+  "estimated_free_after_current_copy_bytes": 4163749261544,
+  "estimated_free_after_full_history_copy_bytes": 1627113166496,
+  "required_reserve_bytes": 2199023255552,
+  "note": "Allocation estimate only; actual encrypted copy size, growth, reservations and safety headroom require gates before starting."
+}

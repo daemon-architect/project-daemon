@@ -1,0 +1,10 @@
+{
+  "observed_at": 1792341666.09891,
+  "dataset": "ISO",
+  "sample_count": 1,
+  "sample_size_bytes": 792002560,
+  "whole_file_sha256_matches": true,
+  "ownership_matches": true,
+  "mode_matches": true,
+  "scope": "One complete Debian ISO in the immutable migration snapshot; not a full dataset or application restore test."
+}
