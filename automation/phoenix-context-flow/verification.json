@@ -1,0 +1,10 @@
+{
+  "focused_system_route": true,
+  "inventory_coverage_round_trip": true,
+  "coverage_search": true,
+  "empty_state": true,
+  "indexed_alert_column": true,
+  "expanded_evidence_preserved": true,
+  "mobile_javascript_errors": 0,
+  "deployed": true
+}

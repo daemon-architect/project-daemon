@@ -1,0 +1,1 @@
+{"snapshot_age_seconds": 61.3, "index_available": true, "index_age_seconds": 340.4, "agent_ids_with_indexed_alerts": 12, "coverage_health": "healthy", "notifications": {"available": true, "observed_at": 1792294764.91616, "submitted": 0, "pending": 0, "receiver": "existing Alertmanager route", "delay_seconds": 300}}
