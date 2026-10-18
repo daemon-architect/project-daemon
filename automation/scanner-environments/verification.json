@@ -1,0 +1,22 @@
+{
+  "verified_at": 1792289985.4497974,
+  "environment_popup": true,
+  "selection_survives_poll": true,
+  "viewports": [
+    1500,
+    390
+  ],
+  "cross_environment_rejected": true,
+  "sandbox_blocked": true,
+  "anonymous_denied": true,
+  "mutation_guard": true,
+  "javascript_errors": 0,
+  "live_scan": {
+    "target": "Phoenix controller only",
+    "profile": "web",
+    "state": "completed",
+    "job_id": "2ed7a1b257a946f09185d5435e211ef4"
+  },
+  "unit_tests": 30,
+  "screenshot": "Live deployed picker; internal address text redacted before capture"
+}
