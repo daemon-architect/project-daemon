@@ -36,3 +36,11 @@ RelayX/Wi-Fi redesign remains deferred until migration acceptance, as requested.
 A disposable Arrakis-local rehearsal passed initial and incremental recursive ZFS transfers from an unencrypted source into an independently encrypted destination. Checks passed for full synthetic-file content, ownership, mode, user extended attributes, NFSv4 ACLs, read-only target state and explicit 1 MiB child record size. The synthetic datasets and ephemeral root-readable test key were removed. Production data, shares and recovery tasks were not modified by the rehearsal.
 
 Evidence: rehearse_local_encryption.py and local-encryption-rehearsal.json. The rehearsal does not prove production key escrow, boot-time unlocking, full application recovery or final-cutover acceptance. Those gates remain required. Four production recovery tasks remain active; four are complete. Production Arrakis encryption is not yet deployed.
+
+## Production key-recovery mechanism preflight — 2026-10-18
+
+The existing protected CMS recipient on CTRL was rechecked: root-owned 0600 private key, private parent directory, matching certificate/public key, certificate valid for at least the next thirty days, and successful synthetic in-memory encryption/decryption round trip. No production Arrakis dataset key was generated, changed or exported. See check_recovery_recipient.py and recovery-recipient-preflight.json.
+
+Production-key acceptance still requires generating a distinct Arrakis dataset key, retaining it through the supported TrueNAS key-management mechanism, encrypting its recovery export to this recipient, keeping protected recovery copies through the established CTRL/Forge workflow, and validating the actual key against the new encryption root. Confirm normal boot/unlock dependencies and restore access before production cutover. A synthetic envelope test does not prove those future steps. Encryption of stored data does not replace access control or protect against an already-authorized online compromise.
+
+Current replication remains active. A later snapshot coverage check matched 251 of 346 expected snapshot GUIDs without mismatches; snapshot counts are not byte-progress percentages. Four completed datasets pass their metadata gates, while the four large tasks continue. No originals deleted, shares switched or production keys created.
