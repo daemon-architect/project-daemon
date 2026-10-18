@@ -1,0 +1,13 @@
+{
+  "verified_at": 1792289458.0792947,
+  "suite_tests": 28,
+  "new_recovery_tests": 6,
+  "deployed_receiver_matches_tested_source": true,
+  "startup_hook_present_and_executable": true,
+  "startup_hook_expected_command": true,
+  "pending_transactions": 0,
+  "isolated_recovery_cases_passed": true,
+  "real_150_second_watchdog_exercised": false,
+  "live_reboot_recovery_exercised": false,
+  "production_vpn_changed": false
+}

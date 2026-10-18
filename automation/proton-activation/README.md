@@ -52,3 +52,6 @@ Follow-up: [Dynamic Monit monitoring and connection colors](../proton-monitoring
 
 
 [Dual-stack intake](DUAL-STACK-INTAKE.md) documents IPv4 selection and limits.
+
+
+[Recovery validation](RECOVERY-VALIDATION.md) distinguishes isolated tests from live failure acceptance.
