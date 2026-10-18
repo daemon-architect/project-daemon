@@ -1,0 +1,15 @@
+
+/* Sidebar labels wrap within fixed icon/label/chevron alignment. */
+#navigation button{width:100%;min-width:0;white-space:normal;align-items:flex-start}
+#navigation .nav-label{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.45;text-align:left}
+#navigation .nav-icon{flex:0 0 20px;width:20px;margin-top:1px}
+#navigation .nav-chevron{flex:0 0 12px;width:12px;margin-left:0;line-height:1.45;text-align:center}
+#navigation .nav-family-pages>.nav-soc{padding-left:45px;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+#navigation .nav-family-pages>button:not(:has(.nav-icon)){padding-left:45px;line-height:1.45;overflow-wrap:anywhere}
+@media(min-width:701px){body[data-sidebar=collapsed] #navigation button{align-items:center}body[data-sidebar=collapsed] #navigation .nav-family-pages>button:not(:has(.nav-icon)){padding-left:14px}body[data-sidebar=collapsed] #navigation .nav-family-pages>.nav-soc{padding-left:12px}}
+@media(max-width:700px){#navigation>.nav-family{flex:0 0 180px;width:180px}#navigation>button{width:140px;flex:0 0 140px}body[data-sidebar=collapsed] #navigation .nav-label{display:block}#navigation .nav-icon{flex-basis:20px;width:20px}}
+
+/* Keep ordinary menu words intact at intermediate widths. */
+#navigation .nav-label{overflow-wrap:break-word;word-break:normal;hyphens:none}
+@media(min-width:701px){body:not([data-sidebar=collapsed]){grid-template-columns:224px minmax(0,1fr)}}
+@media(max-width:700px){#navigation>.nav-family{flex-basis:224px;width:224px}}

@@ -1,0 +1,16 @@
+{
+  "verified_at": 1792290329.6407213,
+  "target": "Phoenix controller only",
+  "profile": "vulnerabilities",
+  "state": "completed",
+  "checks_requested": [
+    "smb-vuln-ms17-010",
+    "ssl-poodle",
+    "ssl-ccs-injection"
+  ],
+  "script_results_returned": 2,
+  "job_id": "2866292393b3426a9b498e30313706b6",
+  "unit_tests": 35,
+  "raw_script_output_retained": false,
+  "other_machines_scanned": false
+}
