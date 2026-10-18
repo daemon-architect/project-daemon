@@ -96,3 +96,7 @@ The source metadata manifest stays local to the lab. Content checks, recursive A
 Earlier receipts verify daily assessment automation for eleven hosts, a Git CLI upgrade from 2.46.0-3 to 2.102.0, and Wazuh Fleet enrollment with recent indexed events at that verification time. The latest cached enterprise assessment still contains vulnerability matches, including fix-available matches for the media hosts and Argus. Counts are package/advisory matches and do not prove exploitation; absence of a reported fixed version is not proof of safety.
 
 Live media checks show the reviewed updates installed, but Plex, Media Ops and Media Download still run kernel 6.12.0-211.64.1 while 211.66.1 is installed. Kernel activation requires a coordinated reboot; old kernel retention also needs review after successful boot. Do not claim those vulnerabilities fully remediated. Broader Wazuh/Elastic coverage and vulnerability remediation require current acceptance evidence. No disruptive media reboot or new active security scan was performed during this migration check.
+
+## Additional acceptance and capacity evidence
+
+A complete 792 MB ISO passed cross-host snapshot checksum, ownership and mode comparison. Current Arrakis allocation supports investigating a current-data-only encrypted working copy while retaining originals and historical snapshots; duplicating all history would breach the 2 TiB reserve. See CUTOVER-PREFLIGHT.md for measurements, dependency limits and the gated sequence. This is planning evidence, not a performed cutover.
