@@ -1,0 +1,6 @@
+{
+  "pool_healthy": true,
+  "pool_status": "ONLINE",
+  "migration_snapshot_hold_entries": 13,
+  "source_roots": 8
+}

@@ -1,0 +1,7 @@
+{
+  "overview_banner_deployed": true,
+  "shows_only_failures_or_stale_model": true,
+  "synthetic_render_checks": 3,
+  "migration_incidents_prioritized": true,
+  "checkpoint": "/var/backups/daemon/migration-banner-1792334652"
+}

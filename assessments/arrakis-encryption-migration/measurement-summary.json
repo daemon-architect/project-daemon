@@ -1,0 +1,9 @@
+{
+  "first_parallel_sample": {
+    "sample_seconds": 40.1,
+    "aggregate_ingress_mbps": 2717.1,
+    "backup_mib_per_second": 96.0,
+    "provenance": "Initial measure_parallel_speed.py result; later sample saved separately"
+  },
+  "second_parallel_sample_file": "parallel-speed.json"
+}

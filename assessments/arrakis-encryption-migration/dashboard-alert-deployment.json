@@ -1,0 +1,35 @@
+{
+  "observer_extended": true,
+  "access_scope": "Existing forced monitoring command; allowlisted read-only replication metadata",
+  "guard_minutes": 1,
+  "guard_sha256": "0cb1557c2c493cb97f9759fb2a233bc2028e3d6dd28e10179389181f4251f4e0",
+  "checkpoint": "/var/backups/daemon/migration-notifications-1792334475",
+  "migration_observation": {
+    "observed_at": 1792334476.2035291,
+    "available": true,
+    "task_id": 2,
+    "task_state": "RUNNING",
+    "pool_healthy": true,
+    "destination_available_bytes": 19702086278016,
+    "destination_used_bytes": 89123021952,
+    "encrypted": true,
+    "locked": false,
+    "progress": {
+      "dataset": "Datastore00/BACKUP",
+      "snapshot": "auto-2026-09-19_00-00",
+      "bytes_sent": 83200000000,
+      "bytes_total": 122000000000,
+      "snapshots_sent": 0,
+      "snapshots_total": 2
+    },
+    "guard": {
+      "checked_at": 1792334472.202522,
+      "state": "healthy",
+      "reasons": [],
+      "actions": []
+    },
+    "last_progress_at": 1792334476.7286773
+  },
+  "migration_incidents": [],
+  "model_built": true
+}

@@ -1,0 +1,12 @@
+{
+  "renamed": true,
+  "label": "Wi-Fi Website Exceptions",
+  "alias": "WIFI_WEBSITE_EXCEPTIONS",
+  "configuration_references": 6,
+  "source_scope_ports_gateway_unchanged": true,
+  "configured_domains_unchanged": true,
+  "cached_destinations_preserved": true,
+  "refresh_verified": true,
+  "firewall_syntax_valid": true,
+  "checkpoint": "/conf/daemon-checkpoints/website-exceptions-20261018GMT1437530"
+}

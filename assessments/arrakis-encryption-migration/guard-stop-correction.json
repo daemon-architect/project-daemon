@@ -1,0 +1,8 @@
+{
+  "updated": true,
+  "script_sha256": "ea525686ae908690716b496add83dc90dc7f4bdae745d4c6c386e8a8b0d5748d",
+  "guard_minutes": 1,
+  "stop_method": "Disable this task and SIGTERM only matching resumable receive, using pidfd",
+  "generic_job_abort_unsupported": true,
+  "scope_tests": 5
+}
