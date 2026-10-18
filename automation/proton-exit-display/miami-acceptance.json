@@ -1,0 +1,17 @@
+{
+  "verified_at": 1792289337.9401212,
+  "requested_profile_upload": "staged",
+  "active_peer_matches_requested_miami": true,
+  "gateway_status": "Online",
+  "latency_samples_ms": [
+    16.0,
+    12.7
+  ],
+  "packet_loss_percent": 0,
+  "monit_status": "OK",
+  "monit_monitoring": "Monitored",
+  "external_exit_measurement": "verified",
+  "threshold_changes": false,
+  "routing_changes_this_check": false,
+  "scope": "Point-in-time observations, not a long-term throughput or reliability guarantee"
+}
