@@ -76,3 +76,23 @@ No production share cutover, source data deletion, Arrakis pool layout change, s
 The task split required coordinated changes to the safety guard, restricted status collector, aggregate incident state, progress checker and operating records. Target datasets are disjoint, avoiding concurrent writes into the same destination. The source snapshot set, encryption, quota, retained history and service paths remain unchanged. Increased concurrency consumes additional NAS disk/CPU/network capacity and can raise latency for other workloads; monitor actual service response as load changes. The operator approved prioritizing migration while Plex is unused.
 
 All meaningful changes require upstream/downstream dependency checks, operational and security impact assessment, verification and sanitized Git publication. This applies to storage, software, UI and documentation as well as firewall rules.
+
+## Migration remains the primary project
+
+Operator instruction, 2026-10-18: continue the Arrakis encryption migration through completion; additional requests are parallel work and do not replace or cancel it. Preserve this priority across session handoffs. Explicit later pause/cancellation instructions still apply. Safety gates remain mandatory; do not perform destructive cutover when evidence is incomplete or failed. Native replication, one-minute destination guard and five-minute metadata verification run independently of chat turns.
+
+## Completed-dataset verification and inherited-property correction
+
+Read-only verification found that snapshot GUIDs were preserved but ACL type, ACL inheritance and default record size differed at the destination. Arrakis used source defaults or inheritance from outside the replicated roots; those values did not carry into the Caladan staging parent. The dedicated unshared production staging parent was explicitly set to NFSv4 ACL type, passthrough inheritance and 128 KiB record size. Explicit 1 MiB child settings remain intact. No file ACL rewrite, source-property change or data deletion was performed; the previous parent settings are checkpointed on Caladan.
+
+ISO, daemon-logs, HOME and DATA have passed snapshot GUID coverage, encryption, readonly, no-partial-receive and selected filesystem-property checks. Snapshot-root ACL checks are separate; consult root-acl-verification.json for exact coverage. Snapshot directories must first be accessed through the native filesystem API: an untriggered snapshot mount initially returned DISABLED ACL information, which is not accepted as valid ACL verification.
+
+`completion_verifier.py` runs every five minutes as native cron 53 with a pinned code hash and root-readable frozen source metadata manifest. It is read-only and records `/var/run/daemon-arrakis-verification.json`. Unfinished tasks wait; failed transfers, mismatched GUIDs/properties or unavailable checks block verification. Passing all metadata gates means READY_FOR_CONTENT_VERIFICATION, never approval for cutover. Phoenix's existing observer carries this result; failures or receipts older than ten minutes generate migration incidents. Four completion-gate tests and eight incident tests passed, followed by a live partial-copy check with four completed datasets passing and no migration incidents.
+
+The source metadata manifest stays local to the lab. Content checks, recursive ACL acceptance where relevant, isolated recovery, final synchronization and service cutover remain outstanding. The four larger transfers are still running; this is not completed Arrakis encryption.
+
+## Security follow-up during migration
+
+Earlier receipts verify daily assessment automation for eleven hosts, a Git CLI upgrade from 2.46.0-3 to 2.102.0, and Wazuh Fleet enrollment with recent indexed events at that verification time. The latest cached enterprise assessment still contains vulnerability matches, including fix-available matches for the media hosts and Argus. Counts are package/advisory matches and do not prove exploitation; absence of a reported fixed version is not proof of safety.
+
+Live media checks show the reviewed updates installed, but Plex, Media Ops and Media Download still run kernel 6.12.0-211.64.1 while 211.66.1 is installed. Kernel activation requires a coordinated reboot; old kernel retention also needs review after successful boot. Do not claim those vulnerabilities fully remediated. Broader Wazuh/Elastic coverage and vulnerability remediation require current acceptance evidence. No disruptive media reboot or new active security scan was performed during this migration check.

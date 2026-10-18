@@ -1,0 +1,168 @@
+{
+  "observed_at": 1792314996.0963936,
+  "completed_at": 1792315074.1545093,
+  "state": "assessed",
+  "hosts": [
+    {
+      "name": "CTRL-01",
+      "state": "assessed",
+      "finding_count": 2780,
+      "unique_cves": 1376,
+      "severity_counts": {
+        "HIGH": 417,
+        "MEDIUM": 1137,
+        "LOW": 1200,
+        "UNKNOWN": 14,
+        "CRITICAL": 12
+      },
+      "fix_available": 0,
+      "new_findings": 0,
+      "no_longer_matched": 0
+    },
+    {
+      "name": "FORGE-01",
+      "state": "assessed",
+      "finding_count": 2190,
+      "unique_cves": 783,
+      "severity_counts": {
+        "HIGH": 393,
+        "MEDIUM": 600,
+        "LOW": 1161,
+        "CRITICAL": 22,
+        "UNKNOWN": 14
+      },
+      "fix_available": 0,
+      "new_findings": 0,
+      "no_longer_matched": 0
+    },
+    {
+      "name": "DAEMON-LOG-01",
+      "state": "assessed",
+      "finding_count": 824,
+      "unique_cves": 342,
+      "severity_counts": {
+        "HIGH": 208,
+        "MEDIUM": 317,
+        "LOW": 278,
+        "UNKNOWN": 14,
+        "CRITICAL": 7
+      },
+      "fix_available": 0,
+      "new_findings": 0,
+      "no_longer_matched": 0
+    },
+    {
+      "name": "DAEMON-MON-01",
+      "state": "assessed",
+      "finding_count": 2815,
+      "unique_cves": 1319,
+      "severity_counts": {
+        "LOW": 1165,
+        "HIGH": 449,
+        "MEDIUM": 1156,
+        "CRITICAL": 21,
+        "UNKNOWN": 24
+      },
+      "fix_available": 0,
+      "new_findings": 0,
+      "no_longer_matched": 0
+    },
+    {
+      "name": "DAEMON-CA-ISSUING",
+      "state": "assessed",
+      "finding_count": 946,
+      "unique_cves": 385,
+      "severity_counts": {
+        "LOW": 366,
+        "HIGH": 221,
+        "MEDIUM": 338,
+        "UNKNOWN": 14,
+        "CRITICAL": 7
+      },
+      "fix_available": 0,
+      "new_findings": 0,
+      "no_longer_matched": 0
+    },
+    {
+      "name": "DAEMON-GIT-01",
+      "state": "assessed",
+      "finding_count": 1061,
+      "unique_cves": 383,
+      "severity_counts": {
+        "LOW": 397,
+        "HIGH": 259,
+        "MEDIUM": 376,
+        "UNKNOWN": 19,
+        "CRITICAL": 10
+      },
+      "fix_available": 0,
+      "new_findings": 0,
+      "no_longer_matched": 0
+    },
+    {
+      "name": "DAEMON-OPS-01",
+      "state": "assessed",
+      "finding_count": 1056,
+      "unique_cves": 378,
+      "severity_counts": {
+        "LOW": 393,
+        "HIGH": 258,
+        "MEDIUM": 376,
+        "UNKNOWN": 19,
+        "CRITICAL": 10
+      },
+      "fix_available": 0,
+      "new_findings": 0,
+      "no_longer_matched": 0
+    },
+    {
+      "name": "PLEX-01",
+      "state": "assessed",
+      "finding_count": 392,
+      "unique_cves": 47,
+      "severity_counts": {
+        "HIGH": 392
+      },
+      "fix_available": 392,
+      "new_findings": 0,
+      "no_longer_matched": 1
+    },
+    {
+      "name": "MEDIA-OPS-01",
+      "state": "assessed",
+      "finding_count": 392,
+      "unique_cves": 47,
+      "severity_counts": {
+        "HIGH": 392
+      },
+      "fix_available": 392,
+      "new_findings": 0,
+      "no_longer_matched": 1
+    },
+    {
+      "name": "MEDIA-DOWNLOAD-01",
+      "state": "assessed",
+      "finding_count": 392,
+      "unique_cves": 47,
+      "severity_counts": {
+        "HIGH": 392
+      },
+      "fix_available": 392,
+      "new_findings": 0,
+      "no_longer_matched": 1
+    },
+    {
+      "name": "ARGUS-01",
+      "state": "assessed",
+      "finding_count": 64,
+      "unique_cves": 8,
+      "severity_counts": {
+        "HIGH": 64
+      },
+      "fix_available": 64,
+      "new_findings": 0,
+      "no_longer_matched": 16
+    }
+  ],
+  "gap_count": 3
+}

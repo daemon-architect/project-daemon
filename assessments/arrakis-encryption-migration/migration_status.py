@@ -20,5 +20,9 @@ def collect():
    g=json.loads(Path('/var/run/daemon-arrakis-replication-guard.json').read_text())
    out['guard']={k:g[k] for k in ['checked_at','state','reasons','actions'] if k in g}
   except (OSError,ValueError):out['guard']={'state':'unavailable'}
+  try:
+   v=json.loads(Path('/var/run/daemon-arrakis-verification.json').read_text())
+   out['verification']={k:v[k] for k in ['observed_at','state','datasets','cutover_approved','scope'] if k in v}
+  except (OSError,ValueError):out['verification']={'state':'unavailable','observed_at':0}
  except Exception:out['reason']='Migration observation unavailable; do not assume the backup is healthy.'
  return out

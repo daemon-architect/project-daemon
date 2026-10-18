@@ -21,4 +21,8 @@ def incidents(caladan,now):
   out.append(issue('guard','Arrakis backup safety check needs attention','Guard is '+str(g.get('state','unavailable'))+'; latest check must be no older than three minutes.'))
  if state=='RUNNING' and now-m.get('last_progress_at',now)>600:
   out.append(issue('stalled','Arrakis backup progress has stalled','No observed byte or snapshot progress for ten minutes. This may be a metadata phase; inspect the task before intervening.','degraded'))
+ v=m.get('verification')
+ if v is not None:
+  if v.get('state') in ['FAIL','CHECK_FAILED','unavailable'] or now-v.get('observed_at',0)>600:
+   out.append(issue('verification','Arrakis recovery verification needs attention','Metadata verification is '+str(v.get('state','unknown'))+'. Do not approve cutover; inspect completed-dataset evidence.'))
  return out

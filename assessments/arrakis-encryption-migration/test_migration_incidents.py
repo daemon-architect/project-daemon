@@ -12,4 +12,8 @@ class Tests(unittest.TestCase):
   d=self.data();d['migration']['last_progress_at']=0;self.assertIn('migration:stalled',[i['id'] for i in incidents(d,1000)])
  def test_completed_not_stalled(self):
   d=self.data();d['migration']['task_state']='FINISHED';d['migration']['last_progress_at']=0;self.assertEqual(incidents(d,1000),[])
+ def test_metadata_failure_alert(self):
+  d=self.data();d['migration']['verification']={'state':'FAIL','observed_at':1000};self.assertIn('migration:verification',[x['id'] for x in incidents(d,1000)])
+ def test_metadata_readiness_not_failure(self):
+  d=self.data();d['migration']['verification']={'state':'READY_FOR_CONTENT_VERIFICATION','observed_at':1000};self.assertEqual(incidents(d,1000),[])
 if __name__=='__main__':unittest.main()

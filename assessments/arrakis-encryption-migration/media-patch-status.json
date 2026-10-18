@@ -1,0 +1,43 @@
+{
+  "media_patch_status": [
+    {
+      "host": "PLEX-01",
+      "patch_state": "installed",
+      "completed_at": 1792296843.183894,
+      "running_kernel": "6.12.0-211.64.1.el10_2.x86_64",
+      "installed_kernels": [
+        "6.12.0-211.62.1.el10_2.x86_64",
+        "6.12.0-211.64.1.el10_2.x86_64",
+        "6.12.0-211.65.1.el10_2.x86_64",
+        "6.12.0-211.66.1.el10_2.x86_64"
+      ],
+      "reboot_performed": false
+    },
+    {
+      "host": "MEDIA-OPS-01",
+      "patch_state": "installed",
+      "completed_at": 1792296856.959592,
+      "running_kernel": "6.12.0-211.64.1.el10_2.x86_64",
+      "installed_kernels": [
+        "6.12.0-211.62.1.el10_2.x86_64",
+        "6.12.0-211.64.1.el10_2.x86_64",
+        "6.12.0-211.65.1.el10_2.x86_64",
+        "6.12.0-211.66.1.el10_2.x86_64"
+      ],
+      "reboot_performed": false
+    },
+    {
+      "host": "MEDIA-DOWNLOAD-01",
+      "patch_state": "installed",
+      "completed_at": 1792296820.574378,
+      "running_kernel": "6.12.0-211.64.1.el10_2.x86_64",
+      "installed_kernels": [
+        "6.12.0-211.62.1.el10_2.x86_64",
+        "6.12.0-211.64.1.el10_2.x86_64",
+        "6.12.0-211.65.1.el10_2.x86_64",
+        "6.12.0-211.66.1.el10_2.x86_64"
+      ],
+      "reboot_performed": false
+    }
+  ]
+}

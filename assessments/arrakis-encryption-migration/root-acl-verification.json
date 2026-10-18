@@ -1,0 +1,34 @@
+{
+  "observed_at": 1792337020.10322,
+  "scope": "Snapshot root ACLs only; not recursive file-content or full restore verification",
+  "results": [
+    {
+      "dataset": "ISO",
+      "source_readable": true,
+      "destination_readable": true,
+      "acltype": "NFS4",
+      "matches": true
+    },
+    {
+      "dataset": "daemon-logs",
+      "source_readable": true,
+      "destination_readable": true,
+      "acltype": "NFS4",
+      "matches": true
+    },
+    {
+      "dataset": "HOME",
+      "source_readable": true,
+      "destination_readable": true,
+      "acltype": "NFS4",
+      "matches": true
+    },
+    {
+      "dataset": "DATA",
+      "source_readable": true,
+      "destination_readable": true,
+      "acltype": "NFS4",
+      "matches": true
+    }
+  ]
+}
