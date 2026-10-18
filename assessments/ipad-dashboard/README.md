@@ -2,7 +2,7 @@
 
 Deployed on 2026-10-18. The user identified a freshly erased iPad mini 4, 128 GB, at 192.168.2.51 on the Wi-Fi network.
 
-Cerberus reserves 192.168.2.51 for the observed Wi-Fi client identity. The original 192.168.2.10–100 dynamic range was split into .10–50 and .52–100; the existing .2–9 pool was retained. The device stays on DHCP. Its current Wi-Fi private address must remain stable; changing or forgetting that identity requires updating the reservation.
+Cerberus reserves 192.168.2.52 for the observed Wi-Fi client identity. The original 192.168.2.10–100 dynamic range was split into .10–51 and .53–100; the existing .2–9 pool was retained. The device stays on DHCP. Its current Wi-Fi private address must remain stable; changing or forgetting that identity requires updating the reservation.
 
 Four native interface rules, before broad Wi-Fi permits, allow gateway DNS TCP/UDP 53, gateway NTP UDP 123, and Phoenix TCP 9400 at 192.168.80.23; then block other routed RFC1918 access from the iPad. Runtime PF expands DNS into two rules, so five compiled rules are expected. Public Internet behavior is unchanged. This is routed IPv4 control; same-subnet Wi-Fi traffic and IPv6 are not isolated by this policy. This is not a read-only Phoenix application role.
 
@@ -17,3 +17,7 @@ Device acceptance remains pending: transfer the verified public certificate to t
 Encryption migration remained running with six tasks complete and BACKUP/MEDIA still active. This change does not alter storage, replication, WG1 configuration or the management computer.
 
 Files: configure.php is the guarded one-time deployment; deployment.json and verification.json contain allowlisted receipts. It stops on an existing reservation/policy and is not a recurring automation. Raw configuration, MAC identity, DHCP leases, passwords, WAN/VPN addresses and tokens remain inside their original hosts and are not exported.
+
+## Confirmed device correction
+
+The user subsequently confirmed the iPad was using 192.168.2.52. Its active lease and neighbor identity matched each other but differed from the earlier .51 identity. The reservation now binds that confirmed device to .52, and all four scoped rules use .52/32. The earlier .51 reservation and rule source are superseded. The dynamic pool excludes .52. Native DHCP and PF validation passed; five compiled rules (DNS expands into TCP/UDP) and the generated fixed address were verified. Authentication was not changed. No sign-in event or active Phoenix connection from .52 was observed during verification, so successful iPad browser login remains pending. See correct-reservation.php, reservation-correction.json and correction-verification.json. Original deployment receipts remain historical.
