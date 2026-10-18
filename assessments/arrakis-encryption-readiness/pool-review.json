@@ -1,0 +1,4 @@
+{
+  "pool_status_summary": "pool: Datastore00\n state: ONLINE\nstatus: Some supported and requested features are not enabled on the pool.\n\tThe pool can still be used, but some features are unavailable.\naction: Enable all features using 'zpool upgrade'. Once this is done,\n\tthe pool may no longer be accessible by software that does not support\n\tthe features. See zpool-features(7) for details.\n  scan: scrub canceled on Wed Oct  7 20:53:44 2026",
+  "errors_summary": "No known data errors"
+}
