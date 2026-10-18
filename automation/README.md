@@ -8,7 +8,6 @@
 
 [Bounded packet evidence reader](packet-evidence/README.md): sanitized reference implementation with synthetic VLAN/PCAP tests; no real captures or credentials.
 
-[Checkpointed media verification](media-checkpoints/README.md): deployed importer and bounded recovery supervisor, eight offline regression tests and an operations runbook.
 
 ## Recorded operational automation
 

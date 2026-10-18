@@ -28,7 +28,6 @@ This completes the current showcase release. It does not complete the lab's engi
 ```bash
 python3 -m unittest discover -s tests/investigations -p 'test_*.py'
 python3 -m unittest discover -s tests/packet-evidence -p 'test_*.py'
-python3 -m unittest discover -s automation/media-checkpoints -p 'test_*.py'
 python3 tests/verify_documentation.py
 git diff --check
 ```
