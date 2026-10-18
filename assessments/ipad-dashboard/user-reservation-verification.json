@@ -1,0 +1,23 @@
+{
+  "reserved_ip": "192.168.2.6",
+  "generated_reservation": true,
+  "overlapping_wifi_dynamic_pool": false,
+  "configured_rules": 4,
+  "compiled_source_rules": 5,
+  "dhcp_running": true,
+  "wifi_dynamic_ranges": [
+    [
+      "192.168.2.2",
+      "192.168.2.5"
+    ],
+    [
+      "192.168.2.7",
+      "192.168.2.9"
+    ],
+    [
+      "192.168.2.10",
+      "192.168.2.51"
+    ]
+  ],
+  "browser_acceptance": "user reports open; authenticated Atlas rendering not independently verified"
+}
