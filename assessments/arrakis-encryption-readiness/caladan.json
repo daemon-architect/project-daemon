@@ -1,0 +1,312 @@
+{
+  "observed_at": 1792328420.2437053,
+  "version": "TrueNAS-25.10.7",
+  "datasets": [
+    {
+      "id": "caladan",
+      "type": "FILESYSTEM",
+      "used": 182551875456,
+      "available": 31634565853312,
+      "referenced": null,
+      "logicalused": null,
+      "usedbysnapshots": 0,
+      "quota": null,
+      "refquota": null,
+      "encrypted": true,
+      "locked": false,
+      "mountpoint": "/mnt/caladan",
+      "encryption_algorithm": "aes-256-gcm",
+      "key_format": "hex",
+      "recordsize": 131072,
+      "acltype": "posix"
+    },
+    {
+      "id": "caladan/enterprise",
+      "type": "FILESYSTEM",
+      "used": 182300415360,
+      "available": 25270749522560,
+      "referenced": null,
+      "logicalused": null,
+      "usedbysnapshots": 0,
+      "quota": 25453049937920,
+      "refquota": null,
+      "encrypted": true,
+      "locked": false,
+      "mountpoint": "/mnt/caladan/enterprise",
+      "encryption_algorithm": "aes-256-gcm",
+      "key_format": "hex",
+      "recordsize": 131072,
+      "acltype": "posix"
+    },
+    {
+      "id": "caladan/enterprise/operations",
+      "type": "FILESYSTEM",
+      "used": 4260608256,
+      "available": 2194762647296,
+      "referenced": null,
+      "logicalused": null,
+      "usedbysnapshots": 0,
+      "quota": 2199023255552,
+      "refquota": null,
+      "encrypted": true,
+      "locked": false,
+      "mountpoint": "/mnt/caladan/enterprise/operations",
+      "encryption_algorithm": "aes-256-gcm",
+      "key_format": "hex",
+      "recordsize": 131072,
+      "acltype": "posix"
+    },
+    {
+      "id": "caladan/enterprise/operations/phoenix-archives",
+      "type": "FILESYSTEM",
+      "used": 4260108288,
+      "available": 133178845184,
+      "referenced": null,
+      "logicalused": null,
+      "usedbysnapshots": 0,
+      "quota": 137438953472,
+      "refquota": null,
+      "encrypted": true,
+      "locked": false,
+      "mountpoint": "/mnt/caladan/enterprise/operations/phoenix-archives",
+      "encryption_algorithm": "aes-256-gcm",
+      "key_format": "hex",
+      "recordsize": 1048576,
+      "acltype": "posix"
+    },
+    {
+      "id": "caladan/enterprise/lab-baselines",
+      "type": "FILESYSTEM",
+      "used": 999936,
+      "available": 3298533883392,
+      "referenced": null,
+      "logicalused": null,
+      "usedbysnapshots": 0,
+      "quota": 3298534883328,
+      "refquota": null,
+      "encrypted": true,
+      "locked": false,
+      "mountpoint": "/mnt/caladan/enterprise/lab-baselines",
+      "encryption_algorithm": "aes-256-gcm",
+      "key_format": "hex",
+      "recordsize": 1048576,
+      "acltype": "posix"
+    },
+    {
+      "id": "caladan/enterprise/lab-baselines/forge",
+      "type": "FILESYSTEM",
+      "used": 499968,
+      "available": 3298533883392,
+      "referenced": null,
+      "logicalused": null,
+      "usedbysnapshots": 0,
+      "quota": 3298534883328,
+      "refquota": null,
+      "encrypted": true,
+      "locked": false,
+      "mountpoint": "/mnt/caladan/enterprise/lab-baselines/forge",
+      "encryption_algorithm": "aes-256-gcm",
+      "key_format": "hex",
+      "recordsize": 1048576,
+      "acltype": "posix"
+    },
+    {
+      "id": "caladan/enterprise/backups",
+      "type": "FILESYSTEM",
+      "used": 174635084544,
+      "available": 4223411426560,
+      "referenced": null,
+      "logicalused": null,
+      "usedbysnapshots": 0,
+      "quota": 4398046511104,
+      "refquota": null,
+      "encrypted": true,
+      "locked": false,
+      "mountpoint": "/mnt/caladan/enterprise/backups",
+      "encryption_algorithm": "aes-256-gcm",
+      "key_format": "hex",
+      "recordsize": 1048576,
+      "acltype": "posix"
+    },
+    {
+      "id": "caladan/enterprise/backups/forge",
+      "type": "FILESYSTEM",
+      "used": 174634584576,
+      "available": 4223411426560,
+      "referenced": null,
+      "logicalused": null,
+      "usedbysnapshots": 1773696,
+      "quota": 4398046511104,
+      "refquota": null,
+      "encrypted": true,
+      "locked": false,
+      "mountpoint": "/mnt/caladan/enterprise/backups/forge",
+      "encryption_algorithm": "aes-256-gcm",
+      "key_format": "hex",
+      "recordsize": 1048576,
+      "acltype": "posix"
+    },
+    {
+      "id": "caladan/enterprise/files",
+      "type": "FILESYSTEM",
+      "used": 476160,
+      "available": 2199022779392,
+      "referenced": null,
+      "logicalused": null,
+      "usedbysnapshots": 0,
+      "quota": 2199023255552,
+      "refquota": null,
+      "encrypted": true,
+      "locked": false,
+      "mountpoint": "/mnt/caladan/enterprise/files",
+      "encryption_algorithm": "aes-256-gcm",
+      "key_format": "hex",
+      "recordsize": 131072,
+      "acltype": "posix"
+    },
+    {
+      "id": "caladan/enterprise/media",
+      "type": "FILESYSTEM",
+      "used": 3402579840,
+      "available": 12091225730432,
+      "referenced": null,
+      "logicalused": null,
+      "usedbysnapshots": 404736,
+      "quota": 13194139533312,
+      "refquota": 12094627905536,
+      "encrypted": true,
+      "locked": false,
+      "mountpoint": "/mnt/caladan/enterprise/media",
+      "encryption_algorithm": "aes-256-gcm",
+      "key_format": "hex",
+      "recordsize": 1048576,
+      "acltype": "posix"
+    }
+  ],
+  "pools": [
+    {
+      "name": "caladan",
+      "status": "ONLINE",
+      "healthy": true,
+      "warning": false,
+      "size": 43980465111040,
+      "allocated": 251256258560,
+      "free": 43729208852480,
+      "scan": {
+        "function": "SCRUB",
+        "state": "FINISHED",
+        "start_time": {
+          "$date": 1792308603000
+        },
+        "end_time": {
+          "$date": 1792308746000
+        },
+        "percentage": 99.99987483024597,
+        "bytes_to_process": 251102167040,
+        "bytes_processed": 251102117888,
+        "bytes_issued": 251094597632,
+        "pause": null,
+        "errors": 0,
+        "total_secs_left": null
+      }
+    }
+  ],
+  "smb": [
+    {
+      "name": "archives-caladan",
+      "path": "/mnt/caladan/enterprise/operations/phoenix-archives",
+      "enabled": true,
+      "purpose": "DEFAULT_SHARE"
+    },
+    {
+      "name": "backup-caladan",
+      "path": "/mnt/caladan/enterprise/backups/forge",
+      "enabled": true,
+      "purpose": "DEFAULT_SHARE"
+    },
+    {
+      "name": "lab-baselines-caladan",
+      "path": "/mnt/caladan/enterprise/lab-baselines/forge",
+      "enabled": true,
+      "purpose": "DEFAULT_SHARE"
+    },
+    {
+      "name": "media-caladan",
+      "path": "/mnt/caladan/enterprise/media",
+      "enabled": true,
+      "purpose": "DEFAULT_SHARE"
+    },
+    {
+      "name": "media-upload-caladan",
+      "path": "/mnt/caladan/enterprise/media",
+      "enabled": true,
+      "purpose": "DEFAULT_SHARE"
+    }
+  ],
+  "nfs": [],
+  "replication": [],
+  "snapshot_tasks": [
+    {
+      "id": 1,
+      "dataset": "caladan/enterprise",
+      "recursive": true,
+      "enabled": true,
+      "lifetime_value": 48,
+      "lifetime_unit": "HOUR",
+      "last_state": "FINISHED"
+    },
+    {
+      "id": 2,
+      "dataset": "caladan/enterprise",
+      "recursive": true,
+      "enabled": true,
+      "lifetime_value": 14,
+      "lifetime_unit": "DAY",
+      "last_state": "FINISHED"
+    },
+    {
+      "id": 3,
+      "dataset": "caladan/enterprise",
+      "recursive": true,
+      "enabled": true,
+      "lifetime_value": 8,
+      "lifetime_unit": "WEEK",
+      "last_state": "FINISHED"
+    },
+    {
+      "id": 4,
+      "dataset": "caladan/enterprise",
+      "recursive": true,
+      "enabled": true,
+      "lifetime_value": 6,
+      "lifetime_unit": "MONTH",
+      "last_state": "PENDING"
+    },
+    {
+      "id": 5,
+      "dataset": "caladan/enterprise/backups/forge",
+      "recursive": true,
+      "enabled": true,
+      "lifetime_value": 7,
+      "lifetime_unit": "DAY",
+      "last_state": "FINISHED"
+    },
+    {
+      "id": 6,
+      "dataset": "caladan/enterprise/media",
+      "recursive": true,
+      "enabled": true,
+      "lifetime_value": 7,
+      "lifetime_unit": "DAY",
+      "last_state": "FINISHED"
+    }
+  ],
+  "scrub_tasks": [
+    {
+      "id": 1,
+      "pool_name": "caladan",
+      "enabled": true,
+      "threshold": 7
+    }
+  ]
+}
