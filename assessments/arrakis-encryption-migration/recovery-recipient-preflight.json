@@ -1,0 +1,12 @@
+{
+  "observed_at": 1792343688.4164946,
+  "private_key_root_owned": true,
+  "private_key_mode": "0600",
+  "directory_private": true,
+  "certificate_matches_private_key": true,
+  "certificate_valid_next_30_days": true,
+  "synthetic_cms_round_trip": true,
+  "production_key_created": false,
+  "secrets_exported": false,
+  "limits": "Existing recipient verified; a new production Arrakis dataset key still requires generation, escrow, native validation and recovery acceptance."
+}
