@@ -1,44 +1,110 @@
 {
-  "observed_at": 1792331778.0209024,
-  "task_id": 2,
-  "state": {
-    "state": "RUNNING",
-    "datetime": "2026-10-18 13:56:15+00:00",
-    "progress": {
-      "dataset": "Datastore00/BACKUP",
-      "snapshot": "auto-2026-09-19_00-00",
-      "snapshots_sent": 0,
-      "snapshots_total": 2,
-      "bytes_sent": 4099999999,
-      "bytes_total": 122000000000,
-      "current": 4099999999,
-      "total": 122000000000
-    },
-    "last_snapshot": null
-  },
-  "job": [
+  "observed_at": 1792335792.2798681,
+  "available": true,
+  "tasks": [
     {
-      "id": 11337,
+      "id": 2,
+      "name": "Arrakis encrypted recovery copy",
       "state": "RUNNING",
       "progress": {
-        "percent": 1,
-        "description": "Sending 1 of 2: Datastore00/BACKUP@auto-2026-09-19_00-00 (3.82 GiB / 113.62 GiB) [total 3.48 GiB of 9.64 TiB]",
-        "extra": null
-      },
-      "error": null
+        "dataset": "Datastore00/BACKUP",
+        "snapshot": "migration-encryption-20261018T135052Z",
+        "snapshots_sent": 0,
+        "snapshots_total": 1,
+        "bytes_sent": 12400000000,
+        "bytes_total": 147000000000
+      }
+    },
+    {
+      "id": 3,
+      "name": "Arrakis encrypted recovery copy: MEDIA",
+      "state": "RUNNING",
+      "progress": {
+        "dataset": "Datastore00/MEDIA/Downloads",
+        "snapshot": "auto-2026-10-05_00-00",
+        "snapshots_sent": 2,
+        "snapshots_total": 6,
+        "bytes_sent": 0,
+        "bytes_total": 0
+      }
+    },
+    {
+      "id": 4,
+      "name": "Arrakis encrypted recovery copy: TIME_MACHINE_X",
+      "state": "RUNNING",
+      "progress": {
+        "dataset": "Datastore00/TIME_MACHINE_X/plex_upload",
+        "snapshot": "migration-encryption-20261018T135052Z",
+        "snapshots_sent": 3,
+        "snapshots_total": 6,
+        "bytes_sent": 0,
+        "bytes_total": 0
+      }
+    },
+    {
+      "id": 5,
+      "name": "Arrakis encrypted recovery copy: VM",
+      "state": "RUNNING",
+      "progress": {
+        "dataset": "Datastore00/VM",
+        "snapshot": "auto-2026-09-19_00-00",
+        "snapshots_sent": 0,
+        "snapshots_total": 2,
+        "bytes_sent": 10300000000,
+        "bytes_total": 127000000000
+      }
+    },
+    {
+      "id": 6,
+      "name": "Arrakis encrypted recovery copy: ISO",
+      "state": "RUNNING",
+      "progress": {
+        "dataset": "Datastore00/ISO",
+        "snapshot": "auto-2026-09-19_00-00",
+        "snapshots_sent": 0,
+        "snapshots_total": 2,
+        "bytes_sent": 10900000000,
+        "bytes_total": 19500000000
+      }
+    },
+    {
+      "id": 7,
+      "name": "Arrakis encrypted recovery copy: daemon-logs",
+      "state": "WAITING",
+      "progress": {}
+    },
+    {
+      "id": 8,
+      "name": "Arrakis encrypted recovery copy: HOME",
+      "state": "WAITING",
+      "progress": {}
+    },
+    {
+      "id": 9,
+      "name": "Arrakis encrypted recovery copy: DATA",
+      "state": "WAITING",
+      "progress": {}
     }
   ],
-  "destination_used_bytes": 4386064512,
-  "destination_available_bytes": 19786823235456,
+  "task_id": 2,
+  "task_state": "RUNNING",
   "pool_healthy": true,
-  "pool_status": "ONLINE",
-  "datasets": [
-    {
-      "name": "caladan/enterprise/arrakis-recovery/production/BACKUP",
-      "encrypted": true,
-      "locked": false,
-      "readonly": "OFF",
-      "used_bytes": 4384969344
-    }
-  ]
+  "destination_available_bytes": 19602831690240,
+  "destination_used_bytes": 188377609728,
+  "encrypted": true,
+  "locked": false,
+  "progress": {
+    "dataset": "Datastore00/BACKUP",
+    "snapshot": "migration-encryption-20261018T135052Z",
+    "bytes_sent": 12400000000,
+    "bytes_total": 147000000000,
+    "snapshots_sent": 0,
+    "snapshots_total": 1
+  },
+  "guard": {
+    "checked_at": 1792335781.6987338,
+    "state": "healthy",
+    "reasons": [],
+    "actions": []
+  }
 }

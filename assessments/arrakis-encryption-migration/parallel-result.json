@@ -1,0 +1,54 @@
+{
+  "started_at": 1792335656.3067966,
+  "state": "parallel_tasks_started",
+  "signalled_receivers": [
+    1178876,
+    1179535,
+    1179583
+  ],
+  "previous_job_id": 11523,
+  "partial_receive_resumable": true,
+  "tasks": [
+    {
+      "dataset": "BACKUP",
+      "task_id": 2,
+      "job_id": 11536
+    },
+    {
+      "dataset": "MEDIA",
+      "task_id": 3,
+      "job_id": 11537
+    },
+    {
+      "dataset": "TIME_MACHINE_X",
+      "task_id": 4,
+      "job_id": 11538
+    },
+    {
+      "dataset": "VM",
+      "task_id": 5,
+      "job_id": 11539
+    },
+    {
+      "dataset": "ISO",
+      "task_id": 6,
+      "job_id": 11540
+    },
+    {
+      "dataset": "daemon-logs",
+      "task_id": 7,
+      "job_id": 11541
+    },
+    {
+      "dataset": "HOME",
+      "task_id": 8,
+      "job_id": 11542
+    },
+    {
+      "dataset": "DATA",
+      "task_id": 9,
+      "job_id": 11543
+    }
+  ],
+  "finished_at": 1792335676.2606232
+}

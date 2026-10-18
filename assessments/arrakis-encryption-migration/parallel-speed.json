@@ -1,0 +1,188 @@
+{
+  "tasks": [
+    {
+      "id": 2,
+      "state": "RUNNING",
+      "progress": {
+        "dataset": "Datastore00/BACKUP",
+        "snapshot": "migration-encryption-20261018T135052Z",
+        "snapshots_sent": 0,
+        "snapshots_total": 1,
+        "bytes_sent": 19000000000,
+        "bytes_total": 147000000000,
+        "current": 19000000000,
+        "total": 147000000000
+      }
+    },
+    {
+      "id": 3,
+      "state": "RUNNING",
+      "progress": {
+        "dataset": "Datastore00/MEDIA/Downloads",
+        "snapshot": "migration-encryption-20261018T135052Z",
+        "snapshots_sent": 3,
+        "snapshots_total": 6,
+        "bytes_sent": 3130000000,
+        "bytes_total": 470000000000,
+        "current": 3130000000,
+        "total": 470000000000,
+        "root_dataset": "Datastore00/MEDIA",
+        "src_size": 2469189230376,
+        "dst_size": 3437018112
+      }
+    },
+    {
+      "id": 4,
+      "state": "RUNNING",
+      "progress": {
+        "dataset": "Datastore00/TIME_MACHINE_X/tmachine",
+        "snapshot": "auto-2026-09-19_00-00",
+        "snapshots_sent": 4,
+        "snapshots_total": 6,
+        "bytes_sent": 2630000000,
+        "bytes_total": 471000000000,
+        "current": 2630000000,
+        "total": 471000000000,
+        "root_dataset": "Datastore00/TIME_MACHINE_X",
+        "src_size": 1291431173472,
+        "dst_size": 3210235008
+      }
+    },
+    {
+      "id": 5,
+      "state": "RUNNING",
+      "progress": {
+        "dataset": "Datastore00/VM",
+        "snapshot": "auto-2026-09-19_00-00",
+        "snapshots_sent": 0,
+        "snapshots_total": 2,
+        "bytes_sent": 16899999999,
+        "bytes_total": 127000000000,
+        "current": 16899999999,
+        "total": 127000000000,
+        "root_dataset": "Datastore00/VM",
+        "src_size": 532618910208,
+        "dst_size": 20144091648
+      }
+    },
+    {
+      "id": 6,
+      "state": "RUNNING",
+      "progress": {
+        "dataset": "Datastore00/ISO",
+        "snapshot": "migration-encryption-20261018T135052Z",
+        "snapshots_sent": 1,
+        "snapshots_total": 2,
+        "bytes_sent": 652000000,
+        "bytes_total": 37700000000,
+        "current": 652000000,
+        "total": 37700000000
+      }
+    },
+    {
+      "id": 7,
+      "state": "WAITING",
+      "progress": {}
+    },
+    {
+      "id": 8,
+      "state": "WAITING",
+      "progress": {}
+    },
+    {
+      "id": 9,
+      "state": "WAITING",
+      "progress": {}
+    }
+  ],
+  "aggregate_link_rx_mbps": 2674.5,
+  "observed_at": 1792335883.025165,
+  "sample_seconds": 40.2,
+  "state": "RUNNING",
+  "stream_bytes_per_second": 54773060.21300776,
+  "stream_mib_per_second": 52.2,
+  "progress": {
+    "dataset": "Datastore00/BACKUP",
+    "snapshot": "migration-encryption-20261018T135052Z",
+    "snapshots_sent": 0,
+    "snapshots_total": 1,
+    "bytes_sent": 19000000000,
+    "bytes_total": 147000000000,
+    "current": 19000000000,
+    "total": 147000000000
+  },
+  "links": {
+    "eno3": {
+      "rx_mbps": 974.8,
+      "tx_mbps": 4.5,
+      "capacity_mbps": 1000
+    },
+    "eno1": {
+      "rx_mbps": 975.9,
+      "tx_mbps": 3.9,
+      "capacity_mbps": 1000
+    },
+    "eno4": {
+      "rx_mbps": 165.3,
+      "tx_mbps": 7.4,
+      "capacity_mbps": 1000
+    },
+    "eno2": {
+      "rx_mbps": 558.5,
+      "tx_mbps": 5.1,
+      "capacity_mbps": 1000
+    }
+  },
+  "disk_activity": {
+    "sdj": {
+      "busy_percent": 41.5,
+      "average_wait_ms": 17.5
+    },
+    "sda": {
+      "busy_percent": 36.3,
+      "average_wait_ms": 9.6
+    },
+    "sdk": {
+      "busy_percent": 3.0,
+      "average_wait_ms": 2.5
+    },
+    "sdd": {
+      "busy_percent": 24.7,
+      "average_wait_ms": 4.8
+    },
+    "sdi": {
+      "busy_percent": 23.3,
+      "average_wait_ms": 4.0
+    },
+    "sdg": {
+      "busy_percent": 25.2,
+      "average_wait_ms": 4.6
+    },
+    "sdb": {
+      "busy_percent": 23.3,
+      "average_wait_ms": 3.7
+    },
+    "sde": {
+      "busy_percent": 25.6,
+      "average_wait_ms": 4.6
+    },
+    "sdf": {
+      "busy_percent": 24.1,
+      "average_wait_ms": 3.8
+    },
+    "sdh": {
+      "busy_percent": 24.5,
+      "average_wait_ms": 4.2
+    },
+    "sdl": {
+      "busy_percent": 23.3,
+      "average_wait_ms": 4.0
+    },
+    "sdc": {
+      "busy_percent": 24.2,
+      "average_wait_ms": 4.0
+    }
+  },
+  "aggregate_cpu_busy_percent": 23.6,
+  "busiest_cpu_percent": 54.6
+}
