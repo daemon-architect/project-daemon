@@ -1,0 +1,19 @@
+{
+  "started_at": 1792331284.5744405,
+  "source": "Datastore00/daemon-native-rehearsal-1792331284",
+  "target": "caladan/enterprise/arrakis-recovery/native-rehearsal-1792331284",
+  "synthetic_only": true,
+  "state": "verified",
+  "sha256": "f022d1bcf4bb748b3e74f9e8814a7ab633fc012d633cb9c2a2f44b7a8b417e62",
+  "task_id": 1,
+  "job_id": 11318,
+  "checksum_match": true,
+  "encrypted": true,
+  "encryption_inherited": true,
+  "readonly": true,
+  "parent_readonly_restored": true,
+  "destination_removed": true,
+  "verified_at": 1792331369.528772,
+  "source_removed": true,
+  "task_removed": true
+}

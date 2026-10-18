@@ -1,51 +1,68 @@
-# Arrakis encryption migration: recovery preparation
+# Arrakis encryption migration
 
-2026-10-18. Operator authorized beginning the staged migration while preserving Caladan's existing RAIDZ3 recovery destination, then emphasized the high consequence of any failure. No zero-risk guarantee is possible. This record describes completed preparation, not a completed encryption migration.
+Updated 2026-10-18. **The first production recovery copy is running; Arrakis itself has not been encrypted or cut over.** Arrakis remains the active source, and Caladan retains its existing RAIDZ3 layout. Original datasets and production shares remain intact. No zero-risk guarantee is possible.
 
-## Verified progress
+## Recovery gates already verified
 
-- The previously escrowed Caladan encryption key was supplied in memory over pinned SSH to TrueNAS's native `pool.dataset.encryption_summary` API. `valid_key=true` for the current `caladan` encryption root; the pool remained unlocked, and its managed key is present in the database. No lock/unlock, key rotation, secret arguments or secret output were used. The earlier escrow decryption and encrypted Forge replica checks remain recorded in the readiness assessment.
-- Requested and completed a fresh run of the existing encrypted Arrakis configuration-backup service. Its receipt verifies archive integrity, decryption round-trip and secret-seed inclusion, with no retained plaintext. This remains a configuration backup, not full data recovery proof.
-- Created `caladan/enterprise/arrakis-recovery` using the native TrueNAS dataset API. It inherits AES encryption, is unlocked, read-only and unshared, and has an 18 TiB quota. The quota limits usage; it does not reserve physical storage. No data has been copied into it. The parent retains its existing Enterprise quota.
-- Read Forge storage configuration, disk attachment fields and NAS mounts without collecting VM notes or credentials. At inspection, running guests' Arrakis VM references were unused disk entries; active Arrakis-backed VM disks belonged to stopped guests/templates. Plex playback and importer mounts actively depend on Arrakis SMB. Backups, ISO and VM storage retain NFS paths. This inventory is not proof that all other clients or writers are absent.
-- Dry-run recursive compressed ZFS sends from the existing 2026-10-18 midnight snapshots succeeded for BACKUP, DATA, HOME, ISO, MEDIA, TIME_MACHINE_X, VM and daemon-logs. Combined estimated stream size: 14,291,655,413,008 bytes, approximately 13.0 TiB. This fits the provisional 18 TiB cap with room for growth, but stream size is not an exact destination allocation guarantee. No source snapshot was created, no data sent, and no snapshots held or deleted.
+- The existing escrowed Caladan key passes native TrueNAS `encryption_summary` validation (`valid_key=true`). Keys stayed in protected storage or process memory; none were printed or exported here.
+- A fresh encrypted Arrakis configuration backup completed with secret-seed inclusion and verified decryption round-trip. This is configuration recovery, not a full data restore.
+- Forge's October 15 CTRL backup was restored to isolated disposable VM994 on local storage. Network and host passthrough were removed before boot. The recovered recipient key decrypted the current Caladan escrow. The test VM was shut down and removed. This proves that specific recovery path, not full application recovery or independence from simultaneous loss of Forge and CTRL.
+- Synthetic cross-server POSIX and NFSv4 transfers preserved checksums, ownership, mode, extended attributes, recursive snapshots and ACL entries while inheriting destination AES encryption.
+- A separate interrupted encrypted receive resumed successfully and matched its checksum. This was a local ZFS interruption test, not every possible network failure.
+- The actual native TrueNAS SSH-pull path subsequently copied a 1 MiB synthetic file. The destination inherited encryption, was read-only after completion and matched its checksum. Test datasets and the native test job were removed.
 
-## Recovery dependency — verified through isolated restore
+## Production copy now running
 
-Forge's October 15 CTRL VM523 backup was restored into disposable VM994 on local storage. Before boot, network interfaces and host passthrough were removed and verified absent. The restored guest booted and its recovered recipient private key successfully decrypted the current Caladan escrow copy on Forge. No secret material was output. The temporary VM was shut down and destroyed after verification. Production CTRL remained running.
+TrueNAS task **Arrakis encrypted recovery copy**, task ID **2**, initial job ID **11337**, runs on Caladan independently of the assistant session. This is a manual migration task, without an automatic schedule. Native retries are set to three.
 
-This proves this backup contains a usable decryption key and that the observed escrow can be recovered without the running controller. It is not a full Phoenix application-restore test or an offline backup. Loss of both Forge and the controller still requires another surviving recovery copy. No new plaintext recipient-key copy was placed on Forge solely to claim redundancy.
+Source datasets: HOME, DATA, ISO, VM, daemon-logs, MEDIA, TIME_MACHINE_X and BACKUP under Datastore00. The task includes recursive children and selects all snapshot names. Actual preservation of retained snapshot history must be checked after completion; job progress counts are not proof of coverage. Legacy iocage and the TrueNAS `.system` dataset are outside this data-copy allowlist and must be assessed separately before any whole-pool retirement. No whole-pool retirement is authorized by this step.
 
-## Next gates before bulk copy
+A fresh recursive snapshot was created atomically across these roots: `migration-encryption-20261018T135052Z`. At initiation, 346 selected source snapshots were protected with hold tag `daemon-encryption-migration`. This prevents retention from expiring those snapshots during transfer. Applications were not quiesced: the copy is a ZFS point-in-time recovery copy, not proof of application-consistent database recovery. Final synchronization and application checks remain required.
 
-1. COMPLETED: independent controller/decryption-key recovery was verified using an isolated backup restore, with no production network attachment.
-2. Rehearse the supported replication path on disposable data, including encryption inheritance, ACL/property preservation, source-snapshot scope and interrupted-transfer behavior. Use least-privilege temporary transfer access, pinned host keys and bounded throughput. Do not guess a production receive command or use forced destructive receive flags.
-3. Review existing Caladan recursive snapshot policies and explicitly define migration retention. The new empty dataset currently sits under an existing recursively snapshotted parent; resolve policy before bulk data is introduced. Do not change unrelated retention.
-4. Refresh capacity, source snapshot age, pool health and backup evidence immediately before starting. Use a current consistent snapshot for live writers and a controlled final synchronization later.
-5. Copy and verify; inspect dataset/snapshot metadata, ACLs and representative content, then perform an isolated restore. Monitor source growth and destination headroom. Stop on health, integrity, key, capacity or transport failures.
+The destination is `caladan/enterprise/arrakis-recovery/production`. Its parent has an 18 TiB quota, inherits Caladan encryption, remains unshared, and is excluded from four existing recursive snapshot schedules so staging does not acquire unrelated retention. Existing exclusions and schedules were preserved.
 
-Only after these gates pass should production encrypted Arrakis destinations and individual cutovers proceed under the earlier readiness runbook. Keep originals and working services intact until acceptance. Caladan's pool layout has not changed. No production Arrakis data encryption, deletion, service restart, VM power action or share cutover occurred in this phase.
+The production container is explicitly writable to permit native creation of mount directories; received children use native `readonly=SET`, which applies after replication finishes. An active receive can therefore report readonly OFF. Neither the container nor received data is exposed through a share. Do not claim the active receive is already a finalized read-only backup.
 
-## Evidence
+Native transport is encrypted SSH, limited to **30 MiB/s**. Destination retention is NONE and `allow_from_scratch=false`; destination snapshots must not be automatically deleted or overwritten to repair a mismatch. The approximately 13 TiB initial stream will take roughly five days at this cap, potentially longer with overhead and contention. This is an estimate, not a completion promise.
 
-`caladan-key-verification.json`, `config-backup-verification.json`, `destination.json`, `transfer-estimates.json`, `forge-dependencies.json` and `controller-recovery-inventory.json` contain allowlisted non-secret results. `stage_destination.py` and `estimate.py` preserve the actual staging/dry-run implementation. The protected key intake/validation orchestration and credentials are not published. The staging helper fails closed on unexpected destination properties; do not reuse it as a bulk-copy worker.
+## Capacity and safety checks
 
-[TrueNAS native key validation API](https://api.truenas.com/v25.10/api_methods_pool.dataset.encryption_summary.html) documents `valid_key` as the relevant field even when a dataset is already unlocked.
+Both pools were ONLINE and healthy immediately before activation. The earlier complete recursive stream estimate was 14,291,655,413,008 bytes. A fresh sizing attempt exceeded the controller's 120-second timeout; no copy was launched by that attempt. The prepared snapshots and holds were inspected before continuing, without creating another snapshot set.
 
-## Continuation: recovery and transfer rehearsal
+The activation gate instead required current Caladan staging availability to exceed **120% of the entire currently allocated Arrakis source pool**. At activation, source allocation was 14,966,633,318,208 bytes and destination availability was 19,791,208,204,800 bytes. These values are observations, not a guarantee of final allocation. The hard staging quota remains in place.
 
-An isolated controller VM restore was launched from the October 15 backup on Forge, using disposable VM994 and local storage. Restore is bandwidth-limited to 50 MiB/s; start-on-restore is disabled. Before boot, the worker removes network, PCI/USB/virtiofs passthrough, hooks and custom QEMU arguments, asserts local disk sources, disables automatic startup and limits guest resources. It will validate decryption of the current Forge escrow using the recipient key recovered inside the guest. Success requires explicit guest verification and removal of the temporary VM. Consult the final receipt; launching a restore alone is not success.
+A root-owned, hash-pinned native cron guard runs on Caladan every ten minutes. It checks destination pool health, encryption availability and remaining staging headroom. On an unsafe condition, it aborts only this named migration's running/waiting native replication jobs. It never deletes data, restarts jobs, changes shares or affects other replication tasks. The headroom threshold is 2 TiB. It emits a local syslog error and writes `/var/run/daemon-arrakis-replication-guard.json`. The initial real invocation was healthy and took no action. Four mocked tests verified healthy, low-space, unhealthy-pool and locked-destination behavior, including exclusion of unrelated/completed jobs. No live transfer was interrupted to test the guard.
 
-The first cross-server synthetic rehearsal failed when the read-only staging parent prevented mount-directory creation. Its synthetic source and destination were removed. The corrected rehearsal briefly permits staging-parent directory creation while setting received datasets explicitly read-only, then restores the parent's read-only setting. This passed for a parent and child dataset: checksums, POSIX ownership/mode, user extended attributes, AES encryption inheritance and recursive snapshot preservation. Test datasets, disabled one-shot cron jobs and temporary staging directories were removed. No production files were used. A subsequent synthetic NFSv4 rehearsal also preserved exact ACL entries for parent and child files. Actual production ACLs and application behavior still require verification after copying.
+This guard covers the Caladan destination, not all failure modes. Source growth, source health, service performance and retained snapshot scope still need review. Guard API failures are recorded as `guard_error`; do not treat an unavailable check as healthy. Existing NAS monitoring remains necessary.
 
-A separate 4 MiB synthetic test intentionally truncated an encrypted receive. ZFS rejected the truncated stream and created a resume token. Sending from that token completed the receive, cleared the token and produced the expected checksum on an encrypted, read-only destination. Both disposable datasets and their temporary encryption key were removed. This tests ZFS receive resumption locally; it does not prove recovery from every cross-host/network failure.
+## Least-privilege transfer connection
 
-Four existing recursive Enterprise snapshot tasks now exclude only caladan/enterprise/arrakis-recovery in addition to their prior exclusions. Enabled settings and existing dataset retention remain unchanged. Migration snapshots will be controlled explicitly and not automatically expired until their validation/retention policy is satisfied.
+The Arrakis account `arrakis-replication` has only delegated ZFS `send` on the selected roots. It has no TrueNAS administrative role, sudo, SMB authentication or password authentication. Its SSH key is restricted to Caladan's management source and disables forwarding/PTY through OpenSSH `restrict`.
 
-Bulk transfer transport, fresh source snapshots, capacity/health rechecks, NFSv4 ACL verification and complete copy validation remain before production cutover. No production transfer task has been activated.
+The private SSH key is held in Caladan's native keychain. The Arrakis host key was obtained through existing trusted access and pinned. No private key was copied into this repository. Native dataset listing and the actual synthetic transfer verified authentication and delegated send access. Retire this temporary account, its delegations and its keychain connection after migration acceptance and after confirming no remaining task depends on them.
 
-## Continuation result
+## Operations and next gates
 
-Recovery, synthetic POSIX/NFSv4 transfer and interrupted encrypted receive tests passed. All test datasets, temporary test keys, one-shot jobs, stream staging directories and the isolated test VM were removed. Caladan staging is encrypted, unshared and read-only, and its pool remained healthy. The initial mount failure is retained as evidence of a rehearsal finding, with the corrected behavior and passing result recorded separately.
+On daemon-ops, `python3 arrakis-encryption-migration/check_backup.py` reads current state and writes a sanitized local receipt. On Caladan, the task is visible in the native replication interface. To stop this initial job deliberately, first verify its identity with `midclt call core.get_jobs '[["id","=",11337]]'`, then use `midclt call core.job_abort 11337`. Later runs have different job IDs: never abort an ID without checking its task arguments.
 
-Production data transfer has NOT started. The next work is to establish and validate the production transport with bounded credentials and throughput, refresh source snapshots and capacity, then perform a monitored copy and restore verification before any Arrakis dataset cutover. Do not equate the successful low-level synthetic rehearsal with validation of an unconfigured native production replication job.
+After diagnosing a stopped transfer, `midclt call replication.run 2` invokes the same task. Do not enable destructive restart, remove target data, or release source holds simply to clear an error. Inspect partial receives and native resume behavior first. No automatic cutover is configured.
+
+Next required work:
+
+1. Monitor actual transfer progress, both pools, capacity and Plex/service responsiveness; verify native failure alerts are visible to operators.
+2. When complete, compare all intended dataset/snapshot coverage, encryption, read-only properties, ACLs and representative content. Verify intermediate snapshot history explicitly.
+3. Perform isolated restore/content checks. Reconcile excluded legacy/system data and any other clients or writers.
+4. Create and escrow the Arrakis encryption keys through the existing protected recovery process, then verify recovery before production use.
+5. Stage encrypted Arrakis datasets, perform controlled final synchronization and dataset-by-dataset cutover with service acceptance checks and rollback retained.
+6. Only after acceptance, review source holds, backup retention and temporary access/guard cleanup. Do not destroy original plaintext datasets merely because replication reports SUCCESS.
+
+## Evidence and implementation
+
+- `replication-connection.json`, `setup_replication.py`: native keychain connection and source send-only identity.
+- `native-rehearsal.json`, `native_rehearsal.py`: actual native transfer configuration and verified synthetic result, including cleanup. A read-only parent mount warning was resolved through a controlled temporary parent setting during checksum verification.
+- `start_backup.py`, `resume_backup_setup.py`, `production-backup.json`: initial preparation, the timeout recovery path, and real production task activation. `start_backup.py` is a one-shot preparation record, not an unattended rerun command.
+- `check_backup.py`, `production-progress.json`: observed progress. Receipts age; consult live state rather than assuming the saved status is current.
+- `backup_guard.py`, `install_guard.py`, `test_backup_guard.py`, `backup-guard-installation.json`, `backup-guard-verification.json`: independent destination protection and its verification.
+- Existing key, configuration backup, isolated controller restore, POSIX/NFSv4, interrupted receive, capacity and dependency receipts remain in this directory with their original dates and limits.
+
+No production share cutover, source data deletion, Arrakis pool layout change, service restart or NAS reboot was performed for this backup phase.
