@@ -1,0 +1,168 @@
+{
+  "started_at": 1792327301.1430016,
+  "state": "complete",
+  "results": [
+    {
+      "pass": 1,
+      "mode": "plain",
+      "operation": "write",
+      "bytes": 2147483648,
+      "fio_bytes_per_second": 81687536,
+      "wall_seconds_including_flush": 26.67895451502409,
+      "wall_mib_s": 76.76462729627136,
+      "user_cpu_pct": 5.968503,
+      "system_cpu_pct": 18.555995
+    },
+    {
+      "pass": 1,
+      "mode": "plain",
+      "operation": "read",
+      "bytes": 2147483648,
+      "fio_bytes_per_second": 576196310,
+      "wall_seconds_including_flush": 4.117032177979127,
+      "wall_mib_s": 497.4457112466084,
+      "user_cpu_pct": 0.080515,
+      "system_cpu_pct": 34.943639
+    },
+    {
+      "pass": 1,
+      "mode": "encrypted",
+      "operation": "write",
+      "bytes": 2147483648,
+      "fio_bytes_per_second": 71380543,
+      "wall_seconds_including_flush": 30.459281256014947,
+      "wall_mib_s": 67.23730552885489,
+      "user_cpu_pct": 5.185481,
+      "system_cpu_pct": 28.03816
+    },
+    {
+      "pass": 1,
+      "mode": "encrypted",
+      "operation": "read",
+      "bytes": 2147483648,
+      "fio_bytes_per_second": 453438270,
+      "wall_seconds_including_flush": 5.125478905974887,
+      "wall_mib_s": 399.5724180256795,
+      "user_cpu_pct": 0.422386,
+      "system_cpu_pct": 22.977825
+    },
+    {
+      "pass": 2,
+      "mode": "encrypted",
+      "operation": "write",
+      "bytes": 2147483648,
+      "fio_bytes_per_second": 44738310,
+      "wall_seconds_including_flush": 48.38365362997865,
+      "wall_mib_s": 42.32834534701309,
+      "user_cpu_pct": 3.166667,
+      "system_cpu_pct": 18.235417
+    },
+    {
+      "pass": 2,
+      "mode": "encrypted",
+      "operation": "read",
+      "bytes": 2147483648,
+      "fio_bytes_per_second": 505052598,
+      "wall_seconds_including_flush": 4.648608636984136,
+      "wall_mib_s": 440.56193152208976,
+      "user_cpu_pct": 0.094096,
+      "system_cpu_pct": 26.958363
+    },
+    {
+      "pass": 2,
+      "mode": "plain",
+      "operation": "write",
+      "bytes": 2147483648,
+      "fio_bytes_per_second": 67241245,
+      "wall_seconds_including_flush": 32.33624226402026,
+      "wall_mib_s": 63.33450817440094,
+      "user_cpu_pct": 5.150927,
+      "system_cpu_pct": 14.763903
+    },
+    {
+      "pass": 2,
+      "mode": "plain",
+      "operation": "read",
+      "bytes": 2147483648,
+      "fio_bytes_per_second": 438440924,
+      "wall_seconds_including_flush": 5.299414340988733,
+      "wall_mib_s": 386.4577985834368,
+      "user_cpu_pct": 0.30631,
+      "system_cpu_pct": 28.22136
+    },
+    {
+      "pass": 3,
+      "mode": "plain",
+      "operation": "write",
+      "bytes": 2147483648,
+      "fio_bytes_per_second": 73977183,
+      "wall_seconds_including_flush": 29.41239521402167,
+      "wall_mib_s": 69.63050731154544,
+      "user_cpu_pct": 5.480915,
+      "system_cpu_pct": 16.101695
+    },
+    {
+      "pass": 3,
+      "mode": "plain",
+      "operation": "read",
+      "bytes": 2147483648,
+      "fio_bytes_per_second": 500695651,
+      "wall_seconds_including_flush": 4.738555678981356,
+      "wall_mib_s": 432.1992055689545,
+      "user_cpu_pct": 0.722948,
+      "system_cpu_pct": 30.037313
+    },
+    {
+      "pass": 3,
+      "mode": "encrypted",
+      "operation": "write",
+      "bytes": 2147483648,
+      "fio_bytes_per_second": 60562442,
+      "wall_seconds_including_flush": 35.850306047010235,
+      "wall_mib_s": 57.12643003143329,
+      "user_cpu_pct": 4.219076,
+      "system_cpu_pct": 24.696824
+    },
+    {
+      "pass": 3,
+      "mode": "encrypted",
+      "operation": "read",
+      "bytes": 2147483648,
+      "fio_bytes_per_second": 449640629,
+      "wall_seconds_including_flush": 5.165767061000224,
+      "wall_mib_s": 396.45612661509654,
+      "user_cpu_pct": 0.146597,
+      "system_cpu_pct": 23.748691
+    }
+  ],
+  "method": {
+    "size_bytes": 2147483648,
+    "passes": 3,
+    "block_size": "1MiB",
+    "jobs": 1,
+    "ioengine": "psync",
+    "direct": true,
+    "primarycache": "metadata",
+    "secondarycache": "none",
+    "compression": "lz4",
+    "end_fsync": true,
+    "scope": "local sequential storage; not network or VM latency"
+  },
+  "pool_status_before": "pool 'Datastore00' is healthy",
+  "fio_version": "fio-3.33",
+  "plain_properties": "encryption\toff\ncompression\tlz4\nrecordsize\t128K\nprimarycache\tmetadata\nsecondarycache\tnone\nsync\tstandard",
+  "encrypted_properties": "encryption\taes-256-gcm\ncompression\tlz4\nrecordsize\t128K\nprimarycache\tmetadata\nsecondarycache\tnone\nsync\tstandard",
+  "current": {
+    "pass": 3,
+    "mode": "encrypted",
+    "operation": "read"
+  },
+  "pool_status_after": "pool 'Datastore00' is healthy",
+  "cleanup": {
+    "encrypted": true,
+    "plain": true
+  },
+  "temporary_key_removed": true,
+  "finished_at": 1792327562.9473798,
+  "remaining_test_datasets": []
+}
