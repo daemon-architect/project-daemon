@@ -1,0 +1,9 @@
+{
+  "cron_id": 43,
+  "initial_job_id": 11345,
+  "interval_minutes": 10,
+  "script_sha256": "09875c16700bed720ebb2d10bbea5212c80e9c39447bfbbb61f5abc3dd7966f2",
+  "minimum_destination_free_bytes": 2199023255552,
+  "scope": "Caladan destination only",
+  "restart_automatic": false
+}

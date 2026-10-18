@@ -1,0 +1,44 @@
+{
+  "observed_at": 1792331778.0209024,
+  "task_id": 2,
+  "state": {
+    "state": "RUNNING",
+    "datetime": "2026-10-18 13:56:15+00:00",
+    "progress": {
+      "dataset": "Datastore00/BACKUP",
+      "snapshot": "auto-2026-09-19_00-00",
+      "snapshots_sent": 0,
+      "snapshots_total": 2,
+      "bytes_sent": 4099999999,
+      "bytes_total": 122000000000,
+      "current": 4099999999,
+      "total": 122000000000
+    },
+    "last_snapshot": null
+  },
+  "job": [
+    {
+      "id": 11337,
+      "state": "RUNNING",
+      "progress": {
+        "percent": 1,
+        "description": "Sending 1 of 2: Datastore00/BACKUP@auto-2026-09-19_00-00 (3.82 GiB / 113.62 GiB) [total 3.48 GiB of 9.64 TiB]",
+        "extra": null
+      },
+      "error": null
+    }
+  ],
+  "destination_used_bytes": 4386064512,
+  "destination_available_bytes": 19786823235456,
+  "pool_healthy": true,
+  "pool_status": "ONLINE",
+  "datasets": [
+    {
+      "name": "caladan/enterprise/arrakis-recovery/production/BACKUP",
+      "encrypted": true,
+      "locked": false,
+      "readonly": "OFF",
+      "used_bytes": 4384969344
+    }
+  ]
+}
