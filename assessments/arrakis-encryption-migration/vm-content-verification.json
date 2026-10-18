@@ -1,0 +1,10 @@
+{
+  "observed_at": 1792346093.4878294,
+  "dataset": "VM",
+  "sample_count": 1,
+  "sample_size_bytes": 4521984,
+  "whole_file_sha256_matches": true,
+  "ownership_matches": true,
+  "mode_matches": true,
+  "scope": "One complete bounded VM disk image in the immutable migration snapshot; not a full dataset or application restore test."
+}
