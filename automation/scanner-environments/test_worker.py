@@ -31,5 +31,5 @@ class WorkerTests(unittest.TestCase):
     self.assertTrue(kwargs['start_new_session']);(root/'cancel'/ident).touch();return proc
    with patch.object(worker,'ROOT',root),patch.object(worker,'resolve',return_value=['192.0.2.1']),patch.object(worker.subprocess,'Popen',side_effect=launch),patch.object(worker.os,'killpg') as kill:
     worker.main();kill.assert_called_once_with(12345,worker.signal.SIGTERM)
-   d=json.loads((root/'results'/(ident+'.json')).read_text());self.assertEqual(d['state'],'cancelled');self.assertTrue((root/'audit.jsonl').exists());self.assertFalse((root/'cancel'/ident).exists())
+   d=json.loads((root/'results'/(ident+'.json')).read_text());self.assertEqual(d['state'],'cancelled');self.assertTrue(d['execution']['launched']);self.assertEqual(d['execution']['argv'][0],'/usr/bin/nmap');self.assertIn('--unprivileged',d['execution']['command']);self.assertTrue((root/'audit.jsonl').exists());self.assertFalse((root/'cancel'/ident).exists())
 if __name__=='__main__':unittest.main()
