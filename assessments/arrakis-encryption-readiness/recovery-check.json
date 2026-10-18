@@ -1,0 +1,19 @@
+{
+  "observed_at": 1792328438.2280235,
+  "escrow_decrypts": true,
+  "pool_key_format_valid": true,
+  "forge_ciphertext_matches": true,
+  "current_pool_key_match_tested": false,
+  "key_material_exported": false,
+  "arrakis_config_backup": {
+    "success": true,
+    "created_at": 1792303851.7156503,
+    "encrypted": true,
+    "archive_verified": true,
+    "round_trip_decryption_verified": true,
+    "system_restore_tested": false,
+    "secret_seed_included": true,
+    "plaintext_retained": false
+  },
+  "arrakis_config_backup_age_hours": 6.829586852656471
+}
