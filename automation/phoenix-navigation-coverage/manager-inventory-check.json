@@ -1,0 +1,21 @@
+{
+  "scan_tables": [
+    "scan_info",
+    "sca_scan_info",
+    "sync_info"
+  ],
+  "syscollector": [
+    {
+      "disabled": "no",
+      "interval": "1h",
+      "scan_on_start": "yes",
+      "packages": "yes"
+    }
+  ],
+  "syscollector_recent_markers": [
+    "2026/10/18 00:19:29 finished",
+    "2026/10/18 01:19:43 finished",
+    "2026/10/18 02:19:58 finished",
+    "2026/10/18 03:20:14 finished"
+  ]
+}
