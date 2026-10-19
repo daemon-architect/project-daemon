@@ -30,6 +30,10 @@ Every system page explains **purpose → implementation → analysis tools → o
 
 [Start with the infrastructure map](docs/infrastructure/README.md) · [Inspect the evidence register](docs/infrastructure/evidence.md)
 
+## System and application updates
+
+[Update policy, schedules and verification](docs/infrastructure/system-updates.md) explains the guarded Enterprise package rollout, media OS updates, native application updaters, Seerr deployment checks, appliance exclusions and pending reboot/acceptance work. It separates recurring automation from one-time repairs.
+
 ## Recent engineering delivery
 
 [Ten-category OWASP exercises and protected Proton operations](docs/showcase/range-and-vpn.md): inspectable source, eighteen new offline tests, live acceptance receipts, and a reviewed historical exercise screenshot. Provider profile activation subsequently passed a live user-selected switch; full Range integration and some recovery acceptance remain unfinished. See the [current activation record](automation/proton-activation/README.md).

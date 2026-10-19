@@ -72,3 +72,8 @@ Expand reviewed screenshots for investigations, Security Onion coverage, operati
 ## Range curriculum and Proton profile staging
 
 Ten synthetic OWASP-category lifecycles passed live acceptance; fourteen Range regression tests and four location-matching tests accompany this release. Added evidence-backed lab Wazuh correlation, bounded retention, authenticated VPN upload staging and dynamic profile-location matching. See the [implementation record and limits](range-and-vpn.md). Profile activation, full learner-network integration and native Wazuh frequency semantics remain incomplete.
+
+
+## System-update implementation register — 18 October 2026
+
+[System and application updates](../infrastructure/system-updates.md) brings together the recurring Enterprise package rollout, media OS patch evidence, Prowlarr/Sonarr/Radarr native updates, Seerr release-validation workflow, Wazuh component upgrade and deliberate appliance exclusions. Documentation publication is complete; outstanding reboot and acceptance checks remain explicitly pending.

@@ -4,6 +4,8 @@
 
 The environment is intended to run its routine checks without an interactive assistant. Native services, timers, schedulers and bounded workers perform the work. A documented schedule is a dated deployment record; an operator should still inspect the timer and its latest result before relying on it.
 
+For OS and application patching, see the [system-update register](system-updates.md): eligibility, schedules, release checks, rollback and pending activation.
+
 ## Automation register
 
 | Owner | Job / purpose | Recorded cadence | Gates, outcome and scope |
