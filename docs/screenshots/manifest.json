@@ -133,5 +133,14 @@
     "caption": "Dedicated Updates workspace: enabled schedules, next runs with host timezone, exact managed scope, results, running Plex version, recovery gates, migration hold and reboot requirements. This shows actual held automation, not fully patched systems.",
     "sha256": "d1a5da1c36f182c31cef49b21f9db0bc4f0f3147c3607199131d99703f9ee140",
     "review": "Manually reviewed all pixels; no network addresses, secrets, accounts or personal media. PNG metadata checked by repository validation."
+  },
+  {
+    "file": "phoenix-work-queue.png",
+    "title": "Operator-managed work queue",
+    "route": "/#workqueue",
+    "captured_at_utc": "2026-10-19T02:49:27.713147+00:00",
+    "caption": "Live Phoenix Work queue with deferred update staging, patch activation and switch maintenance; editable priorities and statuses persist, and planning does not execute infrastructure changes.",
+    "sha256": "3303366cda2b5e4e2cfa5ea8f90d3e76db2b9e6ba2e1a10b1fd52abed5e8fe4a",
+    "review": "Manually reviewed image pixels; no addresses, secrets, identities or personal media. Repository validator checks PNG metadata."
   }
 ]

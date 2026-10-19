@@ -1,0 +1,13 @@
+{
+  "unauthenticated_read_denied": true,
+  "live_route": "/#workqueue",
+  "sidebar_active": true,
+  "existing_staging_item_edit_saved": true,
+  "deferred_state_survives_reload": true,
+  "add_completed_acceptance_record": true,
+  "status_filter_works": true,
+  "mobile_no_page_overflow": true,
+  "escape_closes_editor": true,
+  "javascript_errors": 0,
+  "infrastructure_actions_executed": false
+}

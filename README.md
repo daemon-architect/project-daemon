@@ -181,3 +181,8 @@ Use a topic branch and pull request. Review the staged content for secrets and a
 
 
 Latest implementation: [Guarded Proton activation and Wi-Fi exceptions](automation/proton-activation/README.md), including source snapshots, tests, rollback design and explicit live-test limits.
+
+
+## Phoenix work queue and versioned releases
+
+Manage pending work in **Records → Work queue**. [Implementation, acceptance and release discipline](automation/phoenix-work-queue/README.md) includes the first explicit deployed baseline, 2026.10.18.1. Fingerprints identify deployed code; complete reproducible source coverage remains in progress. [RelayX security review](assessments/relayx/security-review-20261018.md) records required manual maintenance.
