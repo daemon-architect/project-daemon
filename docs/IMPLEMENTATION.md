@@ -133,3 +133,7 @@ The following links are generated from repository files. Consult each component 
 ## Delivery and rebuild acceptance
 
 [Project tracking and reproducibility acceptance](PROJECT-TRACKING.md) links implementation work to issues and records pending board authorization.
+
+## Verified core platform specifications
+
+[Core OS, hardware and collection procedure](inventory/README.md) provides current Forge, Arrakis, Caladan and CTRL evidence, a read-only collector, and explicit remaining rebuild gaps.
