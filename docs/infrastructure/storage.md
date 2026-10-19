@@ -77,3 +77,7 @@ Stages after recovery copying are **gates**, not statements that they have alrea
 ## Recovery constraints
 
 The pool's single boot device, shared physical location, lack of installed UPS protection and primary-compute dependency are recorded availability limits. More backup copies on nearby storage improve recovery options without proving resilience to a common power or site incident. A dataset encryption key is not a backup; an encrypted backup without recoverable keys is not a recovery capability.
+
+## Shared live connection view
+
+Phoenix now shows RelayX, Arrakis and Caladan in one graphical pane, with expandable interface evidence. [Implementation, current paths, source and screenshot](../../automation/storage-network/README.md). Dated switch mappings and live NAS link observations remain distinct.

@@ -36,6 +36,8 @@ Every system page explains **purpose → implementation → analysis tools → o
 
 ## Recent engineering delivery
 
+[Shared RelayX / Arrakis / Caladan paths](automation/storage-network/README.md) and [autonomous update readiness](automation/internet-update-readiness/README.md): deployed source, live screenshots, exact freshness rules, operating checks, maintenance gates and honest verification limits.
+
 [Ten-category OWASP exercises and protected Proton operations](docs/showcase/range-and-vpn.md): inspectable source, eighteen new offline tests, live acceptance receipts, and a reviewed historical exercise screenshot. Provider profile activation subsequently passed a live user-selected switch; full Range integration and some recovery acceptance remain unfinished. See the [current activation record](automation/proton-activation/README.md).
 
 ## See the environment

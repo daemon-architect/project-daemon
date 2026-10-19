@@ -62,3 +62,7 @@ The recurring Enterprise updater and Seerr updater need separately reviewed sour
 ## Plex runtime security-version check — 18 October 2026
 
 The live Plex identity endpoint reported **1.43.4.10903-e5521bd8c**, matching the official public Linux download feed at verification. This is a running-server observation, not an inferred package version from an older receipt. [Plex's September security notice](https://forums.plex.tv/t/important-security-update-for-plex-media-server-v1-43-2-and-earlier/942319/1) identifies 1.43.2 and earlier and directs users to 1.43.3 or newer. The observed server is above that fix threshold. No Plex update or restart was needed for that advisory. This version check is not a compromise investigation or proof that every dependency is vulnerability-free.
+
+## Deployed readiness coordinator and Plex release automation
+
+On 18 October 2026, the [readiness coordinator, permit guards and Plex stable updater](../../automation/internet-update-readiness/README.md) were deployed. Follow that runbook for exact schedules, source, receipts, maintenance release conditions and rollback limits. Migration and unsatisfied backup gates currently hold installations. Native application updaters are not all gated by the new coordinator; appliance firmware remains manual.

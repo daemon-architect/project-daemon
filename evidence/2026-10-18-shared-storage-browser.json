@@ -1,0 +1,14 @@
+{
+  "authenticated_live_view": true,
+  "actual_route": "#topology",
+  "single_graph_both_nas": true,
+  "arrakis_10g_path": true,
+  "switch_mapping_visible": true,
+  "unconfigured_link_not_failover": true,
+  "details_expand": true,
+  "mobile_page_overflow": false,
+  "operate_update_panel_populated": true,
+  "javascript_errors": 0,
+  "stale_evidence_not_green": true,
+  "live_evidence_restored_after_test": true
+}

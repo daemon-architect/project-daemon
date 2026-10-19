@@ -82,3 +82,13 @@ These images demonstrate actual interfaces and observed state at capture time. T
 ![Range exercise with lab Wazuh evidence](phoenix-range-exercises-pilot.png)
 
 The initial three-category pilot shows a stopped, corrected logging session and actual relay-correlated lab alerts. The catalog has since expanded to ten categories; see the [curriculum and acceptance](../../automation/range-exercises/README.md). The screenshot does not claim native endpoint-agent coverage.
+
+## Storage and update implementation — 18 October 2026
+
+![Shared physical storage paths](phoenix-shared-storage.png)
+
+[Implementation and verification](../../automation/storage-network/README.md). NAS observations and dated switch mappings are differentiated.
+
+![Enterprise update gates](phoenix-update-readiness.png)
+
+[Schedules, source and limits](../../automation/internet-update-readiness/README.md). Real maintenance and recovery holds remain visible.

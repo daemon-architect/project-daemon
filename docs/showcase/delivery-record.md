@@ -82,3 +82,7 @@ Ten synthetic OWASP-category lifecycles passed live acceptance; fourteen Range r
 ## Cerberus standard dashboard restored — 18 October 2026
 
 Removed the optional custom dashboard and its two user-layout selectors at the owner's request. Native OPNsense dashboard retained; archived and cleared the reviewed command-line PHP error report. Core integrity, PF syntax, fresh management access and the standard route/authentication boundary passed. [Scope, evidence and limitations](../infrastructure/cerberus.md#18-october-2026--custom-dashboard-removed).
+
+## 18 October 2026 — shared storage topology and autonomous update gates
+
+Delivered [one RelayX / Arrakis / Caladan diagram](../../automation/storage-network/README.md), with live NAS observations, four LACP member paths, interface evidence and stale-state checks. Added [scheduled update readiness and Plex stable release checks](../../automation/internet-update-readiness/README.md), expiring permits, recovery gates, local alerting and Phoenix status. Live browser validation passed; actual package upgrade remains untested because Plex was already current. Migration and backup holds are retained.
