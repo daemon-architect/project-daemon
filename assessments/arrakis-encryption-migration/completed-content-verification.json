@@ -1,0 +1,20 @@
+{
+  "observed_at": 1792373807.3526776,
+  "read_only": true,
+  "results": [
+    {
+      "dataset": "MEDIA",
+      "sample_count": 1,
+      "sample_size_bytes": 50000000,
+      "whole_file_sha256_matches": true,
+      "ownership_matches": true,
+      "mode_matches": true,
+      "state": "PASS"
+    },
+    {
+      "dataset": "TIME_MACHINE_X",
+      "state": "NO_BOUNDED_SAMPLE"
+    }
+  ],
+  "scope": "One bounded complete file per completed dataset; not all content, application recovery, or cutover acceptance."
+}
