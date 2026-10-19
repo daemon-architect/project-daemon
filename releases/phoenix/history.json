@@ -1,0 +1,417 @@
+{
+  "scope": "Reconstructed sequence of retained artifacts, including previews; not all historical production deployments",
+  "releases": [
+    {
+      "artifact": "1791493507835436882",
+      "timestamp": 1791493507.8354368,
+      "recorded_at_utc": "2026-10-08T21:05:07.835437+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "4348288cb4926ffc795c7c9595e20faefab8776a1f42e417503a9c5ab17b3e62",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R1"
+    },
+    {
+      "artifact": "dark-1791494313025446832",
+      "timestamp": 1791494313.025447,
+      "recorded_at_utc": "2026-10-08T21:18:33.025447+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "4348288cb4926ffc795c7c9595e20faefab8776a1f42e417503a9c5ab17b3e62",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R2"
+    },
+    {
+      "artifact": "operations-deck-1791495132991859126",
+      "timestamp": 1791495132.9918592,
+      "recorded_at_utc": "2026-10-08T21:32:12.991859+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "4348288cb4926ffc795c7c9595e20faefab8776a1f42e417503a9c5ab17b3e62",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R3"
+    },
+    {
+      "artifact": "cinematic-1791496518457792216",
+      "timestamp": 1791496518.4577923,
+      "recorded_at_utc": "2026-10-08T21:55:18.457792+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "70f38bf00659d2bd89b0eb0295faecd51c58f9ad92a120a8a8111befe01f0aa6",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R4"
+    },
+    {
+      "artifact": "observatory-1791501053506497436",
+      "timestamp": 1791501053.5064976,
+      "recorded_at_utc": "2026-10-08T23:10:53.506498+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "70f38bf00659d2bd89b0eb0295faecd51c58f9ad92a120a8a8111befe01f0aa6",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R5"
+    },
+    {
+      "artifact": "primary-1791502621663088213",
+      "timestamp": 1791502621.663088,
+      "recorded_at_utc": "2026-10-08T23:37:01.663088+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "e1060f9efe97e2cfb2e606e80d9b11f778ffc4787f5f3958eb14bdf8e900670f",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R6"
+    },
+    {
+      "artifact": "navigation-1791503171817383938",
+      "timestamp": 1791503171.817384,
+      "recorded_at_utc": "2026-10-08T23:46:11.817384+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "e1060f9efe97e2cfb2e606e80d9b11f778ffc4787f5f3958eb14bdf8e900670f",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R7"
+    },
+    {
+      "artifact": "mission-control-1791503802518722131",
+      "timestamp": 1791503802.518722,
+      "recorded_at_utc": "2026-10-08T23:56:42.518722+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "45dc85dbd6c8d02b5ca16be0a94687e036c7a50bb367ac195a5fee9316901aa5",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R8"
+    },
+    {
+      "artifact": "mission-control-1791503842052927735",
+      "timestamp": 1791503842.0529277,
+      "recorded_at_utc": "2026-10-08T23:57:22.052928+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "45dc85dbd6c8d02b5ca16be0a94687e036c7a50bb367ac195a5fee9316901aa5",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R9"
+    },
+    {
+      "artifact": "mission-control-1791504716289266823",
+      "timestamp": 1791504716.289267,
+      "recorded_at_utc": "2026-10-09T00:11:56.289267+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "45dc85dbd6c8d02b5ca16be0a94687e036c7a50bb367ac195a5fee9316901aa5",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R10"
+    },
+    {
+      "artifact": "architecture-1791505455799162151",
+      "timestamp": 1791505455.7991621,
+      "recorded_at_utc": "2026-10-09T00:24:15.799162+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "45dc85dbd6c8d02b5ca16be0a94687e036c7a50bb367ac195a5fee9316901aa5",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R11"
+    },
+    {
+      "artifact": "rollout-view-1791506251225747732",
+      "timestamp": 1791506251.2257478,
+      "recorded_at_utc": "2026-10-09T00:37:31.225748+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "45dc85dbd6c8d02b5ca16be0a94687e036c7a50bb367ac195a5fee9316901aa5",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R12"
+    },
+    {
+      "artifact": "rollout-evidence-1791507680158512562",
+      "timestamp": 1791507680.1585126,
+      "recorded_at_utc": "2026-10-09T01:01:20.158513+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "45dc85dbd6c8d02b5ca16be0a94687e036c7a50bb367ac195a5fee9316901aa5",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R13"
+    },
+    {
+      "artifact": "rollout-evidence-1791508101674021250",
+      "timestamp": 1791508101.6740215,
+      "recorded_at_utc": "2026-10-09T01:08:21.674021+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "45dc85dbd6c8d02b5ca16be0a94687e036c7a50bb367ac195a5fee9316901aa5",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R14"
+    },
+    {
+      "artifact": "caladan-scope-1791512694549785158",
+      "timestamp": 1791512694.5497851,
+      "recorded_at_utc": "2026-10-09T02:24:54.549785+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "45dc85dbd6c8d02b5ca16be0a94687e036c7a50bb367ac195a5fee9316901aa5",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R15"
+    },
+    {
+      "artifact": "caladan-storage-1791514337928878620",
+      "timestamp": 1791514337.9288785,
+      "recorded_at_utc": "2026-10-09T02:52:17.928879+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "45dc85dbd6c8d02b5ca16be0a94687e036c7a50bb367ac195a5fee9316901aa5",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R16"
+    },
+    {
+      "artifact": "caladan-network-1791526869931182717",
+      "timestamp": 1791526869.9311826,
+      "recorded_at_utc": "2026-10-09T06:21:09.931183+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "5bc8f346c50f9e18ccdbd42ad8c42f5d494a6a22dd35723a90ca5edd2d2812e1",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R17"
+    },
+    {
+      "artifact": "caladan-network-1791527091963172889",
+      "timestamp": 1791527091.963173,
+      "recorded_at_utc": "2026-10-09T06:24:51.963173+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "db897deaa04e264c22e1d5b5c3c3907f50bf28a5be3e5bef0ebd18104cec9603",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R18"
+    },
+    {
+      "artifact": "plex-dashboard-1791527540205286292",
+      "timestamp": 1791527540.2052865,
+      "recorded_at_utc": "2026-10-09T06:32:20.205287+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "f3329e8df84958d4362155e08e3912cce8f534c2256b48eb292995f628c71f90",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R19"
+    },
+    {
+      "artifact": "bandwidth-overview-1791528481417858238",
+      "timestamp": 1791528481.4178584,
+      "recorded_at_utc": "2026-10-09T06:48:01.417858+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "c85f195b38e21d4a4fed6568e3b86651331a76800c71e6d1bd4e65c89a165322",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R20"
+    },
+    {
+      "artifact": "compact-atlas-1791546836938295561",
+      "timestamp": 1791546836.9382956,
+      "recorded_at_utc": "2026-10-09T11:53:56.938296+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "aab61726e22e3417b85cfd17d6567014d4cbf8d8c0c51444b3a03a6159d311f4",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R21"
+    },
+    {
+      "artifact": "atlas-type-1791547033997607422",
+      "timestamp": 1791547033.9976075,
+      "recorded_at_utc": "2026-10-09T11:57:13.997607+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "c8e4328fb91490ea3033d7d5275da28fab1a1a98a8d28ca559d3dc52055b520e",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R22"
+    },
+    {
+      "artifact": "caladan-live-1791547140507733596",
+      "timestamp": 1791547140.5077336,
+      "recorded_at_utc": "2026-10-09T11:59:00.507734+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "f7eb506dbd5de8e7a76d719d4b4cff2a7836a201490753aa7de6a7d662b0942e",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R23"
+    },
+    {
+      "artifact": "shodan-integration-1791547442872429374",
+      "timestamp": 1791547442.8724294,
+      "recorded_at_utc": "2026-10-09T12:04:02.872429+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "4c1e07f4875f67e629af11f2cab9a5b4d42fdf44334e7d65d6eee6bce2452934",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R24"
+    },
+    {
+      "artifact": "shodan-wan-atlas-1791548850066501989",
+      "timestamp": 1791548850.0665019,
+      "recorded_at_utc": "2026-10-09T12:27:30.066502+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "5e026e441bbeca84dc52c847e6ce8310e32e47610722512a627417f0ce585477",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R25"
+    },
+    {
+      "artifact": "atlas-expanded-fix-1791548987899648465",
+      "timestamp": 1791548987.8996484,
+      "recorded_at_utc": "2026-10-09T12:29:47.899648+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "5e026e441bbeca84dc52c847e6ce8310e32e47610722512a627417f0ce585477",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R26"
+    },
+    {
+      "artifact": "mission-control-1791577716653734626",
+      "timestamp": 1791577716.6537347,
+      "recorded_at_utc": "2026-10-09T20:28:36.653735+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "5e026e441bbeca84dc52c847e6ce8310e32e47610722512a627417f0ce585477",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R27"
+    },
+    {
+      "artifact": "mission-control-1791577824578064808",
+      "timestamp": 1791577824.578065,
+      "recorded_at_utc": "2026-10-09T20:30:24.578065+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "5e026e441bbeca84dc52c847e6ce8310e32e47610722512a627417f0ce585477",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R28"
+    },
+    {
+      "artifact": "mission-control-1791577876971134952",
+      "timestamp": 1791577876.971135,
+      "recorded_at_utc": "2026-10-09T20:31:16.971135+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "5e026e441bbeca84dc52c847e6ce8310e32e47610722512a627417f0ce585477",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R29"
+    },
+    {
+      "artifact": "mission-control-1791578026373678862",
+      "timestamp": 1791578026.373679,
+      "recorded_at_utc": "2026-10-09T20:33:46.373679+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "b2212dc4ed9536da3140c8562d49ecf5f0fde96177fed3ca662d183c5a5b5b23",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R30"
+    },
+    {
+      "artifact": "mission-control-1791578390871583302",
+      "timestamp": 1791578390.8715832,
+      "recorded_at_utc": "2026-10-09T20:39:50.871583+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "b2212dc4ed9536da3140c8562d49ecf5f0fde96177fed3ca662d183c5a5b5b23",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R31"
+    },
+    {
+      "artifact": "mission-control-1791578447479391233",
+      "timestamp": 1791578447.4793913,
+      "recorded_at_utc": "2026-10-09T20:40:47.479391+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "b2212dc4ed9536da3140c8562d49ecf5f0fde96177fed3ca662d183c5a5b5b23",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R32"
+    },
+    {
+      "artifact": "mission-control-1791579029211880435",
+      "timestamp": 1791579029.2118804,
+      "recorded_at_utc": "2026-10-09T20:50:29.211880+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "643d7cc2afc9a6c35e3c1ee5b1cdca5375b09a54e77b02c30ab77cb76db81a87",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R33"
+    },
+    {
+      "artifact": "caladan-onboard-1792098535",
+      "timestamp": 1792098535.0,
+      "recorded_at_utc": "2026-10-15T21:08:55+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "4461e60c6ccab5c081eb3fd8345cf7c3fe02b6b4402338191716690b45c5d78d",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R34"
+    },
+    {
+      "artifact": "caladan-lacp-1792099410",
+      "timestamp": 1792099410.0,
+      "recorded_at_utc": "2026-10-15T21:23:30+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "ea71ecf0e8d5db2ab5651452d3fa540b83f2deea987ed4a305c1cd5f52eb8f6b",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R35"
+    },
+    {
+      "artifact": "navigation-groups-1792109873",
+      "timestamp": 1792109873.0,
+      "recorded_at_utc": "2026-10-16T00:17:53+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "4a308d17f1c0da7ce7f29aac696eaad828dc39a762f688766606e47388e39f0a",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R36"
+    },
+    {
+      "artifact": "storage-clarity-1792114174",
+      "timestamp": 1792114174.0,
+      "recorded_at_utc": "2026-10-16T01:29:34+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "788d3d9329b4a364808969c7c288a94b1e35703a9b3c4838328529eca5c14bad",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R37"
+    },
+    {
+      "artifact": "update-readiness-1792372476875024610",
+      "timestamp": 1792372476.8750246,
+      "recorded_at_utc": "2026-10-19T01:14:36.875025+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "6b8562fabad265e7828d7a2fe3a495cb12667169df5fe6a7766257b4f4c79fcf",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R38"
+    },
+    {
+      "artifact": "arrakis-network-1792372728409581373",
+      "timestamp": 1792372728.4095814,
+      "recorded_at_utc": "2026-10-19T01:18:48.409581+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "87c8e2709207e6e61f8de6d2ccab3d79fa0ff5eda96b7679be527f47f5f4946e",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R39"
+    },
+    {
+      "artifact": "shared-storage-1792373004352306870",
+      "timestamp": 1792373004.3523068,
+      "recorded_at_utc": "2026-10-19T01:23:24.352307+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "0d37727bb0018887229fddc212b20d807b0c5ceecfc820b7bc21142019ccdfc5",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R40"
+    },
+    {
+      "artifact": "updates-workspace-1792375483444124140",
+      "timestamp": 1792375483.4441242,
+      "recorded_at_utc": "2026-10-19T02:04:43.444124+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "008d528da1aeea9c7327778c620a407dca3a8926e0f82136aab91766540cb983",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R41"
+    },
+    {
+      "artifact": "updates-workspace-polish-1792375574759115538",
+      "timestamp": 1792375574.7591155,
+      "recorded_at_utc": "2026-10-19T02:06:14.759115+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "2384abf1dfd39ac9366cc90e3874621b3688778a76390f5a63cde8895b26c08e",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R42"
+    },
+    {
+      "artifact": "work-queue-1792377851165460830",
+      "timestamp": 1792377851.1654608,
+      "recorded_at_utc": "2026-10-19T02:44:11.165461+00:00",
+      "timestamp_evidence": "Build timestamp embedded in retained directory name",
+      "index_sha256": "ec0634355219522c51f5d4604149f071e78830735344836d311882ac037fc65a",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R43"
+    },
+    {
+      "artifact": "phoenix-2026.10.18.1",
+      "timestamp": 1792378148.796382,
+      "recorded_at_utc": "2026-10-19T02:49:08.796382+00:00",
+      "timestamp_evidence": "Recorded release manifest timestamp",
+      "index_sha256": "a2685e64c6abf4177a443beb0a6988331af3bbdcf47219a5e2a4d676b1381153",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R44"
+    },
+    {
+      "artifact": "phoenix-1.0.0",
+      "timestamp": 1792378800.0481071,
+      "recorded_at_utc": "2026-10-19T03:00:00.048107+00:00",
+      "timestamp_evidence": "Recorded release manifest timestamp",
+      "index_sha256": "af325d41e8bebf5c7a2ec2f6ea1245df374baac89d6f3e40b5ce3f299f9d7d6c",
+      "status": "Retained historical artifact; present-day functionality not retested",
+      "revision": "R45"
+    },
+    {
+      "revision": "R46",
+      "artifact": "phoenix-R46",
+      "recorded_at_utc": "2026-10-19T03:03:28.408017+00:00",
+      "timestamp_evidence": "Current deployment collection time",
+      "status": "Current; acceptance pending"
+    }
+  ]
+}

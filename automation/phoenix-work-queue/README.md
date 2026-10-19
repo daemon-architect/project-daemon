@@ -36,3 +36,12 @@ Subsequent release process: assign a new calendar version; review sanitized sour
 The dated baseline was not an obvious version indicator. The header now shows **Version 1.0.0** on every workspace; clicking it opens release history with the date separated from the version. The prior dated tag remains intact. Future versions use major.minor.patch: incompatible changes, compatible capabilities, and fixes respectively.
 
 [Version UI transformation](version_ui.py), [deployment manifest](../../releases/phoenix/1.0.0.json), [browser acceptance](../../evidence/2026-10-18-version-ui.json) and [actual release panel](../../docs/screenshots/phoenix-version-history.png). All 39 live code hashes matched. Desktop/mobile checks passed, including dialog closure, no horizontal overflow and no JavaScript errors. No service restart or infrastructure operation. Full reproducible-source coverage remains in progress.
+
+
+## Reconciled retained-release history — R46
+
+The 1.0.0 label was arbitrary and is superseded. Inspection found 45 retained frontend build directories, older named deployment receipts, and only two recently introduced Git release tags. No established semantic-version sequence was found in those records. **R46** therefore identifies the next retained-artifact revision, not a claim of 46 production releases or an invented semantic major version. Earlier artifacts include previews and have not been re-tested as current rollback candidates.
+
+[Complete retained ledger](../../releases/phoenix/history.json) preserves original names, timestamp provenance and historical index hashes. [Reconciliation code](reconcile_history.py), [R46 manifest](../../releases/phoenix/R46.json), [browser receipt](../../evidence/2026-10-18-release-history.json) and [actual panel](../../docs/screenshots/phoenix-reconciled-history.png) support the change. The live header and panel show R46; all 46 entries rendered, desktop/mobile checks passed and all 39 live code hashes matched. Existing dated and 1.0.0 Git tags remain immutable audit records.
+
+Future releases append to the committed ledger without renumbering historical entries, increment the revision and update the header, release metadata, manifest, acceptance and Git tag together. Full source rebuild coverage remains separately tracked.

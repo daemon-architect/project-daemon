@@ -151,5 +151,14 @@
     "caption": "Current semantic version is separated from release date; prior dated baseline remains accessible.",
     "sha256": "6f967f93bff63887ccb59ca82b27183ed50bfc1d9952d522a5ec6bffbfa3c95b",
     "review": "Manually reviewed pixels: no addresses, identities, media or secrets."
+  },
+  {
+    "file": "phoenix-reconciled-history.png",
+    "title": "Reconciled retained Phoenix release history",
+    "route": "/#workqueue",
+    "captured_at_utc": "2026-10-19T03:03:40.250188+00:00",
+    "caption": "R46 identifies the current retained-artifact revision, with historical builds and explicit limits on reconstructed numbering.",
+    "sha256": "8c4da5c15cff16118f13bf39f249d000a06f216ed3e1efa5c494a50a7ebe4c23",
+    "review": "Manually reviewed pixels; no secrets, addresses, accounts or personal media."
   }
 ]
