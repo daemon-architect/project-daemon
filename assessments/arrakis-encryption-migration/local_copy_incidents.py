@@ -1,0 +1,26 @@
+"""Read-only Phoenix alerts for the separate Arrakis working-copy phase."""
+def incidents(observation, now):
+    if observation is None:
+        return []
+    base = {'node': 'host:arrakis', 'observed_at': now, 'impact': [],
+            'evidence': 'Guarded local encrypted-copy receipt',
+            'causality': 'Separate working datasets; production paths remain unchanged.'}
+    def item(key, title, detail, status='failed'):
+        return dict(base, id='migration:local-' + key, title=title, detail=detail, status=status)
+    if not observation.get('available') or now - observation.get('checked_at', 0) > 180:
+        return [item('unavailable', 'Arrakis encryption copy monitoring unavailable',
+                     'Current working-copy state cannot be verified. Do not approve cutover.')]
+    state = observation.get('state')
+    if state == 'STOP':
+        return [item('stopped', 'Arrakis encrypted working copy stopped',
+                     'The copy failed or a safety gate stopped it. Original data and resumable receive state are retained. Review the local-copy receipt before resuming.')]
+    if state in ['preflight', 'copying']:
+        if now - observation.get('observed_at', 0) > 180:
+            return [item('stale', 'Arrakis encryption copy heartbeat is stale',
+                         'The copy worker has not refreshed its receipt for three minutes. Verify the worker and storage before proceeding.')]
+        return []
+    if state == 'READY_FOR_LOCAL_CONTENT_VERIFICATION':
+        return [item('acceptance', 'Arrakis encrypted working copy needs acceptance',
+                     'Initial working-data transfer finished. Content verification, final synchronization and service cutover are still required.', 'degraded')]
+    return [item('unknown', 'Arrakis encryption copy state needs review',
+                 'The observer returned an unsupported state. No cutover approval is implied.')]

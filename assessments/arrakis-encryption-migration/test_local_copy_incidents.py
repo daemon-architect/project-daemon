@@ -1,0 +1,27 @@
+import unittest
+from local_copy_incidents import incidents
+
+class CopyAlerts(unittest.TestCase):
+    def setUp(self):
+        self.live = {'available': True, 'checked_at': 1000, 'observed_at': 1000, 'state': 'copying'}
+
+    def test_running_is_not_a_failure(self):
+        self.assertEqual(incidents(self.live, 1000), [])
+
+    def test_stop_alerts_immediately(self):
+        self.assertEqual(incidents(dict(self.live, state='STOP'), 1000)[0]['status'], 'failed')
+
+    def test_dead_worker_is_not_healthy(self):
+        self.assertEqual(incidents(dict(self.live, observed_at=100), 1000)[0]['id'], 'migration:local-stale')
+
+    def test_unavailable_observer_does_not_reuse_healthy_state(self):
+        self.assertEqual(incidents(dict(self.live, available=False), 1000)[0]['id'], 'migration:local-unavailable')
+
+    def test_transfer_completion_still_requires_acceptance(self):
+        self.assertEqual(incidents(dict(self.live, state='READY_FOR_LOCAL_CONTENT_VERIFICATION'), 1000)[0]['status'], 'degraded')
+
+    def test_undeployed_phase_does_not_raise_false_alarm(self):
+        self.assertEqual(incidents(None, 1000), [])
+
+if __name__ == '__main__':
+    unittest.main()

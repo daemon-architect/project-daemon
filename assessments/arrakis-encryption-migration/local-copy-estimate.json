@@ -1,0 +1,75 @@
+{
+  "observed_at": 1792438701.6074352,
+  "complete": true,
+  "datasets_estimated": 13,
+  "total_datasets": 13,
+  "estimated_stream_bytes": 10922937743456,
+  "datasets": [
+    {
+      "index": 1,
+      "root": "HOME",
+      "stream_bytes": 56944
+    },
+    {
+      "index": 2,
+      "root": "DATA",
+      "stream_bytes": 44144
+    },
+    {
+      "index": 3,
+      "root": "DATA",
+      "stream_bytes": 44144
+    },
+    {
+      "index": 4,
+      "root": "daemon-logs",
+      "stream_bytes": 1492362640
+    },
+    {
+      "index": 5,
+      "root": "ISO",
+      "stream_bytes": 56984082296
+    },
+    {
+      "index": 6,
+      "root": "VM",
+      "stream_bytes": 299461995568
+    },
+    {
+      "index": 7,
+      "root": "TIME_MACHINE_X",
+      "stream_bytes": 44144
+    },
+    {
+      "index": 8,
+      "root": "TIME_MACHINE_X",
+      "stream_bytes": 48752
+    },
+    {
+      "index": 9,
+      "root": "TIME_MACHINE_X",
+      "stream_bytes": 888897210064
+    },
+    {
+      "index": 10,
+      "root": "MEDIA",
+      "stream_bytes": 48240
+    },
+    {
+      "index": 11,
+      "root": "MEDIA",
+      "stream_bytes": 486273481400
+    },
+    {
+      "index": 12,
+      "root": "MEDIA",
+      "stream_bytes": 1691866417616
+    },
+    {
+      "index": 13,
+      "root": "BACKUP",
+      "stream_bytes": 7497961907504
+    }
+  ],
+  "scope": "Native dry-run estimate for the held current-data snapshots; excludes later final-sync writes and verification/cutover time"
+}

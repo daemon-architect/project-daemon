@@ -1,0 +1,21 @@
+{
+  "observed_at": 1792438507.9624655,
+  "local_copy": {
+    "state": "copying",
+    "phase": "encrypted_working_copy",
+    "observed_at": 1792438498.440737,
+    "started_at": 1792438488.5441551,
+    "completed": 0,
+    "total": 13,
+    "current_root": "HOME",
+    "dataset_index": 1,
+    "written_stream_bytes": 45384,
+    "current_allocation_bytes": 10918771283376,
+    "production_paths_changed": false,
+    "cutover_approved": false,
+    "available": true,
+    "checked_at": 1792438507.841032
+  },
+  "alert_ids": [],
+  "notification_tests_passed": 6
+}

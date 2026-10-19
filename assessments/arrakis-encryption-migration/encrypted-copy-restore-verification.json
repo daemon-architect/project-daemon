@@ -1,0 +1,19 @@
+{
+  "started_at": 1792438002.1713464,
+  "source_vmid": 523,
+  "test_vmid": 994,
+  "state": "verified",
+  "production_modified": false,
+  "staged_archive_checksum_matches": true,
+  "network_interfaces": 0,
+  "isolation_verified": true,
+  "checks": {
+    "restored_recipient_key_exists": true,
+    "current_forge_escrow_decrypts": true,
+    "valid_pool_key_format": true,
+    "key_material_output": false
+  },
+  "verified_at": 1792438461.0414295,
+  "temporary_vm_removed": true,
+  "finished_at": 1792438477.87169
+}

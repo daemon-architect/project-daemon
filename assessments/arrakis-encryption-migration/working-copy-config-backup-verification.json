@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "created_at": 1792438677.3921328,
+  "encrypted": true,
+  "archive_verified": true,
+  "round_trip_decryption_verified": true,
+  "secret_seed_included": true,
+  "plaintext_retained": false,
+  "service_state": "inactive",
+  "fresh_after_new_key": true
+}

@@ -1,0 +1,22 @@
+--- arrakis_config_backup_worker.py
++++ arrakis_config_backup_worker.py
+@@ -13,6 +13,8 @@
+  with sqlite3.connect('/data/freenas-v1.db') as src,sqlite3.connect(str(d/'freenas-v1.db')) as dst:src.backup(dst)
+  (d/'freenas-v1.db').chmod(0o600);secret=pathlib.Path('/data/pwenc_secret');assert secret.is_file() and secret.stat().st_size>0;shutil.copy2(secret,d/'pwenc_secret');(d/'pwenc_secret').chmod(0o600)
+  files=['/root/daemon-disk-health.py','/root/daemon-disk-health-state.json','/root/daemon-smart-tests.py','/root/daemon-logging-cert-renew.py','/root/daemon-logging-pki/tls.crt','/root/daemon-logging-pki/tls.key','/root/daemon-logging-pki/root-ca.crt','/root/daemon-ui-pki/renew-safe.py','/root/daemon-ui-pki/ui.crt','/root/daemon-ui-pki/ui.key','/root/daemon-ui-pki/root-ca.crt']
++ migration=pathlib.Path('/var/lib/daemon/arrakis-local-encryption')
++ files += [str(migration/name) for name in ['config.json','plan.json','local_copy_worker.py','restore-gate.json','current.json'] if (migration/name).is_file()]
+  with tarfile.open(d/'maintenance.tar.gz','w:gz') as m:
+   for item in files:
+    f=pathlib.Path(item);assert f.is_file() and not f.is_symlink(),item
+@@ -40,7 +42,9 @@
+   t.extractall(extract,filter='data')
+  with tarfile.open(extract/'maintenance.tar.gz') as maintenance:
+   entries=maintenance.getmembers()
+-  assert len(entries)==11 and all(m.isfile() and m.name.startswith('root/daemon-') and '..' not in pathlib.Path(m.name).parts for m in entries)
++  allowed_migration={'var/lib/daemon/arrakis-local-encryption/'+name for name in ['config.json','plan.json','local_copy_worker.py','restore-gate.json','current.json']}
++  assert 11<=len(entries)<=16 and sum(m.name.startswith('root/daemon-') for m in entries)==11
++  assert all(m.isfile() and (m.name.startswith('root/daemon-') or m.name in allowed_migration) and '..' not in pathlib.Path(m.name).parts for m in entries)
+   assert all(maintenance.extractfile(m).read() for m in entries)
+  with sqlite3.connect('file:'+str(extract/'freenas-v1.db')+'?mode=ro',uri=True) as db:
+   integrity=db.execute('PRAGMA integrity_check').fetchone()[0];tables=db.execute("SELECT count(*) FROM sqlite_master WHERE type='table'").fetchone()[0]

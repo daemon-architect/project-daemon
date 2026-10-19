@@ -1,0 +1,11 @@
+{
+  "state": "copying",
+  "completed": 5,
+  "total": 13,
+  "current_root": "VM",
+  "dataset_index": 6,
+  "written_stream_bytes": 58516961612,
+  "observed_at": 1792438832.91034,
+  "error_type": null,
+  "reason": null
+}
