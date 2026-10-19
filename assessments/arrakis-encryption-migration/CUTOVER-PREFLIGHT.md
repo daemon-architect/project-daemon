@@ -48,3 +48,8 @@ Historical checkpoint: snapshot coverage matched 251 of 346 expected snapshot GU
 ## VM content verification — 2026-10-18
 
 One complete 4,521,984-byte VM disk image from the immutable migration snapshot matched SHA-256, ownership and mode between Arrakis and encrypted Caladan. The worker used low-priority reads and was removed after completion. This is one small whole-image check, not a boot test, a full VM restore or validation of every disk. See verify_vm_content.py and vm-content-verification.json. The VM dataset also passed all thirty expected snapshot GUID comparisons, selected filesystem properties and root NFSv4 ACL matching. Recovery and production cutover remain gated.
+
+
+## Seven-dataset checkpoint — supersedes earlier transfer counts
+
+Seven tasks now finish with passing metadata and root-ACL checks; only BACKUP remains running. A bounded MEDIA content sample passes; TIME_MACHINE_X content acceptance remains incomplete. See [detailed checkpoint and limits](SEVEN-DATASET-ACCEPTANCE.md). No cutover approved.
