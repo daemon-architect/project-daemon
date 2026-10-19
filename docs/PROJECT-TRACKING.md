@@ -1,0 +1,45 @@
+# Project DAEMON delivery tracking
+
+The repository is the implementation and rebuild source of truth. Issues define work, dependencies and acceptance. A linked GitHub Project will organize those issues without replacing implementation evidence.
+
+## Current setup
+
+Repository issues are established. The Project board awaits Projects authorization for the existing GitHub login. No board or Phoenix board link has been created by this work.
+
+- [Encrypted storage migration](https://github.com/daemon-architect/project-daemon/issues/57) — in progress; production acceptance is pending.
+- [Rebuild reproducibility](https://github.com/daemon-architect/project-daemon/issues/58) — in progress; complete inventory and isolated rebuild acceptance are pending.
+
+## Intended workflow
+
+Backlog → Ready → In progress → Blocked → Verification → Done.
+
+Each issue carries scope, dependencies and acceptance criteria, with links to implementation PRs and verification evidence. Done requires deployed acceptance and current rebuild documentation; a merged PR alone is insufficient. Preserve original recovery paths until acceptance gates pass.
+
+Inspect existing boards before creating one. Use the existing repository owner, make the board private before adding items, link the repository, configure statuses and add the existing issues. Verify privacy, linkage, membership and statuses. Do not change repository visibility. Once verified, add a direct link in Phoenix Records rather than an independently maintained duplicate task status.
+
+## Authorization and bootstrap
+
+Use installed GitHub CLI help to confirm supported options:
+
+```bash
+gh project list --owner daemon-architect --format json
+gh project create --help
+gh project edit --help
+gh project link --help
+gh project field-create --help
+gh project item-add --help
+```
+
+The account owner must authorize missing Projects access interactively:
+
+```bash
+gh auth refresh -h github.com -s project
+```
+
+Never export tokens or authorization codes. Use verified board and field identifiers, not assumed numbers. Do not announce board availability until its access and contents are verified.
+
+## Rebuild acceptance and recovery
+
+A reproducible environment requires hardware/OS inventory, dependencies, sanitized configuration, installation commands, script purpose and schedules, secure secret-input procedures, operations, recovery and an isolated rebuild demonstration. Data backups and private keys remain outside Git.
+
+Review issue bodies, board content and artifacts for secrets and excluded private information before publication. Do not export real WAN/VPN addresses. If the board is unavailable, issues and implementation remain usable. Rollback of tracking is removing navigation or unlinking the board while retaining issues and evidence; do not erase history to repair tracking.

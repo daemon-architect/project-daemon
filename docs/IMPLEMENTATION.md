@@ -129,3 +129,7 @@ The following links are generated from repository files. Consult each component 
 ## Encrypted working-data migration
 
 [Current-data copy source, native launch commands, guards, recovery gates and rollback](../assessments/arrakis-encryption-migration/LOCAL-WORKING-COPY.md). This follows a verified isolated restore from the encrypted recovery copy; production path cutover remains separate.
+
+## Delivery and rebuild acceptance
+
+[Project tracking and reproducibility acceptance](PROJECT-TRACKING.md) links implementation work to issues and records pending board authorization.
