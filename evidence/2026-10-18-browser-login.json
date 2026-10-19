@@ -1,0 +1,9 @@
+{
+  "release": "R47",
+  "missing_timeout_reproduced_before_fix": true,
+  "login_with_timeout_api_absent": true,
+  "protected_api_authenticated": true,
+  "tablet_no_horizontal_overflow": true,
+  "actual_ipad_acceptance": "pending",
+  "password_policy_unchanged": true
+}

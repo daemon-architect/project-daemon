@@ -120,3 +120,8 @@ The following links are generated from repository files. Consult each component 
 [Component guide](../automation/storage-network/README.md)
 
 [collector.py](../automation/storage-network/collector.py), [observe.py](../automation/storage-network/observe.py), [panel.js](../automation/storage-network/panel.js), [shared-panel.js](../automation/storage-network/shared-panel.js)
+
+
+### phoenix-browser-compatibility
+
+[Deployment and validation guide](../automation/phoenix-browser-compatibility/README.md) · [Complete API client](../automation/phoenix-browser-compatibility/api.js) · [Request implementation](../automation/phoenix-browser-compatibility/request.js).

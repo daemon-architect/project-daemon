@@ -1,7 +1,7 @@
 {
-  "version": "R46",
-  "git_tag": "phoenix/R46",
-  "manifest": "R46.json",
+  "version": "R47",
+  "git_tag": "phoenix/R47",
+  "manifest": "R47.json",
   "history": "history.json",
   "version_scheme": "retained-artifact revision"
 }
