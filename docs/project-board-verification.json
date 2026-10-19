@@ -1,0 +1,22 @@
+{
+  "verified_at": 1792448558.6413102,
+  "url": "https://github.com/users/daemon-architect/projects/1",
+  "private": true,
+  "repository_linked": true,
+  "view": "Delivery",
+  "layout": "BOARD_LAYOUT",
+  "statuses": [
+    "Backlog",
+    "Ready",
+    "In progress",
+    "Blocked",
+    "Verification",
+    "Done"
+  ],
+  "issues": [
+    57,
+    58
+  ],
+  "issue_status": "In progress",
+  "phoenix_direct_link": "pending"
+}
