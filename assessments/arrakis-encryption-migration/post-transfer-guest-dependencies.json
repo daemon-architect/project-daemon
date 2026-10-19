@@ -1,0 +1,232 @@
+{
+  "observed_at": 1792436938.5389643,
+  "guests_checked": 41,
+  "arrakis_storage_definitions": 3,
+  "guest_references": [
+    {
+      "vmid": 100,
+      "state": "running",
+      "active_device_keys": [],
+      "unused_device_keys": [
+        "unused0"
+      ]
+    },
+    {
+      "vmid": 500,
+      "state": "stopped",
+      "active_device_keys": [
+        "ide2",
+        "scsi0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 501,
+      "state": "running",
+      "active_device_keys": [],
+      "unused_device_keys": [
+        "unused0"
+      ]
+    },
+    {
+      "vmid": 521,
+      "state": "running",
+      "active_device_keys": [],
+      "unused_device_keys": [
+        "unused0"
+      ]
+    },
+    {
+      "vmid": 522,
+      "state": "running",
+      "active_device_keys": [],
+      "unused_device_keys": [
+        "unused0"
+      ]
+    },
+    {
+      "vmid": 523,
+      "state": "running",
+      "active_device_keys": [],
+      "unused_device_keys": [
+        "unused0",
+        "unused1"
+      ]
+    },
+    {
+      "vmid": 530,
+      "state": "stopped",
+      "active_device_keys": [
+        "ide2",
+        "scsi0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 540,
+      "state": "running",
+      "active_device_keys": [],
+      "unused_device_keys": [
+        "unused0"
+      ]
+    },
+    {
+      "vmid": 600,
+      "state": "stopped",
+      "active_device_keys": [
+        "efidisk0",
+        "ide2",
+        "scsi0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 602,
+      "state": "stopped",
+      "active_device_keys": [
+        "sata0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 604,
+      "state": "stopped",
+      "active_device_keys": [
+        "sata0",
+        "sata1"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 610,
+      "state": "stopped",
+      "active_device_keys": [
+        "efidisk0",
+        "sata0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 611,
+      "state": "stopped",
+      "active_device_keys": [
+        "efidisk0",
+        "sata0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 620,
+      "state": "stopped",
+      "active_device_keys": [
+        "efidisk0",
+        "ide2",
+        "scsi0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 621,
+      "state": "stopped",
+      "active_device_keys": [
+        "efidisk0",
+        "ide2",
+        "scsi0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 622,
+      "state": "stopped",
+      "active_device_keys": [
+        "efidisk0",
+        "ide2",
+        "scsi0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 630,
+      "state": "stopped",
+      "active_device_keys": [
+        "efidisk0",
+        "ide2",
+        "scsi0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 640,
+      "state": "stopped",
+      "active_device_keys": [
+        "sata0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 641,
+      "state": "stopped",
+      "active_device_keys": [
+        "sata0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 642,
+      "state": "stopped",
+      "active_device_keys": [
+        "efidisk0",
+        "ide2",
+        "scsi0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 650,
+      "state": "stopped",
+      "active_device_keys": [
+        "efidisk0",
+        "ide2",
+        "scsi0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 660,
+      "state": "stopped",
+      "active_device_keys": [
+        "efidisk0",
+        "ide2",
+        "scsi0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 681,
+      "state": "stopped",
+      "active_device_keys": [
+        "ide2",
+        "scsi0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 682,
+      "state": "stopped",
+      "active_device_keys": [
+        "ide2",
+        "scsi0"
+      ],
+      "unused_device_keys": []
+    },
+    {
+      "vmid": 992,
+      "state": "stopped",
+      "active_device_keys": [
+        "ide2"
+      ],
+      "unused_device_keys": []
+    }
+  ],
+  "scope": "Hypervisor-managed storage references, including stopped guests; not guest-internal mounts, application configuration or NAS clients"
+}
