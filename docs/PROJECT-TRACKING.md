@@ -4,12 +4,12 @@ The repository is the implementation and rebuild source of truth. Issues define 
 
 ## Current setup
 
-Repository issues are established. The Project board awaits Projects authorization for the existing GitHub login. No board or Phoenix board link has been created by this work.
+[Open the private Project DAEMON board](https://github.com/users/daemon-architect/projects/1). GitHub authorization is verified. The board is linked to this repository and uses a Delivery board view with the six workflow statuses below. Issues #57 and #58 are both In progress. Privacy, repository linkage, issue membership and statuses were checked through the GitHub API. A direct Phoenix Records board link remains pending; the existing repository link is unchanged.
 
 - [Encrypted storage migration](https://github.com/daemon-architect/project-daemon/issues/57) — in progress; production acceptance is pending.
 - [Rebuild reproducibility](https://github.com/daemon-architect/project-daemon/issues/58) — in progress; complete inventory and isolated rebuild acceptance are pending.
 
-## Intended workflow
+## Deployed workflow
 
 Backlog → Ready → In progress → Blocked → Verification → Done.
 
