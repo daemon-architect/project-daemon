@@ -1,0 +1,129 @@
+{
+  "scope": "Four core systems only; not a complete enterprise inventory",
+  "systems": [
+    {
+      "system": "forge",
+      "status": "verified",
+      "inventory": {
+        "checked_at": 1792447986.507116,
+        "os": {
+          "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+          "VERSION_ID": "13",
+          "ID": "debian"
+        },
+        "kernel": "7.0.14-22-pve",
+        "cpu": {
+          "Architecture": "x86_64",
+          "CPU(s)": "56",
+          "Model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+          "Thread(s) per core": "2",
+          "Core(s) per socket": "14",
+          "Socket(s)": "2"
+        },
+        "guest_or_host_visible_memory_bytes": 270340571136,
+        "hardware": {
+          "sys_vendor": "Dell Inc.",
+          "product_name": "PowerEdge R630",
+          "board_vendor": "Dell Inc.",
+          "board_name": "0CNCJW"
+        },
+        "platform_versions": {
+          "hypervisor": "pve-manager/9.2.21/4f6e0ac86f9e8c7f (running kernel: 7.0.14-22-pve)"
+        }
+      }
+    },
+    {
+      "system": "arrakis",
+      "status": "verified",
+      "inventory": {
+        "checked_at": 1792447986.1254456,
+        "os": {
+          "PRETTY_NAME": "Debian GNU/Linux 12 (bookworm)",
+          "VERSION_ID": "12",
+          "ID": "debian"
+        },
+        "kernel": "6.12.105-production+truenas",
+        "cpu": {
+          "Architecture": "x86_64",
+          "CPU(s)": "64",
+          "Model name": "Intel(R) Xeon(R) CPU E5-2698 v3 @ 2.30GHz",
+          "Thread(s) per core": "2",
+          "Core(s) per socket": "16",
+          "Socket(s)": "2"
+        },
+        "guest_or_host_visible_memory_bytes": 270356332544,
+        "hardware": {
+          "sys_vendor": "Dell Inc.",
+          "product_name": "PowerEdge R730xd",
+          "board_vendor": "Dell Inc.",
+          "board_name": "072T6D"
+        },
+        "platform_versions": {
+          "platform": "25.10.7"
+        }
+      }
+    },
+    {
+      "system": "caladan",
+      "status": "verified",
+      "inventory": {
+        "checked_at": 1792447985.9287326,
+        "os": {
+          "PRETTY_NAME": "Debian GNU/Linux 12 (bookworm)",
+          "VERSION_ID": "12",
+          "ID": "debian"
+        },
+        "kernel": "6.12.105-production+truenas",
+        "cpu": {
+          "Architecture": "x86_64",
+          "CPU(s)": "24",
+          "Model name": "Intel(R) Xeon(R) CPU E5-2630 0 @ 2.30GHz",
+          "Thread(s) per core": "2",
+          "Core(s) per socket": "6",
+          "Socket(s)": "2"
+        },
+        "guest_or_host_visible_memory_bytes": 139335815168,
+        "hardware": {
+          "sys_vendor": "",
+          "product_name": "",
+          "board_vendor": "",
+          "board_name": "0JP31P"
+        },
+        "platform_versions": {
+          "platform": "25.10.7"
+        }
+      }
+    },
+    {
+      "system": "ctrl",
+      "status": "verified",
+      "inventory": {
+        "checked_at": 1792447985.385993,
+        "os": {
+          "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+          "VERSION_ID": "13",
+          "ID": "debian"
+        },
+        "kernel": "6.12.111+deb13-amd64",
+        "cpu": {
+          "Architecture": "x86_64",
+          "CPU(s)": "4",
+          "Model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+          "Thread(s) per core": "1",
+          "Core(s) per socket": "4",
+          "Socket(s)": "1",
+          "Hypervisor vendor": "KVM",
+          "Virtualization type": "full"
+        },
+        "guest_or_host_visible_memory_bytes": 8262770688,
+        "hardware": {
+          "sys_vendor": "QEMU",
+          "product_name": "Standard PC (Q35 + ICH9, 2009)",
+          "board_vendor": "UNAVAILABLE",
+          "board_name": "UNAVAILABLE"
+        },
+        "platform_versions": {}
+      }
+    }
+  ]
+}
