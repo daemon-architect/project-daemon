@@ -124,5 +124,14 @@
     "caption": "Deployed update automation displays the migration maintenance hold, failed recovery gate and pending reboot requirements. Held is not patched; Plex already matches the current official stable version.",
     "sha256": "e7fe50f0229b349cbf945eec2212f42ce8ebb338a2daab1ed41aa533c3de36f8",
     "review": "Manually reviewed all pixels. No WAN/VPN addresses, credentials, accounts or personal media. Metadata checked by repository validation."
+  },
+  {
+    "file": "phoenix-updates-workspace.png",
+    "title": "Dedicated update automation workspace",
+    "route": "/#updates",
+    "captured_at_utc": "2026-10-19T02:06:17.029622+00:00",
+    "caption": "Dedicated Updates workspace: enabled schedules, next runs with host timezone, exact managed scope, results, running Plex version, recovery gates, migration hold and reboot requirements. This shows actual held automation, not fully patched systems.",
+    "sha256": "d1a5da1c36f182c31cef49b21f9db0bc4f0f3147c3607199131d99703f9ee140",
+    "review": "Manually reviewed all pixels; no network addresses, secrets, accounts or personal media. PNG metadata checked by repository validation."
   }
 ]

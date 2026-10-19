@@ -64,3 +64,18 @@ python3 -m unittest discover -s . -p test_policy.py
 Expected: scheduled timers, recent receipts and honest held/ready/attention states. Never treat a held permit or pending reboot as successful patch activation. UI evidence expires after 30 minutes. Seven offline tests cover permits, version parsing and exact/fresh recovery sets. The live current-release check and browser panel passed; actual package installation and rollback remain untested.
 
 Rollback preserves the maintenance gate first. Disable the new Plex timer and coordinator timer, retaining denied permits and local maintenance markers while examining checkpoints under `/var/lib/daemon/internet-updates-checkpoints/`. Restore prior files and systemd drop-ins only under an explicit maintenance plan; removing guards blindly would permit older unattended jobs to run. Preserve protected logs and preferences. This publication deliberately excludes credentials, raw private deployment files and whole frontend snapshots.
+
+
+## Dedicated Updates workspace — 18 October 2026
+
+The status panel was too difficult to discover inside Operate and Records. A permanent **Operate → Updates** sidebar entry and an Overview link now open `/#updates`. Schedule and result tables are expanded by default. Operators can see six enabled schedules across four owners, the exact managed systems, next runs with the host timezone, last results, available running versions, backup gate state and pending reboots. No raw configuration or credentials are exposed.
+
+[Actual workspace screenshot](../../docs/screenshots/phoenix-updates-workspace.png) · [UI source](updates-workspace.js) · [Authenticated browser receipt](../../evidence/2026-10-18-updates-workspace.json)
+
+The existing authenticated improvements API supplies the page; no new listener, API restart or installation action was introduced. Add `updates` to the page map, Operate navigation group, render map and source dependency map; it depends only on `improvements`. The Overview summary uses the same cached source. `updatesView()` and `updateOverview()` are integration fragments for the existing frontend. Source failure or observations older than thirty minutes display unverified/stale status. The same existing timers continue running independently of browser sessions.
+
+Live acceptance used the real Phoenix DNS URL and verified sidebar selection, Overview navigation, direct reload, all four owners and six schedules, mobile page overflow absent and zero JavaScript errors. A browser-only stale-response test verified loss of current status; live data was restored afterward. No patch transaction or reboot was triggered by the UI test.
+
+Coverage: core rollout targets MON, LOG, Issuing CA, Phoenix/CTRL and Forge; media owners are Plex, Media Ops and Media Download. Other appliance stacks and native application updaters must not be inferred as covered by these six schedules. Cerberus and RelayX remain manual-update only. Migration and backup gates still hold installations, and pending reboots still require coordinated activation.
+
+The deployed release is `updates-workspace-polish-1792375574759115538`. The retained `shared-storage-1792373004352306870` release is the pre-workspace rollback target. Repoint the existing frontend symlink atomically to a verified retained release if needed; do not remove update guards or change migration tasks as part of UI rollback.

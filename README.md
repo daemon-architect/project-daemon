@@ -32,6 +32,8 @@ Every system page explains **purpose → implementation → analysis tools → o
 
 ## System and application updates
 
+**Phoenix now has a dedicated Updates workspace:** [schedules, results, holds and implementation](automation/internet-update-readiness/README.md#dedicated-updates-workspace--18-october-2026).
+
 [Update policy, schedules and verification](docs/infrastructure/system-updates.md) explains the guarded Enterprise package rollout, media OS updates, native application updaters, Seerr deployment checks, appliance exclusions and pending reboot/acceptance work. It separates recurring automation from one-time repairs.
 
 ## Recent engineering delivery
