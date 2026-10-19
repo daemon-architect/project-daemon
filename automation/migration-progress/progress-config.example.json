@@ -1,0 +1,7 @@
+{
+  "identity": "<SOURCE_BOOT_ID>:<SENDER_PID>:<PROCESS_START_TICKS>",
+  "target": "SOURCE_POOL/DATASET@TARGET_SNAPSHOT",
+  "estimated_stream_bytes": 0,
+  "task_id": 0,
+  "source_host": "source-nas.example.invalid"
+}
