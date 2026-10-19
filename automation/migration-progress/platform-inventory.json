@@ -1,0 +1,34 @@
+{
+  "ctrl": {
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "VERSION_ID": "13",
+      "ID": "debian"
+    },
+    "kernel": "6.12.111+deb13-amd64",
+    "architecture": "x86_64",
+    "python": "3.13.5"
+  },
+  "arrakis": {
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 12 (bookworm)",
+      "VERSION_ID": "12",
+      "ID": "debian"
+    },
+    "kernel": "6.12.105-production+truenas",
+    "architecture": "x86_64",
+    "python": "3.11.9",
+    "appliance_release": "25.10.7"
+  },
+  "caladan": {
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 12 (bookworm)",
+      "VERSION_ID": "12",
+      "ID": "debian"
+    },
+    "kernel": "6.12.105-production+truenas",
+    "architecture": "x86_64",
+    "python": "3.11.9",
+    "appliance_release": "25.10.7"
+  }
+}

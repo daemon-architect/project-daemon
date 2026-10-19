@@ -1,0 +1,122 @@
+# Implementation and rebuild entry point
+
+The repository is not yet a complete clean-room rebuild of Project DAEMON. Narrative capability pages describe outcomes; the source links below expose the actual checked-in implementation. Source presence alone does not mean all provisioning prerequisites are captured.
+
+## Start with a command-level implementation
+
+[Migration progress component: prerequisites, operating systems, tests, install commands, configuration, acceptance and rollback](../automation/migration-progress/README.md).
+
+Verified runtime platforms for that component:
+
+| Role | Operating system | Python | Architecture |
+|---|---|---|---|
+| Phoenix controller | Debian 13 | 3.13.5 | x86-64 |
+| Arrakis source | TrueNAS 25.10.7 | 3.11.9 | x86-64 |
+| Caladan destination | TrueNAS 25.10.7 | 3.11.9 | x86-64 |
+
+[Machine-readable observations](../automation/migration-progress/platform-inventory.json). This table is component scope, not a complete enterprise OS inventory. TrueNAS is an appliance; do not treat its Debian base as a generic Debian update target.
+
+## Rebuild coverage still required
+
+- Full Phoenix source/configuration separation and clean-controller installation.
+- Complete host/guest OS versions, resource assignments, service ownership and dependency inventory.
+- Reviewed switch/firewall policy templates and ordered network provisioning with protected management-path tests.
+- Storage pool/dataset/share configuration templates and recovery-key handling prerequisites.
+- Monitoring, PKI and media deployment inputs, acceptance and rollback for each component.
+- Fresh isolated rebuild evidence; do not label existing-system integration tests as clean-room reconstruction.
+
+Secrets, network-specific connection values and excluded private content stay outside this repository. Templates use explicit placeholders. New implementation guides must point to real source, supported versions, exact commands, expected results, failure conditions and rollback.
+
+## Existing checked-in implementation
+
+The following links are generated from repository files. Consult each component guide before executing anything; older fragments may depend on existing services. They are not an ordered whole-lab installer.
+
+### enterprise-security-assurance
+
+[Component guide](../automation/enterprise-security-assurance/README.md)
+
+[coverage/agent_guard.py](../automation/enterprise-security-assurance/coverage/agent_guard.py), [coverage/aggregate.py](../automation/enterprise-security-assurance/coverage/aggregate.py), [coverage/install_host.py](../automation/enterprise-security-assurance/coverage/install_host.py), [coverage/test_guard.py](../automation/enterprise-security-assurance/coverage/test_guard.py), [phoenix/index_coverage.py](../automation/enterprise-security-assurance/phoenix/index_coverage.py), [phoenix/test_index_coverage.py](../automation/enterprise-security-assurance/phoenix/test_index_coverage.py), [vulnerabilities/patch_media_packages.py](../automation/enterprise-security-assurance/vulnerabilities/patch_media_packages.py), [vulnerabilities/scheduled_assessment.py](../automation/enterprise-security-assurance/vulnerabilities/scheduled_assessment.py), [vulnerabilities/test_assessment.py](../automation/enterprise-security-assurance/vulnerabilities/test_assessment.py), [vulnerabilities/test_health.py](../automation/enterprise-security-assurance/vulnerabilities/test_health.py), [vulnerabilities/vulnerability_health.py](../automation/enterprise-security-assurance/vulnerabilities/vulnerability_health.py), [vulnerabilities/vulnerability_notifications.py](../automation/enterprise-security-assurance/vulnerabilities/vulnerability_notifications.py)
+
+### internet-update-readiness
+
+[Component guide](../automation/internet-update-readiness/README.md)
+
+[coordinator.py](../automation/internet-update-readiness/coordinator.py), [guard.py](../automation/internet-update-readiness/guard.py), [panel.js](../automation/internet-update-readiness/panel.js), [plex_update.py](../automation/internet-update-readiness/plex_update.py), [test_policy.py](../automation/internet-update-readiness/test_policy.py), [updates-workspace.js](../automation/internet-update-readiness/updates-workspace.js)
+
+### investigations
+
+[Component guide](../automation/investigations/README.md)
+
+[worker.py](../automation/investigations/worker.py)
+
+### migration-progress
+
+[Component guide](../automation/migration-progress/README.md)
+
+[cumulative_progress.py](../automation/migration-progress/cumulative_progress.py), [install_progress_component.py](../automation/migration-progress/install_progress_component.py), [test_cumulative_progress.py](../automation/migration-progress/test_cumulative_progress.py)
+
+### packet-evidence
+
+[Component guide](../automation/packet-evidence/README.md)
+
+[packet_reader.py](../automation/packet-evidence/packet_reader.py)
+
+### phoenix-context-flow
+
+[Component guide](../automation/phoenix-context-flow/README.md)
+
+[coverage_health.py](../automation/phoenix-context-flow/coverage_health.py), [coverage_notifications.py](../automation/phoenix-context-flow/coverage_notifications.py), [index_coverage.py](../automation/phoenix-context-flow/index_coverage.py), [test_coverage_health.py](../automation/phoenix-context-flow/test_coverage_health.py), [test_notifications.py](../automation/phoenix-context-flow/test_notifications.py)
+
+### phoenix-navigation-coverage
+
+[Component guide](../automation/phoenix-navigation-coverage/README.md)
+
+[coverage_health.py](../automation/phoenix-navigation-coverage/coverage_health.py), [test_coverage_health.py](../automation/phoenix-navigation-coverage/test_coverage_health.py)
+
+### phoenix-work-queue
+
+[Component guide](../automation/phoenix-work-queue/README.md)
+
+[reconcile_history.py](../automation/phoenix-work-queue/reconcile_history.py), [release_manifest.py](../automation/phoenix-work-queue/release_manifest.py), [reminders.py](../automation/phoenix-work-queue/reminders.py), [test_queue.py](../automation/phoenix-work-queue/test_queue.py), [test_release_metadata.py](../automation/phoenix-work-queue/test_release_metadata.py), [verify_release.py](../automation/phoenix-work-queue/verify_release.py), [version_ui.py](../automation/phoenix-work-queue/version_ui.py), [work-queue.js](../automation/phoenix-work-queue/work-queue.js)
+
+### proton-activation
+
+[Component guide](../automation/proton-activation/README.md)
+
+[activation_receiver.py](../automation/proton-activation/activation_receiver.py), [activation_worker.py](../automation/proton-activation/activation_worker.py), [location.py](../automation/proton-activation/location.py), [profile.py](../automation/proton-activation/profile.py), [proton_api.py](../automation/proton-activation/proton_api.py), [proton_location.py](../automation/proton-activation/proton_location.py), [test_activation.py](../automation/proton-activation/test_activation.py), [test_api.py](../automation/proton-activation/test_api.py), [test_location.py](../automation/proton-activation/test_location.py), [test_profile.py](../automation/proton-activation/test_profile.py), [test_recovery.py](../automation/proton-activation/test_recovery.py), [wifi_dns_refresh.py](../automation/proton-activation/wifi_dns_refresh.py), [worker.py](../automation/proton-activation/worker.py)
+
+### proton-exit-display
+
+[Component guide](../automation/proton-exit-display/README.md)
+
+[collector.py](../automation/proton-exit-display/collector.py), [exit_identity.py](../automation/proton-exit-display/exit_identity.py), [proton-exit.service](../automation/proton-exit-display/proton-exit.service), [proton-exit.timer](../automation/proton-exit-display/proton-exit.timer), [route_proof.py](../automation/proton-exit-display/route_proof.py), [test_exit_identity.py](../automation/proton-exit-display/test_exit_identity.py), [test_route_proof.py](../automation/proton-exit-display/test_route_proof.py)
+
+### proton-location
+
+[Component guide](../automation/proton-location/README.md)
+
+[location.py](../automation/proton-location/location.py), [test_location.py](../automation/proton-location/test_location.py)
+
+### proton-monitoring
+
+[Component guide](../automation/proton-monitoring/README.md)
+
+[check.py](../automation/proton-monitoring/check.py), [test_check.py](../automation/proton-monitoring/test_check.py)
+
+### range-exercises
+
+[Component guide](../automation/range-exercises/README.md)
+
+[academy.py](../automation/range-exercises/academy.py), [exercise_api.py](../automation/range-exercises/exercise_api.py), [retention.py](../automation/range-exercises/retention.py), [scenarios.py](../automation/range-exercises/scenarios.py), [test_academy.py](../automation/range-exercises/test_academy.py), [test_retention.py](../automation/range-exercises/test_retention.py), [test_scenarios.py](../automation/range-exercises/test_scenarios.py), [test_wazuh_bridge.py](../automation/range-exercises/test_wazuh_bridge.py), [wazuh_bridge.py](../automation/range-exercises/wazuh_bridge.py)
+
+### scanner-environments
+
+[Component guide](../automation/scanner-environments/README.md)
+
+[core.py](../automation/scanner-environments/core.py), [test_core.py](../automation/scanner-environments/test_core.py), [test_nse.py](../automation/scanner-environments/test_nse.py), [test_selection.py](../automation/scanner-environments/test_selection.py), [test_worker.py](../automation/scanner-environments/test_worker.py), [tools_api.py](../automation/scanner-environments/tools_api.py), [worker.py](../automation/scanner-environments/worker.py)
+
+### storage-network
+
+[Component guide](../automation/storage-network/README.md)
+
+[collector.py](../automation/storage-network/collector.py), [observe.py](../automation/storage-network/observe.py), [panel.js](../automation/storage-network/panel.js), [shared-panel.js](../automation/storage-network/shared-panel.js)

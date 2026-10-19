@@ -1,5 +1,7 @@
 <div align="center">
 
+**Build and operate:** [commands, operating systems, source files and rebuild coverage](docs/IMPLEMENTATION.md).
+
 # PROJECT DAEMON
 ### A cyber range. An observed enterprise. A command center built to operate both.
 

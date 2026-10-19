@@ -1,0 +1,19 @@
+{
+  "observed_at": 1792380696.516293,
+  "task_state": "RUNNING",
+  "finished_datasets": 7,
+  "total_datasets": 8,
+  "pool_healthy": true,
+  "guard_state": "healthy",
+  "cumulative": {
+    "available": true,
+    "percent": 45.5,
+    "written_bytes": 4690890261075,
+    "estimated_stream_bytes": 10310006211464,
+    "remaining_estimated_bytes": 5619115950389,
+    "rate_bytes_per_second": 111122541,
+    "eta_seconds": 50567
+  },
+  "native_counter_preserved": true,
+  "overall_counter_corrected": true
+}
