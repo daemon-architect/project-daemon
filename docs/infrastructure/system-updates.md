@@ -57,3 +57,8 @@ Its local result is stored at `/var/lib/daemon/seerr-auto-update/current.json`. 
 ## Evidence gaps
 
 The recurring Enterprise updater and Seerr updater need separately reviewed source/configuration publication before this repository can serve as their complete rebuild guide. Exact recurring media OS package policy and current per-host eligibility require fresh inspection. Platform upgrade acceptance and reboot-dependent fixes remain distinct from documented package installation. No update, restart or production configuration change was executed to create this page.
+
+
+## Plex runtime security-version check — 18 October 2026
+
+The live Plex identity endpoint reported **1.43.4.10903-e5521bd8c**, matching the official public Linux download feed at verification. This is a running-server observation, not an inferred package version from an older receipt. [Plex's September security notice](https://forums.plex.tv/t/important-security-update-for-plex-media-server-v1-43-2-and-earlier/942319/1) identifies 1.43.2 and earlier and directs users to 1.43.3 or newer. The observed server is above that fix threshold. No Plex update or restart was needed for that advisory. This version check is not a compromise investigation or proof that every dependency is vulnerability-free.

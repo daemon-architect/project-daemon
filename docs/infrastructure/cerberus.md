@@ -60,3 +60,8 @@ Owner requested removal. Removed os-daemon-dashboard 2.0.0 and the selector widg
 Archived the exact 980-byte PHP report locally with protected permissions before clearing it. The reviewed entries concerned command-line PHP execution, including parse failures and an unavailable token_get_all function. No kernel dump was found. The PHP report remained empty after verification. This does not establish that future appliance failures cannot occur.
 
 No firewall reload, route change, service restart or reboot. Historical source/packages remain recovery artifacts, not an active deployment or authorization to reinstall the removed dashboard.
+
+
+## Native Monit ordering — 18 October 2026
+
+Reordered existing native service definitions: Forge, Arrakis, Caladan, RelayX and Cerberus SSH; then Phoenix; then Argus, MON and LOG; then DNS, Issuing CA and remaining program/resource checks. This groups existing system-level checks without inventing new coverage or removing resource checks. The native status XML consumed by the standard widget confirmed this order after a Monit reload. The dashboard JavaScript was not patched. A protected configuration checkpoint was retained, and the PHP error report remained empty.
