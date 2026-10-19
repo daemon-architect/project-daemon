@@ -92,3 +92,10 @@ The initial three-category pilot shows a stopped, corrected logging session and 
 ![Enterprise update gates](phoenix-update-readiness.png)
 
 [Schedules, source and limits](../../automation/internet-update-readiness/README.md). Real maintenance and recovery holds remain visible.
+
+
+## Dedicated Updates workspace
+
+![Update schedules, outcomes and holds](phoenix-updates-workspace.png)
+
+Dedicated Updates workspace: enabled schedules, next runs with host timezone, exact managed scope, results, running Plex version, recovery gates, migration hold and reboot requirements. This shows actual held automation, not fully patched systems. [Implementation and verified scope](../../automation/internet-update-readiness/README.md#dedicated-updates-workspace--18-october-2026).

@@ -1,0 +1,13 @@
+{
+  "live_dns_route": "/#updates",
+  "sidebar_visible_and_active": true,
+  "overview_link_works": true,
+  "direct_reload_works": true,
+  "owner_count": 4,
+  "enabled_schedules": 6,
+  "schedule_results_gates_visible": true,
+  "mobile_page_overflow": false,
+  "stale_state_test_passed": true,
+  "javascript_errors": 0,
+  "production_operations_triggered": false
+}
