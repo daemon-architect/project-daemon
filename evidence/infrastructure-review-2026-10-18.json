@@ -1,0 +1,84 @@
+{
+  "review_date": "2026-10-18",
+  "scope": "Documentation reconciliation; no production mutation",
+  "fresh_full_inventory_verified": false,
+  "sources": [
+    {
+      "local_relative_reference": "caladan-lacp/four-member-negotiation.json",
+      "sha256": "6c36e418faef2d56aa8832c48ea0558ee234f5fc4bf93748c9327950653f1635"
+    },
+    {
+      "local_relative_reference": "caladan-lacp/ui-verification.json",
+      "sha256": "25803affbc84fbb7b7cf1aa3c3a744865eeb194b0b44b9d94d7ef11acb007741"
+    },
+    {
+      "local_relative_reference": "relayx-onion/health-deployment.json",
+      "sha256": "c18cdcc3746f1c6c23bcc01dafc8e990cf8489062bfbfb846092dd589cca6ec2"
+    },
+    {
+      "local_relative_reference": "relayx-onion/relayx-hardening.json",
+      "sha256": "d63fc7fb266d19637da074aa08566cecfd99333b0d78bbfc5638bd5037da4177"
+    },
+    {
+      "local_relative_reference": "relayx-onion/canary-validation.json",
+      "sha256": "e9a2e32ec79228d47ff561cd8f056e11ef7869753bbcc812c3f0e5ddbf019053"
+    }
+  ],
+  "reviewed_facts": {
+    "caladan_lacp": {
+      "evidence_date": "2026-10-15",
+      "members": [
+        "eno1",
+        "eno2",
+        "eno3",
+        "eno4"
+      ],
+      "actor_and_partner_states": 63,
+      "shared_aggregator": true,
+      "aggregate_capacity_claim": "up to 4 Gb across distributed flows, not a measured benchmark",
+      "physical_failure_test_verified": false
+    },
+    "caladan_ui": {
+      "four_paths": true,
+      "correct_port_mapping": true,
+      "four_lacp_members": true,
+      "evidence_click": true,
+      "stale_paths_unverified": true,
+      "restored_after_refresh": true,
+      "mobile_page_overflow": false,
+      "javascript_errors": []
+    },
+    "switch_health": {
+      "deployed": true,
+      "first_check_started": true,
+      "timer": "5 minutes",
+      "canary_interval": "1 hour"
+    },
+    "switch_hardening": {
+      "firewall_rules": 10,
+      "cpu_port_tagged_only": true,
+      "unused_reverse_proxy_disabled": true,
+      "capture_port_label_corrected": true,
+      "bridge_ports_unchanged": true,
+      "wifi_and_tap_bridges_unchanged": true,
+      "fresh_ssh_verified": true,
+      "wg1_allow_present": true,
+      "rollback_guard_removed": true
+    },
+    "canary_offline": {
+      "positive_rule_ids": [
+        9900113
+      ],
+      "negative_alerts": [],
+      "native_syntax_passed": true,
+      "test_traffic_sent": false,
+      "classification": "Offline fixture; live acceptance is a separate E266 record"
+    }
+  },
+  "limits": [
+    "Historical receipt review is not current system health.",
+    "Switch-health monitored ports predate the later four-member Caladan bond.",
+    "Migration remains active; cutover is not claimed.",
+    "No raw configurations or protected values are included."
+  ]
+}

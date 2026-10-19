@@ -1,0 +1,65 @@
+# Scheduled operations, maintenance and bounded recovery
+
+[Infrastructure index](README.md) · [Security services](security.md) · [Storage](storage.md)
+
+The environment is intended to run its routine checks without an interactive assistant. Native services, timers, schedulers and bounded workers perform the work. A documented schedule is a dated deployment record; an operator should still inspect the timer and its latest result before relying on it.
+
+## Automation register
+
+| Owner | Job / purpose | Recorded cadence | Gates, outcome and scope |
+|---|---|---|---|
+| RelayX | `daemon-relayx-health` | Every five minutes | Link/counter/resource observations; in-memory baseline resets on boot; original port list needs reconciliation with later topology changes |
+| CTRL | `daemon-defense-health.timer` | Every five minutes; canary once per hour | Indexed canary correlation, switch receipt freshness and sensor capture-drop deltas |
+| Enterprise Linux endpoints | `daemon-coverage-guard.timer` | Five minutes, up to sixty seconds jitter | Identity-bound Wazuh checks; limited repairs; thirty-minute cooldown; maximum three daily attempts; maintenance holds |
+| CTRL | `daemon-enterprise-vulnerability-monitor.timer` | Daily 05:15, up to fifteen minutes jitter | Fresh scanner database, valid package enumeration, bounded sequential assessment and thirty-day results retention |
+| Forge | `daemon-restore-verification.timer` | Daily eligibility at 13:15 plus jitter; MON test due after thirty days | Resource/task gates, isolated NIC-free boot, local service checks and ownership-checked cleanup; no boot catch-up |
+| Caladan | Disk health and maintenance | Provisioning: health every fifteen minutes; weekly short tests; monthly extended tests; weekly scrub policy | Native task state and actual drive/controller support must be checked; provisioning schedule is historical |
+| Caladan | Dataset snapshots | Provisioned hourly/daily/weekly/monthly tiers; later workload-specific retention | Media, backups and expiring archives have distinct policies; snapshots can retain logically deleted data |
+| Caladan / migration | Transfer safety guard | Every minute | Pool, capacity and transfer safety; dashboard failures; does not authorize cutover |
+| Caladan / migration | Completion verifier | Every five minutes | Snapshot identity/properties and transfer state; separate content/recovery acceptance remains required |
+| Cerberus | Approved website-address refresh | Every minute | Exact hostname allowlist, public-address validation, entry expiry and bounded table size |
+| Service owners | Certificate renewal and validation | Service-specific native timers | Protected keys, intended issuer/name, reload and consumer validation; no universal renewal interval claimed |
+| Enterprise hosts | Controlled package updates | Role-specific daily/guarded policy | Separate from vulnerability assessment and reboot activation; Cerberus and RelayX excluded |
+
+## Examples of useful read-only checks
+
+Run these on the named host through established management access; they are not instructions to restart services or trigger a restore.
+
+```bash
+# Eligible Enterprise Linux endpoint
+systemctl status daemon-coverage-guard.timer
+
+# CTRL
+systemctl status daemon-enterprise-vulnerability-monitor.timer
+systemctl status daemon-defense-health.timer
+
+# Forge
+systemctl status daemon-restore-verification.timer
+```
+
+For appliance maintenance, inspect native TrueNAS/OPNsense/RouterOS task state and last outcomes rather than installing parallel cron jobs. A timer being enabled is only one part of acceptance: the last run, result freshness, source coverage and failure reporting also matter.
+
+## Failures and notifications
+
+Coverage and vulnerability incidents use stable identities through the existing local Alertmanager path. Persistent conditions wait before notifying; recoveries resolve. Phoenix includes source freshness and reasons. Email remains deferred, so dashboard reporting must not be described as a message delivered to an absent operator.
+
+Automatic repair is intentionally narrower than diagnosis. Invalid configuration, exhausted retries, uncertain identity, missing mounts or unresolved prior cleanup require a visible stop or hold. Security findings are not suppressed merely to reduce a dashboard count.
+
+## Maintenance order
+
+1. Identify dependencies and active work, including replication, backup, application writers and certificate consumers.
+2. Establish recovery prerequisites and verify usable checkpoints without exposing secrets.
+3. Put only the affected automatic jobs into a documented maintenance state.
+4. Make the scoped change with a rollback plan appropriate to the target.
+5. Validate the actual service path, its consumers, logs and failure handling.
+6. Resume the intended schedules and confirm fresh results.
+
+A NAS shutdown can affect guest data even if guest boot disks are local. A host shutdown can remove monitoring needed to supervise storage. During the active encryption migration, unrelated maintenance is paused unless specifically authorized. The documentation update itself changes no production schedule.
+
+## Direct sources
+
+- [Coverage and package-assessment implementation](../../automation/enterprise-security-assurance/README.md)
+- [Transfer guard](../../assessments/arrakis-encryption-migration/backup_guard.py) and [completion verifier](../../assessments/arrakis-encryption-migration/completion_verifier.py)
+- [Migration acceptance and cutover](../../assessments/arrakis-encryption-migration/CUTOVER-PREFLIGHT.md)
+- [Guarded provider activation and recovery](../../automation/proton-activation/README.md)
+- [Published recovery evidence](../../evidence/recovery-and-media-20261015.json)

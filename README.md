@@ -19,9 +19,20 @@ The objective is practical: **understand what is happening, inspect the evidence
 
 This repository is the project's showcase and technical documentation home. It contains curated implementation evidence—not a raw export of private operations notes. Documentation distinguishes deployed capabilities, historical acceptance results, and unfinished work.
 
+## Understand the infrastructure
+
+Every system page explains **purpose → implementation → analysis tools → operating checks → evidence → recovery limits**.
+
+| Compute | Storage | Network | Security and operations |
+|---|---|---|---|
+| [Forge-01](docs/infrastructure/forge.md) | [Arrakis](docs/infrastructure/storage.md#arrakis) | [RelayX](docs/infrastructure/relayx.md) | [Argus, Wazuh, LOG, MON and PKI](docs/infrastructure/security.md) |
+| [Phoenix / CTRL](docs/infrastructure/phoenix.md) | [Caladan](docs/infrastructure/storage.md#caladan) | [Cerberus](docs/infrastructure/cerberus.md) | [Scheduled operations](docs/infrastructure/operations.md) |
+
+[Start with the infrastructure map](docs/infrastructure/README.md) · [Inspect the evidence register](docs/infrastructure/evidence.md)
+
 ## Recent engineering delivery
 
-[Ten-category OWASP exercises and protected Proton operations](docs/showcase/range-and-vpn.md): inspectable source, eighteen new offline tests, live acceptance receipts, and a reviewed historical exercise screenshot. VPN profile activation and full Range integration remain explicitly unfinished.
+[Ten-category OWASP exercises and protected Proton operations](docs/showcase/range-and-vpn.md): inspectable source, eighteen new offline tests, live acceptance receipts, and a reviewed historical exercise screenshot. Provider profile activation subsequently passed a live user-selected switch; full Range integration and some recovery acceptance remain unfinished. See the [current activation record](automation/proton-activation/README.md).
 
 ## See the environment
 
@@ -126,9 +137,11 @@ These are dated implementation/acceptance observations, not continuous service g
 
 *Dependencies and measured symptoms lead to inspectable evidence. Warnings remain visible in the showcase because identifying gaps is part of the work.*
 
-[View all eleven capability screenshots →](docs/screenshots/README.md)
+[View the capability screenshots →](docs/screenshots/README.md)
 
 ## Where to go next
+
+For a specific machine, start at the [system and capability index](docs/infrastructure/README.md). Each page links directly to its implementation and evidence.
 
 | Reader | Start here |
 |---|---|
@@ -142,7 +155,7 @@ These are dated implementation/acceptance observations, not continuous service g
 
 ## Current development
 
-Historical Wazuh queries for IOC investigations, stronger playbook-specific conclusions, remaining BSD service workflows, sensor capture-loss work, and a broader reviewed screenshot gallery remain active. High-quality PS5 playback still needs resolution; the server CPU increase did not establish a fix. Hardware purchasing is deferred.
+Historical Wazuh queries for IOC investigations, stronger playbook-specific conclusions, remaining BSD service workflows, sensor capture-loss work, and a broader reviewed screenshot gallery remain active. High-quality PS5 playback still needs resolution; the server CPU increase did not establish a fix. A GTX 1660 SUPER has been acquired for a possible Plex acceleration upgrade; installation and performance acceptance remain pending. Encryption migration takes precedence over unrelated operational changes.
 
 Some capabilities are documented from dated implementation records while their source and receipts are still being curated into this repository. Links and the delivery record identify the evidence level; the repository does not yet contain a complete rebuild package.
 
