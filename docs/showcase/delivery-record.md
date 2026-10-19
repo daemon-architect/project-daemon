@@ -77,3 +77,8 @@ Ten synthetic OWASP-category lifecycles passed live acceptance; fourteen Range r
 ## System-update implementation register — 18 October 2026
 
 [System and application updates](../infrastructure/system-updates.md) brings together the recurring Enterprise package rollout, media OS patch evidence, Prowlarr/Sonarr/Radarr native updates, Seerr release-validation workflow, Wazuh component upgrade and deliberate appliance exclusions. Documentation publication is complete; outstanding reboot and acceptance checks remain explicitly pending.
+
+
+## Cerberus standard dashboard restored — 18 October 2026
+
+Removed the optional custom dashboard and its two user-layout selectors at the owner's request. Native OPNsense dashboard retained; archived and cleared the reviewed command-line PHP error report. Core integrity, PF syntax, fresh management access and the standard route/authentication boundary passed. [Scope, evidence and limitations](../infrastructure/cerberus.md#18-october-2026--custom-dashboard-removed).
