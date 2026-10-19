@@ -1,0 +1,25 @@
+{
+  "observed_at": 1792436611.4660552,
+  "read_only": true,
+  "results": [
+    {
+      "dataset": "BACKUP",
+      "sample_count": 1,
+      "sample_size_bytes": 11826791952,
+      "sampled_regions_sha256_match": true,
+      "ownership_matches": true,
+      "mode_matches": true,
+      "state": "PASS"
+    },
+    {
+      "dataset": "TIME_MACHINE_X",
+      "sample_count": 1,
+      "sample_size_bytes": 7699439616,
+      "sampled_regions_sha256_match": true,
+      "ownership_matches": true,
+      "mode_matches": true,
+      "state": "PASS"
+    }
+  ],
+  "scope": "Up to three 8 MiB regions per representative file (start, middle, end); backup sample must be a VM/container archive. Not whole-file validation, archive integrity, application recovery or cutover acceptance."
+}

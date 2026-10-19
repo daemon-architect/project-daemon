@@ -1,0 +1,8 @@
+{
+  "observed_at": 1792436724.914476,
+  "matching_file_pass": true,
+  "changed_file_rejected": true,
+  "symlink_rejected": true,
+  "production_data_modified": false,
+  "scope": "Synthetic utility checks; live cross-host checks have separate receipts"
+}

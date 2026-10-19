@@ -1,0 +1,9 @@
+{
+  "observed_at": 1792436650.6234534,
+  "pools_healthy": true,
+  "current_data_bytes": 10918768631760,
+  "snapshot_bytes": 4727584056624,
+  "available_bytes": 15906468920456,
+  "reserve_bytes": 2199023255552,
+  "estimated_free_after_current_copy": 4987700288696
+}

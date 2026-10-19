@@ -1,0 +1,13 @@
+{
+  "observed_at": 1792436572.054983,
+  "task_state": "FINISHED",
+  "pool_healthy": true,
+  "destination_available_bytes": 4791972633984,
+  "encrypted": true,
+  "locked": false,
+  "finished_datasets": 8,
+  "total_datasets": 8,
+  "verification_state": "READY_FOR_CONTENT_VERIFICATION",
+  "cutover_approved": false,
+  "metadata_pass_count": 8
+}

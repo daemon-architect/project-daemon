@@ -1,0 +1,17 @@
+{
+  "observed_at": 1792436874.2928383,
+  "read_only": true,
+  "results": [
+    {
+      "dataset": "BACKUP",
+      "sample_count": 1,
+      "sample_size_bytes": 11826791952,
+      "whole_file_sha256_matches": true,
+      "ownership_matches": true,
+      "mode_matches": true,
+      "compression_integrity": true,
+      "state": "PASS"
+    }
+  ],
+  "scope": "One complete backup archive compared across immutable snapshots and zstd integrity checked. Not VM boot, application recovery or cutover acceptance."
+}
