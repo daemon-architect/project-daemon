@@ -74,3 +74,43 @@ The guarded working copy started after these gates passed. It covers thirteen fi
 Phoenix's existing collector and incident model now track the separate working-copy phase. Six alert tests passed. New key material and migration worker/configuration/plan coverage were captured by the existing encrypted off-NAS configuration backup; archive integrity and decryption round-trip checks passed with no retained plaintext archive. The backup coverage patch is [included](config-backup-migration.patch).
 
 Before final production cutover, refresh the encrypted Caladan recovery copy to the final synchronized source point and verify that additional recovery coverage. Retain the original datasets, held snapshots and working-copy recovery records until service and restore acceptance are complete. Do not mistake the earlier completed recovery snapshot for protection of later writes.
+
+## Temporary snapshot exclusion during staging
+
+The nightly recursive source-pool snapshot task also covered the newly created encrypted staging subtree. Exclude that subtree during copying so destination-only scheduled snapshots do not complicate the final incremental receive. Keep original datasets on the existing schedule and retention policy. This exclusion does not remove snapshots or stop the copy.
+
+The deployed change used the native TrueNAS API, saved the complete previous task definition in the root-only migration directory, and verified that dataset scope, recursive behavior, enabled state, schedule, retention, naming schema and allow-empty setting were unchanged. See `snapshot-staging-exclusion.json`. The initial held source snapshots and received matching snapshots remain intact.
+
+To inspect and reproduce the scoped change from an authorized root Python session on the NAS:
+
+```python
+import json, os
+from pathlib import Path
+from truenas_api_client import Client
+base = Path('/var/lib/daemon/arrakis-local-encryption')
+config = json.loads((base / 'config.json').read_text())
+with Client(log_py_exceptions=False) as client:
+    tasks = client.call('pool.snapshottask.query')
+    matches = [t for t in tasks if t.get('enabled') and t.get('recursive')
+               and t.get('dataset') == config['pool']]
+    assert len(matches) == 1, 'Review unexpected snapshot task scope'
+    task = matches[0]
+    excluded = list(task.get('exclude') or [])
+    if config['encrypted_parent'] not in excluded:
+        previous = base / 'snapshot-task-before-staging-exclusion.json'
+        assert not previous.exists(), 'Review the existing rollback record'
+        os.umask(0o077)
+        previous.write_text(json.dumps(task, indent=2, default=str))
+        previous.chmod(0o600)
+        client.call('pool.snapshottask.update', task['id'],
+                    {'exclude': excluded + [config['encrypted_parent']]})
+    verified = client.call('pool.snapshottask.query', [['id', '=', task['id']]])[0]
+    assert config['encrypted_parent'] in verified['exclude']
+    for field in ['dataset', 'recursive', 'enabled', 'schedule',
+                  'lifetime_value', 'lifetime_unit', 'naming_schema', 'allow_empty']:
+        assert verified.get(field) == task.get(field)
+```
+
+Before the final incremental receive, compare destination snapshot history with the held base snapshot; the exclusion does not prove that no unrelated snapshot already exists. Stop for review if unexpected history or writes are present. Never substitute a force receive.
+
+After production cutover acceptance, remove only this temporary exclusion through `pool.snapshottask.update`, preserving any other current exclusions, then verify that the encrypted production datasets are included in scheduled snapshots. Do not blindly restore the entire old task definition over later legitimate changes. Before cutover, rollback of this safeguard is removal of the same exclusion, but doing so restores the destination-history risk. Final snapshot-policy acceptance remains pending until cutover.

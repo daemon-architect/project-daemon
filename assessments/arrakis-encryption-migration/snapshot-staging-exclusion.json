@@ -1,0 +1,11 @@
+{
+  "state": "PASS",
+  "checked_at": 1792444081.2511027,
+  "task_id": 1,
+  "temporary_staging_exclusion": true,
+  "original_snapshot_scope_preserved": true,
+  "schedule_and_retention_unchanged": true,
+  "rollback_retained_on_source": true,
+  "remove_exclusion_after_cutover_acceptance": true,
+  "copy_state": "copying"
+}
