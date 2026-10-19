@@ -51,3 +51,12 @@ The HTTPS exception mechanism is interface-scoped and ordered ahead of the Wi-Fi
 Use native OPNsense configuration and service mechanisms; retain protected checkpoints inside the lab. Rule review includes aliases, interface, order, route/gateway selection, existing states, affected consumers and validation from the actual client path. A successful management-side connection does not prove remote VPN acceptance.
 
 The project records firmware/crash investigation and repairs, but does not claim an appliance can never crash. Timed rollback and reboot recovery need their own acceptance evidence. Cerberus OS updates are deliberately not unattended. Public documentation contains no provider endpoint, WAN/VPN address, key or raw firewall export.
+
+
+## 18 October 2026 — Custom dashboard removed
+
+Owner requested removal. Removed os-daemon-dashboard 2.0.0 and the selector widgets from two user layouts, retaining standard OPNsense dashboard content. No custom landing pages remained. Native package checksum and PF syntax checks passed; fresh SSH access and a recent WG1 handshake were observed. The standard dashboard route returned HTTP 200 with authentication required; this is a route/authentication-boundary check, not a logged-in visual acceptance test.
+
+Archived the exact 980-byte PHP report locally with protected permissions before clearing it. The reviewed entries concerned command-line PHP execution, including parse failures and an unavailable token_get_all function. No kernel dump was found. The PHP report remained empty after verification. This does not establish that future appliance failures cannot occur.
+
+No firewall reload, route change, service restart or reboot. Historical source/packages remain recovery artifacts, not an active deployment or authorization to reinstall the removed dashboard.
