@@ -105,3 +105,9 @@ Private PKI supports service HTTPS and verified logging identities. The recorded
 ## Inspect the Security Onion workbench
 
 [Coverage, packet evidence and local CyberChef](security-workbench.md) explains the implemented workflow, reference code, bounds and acceptance limits.
+
+## Infrastructure implementation, one section per responsibility
+
+[Forge compute](../infrastructure/forge.md) · [Arrakis and Caladan storage](../infrastructure/storage.md) · [RelayX switching](../infrastructure/relayx.md) · [Cerberus routing](../infrastructure/cerberus.md) · [Security services](../infrastructure/security.md) · [Phoenix workflows](../infrastructure/phoenix.md) · [Scheduled operations](../infrastructure/operations.md)
+
+These pages bring purpose, implementation references, analysis tools, decisions, evidence and recovery limits together. Historical acceptance is labeled; active migration and unresolved coverage limits are not represented as completed work.

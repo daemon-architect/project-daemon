@@ -7,11 +7,11 @@
 The current showcase release includes:
 
 - A visual landing page, logical architecture diagram and navigable capability guide.
-- Eleven genuine interface captures with routes, timestamps, captions, hashes and manual review.
+- Genuine interface captures with routes, timestamps, captions, hashes and manual review; use the gallery manifest for its current scope.
 - Four engineering case studies separating evidence from interpretation.
 - A delivery/provenance register covering the numbered project history and later work.
-- Four inspectable implementation modules, with explicit deployment/reference status.
-- Fifteen offline test methods and a repeatable documentation/image-integrity checker.
+- Inspectable implementation modules with explicit deployment/reference status; use the automation index for current coverage.
+- Focused offline tests and a repeatable documentation/image-integrity checker; test counts are release-specific.
 - Scope and limitations: pending capabilities are not represented as completed work.
 
 This completes the current showcase release. It does not complete the lab's engineering backlog or turn the repository into a comprehensive rebuild package.
@@ -39,3 +39,7 @@ No production credentials or infrastructure access are required for these checks
 Native hypervisor/storage/firewall dashboard captures, interactive console/terminal sessions and a complete source/configuration rebuild export are excluded. The current gallery shows those systems through Phoenix's actual observed views. They are not replaced with mockups. Broader publication can be added after separate access and sanitization review.
 
 Historical Wazuh IOC collection, remaining BSD service workflows and performance/capture-loss remediation remain operational work, tracked separately from this showcase's completion.
+
+## Documentation depth standard
+
+A system or capability page must put its purpose, provided services, implementation sequence, source/tools, design decisions, dependency impact, operating checks, evidence dates and recovery limits together. Link it directly from the infrastructure index and relevant landing page. Do not force readers to reconstruct implementation from chronological work records. Link source and acceptance separately; label private-only or missing evidence. Update superseded claims across navigation and summary pages as well as the detailed page.

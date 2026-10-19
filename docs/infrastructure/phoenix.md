@@ -1,0 +1,54 @@
+# Phoenix / CTRL — the operator's entry point
+
+[Infrastructure index](README.md) · [Full capability map](../showcase/capabilities.md) · [Real screenshot gallery](../screenshots/README.md)
+
+Phoenix joins observations from independent infrastructure systems and exposes guarded workflows. CTRL hosts its API, collectors and coordination components. The interface is designed to explain what a number means, where evidence came from, how fresh it is, and what action is actually permitted.
+
+## What an operator can do, and how it is implemented
+
+| Workspace / workflow | Visible result and operator action | Implementation, evidence and limitations |
+|---|---|---|
+| Overview / availability | Inspect service and network status, dependencies and reasons for degraded state | [Capability map](../showcase/capabilities.md); a stale collector is not healthy availability |
+| Network Atlas | Filter environments, expand topology, select systems and inspect connection evidence | [Observed Atlas](../screenshots/phoenix-atlas.png), [storage paths](../screenshots/caladan-storage-paths.png); observed topology is distinct from design/rollout views |
+| Systems and Services | Navigate by machine/service purpose and open authorized management links | [Services screenshot](../screenshots/phoenix-services.png); reachability and certificate trust are separate checks |
+| Focused system context | Carry a system selection into coverage and network evidence | [Context-flow source](../../automation/phoenix-context-flow/README.md) and [navigation implementation](../../automation/phoenix-navigation-coverage/README.md) |
+| Security coverage | Expand endpoint registration, collection, indexing and vulnerability details | [Assurance implementation](../../automation/enterprise-security-assurance/README.md); connected does not mean compliant |
+| Security Onion workbench | Drill into evidence, run permitted investigations and inspect packet-export results | [Workbench dossier](../showcase/security-workbench.md), [packet broker](../../automation/packet-evidence/README.md) |
+| Network scans | Choose environment and targets, inspect profiles and execution results | [Scanner environment controls](../../automation/scanner-environments/README.md); selected scope must still pass execution authorization |
+| Provider VPN controls | Upload, select and activate saved profiles with progress and rollback reporting | [Activation implementation](../../automation/proton-activation/README.md); upload and activation are distinct |
+| Operations / recovery | Inspect requests, outcomes, dependency failures and isolated restore evidence | [Engineering decisions](../showcase/engineering.md), [recovery receipt](../../evidence/recovery-and-media-20261015.json) |
+| Range exercises | Launch supported training scenarios, observe evidence, apply a teaching fix and verify | [Exercise source and tests](../../automation/range-exercises/README.md); fixture behavior and real log evidence are labeled separately |
+| Records | Reach curated project documentation, tasks and Git | Publication is reviewed, not an automatic dump of private operations state |
+
+## Request and evidence flow
+
+```mermaid
+sequenceDiagram
+    participant U as Authenticated operator
+    participant P as Phoenix API
+    participant Q as Protected request queue
+    participant W as Scoped worker / broker
+    participant S as Target system
+    participant E as Result and audit evidence
+    U->>P: Select permitted action and target
+    P->>P: Validate identity, action schema and scope
+    P->>Q: Atomically publish bounded request
+    W->>Q: Claim authorized work
+    W->>S: Execute supported operation with gates
+    S-->>W: Native result
+    W->>E: Record outcome and verification limits
+    P->>E: Read cached result
+    P-->>U: Show state, explanation and evidence
+```
+
+This is the shared architecture pattern, not a guarantee that every feature uses identical endpoints. Each linked module documents its actual boundary and acceptance. Console/terminal brokers create privileged operational sessions and are not opened merely to obtain screenshots.
+
+## Performance and interaction decisions
+
+Collectors run outside ordinary page loads. Cached, bounded results carry observation times and expiry. A timed-out or stale source must become unknown/degraded rather than retaining a reassuring old green state. Detail overlays stay near the operator's current focus, preserve scroll and support dismissal without forcing a jump to the bottom of the page. Refreshes should not collapse active controls.
+
+No new framework or extra dashboard poller was needed for the recorded switch/detection integration: its bounded state is folded into the existing model. Automated browser checks covered desktop and mobile layouts, authentication boundaries, preserved expansion and expiry behavior. Their dates and limits matter more than an unqualified claim of a fast interface.
+
+## Reading the evidence
+
+Use the source module to understand implementation, the receipt to understand what was tested, and the current dashboard to understand present state. A screenshot is a historical observation. A successful isolated test does not prove production failover. Phoenix exposes uncertainty so the operator can decide what needs deeper inspection.

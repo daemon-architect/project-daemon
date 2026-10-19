@@ -1,0 +1,49 @@
+# Forge-01 — compute and recovery execution
+
+[Infrastructure index](README.md) · [Storage dependencies](storage.md) · [Operating schedule](operations.md)
+
+## Purpose and services
+
+Forge is the Proxmox compute host for the enterprise control plane and the exercise workloads. It provides virtual CPU, memory, disks and network interfaces; guest lifecycle operations; backup creation; and temporary isolated restores. Phoenix exposes selected observations and guarded operations, while Proxmox remains the execution authority.
+
+The recorded hardware inventory identifies **two Intel Xeon E5-2690 v4 CPUs: 28 physical cores and 56 threads total**. That is an inventory observation, not a current free-capacity measurement. A newly acquired GTX 1660 SUPER is a proposed Plex accelerator; installation and passthrough have not been verified. Memory, available slots, GPU power and riser compatibility must be checked before a hardware change.
+
+| Workload group | Functional purpose | Important dependency |
+|---|---|---|
+| CTRL / Phoenix | Operator interface, collectors, evidence and bounded action workflows | Hypervisor access, source systems, local state and authentication |
+| Argus, Wazuh, LOG and MON | Network/host evidence, log transport, metrics and alerting | Capture path, source delivery, indexing and retention |
+| Issuing CA and offline Root CA | Service identities and certificate issuance | Protected signing material; deliberate root-CA lifecycle |
+| Operations and Git guests | Administrative execution and curated publication | Pinned management access and protected local credentials |
+| Plex and supporting services | Playback, requests, cataloguing and acquisition | Shared media, staging, service APIs and acquisition network policy |
+| Range/Sandbox/DMZ | Training workloads and isolated service scenarios | Environment-specific network policy and known baselines |
+
+This table describes roles, not a claim that every listed guest is powered on. Environment membership, installed service, boot policy and current power state are distinct fields.
+
+## Implementation decisions
+
+**Local infrastructure boot disks.** Record E170 documents local boot placement for seven then-running enterprise guests: Argus, Issuing CA, LOG, MON, CTRL, Wazuh and daemon-ops. The operations VM's boot and cloud-init devices were relocated without a guest reboot. Active QEMU block devices, configuration invariants and management reachability were checked. This reduces dependence on Arrakis during NAS maintenance. It does not establish that every guest disk or application dataset is local.
+
+**Bounded execution.** The web interface submits constrained requests; workers execute permitted operations and retain receipts. The operations queue uses locking and atomic publication to prevent duplicate submissions and partially written jobs. Browser access does not imply arbitrary root-shell authority.
+
+**Purpose-based startup.** The intended boot policy starts necessary enterprise services, rather than automatically starting every exercise machine. Startup policy must be inspected alongside shared storage and service dependencies; a powered-on VM is not proof its application is ready.
+
+## Backup versus tested recovery
+
+The recorded MON restore used a temporary VM with all virtual NICs removed before boot, onboot disabled, limited resources and rate-limited input. Local checks verified the root filesystem, Grafana, Prometheus and Alertmanager, followed by ownership-checked cleanup. A separate LOG test established restore and OS boot from Caladan storage. Neither is a test of all guests or whole-site failover.
+
+The recurring MON eligibility scheduler checks daily; a restore becomes due after thirty days without a successful test. It defers for occupied temporary IDs, unresolved cleanup, active tasks, insufficient headroom or unavailable production MON. These checks are conservative gates, not a cluster-wide maintenance lock.
+
+## Implementation and analysis tools
+
+| Tool / source | Used for | Evidence |
+|---|---|---|
+| Proxmox `pvesh`, `qm`, task status and guest agent | Guest configuration, disk placement, lifecycle and local validation | [Published recovery evidence](../../evidence/recovery-and-media-20261015.json) |
+| Isolated controller restore worker | Test recovery prerequisites without attaching the copy to production networks | [Worker](../../assessments/arrakis-encryption-migration/controller_restore_worker.py) · [Receipt](../../assessments/arrakis-encryption-migration/controller-restore-verification.json) |
+| Migration cutover preflight | Trace mounts, storage consumers and conditions before disruption | [Preflight](../../assessments/arrakis-encryption-migration/CUTOVER-PREFLIGHT.md) · [Dependency receipt](../../assessments/arrakis-encryption-migration/forge-dependencies.json) |
+| `daemon-restore-schedule` | Eligibility and bounded recurring MON restore execution | Deployment records E249/E251; source remains inside the lab |
+
+## Operating checks and recovery limits
+
+Before a NAS outage, identify active guest disks, external mounts, backup tasks and application writers. Before a Forge shutdown, stop dependent guests while storage and logging remain available. Do not assume a retained old disk is a current rollback target after the new disk has accepted writes.
+
+The architecture still has a single primary compute host. An isolated restore on Forge proves recoverability under the test conditions; it does not provide another machine on which to run the environment if Forge itself fails. A second host and independent backup destination remain separate resilience decisions.
