@@ -1,0 +1,62 @@
+{
+  "observed_at": 1792436575.8952773,
+  "scope": "Snapshot root ACLs only; not recursive file-content or full restore verification",
+  "results": [
+    {
+      "dataset": "BACKUP",
+      "source_readable": true,
+      "destination_readable": true,
+      "acltype": "NFS4",
+      "matches": true
+    },
+    {
+      "dataset": "MEDIA",
+      "source_readable": true,
+      "destination_readable": true,
+      "acltype": "NFS4",
+      "matches": true
+    },
+    {
+      "dataset": "TIME_MACHINE_X",
+      "source_readable": true,
+      "destination_readable": true,
+      "acltype": "NFS4",
+      "matches": true
+    },
+    {
+      "dataset": "VM",
+      "source_readable": true,
+      "destination_readable": true,
+      "acltype": "NFS4",
+      "matches": true
+    },
+    {
+      "dataset": "ISO",
+      "source_readable": true,
+      "destination_readable": true,
+      "acltype": "NFS4",
+      "matches": true
+    },
+    {
+      "dataset": "daemon-logs",
+      "source_readable": true,
+      "destination_readable": true,
+      "acltype": "NFS4",
+      "matches": true
+    },
+    {
+      "dataset": "HOME",
+      "source_readable": true,
+      "destination_readable": true,
+      "acltype": "NFS4",
+      "matches": true
+    },
+    {
+      "dataset": "DATA",
+      "source_readable": true,
+      "destination_readable": true,
+      "acltype": "NFS4",
+      "matches": true
+    }
+  ]
+}
