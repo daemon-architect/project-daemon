@@ -412,6 +412,15 @@
       "recorded_at_utc": "2026-10-19T03:03:28.408017+00:00",
       "timestamp_evidence": "Current deployment collection time",
       "status": "Current; acceptance pending"
+    },
+    {
+      "revision": "R47",
+      "artifact": "phoenix-R47",
+      "recorded_at_utc": "2026-10-19T03:45:14.029075+00:00",
+      "timestamp_evidence": "R47 deployed manifest timestamp",
+      "index_sha256": "db7810b113b6dad726b278c4e2b5f5d780e9f9eb80b1b3a7919695ad3da40e90",
+      "status": "Deployed; simulated legacy-feature login accepted; physical-device acceptance pending",
+      "change": "Older-browser request timeout compatibility and distinct sign-in error messages"
     }
   ]
 }
