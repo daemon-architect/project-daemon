@@ -1,0 +1,17 @@
+{
+  "observed_at": 1792437528.8589149,
+  "created": true,
+  "encrypted": true,
+  "locked": false,
+  "native_key_valid": true,
+  "native_key_retained": true,
+  "quota_bytes": 13194139533312,
+  "shared": false,
+  "working_data_copy_started": false,
+  "production_paths_changed": false,
+  "forge_escrow": {
+    "encrypted_recovery_copy_matches": true,
+    "root_only": true
+  },
+  "controller_cms_roundtrip_verified": true
+}

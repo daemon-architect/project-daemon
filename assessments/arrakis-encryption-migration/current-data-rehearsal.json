@@ -1,0 +1,17 @@
+{
+  "started_at": 1792437670.6437204,
+  "synthetic_only": true,
+  "production_data_touched": false,
+  "state": "PASS",
+  "historical_snapshots_excluded": true,
+  "initial_content_matches": true,
+  "incremental_content_matches": true,
+  "ownership_mode_xattr_matches": true,
+  "nfsv4_acl_matches": true,
+  "encrypted_with_independent_test_key": true,
+  "readonly": true,
+  "child_recordsize_preserved": true,
+  "synthetic_datasets_removed": true,
+  "temporary_key_removed": true,
+  "finished_at": 1792437743.0825856
+}
