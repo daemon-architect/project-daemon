@@ -65,3 +65,7 @@ A NAS shutdown can affect guest data even if guest boot disks are local. A host 
 - [Migration acceptance and cutover](../../assessments/arrakis-encryption-migration/CUTOVER-PREFLIGHT.md)
 - [Guarded provider activation and recovery](../../automation/proton-activation/README.md)
 - [Published recovery evidence](../../evidence/recovery-and-media-20261015.json)
+
+## Current storage and update collectors
+
+[Storage network observations](../../automation/storage-network/README.md) refresh each minute and lose current status after three minutes. [Update readiness](../../automation/internet-update-readiness/README.md) refreshes every fifteen minutes and issues expiring host-bound permits. These jobs report failures and maintenance holds rather than turning missing evidence green.

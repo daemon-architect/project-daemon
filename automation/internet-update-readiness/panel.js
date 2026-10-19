@@ -1,0 +1,10 @@
+function internetUpdatePanel(){
+ const d=state.cache.improvements?.internet_updates;
+ if(!d)return '<section class="prose"><h2>Enterprise updates</h2><p>Update automation evidence is unavailable. No healthy state is assumed.</p></section>';
+ const fresh=!state.failures.has('improvements')&&Date.now()/1000-Number(d.observed_at||0)<1800;
+ const rows=(d.hosts||[]).map(h=>{
+  const receipts=Object.entries(h.receipts||{}).map(([name,r])=>esc(name)+': '+esc(r.state||r.phase||'Unknown')+(r.running_version?' · '+esc(r.running_version):'')+(r.reboot_required?' · reboot pending':'')).join('<br>');
+  return '<tr><td>'+esc(h.name)+'</td><td>'+status(fresh?h.state:'stale',fresh&&h.state==='ready'?'good':'warn')+'</td><td>'+esc(h.reason||'No current explanation')+'</td><td>'+receipts+'</td></tr>';
+ });
+ return '<section class="prose" id="enterprise-update-status"><div class="sectionhead"><h2>Enterprise updates</h2>'+status(fresh?d.state:'Stale',fresh&&d.state==='ready'?'good':'warn')+'</div><p>Checked '+clock(d.observed_at)+' · every 15 minutes. Plex official stable-release checks run every six hours. Cerberus and RelayX firmware remain manual.</p>'+(fresh?'':'<p role="alert">Update evidence is stale or unavailable; do not assume installations are permitted.</p>')+'<details><summary>Update owners, results and holds</summary>'+table(['Owner','State','Installation gate','Last result'],rows)+'<ul>'+(d.issues||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'<p>Kernel fixes requiring reboot remain pending until activated and verified. Maintenance holds do not mean software is current.</p></details><details><summary>Known-exploited advisory review · '+(d.advisory_feed_current?'feed current':'feed unavailable or stale')+'</summary><p>'+esc(d.advisory_scope||'Vendor matches require version and exposure assessment.')+'</p>'+table(['CVE','Vendor / product','Added'],(d.advisories||[]).map(a=>'<tr><td>'+esc(a.cveID)+'</td><td>'+esc(a.vendorProject)+' / '+esc(a.product)+'</td><td>'+esc(a.dateAdded)+'</td></tr>'))+'</details></section>';
+}

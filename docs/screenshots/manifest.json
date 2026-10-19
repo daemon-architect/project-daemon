@@ -106,5 +106,23 @@
     "caption": "Historical three-scenario pilot with a stopped corrected logging session. It shows individual and relay-correlated lab Wazuh receipts. The subsequent ten-category expansion is supported by separate live acceptance evidence; this image is not a current catalog capture.",
     "sha256": "d354a1c2785e36e23944d98825a9beda83cd2c00a2f9c42daba917b46475d6b5",
     "review": "Manually reviewed all pixels; synthetic identities and session identifiers only. No network addresses, credentials, personal media or private browser chrome. PNG metadata checked by repository validation."
+  },
+  {
+    "file": "phoenix-shared-storage.png",
+    "title": "Shared RelayX storage paths",
+    "route": "/#topology",
+    "captured_at_utc": "2026-10-19T01:27:26.605349+00:00",
+    "caption": "Live Arrakis 10 Gb and Caladan four-member LACP paths in one pane. NAS state is fresh; switch mappings are dated. Dotted Forge access is logical, not a cable. Expanded Arrakis evidence distinguishes an unconfigured link from failover.",
+    "sha256": "a7df0d3d60be1500b3341c55abd698791cce06e212ecc7d42bb07a6589ecef5e",
+    "review": "Manually reviewed all pixels. No WAN/VPN addresses, credentials, accounts or personal media. Metadata checked by repository validation."
+  },
+  {
+    "file": "phoenix-update-readiness.png",
+    "title": "Autonomous update gates and outcomes",
+    "route": "/#records",
+    "captured_at_utc": "2026-10-19T01:16:35.277930+00:00",
+    "caption": "Deployed update automation displays the migration maintenance hold, failed recovery gate and pending reboot requirements. Held is not patched; Plex already matches the current official stable version.",
+    "sha256": "e7fe50f0229b349cbf945eec2212f42ce8ebb338a2daab1ed41aa533c3de36f8",
+    "review": "Manually reviewed all pixels. No WAN/VPN addresses, credentials, accounts or personal media. Metadata checked by repository validation."
   }
 ]

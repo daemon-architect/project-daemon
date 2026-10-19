@@ -52,3 +52,7 @@ No new framework or extra dashboard poller was needed for the recorded switch/de
 ## Reading the evidence
 
 Use the source module to understand implementation, the receipt to understand what was tested, and the current dashboard to understand present state. A screenshot is a historical observation. A successful isolated test does not prove production failover. Phoenix exposes uncertainty so the operator can decide what needs deeper inspection.
+
+## Storage and update evidence added 18 October 2026
+
+[Shared storage paths](../../automation/storage-network/README.md) connect both NAS systems to RelayX in one pane. [Enterprise update readiness](../../automation/internet-update-readiness/README.md) connects schedules, permits, recovery gates, results and pending reboots to Operate and Records. Both include actual implementation fragments and genuine screenshots.
