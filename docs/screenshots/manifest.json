@@ -142,5 +142,14 @@
     "caption": "Live Phoenix Work queue with deferred update staging, patch activation and switch maintenance; editable priorities and statuses persist, and planning does not execute infrastructure changes.",
     "sha256": "3303366cda2b5e4e2cfa5ea8f90d3e76db2b9e6ba2e1a10b1fd52abed5e8fe4a",
     "review": "Manually reviewed image pixels; no addresses, secrets, identities or personal media. Repository validator checks PNG metadata."
+  },
+  {
+    "file": "phoenix-version-history.png",
+    "title": "Explicit Phoenix version and release history",
+    "route": "/#workqueue",
+    "captured_at_utc": "2026-10-19T03:00:18.784934+00:00",
+    "caption": "Current semantic version is separated from release date; prior dated baseline remains accessible.",
+    "sha256": "6f967f93bff63887ccb59ca82b27183ed50bfc1d9952d522a5ec6bffbfa3c95b",
+    "review": "Manually reviewed pixels: no addresses, identities, media or secrets."
   }
 ]
