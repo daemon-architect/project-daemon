@@ -1,0 +1,84 @@
+{
+  "configuration": [
+    {
+      "host": "plex",
+      "result": {
+        "checked_at": 1792455899.699557,
+        "state": "PASS",
+        "checks_per_day": 12,
+        "daemon_active": true,
+        "enabled_at_boot": true,
+        "restart_on_failure": true,
+        "retry_seconds": 300,
+        "alternate_timer_disabled": true,
+        "signature_version": "ClamAV 1.4.6/28158/Mon Oct 19 06:26:01 2026",
+        "media_applications_restarted": false
+      }
+    },
+    {
+      "host": "media",
+      "result": {
+        "checked_at": 1792455899.6439164,
+        "state": "PASS",
+        "checks_per_day": 12,
+        "daemon_active": true,
+        "enabled_at_boot": true,
+        "restart_on_failure": true,
+        "retry_seconds": 300,
+        "alternate_timer_disabled": true,
+        "signature_version": "ClamAV 1.4.6/28158/Mon Oct 19 06:26:01 2026",
+        "media_applications_restarted": false
+      }
+    },
+    {
+      "host": "download",
+      "result": {
+        "checked_at": 1792455898.7693915,
+        "state": "PASS",
+        "checks_per_day": 12,
+        "daemon_active": true,
+        "enabled_at_boot": true,
+        "restart_on_failure": true,
+        "retry_seconds": 300,
+        "alternate_timer_disabled": true,
+        "signature_version": "ClamAV 1.4.6/28158/Mon Oct 19 06:26:01 2026",
+        "media_applications_restarted": false
+      }
+    }
+  ],
+  "post_update_targeted_scans": [
+    {
+      "host": "plex",
+      "result": {
+        "checked_at": 1792455956.3158479,
+        "scan_exit": 0,
+        "detections": 0,
+        "errors": 0,
+        "signature_version": "ClamAV 1.4.6/28158/Mon Oct 19 06:26:01 2026",
+        "updater_active": true
+      }
+    },
+    {
+      "host": "media",
+      "result": {
+        "checked_at": 1792455954.7622726,
+        "scan_exit": 0,
+        "detections": 0,
+        "errors": 0,
+        "signature_version": "ClamAV 1.4.6/28158/Mon Oct 19 06:26:01 2026",
+        "updater_active": true
+      }
+    },
+    {
+      "host": "download",
+      "result": {
+        "checked_at": 1792455952.1794944,
+        "scan_exit": 0,
+        "detections": 0,
+        "errors": 0,
+        "signature_version": "ClamAV 1.4.6/28158/Mon Oct 19 06:26:01 2026",
+        "updater_active": true
+      }
+    }
+  ]
+}
