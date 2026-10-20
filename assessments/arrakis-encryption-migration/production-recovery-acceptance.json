@@ -1,0 +1,22 @@
+{
+  "accepted": false,
+  "verified_at": "2026-10-20T23:26:17.892794+00:00",
+  "snapshot": "production-recovery-20261020T232056Z",
+  "matching_snapshot_guids": 11,
+  "dataset_count": 13,
+  "successful_jobs": 6,
+  "unresolved_tasks": [
+    7,
+    8
+  ],
+  "unresolved_middleware_jobs": [
+    308,
+    309
+  ],
+  "scheduled": false,
+  "originals_deleted": false,
+  "history_deleted": false,
+  "pilot_verified": true,
+  "blocker": "Middleware jobs remain RUNNING while task summaries are historical; retry rejected by automatic approval review due to possible concurrent replication.",
+  "next_action": "Resolve or explicitly approve serialized retry of unstarted tasks, then verify all snapshot GUIDs before enabling schedules."
+}
