@@ -448,6 +448,15 @@
       "index_sha256": "ff5d2371ad7ee30c9d3e68e200955f7b118913e5d9e9c1415d61efcd5d27ba68",
       "status": "Deployed and browser verified",
       "change": "Explicit agentless appliance coverage, filter and endpoint limitations"
+    },
+    {
+      "revision": "R51",
+      "artifact": "phoenix-R51",
+      "recorded_at_utc": "2026-10-20T01:14:17.051885+00:00",
+      "timestamp_evidence": "Deployed manifest timestamp",
+      "index_sha256": "c52f9561efb168b04a2896461960ed4599a3f6e25fe6622d9f4aa4464895baa6",
+      "status": "Deployed and browser verified",
+      "change": "Named appliance reporting destinations and current receipt evidence"
     }
   ]
 }

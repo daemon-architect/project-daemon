@@ -149,3 +149,7 @@ The following links are generated from repository files. Consult each component 
 ## Explicit appliance coverage
 
 [R50 agentless classification, source, verification and rollback](../automation/agentless-coverage/README.md) distinguishes remote log evidence from endpoint agents and protection.
+
+## Appliance reporting destinations
+
+[R51 reporting paths, source, verification and rollback](../automation/appliance-reporting/README.md) names reporting destinations and separates forwarding, collection and indexed receipt.
