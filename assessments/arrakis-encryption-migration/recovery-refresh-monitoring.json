@@ -1,0 +1,6 @@
+{
+  "dashboard_refreshed": true,
+  "refresh_state": "REPLICATING",
+  "completed": 6,
+  "rollback": "/var/backups/daemon/recovery-refresh-1792509151932024551"
+}

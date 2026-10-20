@@ -1,0 +1,19 @@
+{
+  "available": true,
+  "checked_at": 1792509363.1509378,
+  "state": "REPLICATING",
+  "started_at": 1792508944.664613,
+  "observed_at": 1792509349.1448765,
+  "completed": 7,
+  "total": 8,
+  "task_id": 2,
+  "job_id": 21170,
+  "native_job_state": "RUNNING",
+  "native_percent": 0,
+  "production_paths_changed": false,
+  "automatic_cutover": false,
+  "content_state": "WAITING",
+  "content_observed_at": 1792509348.1140478,
+  "content_datasets_verified": 0,
+  "content_samples_verified": 0
+}

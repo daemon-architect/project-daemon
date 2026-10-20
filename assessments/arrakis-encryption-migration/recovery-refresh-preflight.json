@@ -1,0 +1,8 @@
+{
+  "observed_at": 1792508800.1404777,
+  "estimated_bytes": 1355583476000,
+  "datasets_verified": 13,
+  "reserve_passed": true,
+  "baseline_verified": true,
+  "snapshot": "encrypted-catchup-20261020T133738Z"
+}
