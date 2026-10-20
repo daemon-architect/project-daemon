@@ -1,0 +1,22 @@
+{
+  "observed_at": "2026-10-20T22:30:42.667936+00:00",
+  "scope": "Native clean NAS reboot and encrypted pool unlock; no simulated power failure.",
+  "nas": {
+    "arrakis": {
+      "boot_id_changed": true,
+      "pools_online": true,
+      "locked_datasets": 0,
+      "readiness_seconds": 277
+    },
+    "caladan": {
+      "boot_id_changed": true,
+      "pools_online": true,
+      "locked_datasets": 0,
+      "readiness_seconds": 477
+    }
+  },
+  "nas_mounts_restored_and_source_verified": 9,
+  "archive_restored": true,
+  "forge_reboot": "pending",
+  "post_forge_application_acceptance": "pending"
+}
