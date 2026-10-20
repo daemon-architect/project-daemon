@@ -83,3 +83,21 @@ sudo install -o root -g root -m 0644 99-daemon-preserve-host-keys.cfg /etc/cloud
 ```
 
 This is an installed-server policy, not an image-cloning recipe. New cloned hosts must have unique host keys. Never bypass a changed-host-key warning or trust network key discovery alone; confirm the key through an independent trusted channel first. The previous pin stays in the private local restart checkpoint and is excluded from this package.
+
+## Stable Git instance identity — root-cause fix and reboot verification
+
+Further investigation identified the trigger: Proxmox's installed NoCloud metadata generator derives the instance ID from a SHA-1 of user-data plus network-data. The two cached Git instances differed in the user configuration. That changed the derived ID and caused cloud-init to rerun its per-instance SSH initialization. Credential values and cached user-data are not included in this evidence.
+
+`fix_git_identity.py` assigns custom metadata containing the already active instance ID. It preserves the existing custom user-data reference and all other VM configuration, stores a private rollback checkpoint on Forge, regenerates the cloud-init drive, and refuses to overwrite existing custom metadata. The metadata snippet resides on the existing local snippets storage. Host-key preservation remains enabled inside the installed guest.
+
+A subsequent graceful shutdown/start of Git alone completed successfully. `verify_git_identity.py` verified a changed boot ID, unchanged instance ID, unchanged SSH host-key hash, cloud-init status `done`, and no rerun of SSH initialization. This supersedes the earlier untested-reboot limitation for this fix. Source and bounded receipts are included; actual instance identifiers and host keys remain private.
+
+Commands from the authorized operations workspace:
+
+```sh
+python3 fix_git_identity.py
+# Installation is intentionally one-shot; an existing checkpoint requires review.
+python3 verify_git_identity.py
+```
+
+The fix uses the established `tls_logging.host` transport and the trusted Proxmox guest agent. It does not change users, passwords, network configuration or application data. Clone/rebuild procedures must assign a fresh identity and unique SSH host keys to a genuinely new machine; do not reuse this installed VM's metadata for clones. Rollback restores the checkpointed `cicustom` value and regenerates the cloud-init drive; keep the preservation policy and verified identity intact unless a separately reviewed reinitialization is intended.
