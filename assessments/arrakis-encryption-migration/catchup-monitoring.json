@@ -1,0 +1,7 @@
+{
+  "rollback": "/var/backups/daemon/encryption-acceptance-1792503699607519313",
+  "phase": "encrypted_working_catchup",
+  "state": "copying",
+  "acceptance_state": "WAITING_FOR_CATCHUP",
+  "dashboard_refreshed": true
+}
