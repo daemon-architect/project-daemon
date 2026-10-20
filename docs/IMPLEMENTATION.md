@@ -173,3 +173,7 @@ The following links are generated from repository files. Consult each component 
 ## Encrypted working-copy acceptance and catch-up
 
 [Verified checks, actual workers and remaining cutover gates](../assessments/arrakis-encryption-migration/LOCAL-COPY-ACCEPTANCE.md).
+
+## Independent recovery refresh before cutover
+
+[Verified checks, actual workers and remaining cutover gates](../assessments/arrakis-encryption-migration/RECOVERY-REFRESH.md).
