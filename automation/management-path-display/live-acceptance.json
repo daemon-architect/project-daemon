@@ -1,0 +1,7 @@
+{
+  "stage": "live",
+  "management_path_in_all_five_scopes": true,
+  "verified_probe_schedule_displayed": true,
+  "client_path_not_claimed_verified": true,
+  "javascript_errors": 0
+}

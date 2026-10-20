@@ -475,6 +475,15 @@
       "index_sha256": "2a1f74688fb8910959599105ab2502f8a68d91acbad94fc97211ce2425d3eef1",
       "status": "Deployed and browser verified",
       "change": "Four-section Environment controls with separate timers and deduplicated session notifications"
+    },
+    {
+      "revision": "R54",
+      "artifact": "phoenix-R54",
+      "recorded_at_utc": "2026-10-20T01:55:16.500725+00:00",
+      "timestamp_evidence": "Deployed manifest timestamp",
+      "index_sha256": "2a90a4dbf88a264a0e63cb3e248691dfe5b66d93e1bad151f25811dde5786291",
+      "status": "Deployed and browser verified",
+      "change": "Management path visible across scopes with verified probe scheduling"
     }
   ]
 }

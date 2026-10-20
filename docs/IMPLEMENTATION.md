@@ -161,3 +161,7 @@ The following links are generated from repository files. Consult each component 
 ## Environment controls workflow
 
 [R53 layout, timing, notifications, source and rollback](../automation/environment-controls/README.md) organizes attention, paths, systems and activity with explicit evidence freshness and preserved action gates.
+
+## Shared management access path
+
+[R54 shared-path display, schedule, source and rollback](../automation/management-path-display/README.md) preserves open panels while updating evidence and explaining stale or untested paths.
