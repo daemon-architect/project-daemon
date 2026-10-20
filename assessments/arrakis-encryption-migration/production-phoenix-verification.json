@@ -1,0 +1,7 @@
+{
+  "daemon-caladan-network": 0,
+  "daemon-phoenix-model": 0,
+  "observed_state": "PRODUCTION_ENCRYPTED_VERIFIED",
+  "production_paths_changed": true,
+  "remaining_local_migration_alerts": 0
+}

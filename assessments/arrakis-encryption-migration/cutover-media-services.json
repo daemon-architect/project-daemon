@@ -1,0 +1,64 @@
+{
+  "observed_at": 1792530317.7685792,
+  "transport": "existing SSH",
+  "guests": [
+    {
+      "role": "plex",
+      "services": [
+        {
+          "unit": "plexmediaserver.service",
+          "active": "active",
+          "substate": "running"
+        }
+      ],
+      "required_services_active": true,
+      "plex_identity_http": 200
+    },
+    {
+      "role": "media",
+      "services": [
+        {
+          "unit": "nginx.service",
+          "active": "active",
+          "substate": "running"
+        },
+        {
+          "unit": "prowlarr.service",
+          "active": "active",
+          "substate": "running"
+        },
+        {
+          "unit": "radarr.service",
+          "active": "active",
+          "substate": "running"
+        },
+        {
+          "unit": "seerr.service",
+          "active": "active",
+          "substate": "running"
+        },
+        {
+          "unit": "sonarr.service",
+          "active": "active",
+          "substate": "running"
+        }
+      ],
+      "required_services_active": true,
+      "plex_identity_http": null
+    },
+    {
+      "role": "download",
+      "services": [
+        {
+          "unit": "daemon-sabnzbd.service",
+          "active": "active",
+          "substate": "running"
+        }
+      ],
+      "required_services_active": true,
+      "plex_identity_http": null
+    }
+  ],
+  "all_required_services_active": true,
+  "scope": "Service health; no user playback or authenticated-browser test"
+}

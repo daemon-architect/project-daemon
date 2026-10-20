@@ -4,7 +4,7 @@ from truenas_api_client import Client
 B=pathlib.Path('/var/lib/daemon/arrakis-local-encryption')
 os.umask(0o077);os.nice(15)
 lock=(B/'verification.lock').open('w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-state=json.loads((B/'current.json').read_text());assert state['state']=='READY_FOR_LOCAL_CONTENT_VERIFICATION';plan_name=state.get('latest_snapshot_plan','plan.json');assert plan_name in ['plan.json','catchup-plan.json'];p=json.loads((B/plan_name).read_text());out={'state':'RUNNING','snapshot':p['snapshot'],'started_at':time.time(),'results':[],'production_paths_changed':False,'scope':'Snapshot identities, properties, root ACLs and up to three bounded file samples per filesystem; not a full content hash or application recovery test.'}
+state=json.loads((B/'current.json').read_text());assert state['state']=='READY_FOR_LOCAL_CONTENT_VERIFICATION';plan_name=state.get('latest_snapshot_plan','plan.json');assert plan_name in ['plan.json','catchup-plan.json','final-sync-plan.json'];p=json.loads((B/plan_name).read_text());out={'state':'RUNNING','snapshot':p['snapshot'],'started_at':time.time(),'results':[],'production_paths_changed':False,'scope':'Snapshot identities, properties, root ACLs and up to three bounded file samples per filesystem; not a full content hash or application recovery test.'}
 def save():
  out['observed_at']=time.time();f=B/'local-content-verification.tmp';f.write_text(json.dumps(out,indent=2));f.replace(B/'local-content-verification.json')
 def run(*a):return subprocess.check_output(a,text=True,stderr=subprocess.PIPE,timeout=60).strip()

@@ -14,6 +14,14 @@ def incidents(observation, now):
         return [item('verification-stopped', 'Arrakis encrypted-copy verification stopped',
                      'Automatic content acceptance failed, timed out or lost its copy heartbeat. Preserve originals and inspect the local verification receipt; cutover remains blocked.')]
     state = observation.get('state')
+    if state == 'PRODUCTION_ENCRYPTED_VERIFIED':
+        if (observation.get('production_paths_changed') is True
+                and observation.get('cutover_approved') is True
+                and observation.get('completed') == observation.get('total') == 13
+                and observation.get('acceptance_state') == 'PASS_BOUNDED_ACCEPTANCE'):
+            return []
+        return [item('completion-inconsistent', 'Arrakis cutover completion evidence is inconsistent',
+                     'The completion state lacks required path, dataset or content acceptance evidence. Review the cutover receipts.')]
     if state == 'STOP':
         return [item('stopped', 'Arrakis encrypted working copy stopped',
                      'The copy failed or a safety gate stopped it. Original data and resumable receive state are retained. Review the local-copy receipt before resuming.')]

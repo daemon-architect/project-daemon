@@ -35,5 +35,17 @@ class CopyAlerts(unittest.TestCase):
     def test_waiting_for_healthy_copy_is_not_failure(self):
         self.assertEqual(incidents(dict(self.live,acceptance_state='WAITING_FOR_CATCHUP'),1000),[])
 
+    def test_verified_production_clears_pending_cutover(self):
+        value=dict(self.live,state='PRODUCTION_ENCRYPTED_VERIFIED',production_paths_changed=True,cutover_approved=True,completed=13,total=13,acceptance_state='PASS_BOUNDED_ACCEPTANCE')
+        self.assertEqual(incidents(value,1000),[])
+
+    def test_incomplete_production_evidence_is_not_success(self):
+        value=dict(self.live,state='PRODUCTION_ENCRYPTED_VERIFIED',production_paths_changed=True,cutover_approved=True,completed=12,total=13,acceptance_state='PASS_BOUNDED_ACCEPTANCE')
+        self.assertEqual(incidents(value,1000)[0]['status'],'failed')
+
+    def test_production_requires_path_and_acceptance_proof(self):
+        value=dict(self.live,state='PRODUCTION_ENCRYPTED_VERIFIED',completed=13,total=13)
+        self.assertEqual(incidents(value,1000)[0]['status'],'failed')
+
 if __name__ == '__main__':
     unittest.main()

@@ -177,3 +177,7 @@ The following links are generated from repository files. Consult each component 
 ## Independent recovery refresh before cutover
 
 [Verified checks, actual workers and remaining cutover gates](../assessments/arrakis-encryption-migration/RECOVERY-REFRESH.md).
+
+## Verified encrypted production cutover
+
+[Implementation, rollback boundary and verified production acceptance](../assessments/arrakis-encryption-migration/FINAL-CUTOVER.md).
