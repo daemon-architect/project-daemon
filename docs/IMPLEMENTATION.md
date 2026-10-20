@@ -181,3 +181,7 @@ The following links are generated from repository files. Consult each component 
 ## Verified encrypted production cutover
 
 [Implementation, rollback boundary and verified production acceptance](../assessments/arrakis-encryption-migration/FINAL-CUTOVER.md).
+
+## Staged enterprise boot verification
+
+[Restart sequence, native encrypted unlock evidence, persistent Forge worker, safety tests and acceptance limits](../assessments/environment-restart/README.md).
