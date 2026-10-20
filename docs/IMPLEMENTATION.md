@@ -185,3 +185,7 @@ The following links are generated from repository files. Consult each component 
 ## Staged enterprise boot verification
 
 [Restart sequence, native encrypted unlock evidence, persistent Forge worker, safety tests and acceptance limits](../assessments/environment-restart/README.md).
+
+## Ongoing encrypted production recovery
+
+[Native daily replication, implementation, acceptance and rollback](../assessments/arrakis-encryption-migration/PRODUCTION-RECOVERY.md).
