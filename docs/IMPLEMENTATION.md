@@ -157,3 +157,7 @@ The following links are generated from repository files. Consult each component 
 ## Traffic-path evidence freshness
 
 [R52 freshness logic, source, verification and rollback](../automation/environment-evidence-fix/README.md) preserves open panels while updating evidence and explaining stale or untested paths.
+
+## Environment controls workflow
+
+[R53 layout, timing, notifications, source and rollback](../automation/environment-controls/README.md) organizes attention, paths, systems and activity with explicit evidence freshness and preserved action gates.

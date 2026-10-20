@@ -1,7 +1,7 @@
 {
-  "version": "R52",
-  "git_tag": "phoenix/R52",
-  "manifest": "R52.json",
+  "version": "R53",
+  "git_tag": "phoenix/R53",
+  "manifest": "R53.json",
   "history": "history.json",
   "version_scheme": "retained-artifact revision"
 }
