@@ -165,3 +165,7 @@ The following links are generated from repository files. Consult each component 
 ## Shared management access path
 
 [R54 shared-path display, schedule, source and rollback](../automation/management-path-display/README.md) preserves open panels while updating evidence and explaining stale or untested paths.
+
+## Critical-path freshness
+
+[R55 critical-path timing, source and rollback](../automation/critical-path-timing/README.md) preserves open panels while updating evidence and explaining stale or untested paths.

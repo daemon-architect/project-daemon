@@ -1,0 +1,9 @@
+{
+  "direct_fresh_result": true,
+  "expires_after_25_seconds": true,
+  "failed_read_not_green": true,
+  "stage": "preview",
+  "javascript_errors": 0,
+  "display_poll_seconds": 5,
+  "supervisor_schedule_seconds": 10
+}

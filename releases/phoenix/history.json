@@ -484,6 +484,15 @@
       "index_sha256": "2a90a4dbf88a264a0e63cb3e248691dfe5b66d93e1bad151f25811dde5786291",
       "status": "Deployed and browser verified",
       "change": "Management path visible across scopes with verified probe scheduling"
+    },
+    {
+      "revision": "R55",
+      "artifact": "phoenix-R55",
+      "recorded_at_utc": "2026-10-20T02:28:10.039208+00:00",
+      "timestamp_evidence": "Deployed manifest timestamp",
+      "index_sha256": "24c6fec7145ac8bb1e45f1fc769de2a42e320cfdc78a1605e0f8198abddabc35",
+      "status": "Deployed and browser verified",
+      "change": "Direct critical-path status with five-second display and ten-second supervisor schedule"
     }
   ]
 }

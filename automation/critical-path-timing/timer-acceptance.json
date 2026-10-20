@@ -1,0 +1,6 @@
+{
+  "timer_active": "active",
+  "interval_seconds": 10,
+  "accuracy_seconds": 2,
+  "backup": "/var/lib/daemon/critical-path-timer-backup"
+}

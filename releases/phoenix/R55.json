@@ -1,0 +1,172 @@
+{
+  "version": "R55",
+  "generated_at": 1792463290.0392084,
+  "git_tag": "phoenix/R55",
+  "files": [
+    {
+      "file": "web/api.js",
+      "sha256": "64bfe1f8e29cee78c05987901cef7796d06c28e31fb86851b1d4d84513593cb4"
+    },
+    {
+      "file": "web/command.css",
+      "sha256": "2f8d496aaba955a7de00adfef47c8e2046e170402aae24c8645b4a943eec66c0"
+    },
+    {
+      "file": "web/command.js",
+      "sha256": "9633b8682c7777941992a7063225198a76728d38819fa1daf909aec759631b05"
+    },
+    {
+      "file": "web/diagnostics.js",
+      "sha256": "942430592a2fcf3ba17deed7631caadd2f73b279a90d3ad7a88c3aacf242aff2"
+    },
+    {
+      "file": "web/environment.css",
+      "sha256": "7e397eda1f2b766f4903b76297138facad6a3d7ef33d908dc7340b63394368de"
+    },
+    {
+      "file": "web/environment.js",
+      "sha256": "8806a03e7dd2673402d2fb25c918f3af9441d85e6d62f51903e822715ebc001b"
+    },
+    {
+      "file": "web/index.html",
+      "sha256": "24c6fec7145ac8bb1e45f1fc769de2a42e320cfdc78a1605e0f8198abddabc35"
+    },
+    {
+      "file": "web/intelligence.css",
+      "sha256": "432fbd090c4ceb6b8b9d262aff5a2e78c9b60dc98c291d12d95d8ce2050008bf"
+    },
+    {
+      "file": "web/intelligence.js",
+      "sha256": "1a3c186133fff790e6437fc25f4ee506a48d8a8a5bd85ec7dac2b1f2a0af9628"
+    },
+    {
+      "file": "web/investigation.js",
+      "sha256": "f1d0275a879699c0182b236df9351e79beb52136e19a110abda7133fab5cd9f4"
+    },
+    {
+      "file": "web/navigation.css",
+      "sha256": "5549952a58e51e9ff88d24ed8c0c94bdb7201dd07b2dbe33ba34e5e1142bac6c"
+    },
+    {
+      "file": "web/plex.css",
+      "sha256": "5918ca6f60d98b329ed7a2c413445e21105c648d18914ca3c89323ba8fea6d83"
+    },
+    {
+      "file": "api/alert_details.py",
+      "sha256": "4f1cbf1cb82ea158fec1567d28c2a8c99c6186b8fbb5d8a734aabbe76605cce9"
+    },
+    {
+      "file": "api/argus_read.py",
+      "sha256": "f5cc814c959d87706abe01c62b6835c287767e89655a3ca049f86147723b15b5"
+    },
+    {
+      "file": "api/broker_auth.py",
+      "sha256": "9f3d551af1f1c6c42ea4b2bb9e92e60e64adec1affbec13f15999e221a0c1cf3"
+    },
+    {
+      "file": "api/encrypted_cleanup_action.py",
+      "sha256": "2329d2ded38068b5b08509836b8e73a1466c39202c6e6152007edb9f40223b6f"
+    },
+    {
+      "file": "api/environment_api.py",
+      "sha256": "dd28df6f2ce8c3da85d0dd843576485964aeaf46deccce3d4bac3545bb1c134a"
+    },
+    {
+      "file": "api/exercise_api.py",
+      "sha256": "8d252caf5180fa3b81f7341a02d828298ce84442627261043f6f78b87bec9c9b"
+    },
+    {
+      "file": "api/guest_console.py",
+      "sha256": "51eb69be216050dd92c4ecd69a0dd9f38ad59304ee9ad868ef77ab87b211b705"
+    },
+    {
+      "file": "api/guest_terminal.py",
+      "sha256": "5427acb548b98f7e483f6197ceac387d3cc845341196a130241a3a4786a8f43e"
+    },
+    {
+      "file": "api/infrastructure_inventory.py",
+      "sha256": "8eefff38ec0439198758168e0106b6e9f152e1041c16da78cfe2a263a0c985fa"
+    },
+    {
+      "file": "api/lab_recovery.py",
+      "sha256": "b8e52e06df204827c1925f091511c22fe5510cb3684533e9f23b1b5a8b2df724"
+    },
+    {
+      "file": "api/operation_audit.py",
+      "sha256": "d8e2145b15e16b75f90b28652fc8ce34ae4055658ecacbf0109cc29fb68b9298"
+    },
+    {
+      "file": "api/operations.py",
+      "sha256": "0b00758cc89bdc082ba668f069e1ea6deb8ad0c0391add5fa04fbef3e7820e5e"
+    },
+    {
+      "file": "api/proton_api.py",
+      "sha256": "69ec3f3c580d9b2f181470224829504c46d4763c7c1cc3810e512460f2a30f8e"
+    },
+    {
+      "file": "api/proton_location.py",
+      "sha256": "dcd4458a330dd5d20275a2246520e0ed330d2b115ab1fac958bf69b48a6f7e00"
+    },
+    {
+      "file": "api/proton_profile.py",
+      "sha256": "d86605df16df986e37f16948ad7ff63126c8849bf92774fc4cc4722359306602"
+    },
+    {
+      "file": "api/reminders.py",
+      "sha256": "7805f0690dfb1ba51c4341849251773b05673c70eb67808497e2edbc3efd5124"
+    },
+    {
+      "file": "api/request_intake.py",
+      "sha256": "5a305bac5db0028e98e0de250ebf84e3b813c1ab53c445fc41f8e08cddfaac9c"
+    },
+    {
+      "file": "api/secure_transport.py",
+      "sha256": "92551deb10211d76a93d4321dd0bae0cd22bbde322f061000104c1cd2378d1f2"
+    },
+    {
+      "file": "api/server.py",
+      "sha256": "ac2fdd76be36634d0a3aad7682d9623ca5e55a58c1a6d4926a53df0d46fad24d"
+    },
+    {
+      "file": "api/session_auth.py",
+      "sha256": "5d5f7afd4b8b09ca468040c59cf902dacd1e909180fb49613fd1f1ba5588970f"
+    },
+    {
+      "file": "api/shodan_lookup.py",
+      "sha256": "d17d6344a05d1b11cf4e994c088bb301b6bba5661248a472cac5cabcdc796e01"
+    },
+    {
+      "file": "api/soc_api.py",
+      "sha256": "562f4ad07f795cc8803b35b6d6e147d5884ef569c51f1963808095f52f40b425"
+    },
+    {
+      "file": "api/staging_action.py",
+      "sha256": "4f9783d54bbadd4a146b2c9c1e10be647486674b35f3e59cc3b1698e2c6604c7"
+    },
+    {
+      "file": "api/staging_broker.py",
+      "sha256": "49f75c98782bb758ec3fcdb22705d2963ab228fcd2ffc872e7eb497d904716cc"
+    },
+    {
+      "file": "api/staging_client.py",
+      "sha256": "6482deede5de54f1fb6981c73ed3acaf8f39d7ec338d1b3f0e08af3545173be7"
+    },
+    {
+      "file": "api/tools_api.py",
+      "sha256": "476eb488b8da149d329c2a0591a4464fc6c841fde244e9c588c47a2e5882d129"
+    },
+    {
+      "file": "api/traffic.py",
+      "sha256": "29e1754d127c2a4ab299d57a731cbd9f0fc3f4eab49ff94a25a5628487a896cb"
+    },
+    {
+      "file": "soc/workbench.js",
+      "sha256": "a8f202b615fdae3bef642d749f130ceab571a417949af24d46193195eb29b04a"
+    },
+    {
+      "file": "soc/index.html",
+      "sha256": "474b146d4085d84bae28f155ceb8c63ea16958369d2936b927fe865dff9fb566"
+    }
+  ],
+  "scope": "Deployed frontend JS/CSS/HTML and API Python fingerprints; runtime state and secrets excluded."
+}

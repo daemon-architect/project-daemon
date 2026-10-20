@@ -187,4 +187,4 @@ Latest implementation: [Guarded Proton activation and Wi-Fi exceptions](automati
 
 ## Phoenix work queue and versioned releases
 
-Manage pending work in **Records → Work queue**. [Implementation, acceptance and release discipline](automation/phoenix-work-queue/README.md) describes the current **Phoenix R54** release and its retained-build history. Fingerprints identify deployed code; complete reproducible source coverage remains in progress. [RelayX security review](assessments/relayx/security-review-20261018.md) records required manual maintenance.
+Manage pending work in **Records → Work queue**. [Implementation, acceptance and release discipline](automation/phoenix-work-queue/README.md) describes the current **Phoenix R55** release and its retained-build history. Fingerprints identify deployed code; complete reproducible source coverage remains in progress. [RelayX security review](assessments/relayx/security-review-20261018.md) records required manual maintenance.
