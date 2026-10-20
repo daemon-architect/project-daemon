@@ -1,0 +1,12 @@
+{
+  "state": "copying",
+  "phase": "encrypted_working_catchup",
+  "completed": 11,
+  "total": 13,
+  "written_stream_bytes": 10927562661384,
+  "catchup_stream_bytes": 1714876888,
+  "estimated_catchup_bytes": 671616486920,
+  "initial_stream_bytes": 10925847784496,
+  "observed_at": 1792503601.8139193,
+  "production_paths_changed": false
+}

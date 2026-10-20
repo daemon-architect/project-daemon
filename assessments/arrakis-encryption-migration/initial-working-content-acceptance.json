@@ -1,0 +1,153 @@
+{
+  "state": "REVIEW_EMPTY_OR_UNSAMPLED_DATASETS",
+  "started_at": 1792503148.1413622,
+  "results": [
+    {
+      "dataset_number": 1,
+      "state": "PASS",
+      "samples": 3,
+      "sample_bytes_per_side": 4553,
+      "snapshot_identity_and_safety": true,
+      "root_acl_matches": true,
+      "entries_examined": 3,
+      "traversal_complete": false,
+      "destination_unmounted": true
+    },
+    {
+      "dataset_number": 2,
+      "state": "NO_NONEMPTY_SAMPLE",
+      "samples": 0,
+      "sample_bytes_per_side": 0,
+      "snapshot_identity_and_safety": true,
+      "root_acl_matches": true,
+      "entries_examined": 0,
+      "traversal_complete": true,
+      "destination_unmounted": true
+    },
+    {
+      "dataset_number": 3,
+      "state": "NO_NONEMPTY_SAMPLE",
+      "samples": 0,
+      "sample_bytes_per_side": 0,
+      "snapshot_identity_and_safety": true,
+      "root_acl_matches": true,
+      "entries_examined": 0,
+      "traversal_complete": true,
+      "destination_unmounted": true
+    },
+    {
+      "dataset_number": 4,
+      "state": "PASS",
+      "samples": 3,
+      "sample_bytes_per_side": 476769,
+      "snapshot_identity_and_safety": true,
+      "root_acl_matches": true,
+      "entries_examined": 7,
+      "traversal_complete": false,
+      "destination_unmounted": true
+    },
+    {
+      "dataset_number": 5,
+      "state": "PASS",
+      "samples": 3,
+      "sample_bytes_per_side": 9437184,
+      "snapshot_identity_and_safety": true,
+      "root_acl_matches": true,
+      "entries_examined": 3,
+      "traversal_complete": false,
+      "destination_unmounted": true
+    },
+    {
+      "dataset_number": 6,
+      "state": "PASS",
+      "samples": 3,
+      "sample_bytes_per_side": 9437184,
+      "snapshot_identity_and_safety": true,
+      "root_acl_matches": true,
+      "entries_examined": 3,
+      "traversal_complete": false,
+      "destination_unmounted": true
+    },
+    {
+      "dataset_number": 7,
+      "state": "NO_NONEMPTY_SAMPLE",
+      "samples": 0,
+      "sample_bytes_per_side": 0,
+      "snapshot_identity_and_safety": true,
+      "root_acl_matches": true,
+      "entries_examined": 0,
+      "traversal_complete": true,
+      "destination_unmounted": true
+    },
+    {
+      "dataset_number": 8,
+      "state": "PASS",
+      "samples": 1,
+      "sample_bytes_per_side": 8196,
+      "snapshot_identity_and_safety": true,
+      "root_acl_matches": true,
+      "entries_examined": 1,
+      "traversal_complete": true,
+      "destination_unmounted": true
+    },
+    {
+      "dataset_number": 9,
+      "state": "PASS",
+      "samples": 3,
+      "sample_bytes_per_side": 13041,
+      "snapshot_identity_and_safety": true,
+      "root_acl_matches": true,
+      "entries_examined": 4,
+      "traversal_complete": false,
+      "destination_unmounted": true
+    },
+    {
+      "dataset_number": 10,
+      "state": "NO_NONEMPTY_SAMPLE",
+      "samples": 0,
+      "sample_bytes_per_side": 0,
+      "snapshot_identity_and_safety": true,
+      "root_acl_matches": true,
+      "entries_examined": 0,
+      "traversal_complete": true,
+      "destination_unmounted": true
+    },
+    {
+      "dataset_number": 11,
+      "state": "PASS",
+      "samples": 3,
+      "sample_bytes_per_side": 9437184,
+      "snapshot_identity_and_safety": true,
+      "root_acl_matches": true,
+      "entries_examined": 3,
+      "traversal_complete": false,
+      "destination_unmounted": true
+    },
+    {
+      "dataset_number": 12,
+      "state": "PASS",
+      "samples": 3,
+      "sample_bytes_per_side": 16744,
+      "snapshot_identity_and_safety": true,
+      "root_acl_matches": true,
+      "entries_examined": 3,
+      "traversal_complete": false,
+      "destination_unmounted": true
+    },
+    {
+      "dataset_number": 13,
+      "state": "PASS",
+      "samples": 3,
+      "sample_bytes_per_side": 16459,
+      "snapshot_identity_and_safety": true,
+      "root_acl_matches": true,
+      "entries_examined": 3,
+      "traversal_complete": false,
+      "destination_unmounted": true
+    }
+  ],
+  "production_paths_changed": false,
+  "scope": "Snapshot identities, properties, root ACLs and up to three bounded file samples per filesystem; not a full content hash or application recovery test.",
+  "observed_at": 1792503168.6206152,
+  "finished_at": 1792503168.6206133
+}
