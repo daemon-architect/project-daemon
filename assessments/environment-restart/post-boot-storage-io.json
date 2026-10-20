@@ -1,0 +1,24 @@
+{
+  "forge": {
+    "probes": {
+      "backup": {
+        "write_fsync_readback": true,
+        "own_probe_removed": true
+      },
+      "media_import": {
+        "write_fsync_readback": true,
+        "own_probe_removed": true
+      }
+    },
+    "all_pass": true
+  },
+  "log": {
+    "probes": {
+      "archive": {
+        "write_fsync_readback": true,
+        "own_probe_removed": true
+      }
+    },
+    "all_pass": true
+  }
+}

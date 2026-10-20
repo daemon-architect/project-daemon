@@ -1,0 +1,5 @@
+{
+  "network_key_matches_hypervisor_guest_key": true,
+  "pinned_key_updated": true,
+  "strict_ssh_verified": true
+}

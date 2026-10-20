@@ -1,0 +1,6 @@
+{
+  "cloud_init_host_key_deletion_disabled": true,
+  "current_host_key_unchanged": true,
+  "ssh_restarted": false,
+  "future_boot_not_retested": true
+}

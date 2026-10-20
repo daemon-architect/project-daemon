@@ -1,0 +1,10 @@
+{
+  "services": {
+    "wazuh-manager": true,
+    "wazuh-indexer": true,
+    "wazuh-dashboard": true
+  },
+  "all_services_active": true,
+  "agent_inventory_query_success": true,
+  "active_agent_rows": 12
+}

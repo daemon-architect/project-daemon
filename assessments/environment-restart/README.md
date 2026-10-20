@@ -61,3 +61,25 @@ Removing the optional boot-verification unit does not undo any storage migration
 The controller writes `/opt/daemon/state/phoenix/environment-restart-current.json` and adds the result to the existing Security Improvements summary. It does not render VM-running state as application success. A service that fails readiness retains a failure result rather than initiating uncontrolled restarts. Three additional tests verify that both infrastructure and application checks must pass.
 
 Installed units: `daemon-environment-service-verify.timer` and `.service`. The timer is enabled for boot, with no periodic recurrence within the same boot. Retire these exercise-specific units after reviewing the retained results if ongoing boot verification is not desired.
+
+## Final observed result — 2026-10-20
+
+The coordinated restart completed. Arrakis and Caladan returned with ONLINE pools and automatic encryption unlock. Forge returned with all eleven expected enterprise guests and no unexpected guests. Three exclusive temporary-file write/flush/readback checks passed and removed their own files. Phoenix and issuing-CA DNS resolution and trusted HTTPS returned HTTP 200. A fresh native logger event was observed at LOG and indexed in Security Onion. Wazuh manager, indexer and dashboard were active; the native query reported twelve active agent entries.
+
+Seerr required one automatic startup retry and then became ready without manual service intervention. Initial absence of the synthetic log event in the search index resolved as the post-boot pipeline settled. These observations are retained rather than presenting startup as instantaneous.
+
+See `final-acceptance.json` and the bounded receipts in this directory. The earlier NAS-only receipt correctly records Forge acceptance as pending at that earlier stage. This was a clean reboot exercise, not a power-cut, backup-restore, TV-playback, or authenticated-browser acceptance test. Agent counts do not establish complete coverage. Network appliances were intentionally left running.
+
+## Reboot-discovered Git identity drift and remediation
+
+Strict SSH publication correctly refused a changed Git VM host key after boot. The VM guest-agent channel on the trusted hypervisor provided the actual host public key; it matched the key presented on the network. Only then was the stale pinned key replaced, retaining the old pin privately. Strict checking remained enabled and authenticated SSH passed.
+
+The host key and cloud-init SSH semaphore were both generated during this boot, with two cloud-init instance records present. The installed cloud-init implementation supports `ssh_deletekeys`. The deployed `99-daemon-preserve-host-keys.cfg` sets it to false so refreshed instance metadata does not delete this installed server identity. SSH was not restarted, credentials were unchanged, and the current public key was unchanged by the configuration fix. A further reboot was not performed to retest this setting.
+
+For an installed server whose identity has already been independently verified, deploy the included configuration with:
+
+```sh
+sudo install -o root -g root -m 0644 99-daemon-preserve-host-keys.cfg /etc/cloud/cloud.cfg.d/99-daemon-preserve-host-keys.cfg
+```
+
+This is an installed-server policy, not an image-cloning recipe. New cloned hosts must have unique host keys. Never bypass a changed-host-key warning or trust network key discovery alone; confirm the key through an independent trusted channel first. The previous pin stays in the private local restart checkpoint and is excluded from this package.
