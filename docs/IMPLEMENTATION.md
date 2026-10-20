@@ -153,3 +153,7 @@ The following links are generated from repository files. Consult each component 
 ## Appliance reporting destinations
 
 [R51 reporting paths, source, verification and rollback](../automation/appliance-reporting/README.md) names reporting destinations and separates forwarding, collection and indexed receipt.
+
+## Traffic-path evidence freshness
+
+[R52 freshness logic, source, verification and rollback](../automation/environment-evidence-fix/README.md) preserves open panels while updating evidence and explaining stale or untested paths.
