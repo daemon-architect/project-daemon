@@ -137,3 +137,7 @@ The following links are generated from repository files. Consult each component 
 ## Verified core platform specifications
 
 [Core OS, hardware and collection procedure](inventory/README.md) provides current Forge, Arrakis, Caladan and CTRL evidence, a read-only collector, and explicit remaining rebuild gaps.
+
+## Media antivirus signature automation
+
+[FreshClam deployment, verification and rollback](../automation/media-signature-updates/README.md) includes the configuration script, two-hour signature schedule, failure recovery, targeted scan results and remaining scan-coverage gaps.
