@@ -1,0 +1,15 @@
+{
+  "failed_page_refresh_explicit": true,
+  "repeated_status_deduplicated": true,
+  "persistent_failure_notice": true,
+  "recovery_transition_recorded": true,
+  "stage": "preview",
+  "four_sections": true,
+  "separate_refresh_timers": true,
+  "evidence_dialog_survives_refresh": true,
+  "keyboard_close": true,
+  "inventory_controls_preserved": true,
+  "mobile_no_page_overflow": true,
+  "javascript_errors": 0,
+  "operational_actions_executed": false
+}

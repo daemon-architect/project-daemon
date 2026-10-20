@@ -466,6 +466,15 @@
       "index_sha256": "3b32732639c894594a9b87963df55f09cfa080bdf1e11862c56dfd802b16cf88",
       "status": "Deployed and browser verified",
       "change": "Source-timed traffic-path evidence refreshed without closing open panels"
+    },
+    {
+      "revision": "R53",
+      "artifact": "phoenix-R53",
+      "recorded_at_utc": "2026-10-20T01:49:02.729532+00:00",
+      "timestamp_evidence": "Deployed manifest timestamp",
+      "index_sha256": "2a1f74688fb8910959599105ab2502f8a68d91acbad94fc97211ce2425d3eef1",
+      "status": "Deployed and browser verified",
+      "change": "Four-section Environment controls with separate timers and deduplicated session notifications"
     }
   ]
 }
