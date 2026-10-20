@@ -1,0 +1,22 @@
+{
+  "state": "BOOT_INFRASTRUCTURE_PASS",
+  "observed_at": 1792536418.353183,
+  "boot_changed": true,
+  "expected_guests_running": [
+    100,
+    501,
+    521,
+    522,
+    523,
+    525,
+    529,
+    531,
+    532,
+    540,
+    541
+  ],
+  "unexpected_guests": [],
+  "missing_guests": [],
+  "required_mounts_ready": true,
+  "application_checks": "Pending independent service acceptance; running VM is not application health."
+}

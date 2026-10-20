@@ -1,0 +1,35 @@
+{
+  "status": "PASS_WITH_STATED_LIMITS",
+  "observed_at": "2026-10-20T22:54:31.241081+00:00",
+  "nas_reboots_verified": 2,
+  "forge_boot_changed": true,
+  "expected_guests_running": 11,
+  "unexpected_guests": 0,
+  "storage_write_flush_readback_probes": 3,
+  "dns_and_trusted_https": [
+    "Phoenix",
+    "issuing CA"
+  ],
+  "normal_log_event_received_and_indexed": true,
+  "wazuh_services_active": true,
+  "wazuh_active_agent_rows": 12,
+  "automatic_startup_retries": {
+    "seerr": 1
+  },
+  "manual_service_restart_required": false,
+  "limits": [
+    "Clean coordinated restart, not sudden power-loss simulation",
+    "No user playback or TV-client test",
+    "No authenticated browser workflow test",
+    "Native agent count is not proof of complete enterprise coverage",
+    "No backup restore performed",
+    "Cerberus and RelayX deliberately remained online"
+  ],
+  "remediation": {
+    "git_host_key_changed_during_cloud_init": true,
+    "new_identity_verified_via_hypervisor": true,
+    "strict_ssh_restored": true,
+    "cloud_init_host_key_deletion_disabled": true,
+    "future_boot_of_key_preservation_not_retested": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "phoenix": {
+    "dns_resolves": true,
+    "http_status": 200,
+    "tls_chain_and_hostname_verified": true
+  },
+  "pki": {
+    "dns_resolves": true,
+    "http_status": 200,
+    "tls_chain_and_hostname_verified": true
+  }
+}

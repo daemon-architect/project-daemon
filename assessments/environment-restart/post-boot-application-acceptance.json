@@ -1,0 +1,75 @@
+{
+  "state": "PASS_BOUNDED_SERVICE_ACCEPTANCE",
+  "forge_state": "BOOT_INFRASTRUCTURE_PASS",
+  "checks": {
+    "phoenix": {
+      "services": {
+        "phoenix-api.service": true,
+        "phoenix-console.service": true,
+        "phoenix-terminal.service": true
+      },
+      "ok": true
+    },
+    "ca": {
+      "services": {
+        "step-ca.service": true
+      },
+      "ok": true
+    },
+    "log": {
+      "services": {
+        "rsyslog.service": true
+      },
+      "ok": true
+    },
+    "mon": {
+      "services": {
+        "prometheus.service": true,
+        "alertmanager.service": true,
+        "grafana-server.service": true
+      },
+      "ok": true
+    },
+    "argus": {
+      "services": {
+        "docker.service": true
+      },
+      "ok": true,
+      "running_containers": 23,
+      "unhealthy_containers": 0
+    },
+    "plex": {
+      "services": {
+        "plexmediaserver.service": true
+      },
+      "ok": true,
+      "plex_identity_http": 200
+    },
+    "media": {
+      "services": {
+        "nginx.service": true,
+        "prowlarr.service": true,
+        "radarr.service": true,
+        "seerr.service": true,
+        "sonarr.service": true
+      },
+      "ok": true
+    },
+    "download": {
+      "services": {
+        "daemon-sabnzbd.service": true
+      },
+      "ok": true
+    },
+    "wazuh_web": {
+      "ok": true,
+      "scope": "TCP listener only; application and ingest not verified"
+    },
+    "git_ssh": {
+      "ok": true,
+      "scope": "TCP listener only; application and ingest not verified"
+    }
+  },
+  "scope": "Boot, required service states, Plex identity HTTP, container health and selected TCP listeners. No playback, authenticated UI, restore, or end-to-end detection pipeline test.",
+  "observed_at": "2026-10-20T22:50:38.196271+00:00"
+}
