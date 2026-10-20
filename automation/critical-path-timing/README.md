@@ -1,0 +1,9 @@
+# Phoenix R55 — critical-path freshness
+
+Media acquisition and Proton now use the existing cached supervisor result directly rather than waiting for the environment-model collection and page polling pipeline. The supervisor runs every 10 seconds (systemd accuracy 2 seconds); the active, visible Operations page reads its authenticated cached endpoint every 5 seconds. Evidence older than 25 seconds, or a failed read, is shown as stale. These are scheduling targets, not guaranteed probe completion times. Slow or unavailable dependencies remain visible.
+
+The supervisor retains its single-run lock, observer timeouts, fail-closed media gates and acquisition heartbeats. No WG1, routing, firewall, exit-IP measurement schedule, or migration settings changed. Browser refreshes do not initiate network probes. The supervisor frequency rises from four to six executions per minute; checks remain bounded and overlapping runs are prevented. No outage was induced to test fallback.
+
+Implementation: `build.py` applies the incremental UI change to R54 source snapshots; `deploy.py` verifies source hashes, retains the old release and metadata, and atomically installs immutable R55 frontend assets. Raw source snapshots and authentication helpers are not exported. `timer-update.py` documents the guarded timer edit executed on the controller. Preview and live receipts validate fresh/stale/failed-read states and absence of JavaScript errors. Timer receipt verifies the installed interval and active state.
+
+Rollback: restore the controller timer from `/var/lib/daemon/critical-path-timer-backup/timer.before`, run `systemctl daemon-reload` then `systemctl restart daemon-proton-egress-supervisor.timer`. Restore the frontend symlink and release metadata recorded under `/var/lib/daemon/critical-path-checkpoints/`. No API restart is needed.
