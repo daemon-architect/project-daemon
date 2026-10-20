@@ -1,0 +1,14 @@
+{
+  "stage": "live",
+  "revision": "R48",
+  "four_operational_summaries": true,
+  "direct_availability_navigation": true,
+  "records_board_link": true,
+  "desktop_connection_title_px": 26,
+  "duplicate_update_banner_removed": true,
+  "mobile_no_horizontal_overflow": true,
+  "mobile_summary_single_column": true,
+  "release_dialog_works": true,
+  "javascript_errors": 0,
+  "operational_actions_executed": false
+}

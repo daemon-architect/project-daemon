@@ -141,3 +141,7 @@ The following links are generated from repository files. Consult each component 
 ## Media antivirus signature automation
 
 [FreshClam deployment, verification and rollback](../automation/media-signature-updates/README.md) includes the configuration script, two-hour signature schedule, failure recovery, targeted scan results and remaining scan-coverage gaps.
+
+## Phoenix information hierarchy and navigation
+
+[R49 source, current screenshot, validation and rollback](../automation/phoenix-clarity/README.md) documents ongoing operational summaries, freshness, responsive typography and Project board access.
