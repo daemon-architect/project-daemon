@@ -1,0 +1,30 @@
+/* R48: readable hierarchy without changing Atlas label geometry. */
+.headline h1{font-size:26px;line-height:1.25;letter-spacing:-.4px}
+.measurement .number{font-size:26px;line-height:1.25}
+.overview-stats .measurement{padding:16px 18px}
+.egress-hero{padding:18px 22px;margin-bottom:18px}
+.egress-heading{margin:12px 0;gap:14px}
+.egress-emblem{width:46px;height:50px;min-width:46px}
+.egress-emblem svg{width:30px;height:30px}
+.egress-heading h1{font-size:26px;line-height:1.2;margin:4px 0 6px}
+.egress-heading p{font-size:13px;margin:0;line-height:1.5}
+.egress-route{padding:12px 14px;gap:12px;margin:12px 0}
+.egress-hop{padding:10px 12px;min-height:0}
+.egress-hop strong{font-size:15px}
+.egress-facts{margin:12px 0;gap:12px}
+.egress-fact{padding:6px 0}
+.egress-fact strong{font-size:18px;line-height:1.3}
+.egress-bottomline{padding-top:10px;margin-top:10px}
+.clarity-overview{margin:18px 0 24px}
+.clarity-overview .sectionhead{margin-bottom:6px}
+.clarity-overview h2{font-size:19px;margin:0}
+.clarity-overview>.count{margin:6px 0 12px;font-size:12px;line-height:1.5}
+.clarity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.clarity-item{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:16px;text-align:left;white-space:normal;border:1px solid var(--line);border-left:3px solid #71849c;background:#101a28;border-radius:9px;min-width:0;color:var(--ink,#e1e9f5)}
+.clarity-item.warn{border-left-color:#e0b16f}.clarity-item.good{border-left-color:#69cfad}
+.clarity-item:hover,.clarity-item:focus-visible{background:#18263a;border-color:#90b9e3;outline:2px solid transparent}
+.clarity-label{font-size:12px;color:#b1bfd2}.clarity-item strong{font-size:18px;line-height:1.35;font-weight:600}
+.clarity-detail{font-size:13px;line-height:1.5;color:#c0ccdc;overflow-wrap:anywhere}
+.clarity-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;line-height:1.5;color:#a9bdd7;margin-top:auto}
+.scope-context{padding:14px 16px}.scope-context h2{font-size:18px}.scope-context p{font-size:12px;line-height:1.5}
+@media(max-width:700px){.headline h1{font-size:23px}.egress-hero{padding:14px}.egress-heading h1{font-size:23px}.egress-emblem{display:none}.egress-route{gap:8px;padding:10px}.egress-facts{gap:10px}.clarity-grid{grid-template-columns:1fr}.clarity-item{padding:14px}.clarity-foot{font-size:12px}.measurement .number{font-size:24px}}

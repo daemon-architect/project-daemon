@@ -421,6 +421,24 @@
       "index_sha256": "db7810b113b6dad726b278c4e2b5f5d780e9f9eb80b1b3a7919695ad3da40e90",
       "status": "Deployed; simulated legacy-feature login accepted; physical-device acceptance pending",
       "change": "Older-browser request timeout compatibility and distinct sign-in error messages"
+    },
+    {
+      "revision": "R48",
+      "artifact": "phoenix-R48",
+      "recorded_at_utc": "2026-10-20T00:35:14.763828+00:00",
+      "timestamp_evidence": "Deployed manifest timestamp",
+      "index_sha256": "ffff751317cfdcd6cc3c5a83e7446725ca1668277f2523e89b970b4b66774404",
+      "status": "Verified intermediate clarity build; superseded by operator-requested R49",
+      "change": "Readable operational summaries, scoped freshness and direct workflow navigation"
+    },
+    {
+      "revision": "R49",
+      "artifact": "phoenix-R49",
+      "recorded_at_utc": "2026-10-20T00:36:28.368244+00:00",
+      "timestamp_evidence": "Deployed manifest timestamp",
+      "index_sha256": "dff06d86d2e5ef5c765d53cc87f16bc77024fd792fdd52d4f5b40c332b779235",
+      "status": "Current verified clarity layout; permanent overview excludes temporary migration progress",
+      "change": "Readable operational summaries, scoped freshness and direct workflow navigation"
     }
   ]
 }
