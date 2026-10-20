@@ -1,0 +1,10 @@
+{
+  "fifteen_minute_checks_use_own_lifetime": true,
+  "expired_checks_explained": true,
+  "failed_refresh_unverified": true,
+  "stage": "live",
+  "panel_stays_open": true,
+  "missing_test_explained": true,
+  "partial_operator_path_explained": true,
+  "javascript_errors": 0
+}
