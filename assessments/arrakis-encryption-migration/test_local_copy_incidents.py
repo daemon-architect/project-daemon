@@ -23,5 +23,17 @@ class CopyAlerts(unittest.TestCase):
     def test_undeployed_phase_does_not_raise_false_alarm(self):
         self.assertEqual(incidents(None, 1000), [])
 
+    def test_acceptance_failure_alerts(self):
+        for result in ['STOP','STOP_TIMEOUT']:
+            self.assertEqual(incidents(dict(self.live, acceptance_state=result),1000)[0]['status'],'failed')
+
+    def test_acceptance_does_not_claim_cutover(self):
+        r=incidents(dict(self.live,state='READY_FOR_LOCAL_CONTENT_VERIFICATION',acceptance_state='PASS_BOUNDED_ACCEPTANCE'),1000)[0]
+        self.assertEqual(r['id'],'migration:local-final-sync')
+        self.assertEqual(r['status'],'degraded')
+
+    def test_waiting_for_healthy_copy_is_not_failure(self):
+        self.assertEqual(incidents(dict(self.live,acceptance_state='WAITING_FOR_CATCHUP'),1000),[])
+
 if __name__ == '__main__':
     unittest.main()

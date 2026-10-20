@@ -10,6 +10,9 @@ def incidents(observation, now):
     if not observation.get('available') or now - observation.get('checked_at', 0) > 180:
         return [item('unavailable', 'Arrakis encryption copy monitoring unavailable',
                      'Current working-copy state cannot be verified. Do not approve cutover.')]
+    if observation.get('acceptance_state') in ['STOP','STOP_TIMEOUT']:
+        return [item('verification-stopped', 'Arrakis encrypted-copy verification stopped',
+                     'Automatic content acceptance failed, timed out or lost its copy heartbeat. Preserve originals and inspect the local verification receipt; cutover remains blocked.')]
     state = observation.get('state')
     if state == 'STOP':
         return [item('stopped', 'Arrakis encrypted working copy stopped',
@@ -19,6 +22,9 @@ def incidents(observation, now):
             return [item('stale', 'Arrakis encryption copy heartbeat is stale',
                          'The copy worker has not refreshed its receipt for three minutes. Verify the worker and storage before proceeding.')]
         return []
+    if state == 'READY_FOR_LOCAL_CONTENT_VERIFICATION' and observation.get('acceptance_state')=='PASS_BOUNDED_ACCEPTANCE':
+        return [item('final-sync', 'Arrakis encrypted copy awaits final synchronization',
+                     'Online catch-up and bounded content/permission checks passed. Writer quiescence, final recovery synchronization and service cutover remain required.', 'degraded')]
     if state == 'READY_FOR_LOCAL_CONTENT_VERIFICATION':
         return [item('acceptance', 'Arrakis encrypted working copy needs acceptance',
                      'Initial working-data transfer finished. Content verification, final synchronization and service cutover are still required.', 'degraded')]
