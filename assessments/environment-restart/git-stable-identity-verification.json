@@ -1,0 +1,9 @@
+{
+  "boot_changed": true,
+  "instance_id_unchanged": true,
+  "ssh_host_key_unchanged": true,
+  "ssh_initialization_reran": false,
+  "cloud_init_status": "done",
+  "instance_count": 2,
+  "pass": true
+}

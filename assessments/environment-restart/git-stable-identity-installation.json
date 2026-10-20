@@ -1,0 +1,6 @@
+{
+  "stable_instance_metadata": true,
+  "user_and_network_configuration_unchanged": true,
+  "reboot_pending": true,
+  "checkpoint": "/var/lib/daemon/git-stable-identity"
+}
