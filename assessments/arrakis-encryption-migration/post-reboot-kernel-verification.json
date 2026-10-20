@@ -1,0 +1,29 @@
+{
+  "plex": {
+    "os": {
+      "ID": "rocky",
+      "VERSION_ID": "10.2"
+    },
+    "active_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+    "latest_installed_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+    "latest_installed_kernel_active": true
+  },
+  "media": {
+    "os": {
+      "ID": "rocky",
+      "VERSION_ID": "10.2"
+    },
+    "active_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+    "latest_installed_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+    "latest_installed_kernel_active": true
+  },
+  "download": {
+    "os": {
+      "ID": "rocky",
+      "VERSION_ID": "10.2"
+    },
+    "active_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+    "latest_installed_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+    "latest_installed_kernel_active": true
+  }
+}

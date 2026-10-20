@@ -1,0 +1,9 @@
+{
+  "state": "PASS_BOUNDED_CONTENT",
+  "snapshot": "encrypted-final-20261020T204833Z",
+  "datasets": 13,
+  "samples": 25,
+  "tasks": 8,
+  "all_filters_restored": true,
+  "observed_at": 1792529956.5834985
+}

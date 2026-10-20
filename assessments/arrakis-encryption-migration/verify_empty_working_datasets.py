@@ -1,7 +1,7 @@
 """Verify empty/container snapshot structure; preserve original sampling receipt."""
 import pathlib,json,subprocess,stat,os,time
 from truenas_api_client import Client
-B=pathlib.Path('/var/lib/daemon/arrakis-local-encryption');state=json.loads((B/'current.json').read_text());assert state['state']=='READY_FOR_LOCAL_CONTENT_VERIFICATION';plan_name=state.get('latest_snapshot_plan','plan.json');assert plan_name in ['plan.json','catchup-plan.json'];p=json.loads((B/plan_name).read_text());prior=json.loads((B/'local-content-verification.json').read_text());results=[];assert prior.get('snapshot')==p['snapshot']
+B=pathlib.Path('/var/lib/daemon/arrakis-local-encryption');state=json.loads((B/'current.json').read_text());assert state['state']=='READY_FOR_LOCAL_CONTENT_VERIFICATION';plan_name=state.get('latest_snapshot_plan','plan.json');assert plan_name in ['plan.json','catchup-plan.json','final-sync-plan.json'];p=json.loads((B/plan_name).read_text());prior=json.loads((B/'local-content-verification.json').read_text());results=[];assert prior.get('snapshot')==p['snapshot']
 def run(*a):return subprocess.check_output(a,text=True,stderr=subprocess.PIPE,timeout=60).strip()
 def prop(d,k):return run('zfs','get','-Hp','-o','value',k,d)
 def structure(c,base):

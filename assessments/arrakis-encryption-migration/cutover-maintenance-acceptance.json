@@ -1,0 +1,12 @@
+{
+  "state": "PASS_NAS_DEPENDENCIES",
+  "observed_at": 1792530089.7384102,
+  "encrypted_datasets": 13,
+  "shares": 10,
+  "user_home_paths": 2,
+  "snapshot_tasks_updated": [
+    1
+  ],
+  "originals_retained_readonly": true,
+  "legacy_and_system_datasets_excluded_from_encryption_claim": true
+}

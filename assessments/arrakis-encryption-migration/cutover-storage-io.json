@@ -1,0 +1,26 @@
+{
+  "forge": {
+    "observed_at": 1792530151.2103684,
+    "checks": [
+      {
+        "location": "/mnt/pve/BACKUP",
+        "write_read_fsync": true
+      },
+      {
+        "location": "/mnt/daemon-media-download-rw",
+        "write_read_fsync": true
+      }
+    ],
+    "probe_files_removed": true
+  },
+  "log": {
+    "observed_at": 1792530152.1337953,
+    "checks": [
+      {
+        "location": "/archive",
+        "write_read_fsync": true
+      }
+    ],
+    "probe_files_removed": true
+  }
+}

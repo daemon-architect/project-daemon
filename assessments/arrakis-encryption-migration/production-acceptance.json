@@ -1,0 +1,17 @@
+{
+  "state": "PRODUCTION_ENCRYPTED_VERIFIED",
+  "observed_at": 1792530479.1299663,
+  "datasets": 13,
+  "shares": 10,
+  "homes": 2,
+  "snapshot": "encrypted-final-20261020T204833Z",
+  "working_samples": 25,
+  "recovery_samples": 25,
+  "native_key_retained_and_valid": true,
+  "client_mounts_verified": true,
+  "media_services_active": true,
+  "snapshot_coverage_verified": true,
+  "originals_retained_readonly": true,
+  "production_paths_changed": true,
+  "limits": "Bounded content checks; no reboot, user playback or external-client acceptance test; legacy/system datasets excluded."
+}
