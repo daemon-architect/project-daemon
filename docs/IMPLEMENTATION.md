@@ -145,3 +145,7 @@ The following links are generated from repository files. Consult each component 
 ## Phoenix information hierarchy and navigation
 
 [R49 source, current screenshot, validation and rollback](../automation/phoenix-clarity/README.md) documents ongoing operational summaries, freshness, responsive typography and Project board access.
+
+## Explicit appliance coverage
+
+[R50 agentless classification, source, verification and rollback](../automation/agentless-coverage/README.md) distinguishes remote log evidence from endpoint agents and protection.

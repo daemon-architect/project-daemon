@@ -1,0 +1,10 @@
+{
+  "stage": "live",
+  "appliance_rows_explicit": true,
+  "details_state_endpoint_limits": true,
+  "agentless_metric_filters": true,
+  "actual_registration_takes_precedence": true,
+  "unmatched_hosts_not_assumed_agentless": true,
+  "stale_not_healthy": true,
+  "javascript_errors": 0
+}

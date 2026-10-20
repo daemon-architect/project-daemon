@@ -1,8 +1,8 @@
-# Phoenix work queue — R49
+# Phoenix work queue — R50
 
-**Current Phoenix release: R49** · [Release record](https://github.com/daemon-architect/project-daemon/releases/tag/phoenix/R49) · [Current manifest](../../releases/phoenix/R49.json).
+**Current Phoenix release: R50** · [Release record](https://github.com/daemon-architect/project-daemon/releases/tag/phoenix/R50) · [Current manifest](../../releases/phoenix/R50.json).
 
-Work queue is part of Phoenix R49; it has no separate application version. Introduced 18 October 2026. Open **Records → Work queue**, `/#workqueue`. The existing authenticated reminders API now has a usable planning interface: add/edit titles and notes, select priority, due date and Backlog/Next/In progress/Deferred/Completed/Cancelled status. Ten entries per page, status filters, and an editor at the current viewport avoid endless scrolling. Escape and clicking the backdrop close the editor. Existing reminders are preserved; older entries without priority metadata are explicitly labeled as needing status review.
+Work queue is part of Phoenix R50; it has no separate application version. Introduced 18 October 2026. Open **Records → Work queue**, `/#workqueue`. The existing authenticated reminders API now has a usable planning interface: add/edit titles and notes, select priority, due date and Backlog/Next/In progress/Deferred/Completed/Cancelled status. Ten entries per page, status filters, and an editor at the current viewport avoid endless scrolling. Escape and clicking the backdrop close the editor. Existing reminders are preserved; older entries without priority metadata are explicitly labeled as needing status review.
 
 The agreed independent update-staging VMs are deferred. Marking them Next is a planning choice, not deployment authorization or a scheduled infrastructure action. The migration, patch acceptance, RelayX maintenance and source-release coverage are tracked separately. This is not an automatic reconciliation of every historical Markdown record.
 
@@ -18,12 +18,12 @@ The existing API enforces authenticated HTTPS and mutation-origin/header checks.
 
 R47 adds [older-browser sign-in compatibility](../phoenix-browser-compatibility/README.md). The original queue acceptance and R46 history screenshot below remain historical evidence.
 
-[Current release pointer](../../releases/phoenix/current.json) identifies **R49**, tag `phoenix/R49`, and its [39-file manifest](../../releases/phoenix/R49.json). The [retained-build ledger](../../releases/phoenix/history.json) contains 47 retained artifacts, including historical previews. This is a reconstructed retained-artifact sequence, not a semantic version or a count of all production deployments.
+[Current release pointer](../../releases/phoenix/current.json) identifies **R50**, tag `phoenix/R50`, and its [39-file manifest](../../releases/phoenix/R50.json). The [retained-build ledger](../../releases/phoenix/history.json) contains 47 retained artifacts, including historical previews. This is a reconstructed retained-artifact sequence, not a semantic version or a count of all production deployments.
 
 [Browser acceptance](../../evidence/2026-10-18-release-history.json) verified the header, 46 history entries and desktop/mobile interaction. All 39 deployed fingerprints matched. To check the current release on the deployment host:
 
 ```sh
-python3 verify_release.py /var/lib/daemon/phoenix-release-manifests/R49.json
+python3 verify_release.py /var/lib/daemon/phoenix-release-manifests/R50.json
 ```
 
 Expected: `matches: true`, 39 checked files. A mismatch requires investigation; hash identity does not establish security or complete rebuild coverage.
