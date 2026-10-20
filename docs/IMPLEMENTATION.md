@@ -169,3 +169,7 @@ The following links are generated from repository files. Consult each component 
 ## Critical-path freshness
 
 [R55 critical-path timing, source and rollback](../automation/critical-path-timing/README.md) preserves open panels while updating evidence and explaining stale or untested paths.
+
+## Encrypted working-copy acceptance and catch-up
+
+[Verified checks, actual workers and remaining cutover gates](../assessments/arrakis-encryption-migration/LOCAL-COPY-ACCEPTANCE.md).

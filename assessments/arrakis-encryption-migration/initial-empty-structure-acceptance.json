@@ -1,0 +1,28 @@
+{
+  "state": "PASS",
+  "started_at": 1792503251.5238526,
+  "results": [
+    {
+      "dataset_number": 2,
+      "state": "PASS_EMPTY_STRUCTURE",
+      "entries": 2
+    },
+    {
+      "dataset_number": 3,
+      "state": "PASS_EMPTY_STRUCTURE",
+      "entries": 1
+    },
+    {
+      "dataset_number": 7,
+      "state": "PASS_EMPTY_STRUCTURE",
+      "entries": 3
+    },
+    {
+      "dataset_number": 10,
+      "state": "PASS_EMPTY_STRUCTURE",
+      "entries": 3
+    }
+  ],
+  "production_paths_changed": false,
+  "finished_at": 1792503255.5374897
+}
