@@ -259,3 +259,8 @@ The following links are generated from repository files. Consult each component 
 ## Expandable controller replacement
 
 [Implementation, deployment and rollback](../implementations/controller-lvm-replacement/README.md): offline recovery staging, LVM conversion, guarded production cutover, native ACL preservation, authentication checks and rollback; see the dated acceptance receipt for verified status. Sanitized source and tests; no runtime media records or screenshots.
+
+
+## Phoenix R60: mobile navigation
+
+[Implementation, deployment and rollback](../implementations/phoenix-mobile-sidebar/README.md): visible portrait labels, readable tap targets and preserved desktop collapse. Sanitized source and tests; no runtime media records; navigation-only screenshot reviewed.

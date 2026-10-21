@@ -1,0 +1,10 @@
+--- a/command.css
++++ b/command.css
+@@ -154,0 +155 @@
++@media(min-width:701px){
+@@ -157,0 +159,5 @@
++}
++@media(max-width:700px){
++  body[data-sidebar] #navigation .nav-label{display:block}
++  body[data-sidebar] #navigation .nav-destination{justify-content:flex-start;min-height:44px;padding:10px 12px}
++}
