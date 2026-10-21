@@ -244,3 +244,8 @@ The following links are generated from repository files. Consult each component 
 ## Verified media recovery and migration hold release
 
 [Implementation, deployment and rollback](../implementations/media-update-recovery/README.md): completed core recovery acceptance, preserved per-system update gates, daily verified media backup replication and rollback. Sanitized source and tests; no runtime media records or screenshots.
+
+
+## Phoenix R59: patch evidence
+
+[Implementation, deployment and rollback](../implementations/phoenix-patch-evidence/README.md): current reboot checks, dated outcomes, dynamic recovery holds and inventory synchronization freshness. Sanitized source and tests; no runtime media records or screenshots.
