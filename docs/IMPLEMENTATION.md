@@ -199,3 +199,8 @@ The following links are generated from repository files. Consult each component 
 ## Workload-specific backup retention
 
 [Guarded pruning source and operations runbook](../implementations/workload-backup-retention/README.md): explicit Enterprise, Range and Sandbox schedules, protected archive exceptions, recovery checks and migration-retirement limitations.
+
+
+## Verified original-filesystem retirement
+
+[Guarded pruning source and operations runbook](../implementations/verified-original-retirement/README.md): recovery acceptance, dependency checks, guarded hold release, source-only retirement and irreversible recovery limits.
