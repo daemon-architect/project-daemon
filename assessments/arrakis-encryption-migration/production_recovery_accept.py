@@ -5,7 +5,8 @@ s=importlib.util.spec_from_file_location('a','/home/operator/daemon-ops/caladan-
 code=a.PRE+'''
 import pathlib,subprocess,datetime
 b=pathlib.Path('/home/truenas_admin/.daemon-production-recovery-transition');v=json.loads((b/'expected.json').read_text());jobs=json.loads((b/'jobs.json').read_text())
-states={k:call('core.get_jobs',[['id','=',j]])[0]['state'] for k,j in jobs.items()}
+assert set(jobs)=={str(i) for i in range(2,10)}
+states={k:call('core.get_jobs',[['id','=',j]])[0]['state'] if j is not None else 'NOT_SUBMITTED' for k,j in jobs.items()}
 if any(x!='SUCCESS' for x in states.values()):
  print(json.dumps({'accepted':False,'jobs':states}));raise SystemExit()
 def z(p,d):return subprocess.check_output(['/usr/sbin/zfs','get','-Hp','-o','value',p,d],text=True,stderr=subprocess.PIPE).strip()

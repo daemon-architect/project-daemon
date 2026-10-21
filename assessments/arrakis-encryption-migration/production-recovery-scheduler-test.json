@@ -1,0 +1,5 @@
+{
+  "installed_scheduler_burst_overwrite_reproduced": true,
+  "serialized_requests_preserved": true,
+  "real_replication_invoked_by_test": false
+}
