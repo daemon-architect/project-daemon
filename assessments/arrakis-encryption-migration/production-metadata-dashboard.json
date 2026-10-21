@@ -1,0 +1,12 @@
+{
+  "verification_state": "RECOVERY_METADATA_VERIFIED",
+  "verification_age_seconds": 43,
+  "model_files": [
+    "cases.json",
+    "performance-baseline.json",
+    "ioc-results.json",
+    "snapshot.json",
+    "current.json"
+  ],
+  "verification_incident_present": false
+}

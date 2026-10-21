@@ -19,11 +19,14 @@ def collect():
  properties={}
  for line in run('zfs','get','-H','-p','-r','-t','filesystem,volume','-o','name,property,value',','.join(PROPS+['encryption','keystatus','readonly','receive_resume_token']),TARGET.rstrip('/')).splitlines():
   n,k,v=line.split('\t');properties.setdefault(n,{})[k]=('present' if v!='-' else 'absent') if k=='receive_resume_token' else v
- rows=[]
+ rows=[];production=all(t['source_datasets'][0].startswith('Datastore00/encrypted/') for t in tasks)
  for task in tasks:
   assert len(task['source_datasets'])==1
   src=task['source_datasets'][0];assert src.startswith('Datastore00/')
-  name=src.removeprefix('Datastore00/');dst=TARGET+name;assert task['target_dataset']==dst
+  # Manifest describes the retained migration baseline; normalize only the known live prefix.
+  name=src.removeprefix('Datastore00/encrypted/') if src.startswith('Datastore00/encrypted/') else src.removeprefix('Datastore00/')
+  dst=TARGET+name;assert task['target_dataset']==dst,'Unexpected recovery destination'
+  src='Datastore00/'+name
   expected={n:v for n,v in source['snapshots'].items() if n.startswith(src+'@') or n.startswith(src+'/')}
   assert expected and src+'@'+source['migration_snapshot'] in expected
   state=task['state'].get('state')
@@ -42,7 +45,8 @@ def collect():
    if actual['receive_resume_token']!='absent':differences.append('partial_receive')
   rows.append({'dataset':name,'state':'FAIL' if missing or mismatched or differences else 'PASS','expected_snapshots':len(expected),'missing_snapshots':missing,'mismatched_snapshot_guids':mismatched,'property_issues':sorted(set(differences))})
  state='FAIL' if any(x['state'] in ['FAIL','TRANSFER_FAILED'] for x in rows) else 'READY_FOR_CONTENT_VERIFICATION' if all(x['state']=='PASS' for x in rows) else 'WAITING_FOR_TRANSFER'
- return {'observed_at':time.time(),'state':state,'datasets':rows,'cutover_approved':False,'scope':'Snapshot GUIDs, filesystem properties, encryption, readonly and resume-state checks only. Content and isolated restore acceptance remain required.'}
+ if production and state=='READY_FOR_CONTENT_VERIFICATION':state='RECOVERY_METADATA_VERIFIED'
+ return {'observed_at':time.time(),'phase':'production_recovery' if production else 'migration','baseline_snapshot':source['migration_snapshot'],'state':state,'datasets':rows,'cutover_approved':False,'scope':'Retained baseline snapshot GUIDs, filesystem properties, encryption, readonly and resume-state checks only; not latest-backup freshness. Content and isolated restore acceptance remain separate.'}
 def main():
  try:r=collect()
  except Exception as e:r={'observed_at':time.time(),'state':'CHECK_FAILED','error_type':type(e).__name__,'cutover_approved':False}
