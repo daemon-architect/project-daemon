@@ -189,3 +189,8 @@ The following links are generated from repository files. Consult each component 
 ## Ongoing encrypted production recovery
 
 [Native daily replication, implementation, acceptance and rollback](../assessments/arrakis-encryption-migration/PRODUCTION-RECOVERY.md).
+
+
+## Phoenix R57: bandwidth activity
+
+[Implementation, deployment and rollback](../implementations/phoenix-bandwidth-activity/README.md): read-only WAN spike correlation, verified media workflow timelines, bounded retention, explicit attribution limits and authenticated browser acceptance. Sanitized source and tests; no runtime media records or screenshots.
