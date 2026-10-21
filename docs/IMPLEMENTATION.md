@@ -214,3 +214,8 @@ The following links are generated from repository files. Consult each component 
 ## Phoenix R58: storage retention
 
 [Implementation, deployment and rollback](../implementations/phoenix-storage-retention/README.md): read-only storage accounting, measured encryption and retirement state, source retention and stale-evidence handling. Sanitized source and tests; no runtime media records or screenshots.
+
+
+## Rolling recovery retention and current GUID acceptance
+
+[Implementation, deployment and rollback](../implementations/rolling-recovery-retention/README.md): current source/destination GUID verification, native source-aligned snapshot retention and explicit historical-data limits. Sanitized source and tests; no runtime media records or screenshots.
