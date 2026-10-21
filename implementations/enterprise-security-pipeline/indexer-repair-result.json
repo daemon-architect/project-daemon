@@ -1,0 +1,8 @@
+{
+  "credential_validated": true,
+  "keystore_refreshed": true,
+  "manager_active": true,
+  "queues_deleted": false,
+  "checkpoint": "/var/lib/daemon/security-hardening/indexer-keystore-1792593583364691460",
+  "observed_at": 1792593608.2119114
+}

@@ -224,3 +224,8 @@ The following links are generated from repository files. Consult each component 
 ## Enterprise audit collection remediation
 
 [Implementation, deployment and rollback](../implementations/enterprise-audit-collection/README.md): bounded persistent audit watches, validated Wazuh audit-log collection, rollback and explicit verification limits. Sanitized source and tests; no runtime media records or screenshots.
+
+
+## Enterprise inventory and audit pipeline repair
+
+[Implementation, deployment and rollback](../implementations/enterprise-security-pipeline/README.md): validated indexer credential repair, inventory convergence evidence and tested local audit-change detection. Sanitized source and tests; no runtime media records or screenshots.

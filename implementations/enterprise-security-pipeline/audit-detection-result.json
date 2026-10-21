@@ -1,0 +1,8 @@
+{
+  "configuration_valid": true,
+  "positive_rule_test": true,
+  "unrelated_key_rejected": true,
+  "vendor_rules_modified": false,
+  "rule_id": "120560",
+  "observed_at": 1792593914.443153
+}
