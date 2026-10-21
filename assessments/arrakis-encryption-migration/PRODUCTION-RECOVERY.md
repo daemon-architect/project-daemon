@@ -57,3 +57,7 @@ The five-minute metadata monitor originally assumed every replication source was
 The corrected live check passed all eight roots and 346 retained snapshots with zero missing snapshots, GUID mismatches or property issues. Its phase is `production_recovery` and successful state is `RECOVERY_METADATA_VERIFIED`. The manifest remains historical and unchanged. The result explicitly does not establish current backup freshness or application restore readiness. Phoenix no longer displays the failed-verification incident, and any real subsequent failure remains actionable without obsolete cutover instructions.
 
 Implementation: `completion_verifier.py`, `migration_incidents.py`, and the rollback-preserving, hash-pinned installer `fix_production_verifier.py`. Six metadata tests include encrypted-source mapping and GUID failure rejection; eight incident tests cover health/failure behavior. Receipts: `production-metadata-verification.json` and `production-metadata-dashboard.json`. The existing five-minute schedule is preserved. Rollback copies of the previous verifier and cron command are retained locally alongside the verifier under timestamped `verifier-before-production-*` directories. Restore both the script and its pinned command together if rollback is required.
+
+## Follow-up acceptance
+
+[Unattended verification, isolated controller restore and measured retention review](POST-MIGRATION-VERIFICATION.md).

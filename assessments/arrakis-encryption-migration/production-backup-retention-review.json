@@ -1,0 +1,73 @@
+{
+  "enterprise_backup_counts": [
+    {
+      "vmid": 100,
+      "backup_count": 12,
+      "newest_age_hours": 17.8
+    },
+    {
+      "vmid": 501,
+      "backup_count": 12,
+      "newest_age_hours": 16.8
+    },
+    {
+      "vmid": 521,
+      "backup_count": 12,
+      "newest_age_hours": 16.7
+    },
+    {
+      "vmid": 522,
+      "backup_count": 12,
+      "newest_age_hours": 16.7
+    },
+    {
+      "vmid": 523,
+      "backup_count": 12,
+      "newest_age_hours": 16.7
+    },
+    {
+      "vmid": 525,
+      "backup_count": 12,
+      "newest_age_hours": 16.6
+    },
+    {
+      "vmid": 529,
+      "backup_count": 11,
+      "newest_age_hours": 16.4
+    },
+    {
+      "vmid": 531,
+      "backup_count": 11,
+      "newest_age_hours": 16.3
+    },
+    {
+      "vmid": 532,
+      "backup_count": 11,
+      "newest_age_hours": 16.2
+    },
+    {
+      "vmid": 540,
+      "backup_count": 12,
+      "newest_age_hours": 16.2
+    },
+    {
+      "vmid": 541,
+      "backup_count": 5,
+      "newest_age_hours": 16.1
+    }
+  ],
+  "backup_retention_policies": [
+    {
+      "enabled": 1,
+      "storage": "BACKUP",
+      "schedule": "03:00",
+      "prune-backups": {
+        "keep-daily": "7",
+        "keep-last": "7",
+        "keep-monthly": "3",
+        "keep-weekly": "4",
+        "keep-yearly": "1"
+      }
+    }
+  ]
+}

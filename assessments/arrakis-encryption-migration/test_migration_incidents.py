@@ -16,4 +16,10 @@ class Tests(unittest.TestCase):
   d=self.data();d['migration']['verification']={'state':'FAIL','observed_at':1000};self.assertIn('migration:verification',[x['id'] for x in incidents(d,1000)])
  def test_metadata_readiness_not_failure(self):
   d=self.data();d['migration']['verification']={'state':'READY_FOR_CONTENT_VERIFICATION','observed_at':1000};self.assertEqual(incidents(d,1000),[])
+ def test_scheduled_failure_alert(self):
+  d=self.data();d['migration']['verification']={'state':'RECOVERY_METADATA_VERIFIED','observed_at':1000,'scheduled_recovery':{'state':'FAIL'}}
+  self.assertIn('migration:scheduled-recovery',[x['id'] for x in incidents(d,1000)])
+ def test_first_window_wait_is_not_failure(self):
+  d=self.data();d['migration']['verification']={'state':'RECOVERY_METADATA_VERIFIED','observed_at':1000,'scheduled_recovery':{'state':'WAITING_FIRST_WINDOW'}}
+  self.assertEqual(incidents(d,1000),[])
 if __name__=='__main__':unittest.main()

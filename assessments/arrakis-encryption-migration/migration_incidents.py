@@ -23,6 +23,8 @@ def incidents(caladan,now):
   out.append(issue('stalled','Arrakis backup progress has stalled','No observed byte or snapshot progress for ten minutes. This may be a metadata phase; inspect the task before intervening.','degraded'))
  v=m.get('verification')
  if v is not None:
+  scheduled=v.get('scheduled_recovery') or {}
+  if scheduled.get('state')=='FAIL':out.append(issue('scheduled-recovery','Daily Arrakis recovery verification failed','Expected midnight recovery snapshots or completed scheduled jobs are missing. Inspect task history and recovery capacity.'))
   if v.get('state') in ['FAIL','CHECK_FAILED','unavailable'] or now-v.get('observed_at',0)>600:
    out.append(issue('verification','Arrakis recovery verification needs attention','Metadata verification is '+str(v.get('state','unknown'))+'. Inspect recovery snapshot and dataset evidence; this check does not establish restore readiness.'))
  return out

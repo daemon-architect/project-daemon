@@ -1,0 +1,28 @@
+{
+  "started_at": 1792543620.7788677,
+  "source_vmid": 523,
+  "test_vmid": 995,
+  "state": "verified",
+  "production_modified": false,
+  "staged_archive_checksum_matches": true,
+  "network_interfaces": 0,
+  "isolation_verified": true,
+  "checks": {
+    "restored_recipient_key_exists": true,
+    "current_forge_escrow_decrypts": true,
+    "valid_pool_key_format": true,
+    "key_material_output": false,
+    "key_permissions_restricted": true,
+    "phoenix_api_active": true,
+    "records_readable": true,
+    "loopback_only": true
+  },
+  "verified_at": 1792544099.1231248,
+  "temporary_vm_removed": true,
+  "finished_at": 1792544122.2265618,
+  "staging_cleanup": {
+    "temporary_archive_removed": true,
+    "source_recovery_archive_preserved": true,
+    "temporary_staging_job_removed": true
+  }
+}
