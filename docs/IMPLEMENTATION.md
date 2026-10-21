@@ -194,3 +194,8 @@ The following links are generated from repository files. Consult each component 
 ## Phoenix R57: bandwidth activity
 
 [Implementation, deployment and rollback](../implementations/phoenix-bandwidth-activity/README.md): read-only WAN spike correlation, verified media workflow timelines, bounded retention, explicit attribution limits and authenticated browser acceptance. Sanitized source and tests; no runtime media records or screenshots.
+
+
+## Workload-specific backup retention
+
+[Guarded pruning source and operations runbook](../implementations/workload-backup-retention/README.md): explicit Enterprise, Range and Sandbox schedules, protected archive exceptions, recovery checks and migration-retirement limitations.
