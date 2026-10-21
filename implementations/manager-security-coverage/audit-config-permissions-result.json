@@ -1,0 +1,7 @@
+{
+  "changed_files": 1,
+  "audit_active": true,
+  "service_restart": false,
+  "rollback": "/var/lib/daemon/security-hardening/audit-modes-1792595541188183559",
+  "observed_at": 1792595541.1980462
+}
