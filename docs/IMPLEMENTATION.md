@@ -264,3 +264,8 @@ The following links are generated from repository files. Consult each component 
 ## Phoenix R60: mobile navigation
 
 [Implementation, deployment and rollback](../implementations/phoenix-mobile-sidebar/README.md): visible portrait labels, readable tap targets and preserved desktop collapse. Sanitized source and tests; no runtime media records; navigation-only screenshot reviewed.
+
+
+## Enterprise metadata audit delivery
+
+[Implementation, deployment and rollback](../implementations/enterprise-audit-delivery/README.md): persistent metadata watches and verified Wazuh delivery on six enterprise infrastructure hosts. Sanitized source and tests; no runtime media records or screenshots.

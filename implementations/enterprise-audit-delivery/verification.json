@@ -1,0 +1,121 @@
+{
+  "date": "2026-10-21",
+  "scope": "Six enterprise infrastructure hosts; no Range or Sandbox changes",
+  "watches_added": 21,
+  "new_collectors": [
+    "ctrl",
+    "mon",
+    "ca"
+  ],
+  "results": {
+    "forge": {
+      "local_audit_event": true,
+      "probe_removed": true,
+      "manager_alert": true,
+      "rule_id": "120560",
+      "agent_id": "003",
+      "latency_seconds": 0.565
+    },
+    "ctrl": {
+      "local_audit_event": true,
+      "probe_removed": true,
+      "manager_alert": true,
+      "rule_id": "120560",
+      "agent_id": "004",
+      "latency_seconds": 1.803
+    },
+    "mon": {
+      "local_audit_event": true,
+      "probe_removed": true,
+      "manager_alert": true,
+      "rule_id": "120560",
+      "agent_id": "006",
+      "latency_seconds": 1.582
+    },
+    "log": {
+      "local_audit_event": true,
+      "probe_removed": true,
+      "manager_alert": true,
+      "rule_id": "120560",
+      "agent_id": "005",
+      "latency_seconds": 1.992
+    },
+    "ca": {
+      "local_audit_event": true,
+      "probe_removed": true,
+      "manager_alert": true,
+      "rule_id": "120560",
+      "agent_id": "007",
+      "latency_seconds": 0.817
+    },
+    "wazuh": {
+      "local_audit_event": true,
+      "probe_removed": true,
+      "manager_alert": true,
+      "rule_id": "120560",
+      "agent_id": "000",
+      "latency_seconds": 0.095
+    }
+  },
+  "post_change_health": {
+    "forge": {
+      "audit": {
+        "enabled": 1,
+        "lost": 0,
+        "backlog": 0
+      },
+      "ssh_active": true,
+      "wazuh_active": true
+    },
+    "ctrl": {
+      "audit": {
+        "enabled": 1,
+        "lost": 0,
+        "backlog": 0
+      },
+      "ssh_active": true,
+      "wazuh_active": true
+    },
+    "mon": {
+      "audit": {
+        "enabled": 1,
+        "lost": 0,
+        "backlog": 0
+      },
+      "ssh_active": true,
+      "wazuh_active": true
+    },
+    "log": {
+      "audit": {
+        "enabled": 1,
+        "lost": 0,
+        "backlog": 0
+      },
+      "ssh_active": true,
+      "wazuh_active": true
+    },
+    "ca": {
+      "audit": {
+        "enabled": 1,
+        "lost": 0,
+        "backlog": 0
+      },
+      "ssh_active": true,
+      "wazuh_active": true
+    },
+    "wazuh": {
+      "audit": {
+        "enabled": 1,
+        "lost": 0,
+        "backlog": 0
+      },
+      "ssh_active": true,
+      "wazuh_active": true
+    }
+  },
+  "limits": [
+    "Controlled metadata probes verify this audit path, not all security telemetry.",
+    "SCA scores require a subsequent policy assessment; no score improvement is claimed.",
+    "No broad vulnerability remediation or absence-of-compromise claim."
+  ]
+}
