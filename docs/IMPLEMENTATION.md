@@ -229,3 +229,8 @@ The following links are generated from repository files. Consult each component 
 ## Enterprise inventory and audit pipeline repair
 
 [Implementation, deployment and rollback](../implementations/enterprise-security-pipeline/README.md): validated indexer credential repair, inventory convergence evidence and tested local audit-change detection. Sanitized source and tests; no runtime media records or screenshots.
+
+
+## Wazuh manager self-coverage and vulnerability acceptance
+
+[Implementation, deployment and rollback](../implementations/manager-security-coverage/README.md): persistent manager self-scanning, initial vulnerability aggregates, guarded audit-file permissions and explicit remaining verification limits. Sanitized source and tests; no runtime media records or screenshots.

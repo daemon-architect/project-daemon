@@ -1,0 +1,8 @@
+{
+  "self_scan_enabled": true,
+  "persistent_override": true,
+  "configuration_valid": true,
+  "manager_active": true,
+  "checkpoint": "/var/lib/daemon/security-hardening/manager-self-scan-1792595389321543444",
+  "observed_at": 1792595403.8417726
+}
