@@ -1,0 +1,20 @@
+{
+  "forge": {
+    "audit_active": true,
+    "persistent_watches": 12,
+    "audit_events_lost_during_deployment": 0,
+    "authentication_changed": false,
+    "sudo_required": false,
+    "checkpoint": "/var/lib/daemon/security-hardening/metadata-1792590893521935128",
+    "observed_at": 1792590893.74557
+  },
+  "log": {
+    "audit_active": true,
+    "persistent_watches": 12,
+    "audit_events_lost_during_deployment": 0,
+    "authentication_changed": false,
+    "sudo_required": false,
+    "checkpoint": "/var/lib/daemon/security-hardening/metadata-1792590894590945103",
+    "observed_at": 1792590894.7090313
+  }
+}
