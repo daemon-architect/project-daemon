@@ -1,0 +1,14 @@
+{
+  "state": "updated",
+  "reason": "Signed official release and authenticated API verified",
+  "running_version": "1.43.5.11029-6bf8af3f0",
+  "latest_version": "1.43.5.11029-6bf8af3f0",
+  "previous_version": "1.43.4.10903-e5521bd8c",
+  "error_type": null,
+  "completed_at": 1792543092.3414464,
+  "service_active": true,
+  "storage_check_passed": true,
+  "package_version": "1.43.5.11029-6bf8af3f0",
+  "reboot_performed": false,
+  "temporary_permit_revoked": true
+}
