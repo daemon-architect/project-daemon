@@ -1,0 +1,15 @@
+[Unit]
+Description=Verified media VM backup copies to Caladan
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-media-backup-replica
+TimeoutStartSec=6h
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+MemoryHigh=768M
+MemoryMax=1G
+UMask=0077

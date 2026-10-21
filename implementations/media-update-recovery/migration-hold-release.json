@@ -1,0 +1,30 @@
+{
+  "migration_hold_released": true,
+  "core_recovery_verified": true,
+  "hosts": [
+    {
+      "name": "Enterprise core rollout",
+      "permit": true,
+      "backup_gate_passed": true
+    },
+    {
+      "name": "Plex",
+      "permit": false,
+      "backup_gate_passed": false
+    },
+    {
+      "name": "Media Ops",
+      "permit": false,
+      "backup_gate_passed": false
+    },
+    {
+      "name": "Media Download",
+      "permit": false,
+      "backup_gate_passed": false
+    }
+  ],
+  "automatic_reboot": false,
+  "appliance_auto_updates": false,
+  "rollback": "/var/lib/daemon/internet-updates/hold-before-1792602038746397120.json",
+  "observed_at": 1792602045.0852206
+}

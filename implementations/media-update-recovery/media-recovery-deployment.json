@@ -1,0 +1,12 @@
+{
+  "installed": true,
+  "daily_timer_enabled": true,
+  "copy_started": true,
+  "vmids": [
+    529,
+    531,
+    532
+  ],
+  "vm_restarts": false,
+  "retention_per_vm": 5
+}

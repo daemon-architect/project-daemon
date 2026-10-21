@@ -239,3 +239,8 @@ The following links are generated from repository files. Consult each component 
 ## Update recovery chain capacity and policy
 
 [Implementation, deployment and rollback](../implementations/update-recovery-chain/README.md): guarded recovery workspace expansion, cadence-aware source freshness, five-copy destination retention and success-triggered replication. Sanitized source and tests; no runtime media records or screenshots.
+
+
+## Verified media recovery and migration hold release
+
+[Implementation, deployment and rollback](../implementations/media-update-recovery/README.md): completed core recovery acceptance, preserved per-system update gates, daily verified media backup replication and rollback. Sanitized source and tests; no runtime media records or screenshots.
