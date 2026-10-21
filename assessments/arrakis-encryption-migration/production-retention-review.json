@@ -1,0 +1,91 @@
+{
+  "original_roots": [
+    {
+      "root": "BACKUP",
+      "used": "11933867659032",
+      "usedbysnapshots": "3780682546872",
+      "referenced": "8153185112160",
+      "readonly": "on",
+      "mounted": "yes",
+      "origin": "-"
+    },
+    {
+      "root": "MEDIA",
+      "used": "2485177664640",
+      "usedbysnapshots": "130944",
+      "referenced": "212784",
+      "readonly": "on",
+      "mounted": "yes",
+      "origin": "-"
+    },
+    {
+      "root": "TIME_MACHINE_X",
+      "used": "1293390439440",
+      "usedbysnapshots": "163680",
+      "referenced": "196416",
+      "readonly": "on",
+      "mounted": "yes",
+      "origin": "-"
+    },
+    {
+      "root": "VM",
+      "used": "532619875920",
+      "usedbysnapshots": "225848929416",
+      "referenced": "306770946504",
+      "readonly": "on",
+      "mounted": "yes",
+      "origin": "-"
+    },
+    {
+      "root": "ISO",
+      "used": "61360071960",
+      "usedbysnapshots": "4406322888",
+      "referenced": "56953749072",
+      "readonly": "on",
+      "mounted": "yes",
+      "origin": "-"
+    },
+    {
+      "root": "daemon-logs",
+      "used": "11080456728",
+      "usedbysnapshots": "9232419504",
+      "referenced": "1848037224",
+      "readonly": "on",
+      "mounted": "yes",
+      "origin": "-"
+    },
+    {
+      "root": "HOME",
+      "used": "466488",
+      "usedbysnapshots": "163680",
+      "referenced": "302808",
+      "readonly": "on",
+      "mounted": "yes",
+      "origin": "-"
+    },
+    {
+      "root": "DATA",
+      "used": "392832",
+      "usedbysnapshots": "0",
+      "referenced": "196416",
+      "readonly": "on",
+      "mounted": "yes",
+      "origin": "-"
+    }
+  ],
+  "retained_original_used_bytes": 16317497027040,
+  "active_exports_using_originals": 0,
+  "pool_status": "ONLINE",
+  "pool_available_bytes": 3644843715440,
+  "encrypted_available_bytes": 1603687139088,
+  "encrypted_quota_bytes": 13194139533312,
+  "originals_deleted": false,
+  "retirement_authorized_by_this_review": false,
+  "additional_dependency_review": {
+    "user_homes_using_originals": 0,
+    "enabled_snapshot_task_count": 1,
+    "snapshot_excludes_all_originals": true,
+    "enabled_cron_commands_with_literal_original_paths": 0,
+    "indirect_script_dependencies_not_exhaustively_verified": true
+  }
+}

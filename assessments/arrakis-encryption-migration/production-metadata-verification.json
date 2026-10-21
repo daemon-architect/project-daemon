@@ -1,5 +1,10 @@
 {
-  "observed_at": 1792542585.135033,
+  "scheduled_recovery": {
+    "state": "WAITING_FIRST_WINDOW",
+    "first_due_at": "2026-10-21T01:50:00-04:00",
+    "observed_at": 1792543457.5482786
+  },
+  "observed_at": 1792543457.562261,
   "phase": "production_recovery",
   "baseline_snapshot": "migration-encryption-20261018T135052Z",
   "state": "RECOVERY_METADATA_VERIFIED",

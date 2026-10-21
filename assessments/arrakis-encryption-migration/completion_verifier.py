@@ -6,6 +6,27 @@ BASE=Path('/mnt/caladan/enterprise/operations/arrakis-migration')
 TARGET='caladan/enterprise/arrakis-recovery/production/'
 PROPS=['acltype','aclmode','aclinherit','recordsize','xattr','casesensitivity']
 def run(*args):return subprocess.check_output(args,text=True,stderr=subprocess.PIPE,timeout=45).strip()
+
+def scheduled_check(tasks,snapshots,relative_datasets,now):
+ from datetime import datetime,timedelta
+ from zoneinfo import ZoneInfo
+ tz=ZoneInfo('America/New_York');local=datetime.fromtimestamp(now,tz)
+ first=datetime(2026,10,21,1,50,tzinfo=tz)
+ if local<first:return {'state':'WAITING_FIRST_WINDOW','first_due_at':first.isoformat(),'observed_at':now}
+ day=local.date() if (local.hour,local.minute)>=(1,50) else (local-timedelta(days=1)).date()
+ midnight=datetime.combine(day,datetime.min.time(),tzinfo=tz)
+ snapshot='auto-'+midnight.strftime('%Y-%m-%d_%H-%M')
+ missing=sum(TARGET+n+'@'+snapshot not in snapshots for n in relative_datasets)
+ issues=[]
+ for task in tasks:
+  if not task.get('enabled') or not task.get('auto'):issues.append('schedule_disabled');continue
+  date=task['state'].get('datetime')
+  if isinstance(date,dict):stamp=date.get('$date',0)/1000
+  elif hasattr(date,'timestamp'):stamp=date.timestamp()
+  else:stamp=0
+  if task['state'].get('state')!='FINISHED' or stamp<midnight.timestamp()+3600:issues.append('scheduled_task_not_completed')
+ return {'state':'PASS' if not missing and not issues else 'FAIL','observed_at':now,'expected_snapshot':snapshot,'expected_datasets':len(relative_datasets),'missing_snapshots':missing,'issues':sorted(set(issues)),'scope':'Native scheduled task completion and expected midnight snapshot presence; not file-content or application restore verification.'}
+
 def collect():
  source=json.loads((BASE/'source-verification-manifest.json').read_text())
  with Client(log_py_exceptions=False) as c:
@@ -46,7 +67,8 @@ def collect():
   rows.append({'dataset':name,'state':'FAIL' if missing or mismatched or differences else 'PASS','expected_snapshots':len(expected),'missing_snapshots':missing,'mismatched_snapshot_guids':mismatched,'property_issues':sorted(set(differences))})
  state='FAIL' if any(x['state'] in ['FAIL','TRANSFER_FAILED'] for x in rows) else 'READY_FOR_CONTENT_VERIFICATION' if all(x['state']=='PASS' for x in rows) else 'WAITING_FOR_TRANSFER'
  if production and state=='READY_FOR_CONTENT_VERIFICATION':state='RECOVERY_METADATA_VERIFIED'
- return {'observed_at':time.time(),'phase':'production_recovery' if production else 'migration','baseline_snapshot':source['migration_snapshot'],'state':state,'datasets':rows,'cutover_approved':False,'scope':'Retained baseline snapshot GUIDs, filesystem properties, encryption, readonly and resume-state checks only; not latest-backup freshness. Content and isolated restore acceptance remain separate.'}
+ scheduled=scheduled_check(tasks,snapshots,[n.removeprefix('Datastore00/') for n in source['properties']],time.time()) if production else None
+ return {'scheduled_recovery':scheduled,'observed_at':time.time(),'phase':'production_recovery' if production else 'migration','baseline_snapshot':source['migration_snapshot'],'state':state,'datasets':rows,'cutover_approved':False,'scope':'Retained baseline snapshot GUIDs, filesystem properties, encryption, readonly and resume-state checks only; not latest-backup freshness. Content and isolated restore acceptance remain separate.'}
 def main():
  try:r=collect()
  except Exception as e:r={'observed_at':time.time(),'state':'CHECK_FAILED','error_type':type(e).__name__,'cutover_approved':False}
