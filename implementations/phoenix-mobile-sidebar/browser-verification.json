@@ -1,0 +1,64 @@
+{
+  "mode": "deployed",
+  "portrait_checks": [
+    {
+      "width": 320,
+      "mode": "collapsed",
+      "count": 18,
+      "visible": true,
+      "clipped": false
+    },
+    {
+      "width": 320,
+      "mode": "expanded",
+      "count": 18,
+      "visible": true,
+      "clipped": false
+    },
+    {
+      "width": 390,
+      "mode": "collapsed",
+      "count": 18,
+      "visible": true,
+      "clipped": false
+    },
+    {
+      "width": 390,
+      "mode": "expanded",
+      "count": 18,
+      "visible": true,
+      "clipped": false
+    },
+    {
+      "width": 430,
+      "mode": "collapsed",
+      "count": 18,
+      "visible": true,
+      "clipped": false
+    },
+    {
+      "width": 430,
+      "mode": "expanded",
+      "count": 18,
+      "visible": true,
+      "clipped": false
+    },
+    {
+      "width": 700,
+      "mode": "collapsed",
+      "count": 18,
+      "visible": true,
+      "clipped": false
+    },
+    {
+      "width": 700,
+      "mode": "expanded",
+      "count": 18,
+      "visible": true,
+      "clipped": false
+    }
+  ],
+  "navigation_works": true,
+  "desktop_collapse_preserved": true,
+  "javascript_errors": 0
+}
