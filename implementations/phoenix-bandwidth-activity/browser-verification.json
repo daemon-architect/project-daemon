@@ -1,0 +1,11 @@
+{
+  "authenticated_live_view": true,
+  "actual_event_correlated": true,
+  "request_trigger_and_import_visible": true,
+  "escape_and_backdrop_close": true,
+  "mobile_no_overflow": true,
+  "unavailable_source_not_green": true,
+  "javascript_errors": 0,
+  "unauthenticated_api_denied": true,
+  "screenshots": "Panel-only captures; no media titles, account names or IP addresses"
+}
