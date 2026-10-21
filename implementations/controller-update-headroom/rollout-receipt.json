@@ -1,0 +1,35 @@
+{
+  "state": "healthy",
+  "hosts": {
+    "mon": {
+      "phase": "healthy",
+      "package_count": 0,
+      "reboot_required": false,
+      "reboot_performed": false
+    },
+    "log": {
+      "phase": "healthy",
+      "package_count": 0,
+      "reboot_required": false,
+      "reboot_performed": false
+    },
+    "ca": {
+      "phase": "healthy",
+      "package_count": 0,
+      "reboot_required": false,
+      "reboot_performed": false
+    },
+    "ctrl": {
+      "phase": "healthy",
+      "package_count": 2,
+      "reboot_required": false,
+      "reboot_performed": false
+    },
+    "forge": {
+      "phase": "healthy",
+      "package_count": 2,
+      "reboot_required": false,
+      "reboot_performed": false
+    }
+  }
+}
