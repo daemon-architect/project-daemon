@@ -20,6 +20,14 @@ Inspect the retirement receipt and verify every original root is absent, encrypt
 
 This worker does not prune production backup snapshots or change independent recovery-history retention. Those require their own reviewed snapshot set and common-snapshot GUID checks. Do not remove destination historical snapshots until versioned recovery expectations have been updated and accepted.
 
-## Deployment status
+## Source backup snapshot cleanup
 
-The scheduled recovery gate passed. Original retirement was started after the non-destructive preview passed. Consult Phoenix operational receipts for final completion and capacity results; this source publication does not claim a completed run.
+retire_backup_snapshots.py is a separate guarded worker. It refuses to run until the original-retirement receipt is ORIGINALS_RETIRED. Its exact four-snapshot candidate list contains only source migration/cutover snapshots. The orchestrator verifies five successful backup archives for each active Enterprise guest and obtains the scheduled recovery snapshot GUID from the independent destination. The worker compares that GUID against the source, requires a fresh passing recovery gate, and refuses held snapshots or dependent clones. Preview with apply=false; only after reviewing candidates use apply=true. Keep backup_counts_verified, recovery_guid and gate tied to authenticated live checks, never guessed input.
+
+It preserves the matched overnight snapshot, current backup files and all destination history. Snapshot retirement has no undelete operation. Reconstruct from retained independent recovery if necessary. Installed native daily snapshots currently retain thirty days; destination replication currently retains history without expiry. Those long-term policies require a separate coordinated change to recovery-verifier expectations and are not claimed complete here.
+
+## Verified deployment outcome
+
+On 21 October 2026, all eight original trees were retired after all gates passed. All thirteen original filesystems were confirmed absent, all encrypted targets remained mounted and unlocked, and obsolete snapshot-task exclusions were removed. The two sharing services remained running. Independent recovery metadata and scheduled recovery checks passed.
+
+Four superseded source backup snapshots were then deleted while preserving the matching overnight recovery snapshot. Backup snapshot-held allocation fell from about 5.54 TB to 0.282 TB. Measured pool allocation fell from 89% before retirement to 34% at the initial post-cleanup check, with background reclamation still running. These figures are dated observations, not capacity guarantees. Retained copies and deployed backup retention are documented in the workload-backup-retention implementation.

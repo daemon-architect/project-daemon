@@ -204,3 +204,8 @@ The following links are generated from repository files. Consult each component 
 ## Verified original-filesystem retirement
 
 [Guarded pruning source and operations runbook](../implementations/verified-original-retirement/README.md): recovery acceptance, dependency checks, guarded hold release, source-only retirement and irreversible recovery limits.
+
+
+## Verified retirement: snapshot cleanup and acceptance
+
+[Guarded pruning source and operations runbook](../implementations/verified-original-retirement/README.md): recovery acceptance, dependency checks, guarded hold release, source-only retirement and irreversible recovery limits.
