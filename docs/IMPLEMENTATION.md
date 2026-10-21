@@ -209,3 +209,8 @@ The following links are generated from repository files. Consult each component 
 ## Verified retirement: snapshot cleanup and acceptance
 
 [Guarded pruning source and operations runbook](../implementations/verified-original-retirement/README.md): recovery acceptance, dependency checks, guarded hold release, source-only retirement and irreversible recovery limits.
+
+
+## Phoenix R58: storage retention
+
+[Implementation, deployment and rollback](../implementations/phoenix-storage-retention/README.md): read-only storage accounting, measured encryption and retirement state, source retention and stale-evidence handling. Sanitized source and tests; no runtime media records or screenshots.
