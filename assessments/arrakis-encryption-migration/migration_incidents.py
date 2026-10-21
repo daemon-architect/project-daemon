@@ -24,5 +24,5 @@ def incidents(caladan,now):
  v=m.get('verification')
  if v is not None:
   if v.get('state') in ['FAIL','CHECK_FAILED','unavailable'] or now-v.get('observed_at',0)>600:
-   out.append(issue('verification','Arrakis recovery verification needs attention','Metadata verification is '+str(v.get('state','unknown'))+'. Do not approve cutover; inspect completed-dataset evidence.'))
+   out.append(issue('verification','Arrakis recovery verification needs attention','Metadata verification is '+str(v.get('state','unknown'))+'. Inspect recovery snapshot and dataset evidence; this check does not establish restore readiness.'))
  return out

@@ -1,0 +1,74 @@
+{
+  "observed_at": 1792542585.135033,
+  "phase": "production_recovery",
+  "baseline_snapshot": "migration-encryption-20261018T135052Z",
+  "state": "RECOVERY_METADATA_VERIFIED",
+  "datasets": [
+    {
+      "dataset": "BACKUP",
+      "state": "PASS",
+      "expected_snapshots": 30,
+      "missing_snapshots": 0,
+      "mismatched_snapshot_guids": 0,
+      "property_issues": []
+    },
+    {
+      "dataset": "MEDIA",
+      "state": "PASS",
+      "expected_snapshots": 60,
+      "missing_snapshots": 0,
+      "mismatched_snapshot_guids": 0,
+      "property_issues": []
+    },
+    {
+      "dataset": "TIME_MACHINE_X",
+      "state": "PASS",
+      "expected_snapshots": 76,
+      "missing_snapshots": 0,
+      "mismatched_snapshot_guids": 0,
+      "property_issues": []
+    },
+    {
+      "dataset": "VM",
+      "state": "PASS",
+      "expected_snapshots": 30,
+      "missing_snapshots": 0,
+      "mismatched_snapshot_guids": 0,
+      "property_issues": []
+    },
+    {
+      "dataset": "ISO",
+      "state": "PASS",
+      "expected_snapshots": 30,
+      "missing_snapshots": 0,
+      "mismatched_snapshot_guids": 0,
+      "property_issues": []
+    },
+    {
+      "dataset": "daemon-logs",
+      "state": "PASS",
+      "expected_snapshots": 30,
+      "missing_snapshots": 0,
+      "mismatched_snapshot_guids": 0,
+      "property_issues": []
+    },
+    {
+      "dataset": "HOME",
+      "state": "PASS",
+      "expected_snapshots": 30,
+      "missing_snapshots": 0,
+      "mismatched_snapshot_guids": 0,
+      "property_issues": []
+    },
+    {
+      "dataset": "DATA",
+      "state": "PASS",
+      "expected_snapshots": 60,
+      "missing_snapshots": 0,
+      "mismatched_snapshot_guids": 0,
+      "property_issues": []
+    }
+  ],
+  "cutover_approved": false,
+  "scope": "Retained baseline snapshot GUIDs, filesystem properties, encryption, readonly and resume-state checks only; not latest-backup freshness. Content and isolated restore acceptance remain separate."
+}
