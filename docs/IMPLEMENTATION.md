@@ -234,3 +234,8 @@ The following links are generated from repository files. Consult each component 
 ## Wazuh manager self-coverage and vulnerability acceptance
 
 [Implementation, deployment and rollback](../implementations/manager-security-coverage/README.md): persistent manager self-scanning, initial vulnerability aggregates, guarded audit-file permissions and explicit remaining verification limits. Sanitized source and tests; no runtime media records or screenshots.
+
+
+## Update recovery chain capacity and policy
+
+[Implementation, deployment and rollback](../implementations/update-recovery-chain/README.md): guarded recovery workspace expansion, cadence-aware source freshness, five-copy destination retention and success-triggered replication. Sanitized source and tests; no runtime media records or screenshots.

@@ -1,0 +1,8 @@
+{
+  "policy_updated": true,
+  "offline_root_max_age_days": 35,
+  "daily_backups_max_age_hours": 48,
+  "caladan_max_copies": 5,
+  "recovery_copy_started": true,
+  "rollback": "/var/lib/daemon/security-hardening/recovery-policy-1792598538410910009"
+}

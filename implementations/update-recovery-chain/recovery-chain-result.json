@@ -1,0 +1,6 @@
+{
+  "success_chain_installed": true,
+  "destination_started_before_source_verification": false,
+  "existing_timer_retained": true,
+  "rollback": "Remove only 20-caladan-chain.conf and daemon-reload"
+}

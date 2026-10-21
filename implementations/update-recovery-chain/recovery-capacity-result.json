@@ -1,0 +1,9 @@
+{
+  "recovery_lv_gib": 160,
+  "previous_gib": 128,
+  "filesystem_bytes": 167966150656,
+  "free_bytes": 94334480384,
+  "live_vm_disks_changed": false,
+  "retained_sets_deleted": false,
+  "observed_at": 1792598497.7215285
+}
