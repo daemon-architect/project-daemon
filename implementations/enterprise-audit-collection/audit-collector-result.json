@@ -1,0 +1,18 @@
+{
+  "forge": {
+    "collector_validation": true,
+    "agent_active": true,
+    "audit_log_configured": true,
+    "manager_ingestion_verified": false,
+    "checkpoint": "/var/lib/daemon/security-hardening/collector-1792590943219520434",
+    "observed_at": 1792590952.6861107
+  },
+  "log": {
+    "collector_validation": true,
+    "agent_active": true,
+    "audit_log_configured": true,
+    "manager_ingestion_verified": false,
+    "checkpoint": "/var/lib/daemon/security-hardening/collector-1792590953465454947",
+    "observed_at": 1792590961.2326124
+  }
+}

@@ -219,3 +219,8 @@ The following links are generated from repository files. Consult each component 
 ## Rolling recovery retention and current GUID acceptance
 
 [Implementation, deployment and rollback](../implementations/rolling-recovery-retention/README.md): current source/destination GUID verification, native source-aligned snapshot retention and explicit historical-data limits. Sanitized source and tests; no runtime media records or screenshots.
+
+
+## Enterprise audit collection remediation
+
+[Implementation, deployment and rollback](../implementations/enterprise-audit-collection/README.md): bounded persistent audit watches, validated Wazuh audit-log collection, rollback and explicit verification limits. Sanitized source and tests; no runtime media records or screenshots.
