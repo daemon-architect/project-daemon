@@ -258,4 +258,4 @@ The following links are generated from repository files. Consult each component 
 
 ## Expandable controller replacement
 
-[Implementation, deployment and rollback](../implementations/controller-lvm-replacement/README.md): verified offline recovery staging, LVM filesystem conversion and duplicate-automation prevention; production cutover remains pending. Sanitized source and tests; no runtime media records or screenshots.
+[Implementation, deployment and rollback](../implementations/controller-lvm-replacement/README.md): offline recovery staging, LVM conversion, guarded production cutover, native ACL preservation, authentication checks and rollback; see the dated acceptance receipt for verified status. Sanitized source and tests; no runtime media records or screenshots.
