@@ -1,0 +1,9 @@
+{
+  "authenticated_storage_panel": true,
+  "live_encryption_and_retirement": true,
+  "source_retention_visible": true,
+  "stale_data_not_green": true,
+  "mobile_panel_visible": true,
+  "unauthenticated_api_denied": true,
+  "javascript_errors": 0
+}
