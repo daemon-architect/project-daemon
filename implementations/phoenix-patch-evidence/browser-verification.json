@@ -1,0 +1,10 @@
+{
+  "authenticated_updates": true,
+  "historical_reboot_flags_not_current": true,
+  "missing_core_reboot_evidence_explicit": true,
+  "eligibility_distinguished_from_installation": true,
+  "storage_panel_preserved": true,
+  "mobile_panel_visible": true,
+  "unauthenticated_api_denied": true,
+  "javascript_errors": 0
+}
