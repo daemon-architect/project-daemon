@@ -1,0 +1,34 @@
+{
+  "ctrl": {
+    "metadata_refresh_ok": true,
+    "packages_installed": false,
+    "kernel_metapackage": [
+      "Installed: 6.12.113-1",
+      "Candidate: 6.12.113-1"
+    ]
+  },
+  "mon": {
+    "metadata_refresh_ok": true,
+    "packages_installed": false,
+    "kernel_metapackage": [
+      "Installed: 6.12.113-1",
+      "Candidate: 6.12.113-1"
+    ]
+  },
+  "log": {
+    "metadata_refresh_ok": true,
+    "packages_installed": false,
+    "kernel_metapackage": [
+      "Installed: 6.12.113-1",
+      "Candidate: 6.12.113-1"
+    ]
+  },
+  "ca": {
+    "metadata_refresh_ok": true,
+    "packages_installed": false,
+    "kernel_metapackage": [
+      "Installed: 6.12.113-1",
+      "Candidate: 6.12.113-1"
+    ]
+  }
+}
