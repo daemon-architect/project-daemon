@@ -1,6 +1,6 @@
-# Expandable controller replacement — staged implementation
+# Expandable controller replacement
 
-Approved design: a 64 GiB Forge-local system disk, a 1 GiB EFI partition, an LVM physical volume occupying the remaining disk, a 56 GiB ext4 root LV, a 2 GiB swap file within root, and remaining VG space reserved for expansion. The production controller remains running. This is not a completed cutover or a fresh application installation: the replacement begins with a verified recovery copy to preserve the established configuration, then requires current-state synchronization and acceptance.
+Approved design: a 64 GiB Forge-local system disk, a 1 GiB EFI partition, an LVM physical volume occupying the remaining disk, a 56 GiB ext4 root LV, a 2 GiB swap file within root, and remaining VG space reserved for expansion. The production controller has been promoted to this layout with its existing VM and network identity retained. This is a migration from a verified recovery copy, followed by current-state synchronization; it is not a fresh application installation. See [cutover and recovery](CUTOVER.md) and the dated acceptance receipt for exact verification scope. The original root disk remains inactive for rollback.
 
 ## Actual build inputs
 
@@ -16,6 +16,16 @@ Place these files under `/var/lib/daemon/controller-replacement` on Forge, root-
 
 A successful disk conversion is still not production acceptance. First boot must have no NIC, automatic startup disabled, and copied automation masked. Use the native guest agent to confirm root mount, VG/LV free space, swap, kernel, EFI boot and disabled operations. Then validate current application configuration, certificates, authentication, collectors, consoles, storage dependencies and backups. Synchronize changes since the source backup. Do not run two active controllers or duplicate enrollment identities. Preserve production VM and service identity where possible to avoid changing backup membership and hardcoded console/recovery consumers.
 
-## Cutover and rollback — pending, not executed
+## Promotion implementation
 
-A short controlled cutover requires the latest state synchronized, original controller stopped, only one automation owner, protected management access retained and service acceptance completed. Retain the original disk and offline rollback machine. Switching back must stop the replacement first and restore the original configuration/boot disk; never shrink the new filesystem or attempt to undo LVM growth. Exact final disk reassignment and acceptance receipts must be added after rehearsal; no successful cutover is claimed here.
+- `verify_boot.py` verifies the disconnected candidate root, EFI, swap and disabled automation.
+- `collect_final_acl.py` and `apply_final_acl.py` preserve native filesystem ACLs across the offline copy.
+- `mask_guest.py` records unit originals and disables copied automation before first boot.
+- `activate_guest.py` restores UI services first, verifies authenticated and anonymous access behavior, and then restores previously active automation.
+- `cutover.py` implements the final stopped-source synchronization, checksum gates, disk reassignment, SSH checks and guarded rollback.
+
+[The detailed runbook](CUTOVER.md) describes stop conditions, dependencies, the first attempt's automatic rollback and the corrected mount cleanup sequence. `acceptance.json` contains only selected verified results, not protected configuration, secret material or raw event content.
+
+## Future growth
+
+The root LV can grow into the approximately 7 GiB reserved in `ctrlvg` without moving a trailing swap partition. For growth beyond the virtual disk, extend the Proxmox disk, grow the final PV partition, resize the PV, and extend the LV/filesystem only after confirming the live device mapping and a verified recovery copy. Do not hardcode a disk device from an older boot. Capacity monitoring and archive retention still matter; expansion does not replace them.
