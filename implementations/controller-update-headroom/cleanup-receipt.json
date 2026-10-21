@@ -1,0 +1,9 @@
+{
+  "cache_removed": "legacy default Grype vendor database",
+  "free_before": 3447484416,
+  "free_after": 6659043328,
+  "active_database_preserved": true,
+  "logs_deleted": false,
+  "reports_deleted": false,
+  "observed_at": 1792611542.0480328
+}

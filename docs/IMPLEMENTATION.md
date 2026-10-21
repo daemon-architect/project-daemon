@@ -249,3 +249,8 @@ The following links are generated from repository files. Consult each component 
 ## Phoenix R59: patch evidence
 
 [Implementation, deployment and rollback](../implementations/phoenix-patch-evidence/README.md): current reboot checks, dated outcomes, dynamic recovery holds and inventory synchronization freshness. Sanitized source and tests; no runtime media records or screenshots.
+
+
+## Controller update headroom recovery
+
+[Implementation, deployment and rollback](../implementations/controller-update-headroom/README.md): guarded legacy scanner-cache cleanup with current database and forensic logs preserved; existing updater safety gates remain intact. Sanitized source and tests; no runtime media records or screenshots.
