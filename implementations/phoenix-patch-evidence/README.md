@@ -15,3 +15,7 @@ Production checkpoint: `/var/lib/daemon/patch-evidence-R59`; retained web releas
 ## Recovery and update execution
 
 The three media VM backup copies completed and verified. The coordinator now passes all four configured owner recovery gates. The previous core update attempt failed before installation because recovery copies were not verified. After repairing that prerequisite, the existing sequential security updater was retried with MON canary and service checks. Completion of that retry must be verified separately; eligibility is not successful installation. No automatic reboots; Cerberus and RelayX firmware remain manual.
+
+## Verified rollout outcome
+
+The retry completed one security-package update each on MON, LOG and Issuing CA with healthy service checks and no reboot requirement reported. CTRL stopped before installation because free space was below the updater's 4 GiB minimum; Forge was not attempted. The safety gate remains intact. Proposed cleanup of archived local journals was not executed because explicit approval to discard forensic history is pending. Phoenix records and current receipts carry this blocker. These outcomes do not establish complete Enterprise patch compliance.
