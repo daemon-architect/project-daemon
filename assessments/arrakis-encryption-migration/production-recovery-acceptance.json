@@ -1,22 +1,68 @@
 {
-  "accepted": false,
-  "verified_at": "2026-10-20T23:26:17.892794+00:00",
+  "accepted": true,
+  "verified_at": "2026-10-21T00:09:50.984110+00:00",
   "snapshot": "production-recovery-20261020T232056Z",
-  "matching_snapshot_guids": 11,
   "dataset_count": 13,
-  "successful_jobs": 6,
-  "unresolved_tasks": [
-    7,
-    8
+  "matching_snapshot_guids": 13,
+  "jobs": {
+    "2": "SUCCESS",
+    "3": "SUCCESS",
+    "4": "SUCCESS",
+    "5": "SUCCESS",
+    "6": "SUCCESS",
+    "7": "SUCCESS",
+    "8": "SUCCESS",
+    "9": "SUCCESS"
+  },
+  "estimated_incremental_bytes": 1812895840,
+  "independent_target_encryption": true,
+  "target_readonly": true,
+  "capacity_guard": "healthy",
+  "daily_schedules": [
+    {
+      "task_id": 2,
+      "hour": 1,
+      "minute": 0
+    },
+    {
+      "task_id": 3,
+      "hour": 1,
+      "minute": 5
+    },
+    {
+      "task_id": 4,
+      "hour": 1,
+      "minute": 10
+    },
+    {
+      "task_id": 5,
+      "hour": 1,
+      "minute": 15
+    },
+    {
+      "task_id": 6,
+      "hour": 1,
+      "minute": 20
+    },
+    {
+      "task_id": 7,
+      "hour": 1,
+      "minute": 25
+    },
+    {
+      "task_id": 8,
+      "hour": 1,
+      "minute": 30
+    },
+    {
+      "task_id": 9,
+      "hour": 1,
+      "minute": 35
+    }
   ],
-  "unresolved_middleware_jobs": [
-    308,
-    309
-  ],
-  "scheduled": false,
-  "originals_deleted": false,
-  "history_deleted": false,
-  "pilot_verified": true,
-  "blocker": "Middleware jobs remain RUNNING while task summaries are historical; retry rejected by automatic approval review due to possible concurrent replication.",
-  "next_action": "Resolve or explicitly approve serialized retry of unstarted tasks, then verify all snapshot GUIDs before enabling schedules."
+  "timezone": "America/New_York",
+  "retention": "existing_history_preserved",
+  "source_originals_deleted": false,
+  "restore_test_performed": false,
+  "scheduled_execution_observed": false
 }

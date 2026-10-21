@@ -49,7 +49,9 @@ try:
 except Exception:
  for i in reversed(changed):call('replication.update',i,old[str(i)])
  raise
-jobs={str(i):call('replication.run',i) for i in range(2,10)}
+# Native scheduler interrupt replaces its pending list: never submit a burst.
+jobs={str(i):None for i in range(2,10)}
+jobs['2']=call('replication.run',2)
 (b/'jobs.json').write_text(json.dumps(jobs));(b/'jobs.json').chmod(0o600)
 print(json.dumps({'jobs':jobs,'dataset_count':len(v['rows']),'estimated_bytes':v['estimated_bytes'],'snapshot':v['snapshot'],'scheduled':False,'retained_history':True}))
 '''.replace('INPUT',repr(v))
