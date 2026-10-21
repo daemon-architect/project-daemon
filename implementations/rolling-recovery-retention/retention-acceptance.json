@@ -1,0 +1,10 @@
+{
+  "state": "RECOVERY_METADATA_VERIFIED",
+  "verification_mode": "rolling_source_guid_v2",
+  "scheduled_state": "PASS",
+  "datasets": 13,
+  "guid_mismatches": 0,
+  "retention_tasks": 8,
+  "all_same_as_source": true,
+  "observed_at": 1792578558.0940456
+}
