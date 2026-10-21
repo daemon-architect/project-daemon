@@ -254,3 +254,8 @@ The following links are generated from repository files. Consult each component 
 ## Controller update headroom recovery
 
 [Implementation, deployment and rollback](../implementations/controller-update-headroom/README.md): guarded legacy scanner-cache cleanup with current database and forensic logs preserved; existing updater safety gates remain intact. Sanitized source and tests; no runtime media records or screenshots.
+
+
+## Expandable controller replacement
+
+[Implementation, deployment and rollback](../implementations/controller-lvm-replacement/README.md): verified offline recovery staging, LVM filesystem conversion and duplicate-automation prevention; production cutover remains pending. Sanitized source and tests; no runtime media records or screenshots.
