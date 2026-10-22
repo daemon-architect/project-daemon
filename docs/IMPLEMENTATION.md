@@ -284,3 +284,8 @@ The following links are generated from repository files. Consult each component 
 ## Network configuration change detection
 
 [Implementation, deployment and rollback](../implementations/network-metadata-audit/README.md): Bounded network configuration metadata audit watches, end-to-end Wazuh acceptance and rollback.
+
+
+## Media update acceptance and engineering-host audit coverage
+
+[Implementation, deployment and rollback](../implementations/media-audit-acceptance/README.md): Guarded media security update acceptance and verified audit collection on Git and operations guests, with deployment and rollback inputs.

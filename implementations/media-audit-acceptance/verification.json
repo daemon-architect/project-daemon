@@ -1,0 +1,123 @@
+{
+  "date": "2026-10-21",
+  "media_runs": {
+    "plex": {
+      "receipt": {
+        "phase": "complete",
+        "started_at": 1792630063.9957812,
+        "finished_at": 1792630076.487507,
+        "reboot_required": true,
+        "error": null
+      },
+      "unit": "Result=success\nExecMainStatus=0\nActiveState=inactive\n",
+      "http_status": {
+        "plex": 200
+      },
+      "running_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+      "installed_packages": [
+        "glibc-2.39-145.el10_2.x86_64",
+        "openssh-server-9.9p1-28.el10_2.rocky.0.1.x86_64",
+        "kernel-core-6.12.0-211.65.1.el10_2.x86_64",
+        "kernel-core-6.12.0-211.66.1.el10_2.x86_64"
+      ],
+      "execution": "Operator-triggered existing timer service; not unattended timer acceptance"
+    },
+    "media": {
+      "receipt": {
+        "phase": "complete",
+        "started_at": 1792630112.9973323,
+        "finished_at": 1792630123.0606449,
+        "reboot_required": true,
+        "error": null
+      },
+      "unit": "Result=success\nExecMainStatus=0\nActiveState=inactive\n",
+      "http_status": {
+        "radarr": 200,
+        "sonarr": 200,
+        "prowlarr": 200,
+        "seerr": 200
+      },
+      "running_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+      "installed_packages": [
+        "glibc-2.39-145.el10_2.x86_64",
+        "openssh-server-9.9p1-28.el10_2.rocky.0.1.x86_64",
+        "kernel-core-6.12.0-211.65.1.el10_2.x86_64",
+        "kernel-core-6.12.0-211.66.1.el10_2.x86_64"
+      ],
+      "execution": "Operator-triggered existing timer service; not unattended timer acceptance"
+    },
+    "download": {
+      "receipt": {
+        "phase": "complete",
+        "started_at": 1792630186.0661967,
+        "finished_at": 1792630200.1736014,
+        "reboot_required": true,
+        "error": null
+      },
+      "unit": "Result=success\nExecMainStatus=0\nActiveState=inactive\n",
+      "http_status": {
+        "sabnzbd": 200
+      },
+      "running_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+      "installed_packages": [
+        "glibc-2.39-145.el10_2.x86_64",
+        "openssh-server-9.9p1-28.el10_2.rocky.0.1.x86_64",
+        "kernel-core-6.12.0-211.65.1.el10_2.x86_64",
+        "kernel-core-6.12.0-211.66.1.el10_2.x86_64"
+      ],
+      "execution": "Operator-triggered existing timer service; not unattended timer acceptance"
+    }
+  },
+  "post_update_security_preview": {
+    "plex": {
+      "exit": 0,
+      "nothing_to_do": true,
+      "remaining_security_transaction": []
+    },
+    "media": {
+      "exit": 0,
+      "nothing_to_do": true,
+      "remaining_security_transaction": []
+    },
+    "download": {
+      "exit": 0,
+      "nothing_to_do": true,
+      "remaining_security_transaction": []
+    }
+  },
+  "audit_delivery": {
+    "git": {
+      "local_audit_event": true,
+      "probe_removed": true,
+      "manager_alert": true,
+      "rule_id": "120560",
+      "agent_id": "011",
+      "latency_seconds": 0.372
+    },
+    "ops": {
+      "local_audit_event": true,
+      "probe_removed": true,
+      "manager_alert": true,
+      "rule_id": "120560",
+      "agent_id": "010",
+      "latency_seconds": 1.069
+    }
+  },
+  "audit_health": {
+    "git": {
+      "audit_active": true,
+      "agent_active": true,
+      "ssh_active": true,
+      "lost": 0,
+      "backlog": 0
+    },
+    "ops": {
+      "audit_active": true,
+      "agent_active": true,
+      "ssh_active": true,
+      "lost": 0,
+      "backlog": 0
+    }
+  },
+  "added_audit_watches": 26
+}
