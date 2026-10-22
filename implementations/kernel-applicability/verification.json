@@ -1,0 +1,115 @@
+{
+  "date": "2026-10-21",
+  "kernel_retirement": {
+    "plex": {
+      "observed_at": 1792627124.1147795,
+      "removed_kernel_versions": [
+        "6.12.0-211.62.1.el10_2.x86_64",
+        "6.12.0-211.64.1.el10_2.x86_64"
+      ],
+      "removed_packages": 8,
+      "retained_running_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+      "retained_fallback": "6.12.0-211.65.1.el10_2.x86_64",
+      "boot_free_before_gib": 0.291,
+      "boot_free_after_gib": 0.498,
+      "application_services_unchanged": true,
+      "application_service_count": 2,
+      "reboot_performed": false
+    },
+    "media": {
+      "observed_at": 1792627221.1054163,
+      "removed_kernel_versions": [
+        "6.12.0-211.62.1.el10_2.x86_64",
+        "6.12.0-211.64.1.el10_2.x86_64"
+      ],
+      "removed_packages": 8,
+      "retained_running_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+      "retained_fallback": "6.12.0-211.65.1.el10_2.x86_64",
+      "boot_free_before_gib": 0.29,
+      "boot_free_after_gib": 0.498,
+      "application_services_unchanged": true,
+      "application_service_count": 5,
+      "reboot_performed": false
+    },
+    "download": {
+      "observed_at": 1792627252.0462382,
+      "removed_kernel_versions": [
+        "6.12.0-211.62.1.el10_2.x86_64",
+        "6.12.0-211.64.1.el10_2.x86_64"
+      ],
+      "removed_packages": 8,
+      "retained_running_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+      "retained_fallback": "6.12.0-211.65.1.el10_2.x86_64",
+      "boot_free_before_gib": 0.291,
+      "boot_free_after_gib": 0.498,
+      "application_services_unchanged": true,
+      "application_service_count": 5,
+      "reboot_performed": false
+    }
+  },
+  "future_update_retention": {
+    "plex": {
+      "configured_kernel_limit": 3,
+      "running_kernel_protected": true,
+      "unlimited_override_removed": true,
+      "package_transaction_executed": false
+    },
+    "media": {
+      "configured_kernel_limit": 3,
+      "running_kernel_protected": true,
+      "unlimited_override_removed": true,
+      "package_transaction_executed": false
+    },
+    "download": {
+      "configured_kernel_limit": 3,
+      "running_kernel_protected": true,
+      "unlimited_override_removed": true,
+      "package_transaction_executed": false
+    }
+  },
+  "ops_update": {
+    "package": "ca-certificates",
+    "before": "20250419",
+    "after": "20250419+deb13u1",
+    "reboot_performed": false,
+    "ssh_active": true
+  },
+  "post_scan": {
+    "state": "assessed",
+    "seven_debian_hosts_with_no_available_fixed_version_matches": true,
+    "kernel_context": {
+      "plex": {
+        "running_kernel_matches": 0,
+        "other_installed_kernel_matches": 80,
+        "unresolved_kernel_matches": 0
+      },
+      "media-ops": {
+        "running_kernel_matches": 0,
+        "other_installed_kernel_matches": 80,
+        "unresolved_kernel_matches": 0
+      },
+      "media-download": {
+        "running_kernel_matches": 0,
+        "other_installed_kernel_matches": 80,
+        "unresolved_kernel_matches": 0
+      },
+      "argus": {
+        "running_kernel_matches": 0,
+        "other_installed_kernel_matches": 64,
+        "unresolved_kernel_matches": 0
+      }
+    }
+  },
+  "browser": {
+    "authenticated_coverage_view": true,
+    "media_matches_displayed": 80,
+    "running_kernel_matches_displayed": 0,
+    "retained_kernel_warning_visible": true,
+    "javascript_errors": 0
+  },
+  "limits": [
+    "Installed rollback kernels retain advisories and are still boot-selectable.",
+    "No published fix is not proof of no vulnerability.",
+    "No exploitability or compromise-free claim."
+  ]
+}

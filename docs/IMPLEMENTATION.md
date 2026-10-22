@@ -269,3 +269,8 @@ The following links are generated from repository files. Consult each component 
 ## Enterprise metadata audit delivery
 
 [Implementation, deployment and rollback](../implementations/enterprise-audit-delivery/README.md): persistent metadata watches and verified Wazuh delivery on six enterprise infrastructure hosts. Sanitized source and tests; no runtime media records or screenshots.
+
+
+## Kernel applicability and bounded retention
+
+[Implementation, deployment and rollback](../implementations/kernel-applicability/README.md): running-versus-retained kernel evidence, bounded retention, guarded cleanup and post-patch verification. Sanitized source and tests; no runtime media records or screenshots.

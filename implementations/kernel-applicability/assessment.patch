@@ -1,0 +1,9 @@
+--- a/daemon-enterprise-vulnerability-monitor
++++ b/daemon-enterprise-vulnerability-monitor
+@@ -3,0 +4,3 @@
++import sys
++sys.path.insert(0,'/usr/local/libexec')
++from daemon_kernel_applicability import classify,describe
+@@ -66,0 +70,2 @@
++     row['kernel_applicability']=classify(findings,captured['running_kernel'])
++     row['interpretation']+=describe(row['kernel_applicability'])
