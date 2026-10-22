@@ -294,3 +294,8 @@ The following links are generated from repository files. Consult each component 
 ## Phoenix R61: update-result wrapping
 
 [Implementation, deployment and rollback](../implementations/phoenix-update-results/README.md): stable table columns, normal result wrapping and preserved mobile navigation. Sanitized source and browser evidence.
+
+
+## Phoenix R62: Priorities evidence access
+
+[Implementation, deployment and rollback](../implementations/phoenix-priority-review/README.md): least-privilege index read access, persistent publisher permissions and explicit empty states. Sanitized implementation and real-browser verification.
