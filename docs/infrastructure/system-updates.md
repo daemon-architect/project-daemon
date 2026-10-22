@@ -1,21 +1,23 @@
 # System and application updates
 
+> **Status reconciled 22 October 2026:** Five core-host and three media-host guarded security executions completed. [Core outcome](../../implementations/controller-update-headroom/README.md), [media acceptance](../../implementations/media-audit-acceptance/README.md). Older rows are dated deployment evidence; they do not indicate an ongoing migration hold. Plex reboot activation cleared; two media activations and unattended-window acceptance remain open. [Current delivery status](../CURRENT-STATUS.md).
+
 [Project home](../../README.md) · [Operating schedules](operations.md) · [Security assessment](../../automation/enterprise-security-assurance/README.md)
 
-Project DAEMON uses recurring update jobs, supported application updaters and deliberate appliance maintenance. Vulnerability assessment, package installation, application deployment and reboot activation are separate operations. This register describes recorded implementation and acceptance through 18 October 2026; it is not a fresh fleet-wide patch audit.
+Project DAEMON uses recurring update jobs, supported application updaters and deliberate appliance maintenance. Vulnerability assessment, package installation, application deployment and reboot activation are separate operations. This register describes recorded implementation and acceptance through 21 October 2026, reconciled 22 October; it is not a fresh fleet-wide patch audit.
 
 ## What updates, and how
 
 | Systems / software | Update mechanism and scope | Schedule / acceptance |
 |---|---|---|
-| MON, LOG, Issuing CA, CTRL and Forge | Guarded Enterprise package rollout checks verified recovery copies and MON service health before sequential work | Daily 02:45 host time, up to five minutes jitter. Recorded 17 October cycle: eight selected package updates, healthy results, no reboot required or performed. [Evidence](../../automation/scanner-environments/README.md) |
-| Plex, Media Ops and Media Download OS | Existing daily media security-update timers; selected signed distribution fixes also applied through a bounded one-time remediation worker | 18 October package remediation verified; package findings fell from 449 to 393 per host. No reboot or Plex restart. Exact recurring timer policy is not yet published here. [Implementation and limits](../../automation/enterprise-security-assurance/README.md#remediation-already-verified) |
+| MON, LOG, Issuing CA, CTRL and Forge | Guarded sequential Enterprise rollout with verified recovery and service checks | Daily 02:45 host time plus up to five minutes jitter. All five completed the 21 October retry; [outcome and source](../../implementations/controller-update-headroom/README.md). No automatic reboot. |
+| Plex, Media Ops and Media Download OS | Existing daily safety-gated security-update services, excluding Plex and Wazuh application packages | Three independent recovery copies and three update runs accepted 21 October. Plex activation cleared; Media Ops/Download activation remains pending. [Exact worker and checks](../../implementations/media-audit-acceptance/README.md). Future unattended firing remains separate acceptance. |
 | Prowlarr, Sonarr and Radarr | Supported built-in stable-branch automatic updates; each service can write only its own installation subtree and existing data paths | Enabled and verified 11 October. Native backups, authenticated API checks and writes as the actual service user passed. No newer application binary was forced during enablement |
 | Seerr | Native scheduled updater builds an official stable release in a separate runtime, checks dependencies and malware, backs up data, checks health and restores the previous runtime/data on deployment failure | Daily 03:40 America/New_York, up to twenty minutes jitter, persistent missed-run handling. Recorded worker returned up_to_date; future upgrade/rollback paths were configured, not live-exercised |
 | Git workstation | Official publisher package with digest/checksum and malware checks for the documented GitHub CLI fix | CLI 2.46.0-3 to 2.102.0 verified on 18 October; repository access rechecked. This one-time repair does not establish whole-host automatic update coverage |
-| Wazuh central services | Coordinated indexer, manager and dashboard upgrade with a service-consistent VM checkpoint | 4.14.9 component upgrade recorded; green index and Filebeat output verified. Browser and fresh-event acceptance remained pending |
+| Wazuh central services | Coordinated indexer, manager and dashboard upgrade; later inventory connector and audit-delivery repair | 4.14.9 deployment recorded. Subsequent controlled events reached the manager and remote inventories indexed. [Pipeline acceptance](../../implementations/enterprise-security-pipeline/README.md), [manager coverage limits](../../implementations/manager-security-coverage/README.md). Browser upgrade acceptance is not inferred from these checks. |
 | Argus / Security Onion | Platform-specific upgrade and compatibility validation; daily package assessment does not authorize a generic OS updater | No blanket automatic platform-upgrade claim; vendor-managed components require their own maintenance evidence |
-| Arrakis and Caladan / TrueNAS | Deliberate native appliance maintenance with storage and consumer dependency checks | No unattended major-version upgrade claim. Active encryption migration takes priority over unrelated maintenance |
+| Arrakis and Caladan / TrueNAS | Deliberate native appliance maintenance with storage and consumer dependency checks | No unattended major-version upgrade claim. Encryption migration is complete; normal storage and consumer dependency gates still apply |
 | Cerberus / OPNsense and RelayX / RouterOS | Explicitly excluded from automatic OS/firmware updates | Deliberate maintenance preserves management access and uses appliance-specific rollback and acceptance |
 | Sandbox and Range | Updated Sandbox software is a separate policy from deliberately vulnerable exercise targets | Do not infer deployed scheduler coverage from policy intent. Metasploitable and Juice Shop are excluded from automatic patching to preserve the intended exercises |
 
@@ -56,7 +58,7 @@ Its local result is stored at `/var/lib/daemon/seerr-auto-update/current.json`. 
 
 ## Evidence gaps
 
-The recurring Enterprise updater and Seerr updater need separately reviewed source/configuration publication before this repository can serve as their complete rebuild guide. Exact recurring media OS package policy and current per-host eligibility require fresh inspection. Platform upgrade acceptance and reboot-dependent fixes remain distinct from documented package installation. No update, restart or production configuration change was executed to create this page.
+The media OS worker and its permit/recovery dependencies are now published in the linked implementations. Complete unit/configuration coverage, a clean deployment and isolated whole-environment rebuild still require acceptance. Seerr and other application-specific publication gaps remain separate from the verified OS transactions. Current per-host eligibility requires fresh observation. Platform upgrade acceptance and reboot-dependent fixes remain distinct from documented package installation. No update, restart or production configuration change was executed to create this page.
 
 
 ## Plex runtime security-version check — 18 October 2026
@@ -65,4 +67,4 @@ The live Plex identity endpoint reported **1.43.4.10903-e5521bd8c**, matching th
 
 ## Deployed readiness coordinator and Plex release automation
 
-On 18 October 2026, the [readiness coordinator, permit guards and Plex stable updater](../../automation/internet-update-readiness/README.md) were deployed. Follow that runbook for exact schedules, source, receipts, maintenance release conditions and rollback limits. Migration and unsatisfied backup gates currently hold installations. Native application updaters are not all gated by the new coordinator; appliance firmware remains manual.
+On 18 October 2026, the [readiness coordinator, permit guards and Plex stable updater](../../automation/internet-update-readiness/README.md) were deployed. Follow that runbook for exact schedules, source, receipts, maintenance release conditions and rollback limits. The deployment-time migration hold and recovery-copy blockers were resolved on 21 October; subsequent core and media security executions passed. Per-host safety gates remain enforced and can hold future work when evidence is stale or unsafe. Native application updaters are not all gated by the new coordinator; appliance firmware remains manual.

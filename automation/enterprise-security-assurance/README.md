@@ -1,5 +1,7 @@
 # Enterprise security assurance — 18 October 2026
 
+> **Status reconciled 22 October 2026:** Later Wazuh inventory and audit repairs, targeted package remediation and current score receipts supersede the initial remediation checkpoint; see the current index. Unaccepted browser/platform-specific checks are not silently marked passed. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 This increment follows the navigation and evidence work in PRs 17 and 18. It records deployed capabilities and their limits. It does not certify that the Enterprise is vulnerability-free.
 
 ## Operator requests captured

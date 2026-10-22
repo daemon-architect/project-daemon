@@ -1,5 +1,7 @@
 # Phoenix / CTRL — the operator's entry point
 
+> **Status reconciled 22 October 2026:** Latest recorded deployed release is R62, including mobile sidebar labels, update-result wrapping and functional priority evidence. Earlier UI descriptions and screenshots remain dated evidence. [Current delivery status](../CURRENT-STATUS.md).
+
 [Infrastructure index](README.md) · [Full capability map](../showcase/capabilities.md) · [Real screenshot gallery](../screenshots/README.md)
 
 Phoenix joins observations from independent infrastructure systems and exposes guarded workflows. CTRL hosts its API, collectors and coordination components. The interface is designed to explain what a number means, where evidence came from, how fresh it is, and what action is actually permitted.

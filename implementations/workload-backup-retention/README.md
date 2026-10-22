@@ -20,6 +20,6 @@ Verify no enabled all-guests backup job remains, every required guest is classif
 
 ## Migration and capacity limits
 
-Original unencrypted datasets have NOT been retired. Live encrypted production and metadata recovery verification passed, and a previous isolated controller restore passed. First unattended recovery acceptance remains pending. Original retirement requires that gate plus consumer, hold, clone, key-availability and snapshot-dependency checks. Unlimited destination recovery history remains an outstanding capacity-policy issue; pruning it requires versioned verifier expectations, not suppression of missing-snapshot alarms.
+Subsequent acceptance completed scheduled recovery and [retired the original unencrypted datasets](../verified-original-retirement/README.md). [Rolling recovery verification and SOURCE retention](../rolling-recovery-retention/README.md) now replace the unbounded-history expectation while preserving historical evidence. Future retention expiry remains separately unverified; completion of this policy change is not proof of a future expiry run.
 
 Removed archive sizes are logical file sizes, not necessarily reclaimed pool bytes. Snapshots and replicas can retain deleted blocks. No claim of automatic destructive original retirement or full-environment restore verification is made.

@@ -1,5 +1,7 @@
 # Security services — collection, analysis and assurance
 
+> **Status reconciled 22 October 2026:** Later inventory repair and end-to-end audit delivery are accepted; broader configuration remediation remains in progress. See [identity hardening](../../implementations/identity-hardening/README.md) and [manager coverage](../../implementations/manager-security-coverage/README.md). Early fresh-event gaps below are superseded for the verified audit tests, not every security workflow. [Current delivery status](../CURRENT-STATUS.md).
+
 [Infrastructure index](README.md) · [Phoenix workflows](phoenix.md) · [Schedules and gates](operations.md)
 
 ## Argus / Security Onion

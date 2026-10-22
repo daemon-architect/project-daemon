@@ -1,5 +1,7 @@
 # Post-migration verification and capacity review
 
+> **Status reconciled 22 October 2026:** **Historical migration-phase record.** Production migration, scheduled recovery acceptance and subsequent original retirement are complete. The phase-local pending statements below describe the earlier checkpoint, not the current backlog. See [final retirement acceptance](../../implementations/verified-original-retirement/README.md) and [rolling verification](../../implementations/rolling-recovery-retention/README.md). Do not rerun one-time migration/deletion commands from an old phase record. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 ## Unattended replication acceptance
 
 The first daily schedule after activation is 21 October 2026, 01:00–01:35 America/New_York. Manual replication success is not scheduled-execution evidence. The existing five-minute read-only metadata worker now evaluates the daily window after 01:50. Before the first window it explicitly reports `WAITING_FIRST_WINDOW`.

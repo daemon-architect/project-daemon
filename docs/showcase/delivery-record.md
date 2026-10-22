@@ -1,5 +1,7 @@
 # Delivery record and evidence map
 
+> **Status reconciled 22 October 2026:** This chronological register preserves historical checkpoints. Use the current delivery index for completed migrations, Phoenix R62, accepted updates and genuinely remaining work. [Current delivery status](../CURRENT-STATUS.md).
+
 [Project home](../../README.md) · [Capabilities](capabilities.md) · [Engineering](engineering.md)
 
 Curated from the private Project DAEMON enterprise implementation register and verification artifacts. The private register contains more than 270 numbered entries plus later work; it includes iterative fixes, superseded designs and sensitive operational references. It is intentionally not copied wholesale into Git.
@@ -71,7 +73,7 @@ Expand reviewed screenshots for investigations, Security Onion coverage, operati
 
 ## Range curriculum and Proton profile staging
 
-Ten synthetic OWASP-category lifecycles passed live acceptance; fourteen Range regression tests and four location-matching tests accompany this release. Added evidence-backed lab Wazuh correlation, bounded retention, authenticated VPN upload staging and dynamic profile-location matching. See the [implementation record and limits](range-and-vpn.md). Profile activation, full learner-network integration and native Wazuh frequency semantics remain incomplete.
+Ten synthetic OWASP-category lifecycles passed live acceptance; fourteen Range regression tests and four location-matching tests accompany this release. Added evidence-backed lab Wazuh correlation, bounded retention, authenticated VPN upload staging and dynamic profile-location matching. See the [implementation record and limits](range-and-vpn.md). Profile activation subsequently passed live acceptance: see [activation](../../automation/proton-activation/README.md). Full learner-network integration and native Wazuh frequency semantics remain incomplete.
 
 
 ## System-update implementation register — 18 October 2026
@@ -86,3 +88,7 @@ Removed the optional custom dashboard and its two user-layout selectors at the o
 ## 18 October 2026 — shared storage topology and autonomous update gates
 
 Delivered [one RelayX / Arrakis / Caladan diagram](../../automation/storage-network/README.md), with live NAS observations, four LACP member paths, interface evidence and stale-state checks. Added [scheduled update readiness and Plex stable release checks](../../automation/internet-update-readiness/README.md), expiring permits, recovery gates, local alerting and Phoenix status. Live browser validation passed; actual package upgrade remains untested because Plex was already current. Migration and backup holds are retained.
+
+## Latest accepted delivery — reconciled 22 October 2026
+
+[Current delivery index](../CURRENT-STATUS.md) links completed encryption/retirement, rolling recovery, controller LVM promotion, five-host core and three-host media update execution, audit delivery, identity-control remediation and Phoenix R60–R62. The architecture map is published on the homepage. Configuration remediation, remaining media activation and complete isolated rebuild acceptance remain open.

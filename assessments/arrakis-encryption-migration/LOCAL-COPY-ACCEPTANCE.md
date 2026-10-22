@@ -1,5 +1,7 @@
 # Working-copy acceptance and online catch-up
 
+> **Status reconciled 22 October 2026:** **Historical migration-phase record.** Production migration, scheduled recovery acceptance and subsequent original retirement are complete. The phase-local pending statements below describe the earlier checkpoint, not the current backlog. See [final retirement acceptance](../../implementations/verified-original-retirement/README.md) and [rolling verification](../../implementations/rolling-recovery-retention/README.md). Do not rerun one-time migration/deletion commands from an old phase record. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 ## Verified checkpoint — 20 October 2026
 
 All thirteen initial encrypted working datasets completed. Snapshot GUIDs, selected filesystem properties, independent encryption-root inheritance, available keys, read-only state and absence of partial receives passed for all thirteen. The pool was ONLINE with approximately 4.32 TB available before catch-up.

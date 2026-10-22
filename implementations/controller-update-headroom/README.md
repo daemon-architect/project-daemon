@@ -1,5 +1,7 @@
 # Controller update headroom recovery
 
+> **Status reconciled 22 October 2026:** The cache repair and successful rollout are completed historical work. The controller now uses the [promoted 64 GiB LVM layout](../controller-lvm-replacement/CUTOVER.md), not the old 32 GiB layout described below. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 The controller security updater correctly refused installation below its 4 GiB free-space minimum. The system disk is 32 GiB, with a swap partition after the root partition; online root expansion would require separate planning. Rather than remove forensic logs, inspect reproducible scanner caches and their consumers.
 
 The legacy default Grype cache consumed 3,211,538,432 bytes. Current Seerr review tooling explicitly uses its own database under `/opt/daemon/security-review/seerr-v3/db`; that database was preserved. There was no active Grype process. Earlier review scripts using defaults can regenerate the vendor database on their next update; historical review findings were preserved.
