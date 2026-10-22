@@ -1,0 +1,11 @@
+{
+  "release": "R63",
+  "authenticated_live_view": true,
+  "matching_inventory_rows": 12,
+  "manager_445_collected_and_indexed": true,
+  "mobile_view_visible": true,
+  "simulated_mismatch_warning": true,
+  "simulated_unavailable_warning": true,
+  "javascript_errors": 0,
+  "tls_trust_not_tested_by_browser": true
+}

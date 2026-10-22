@@ -1,0 +1,7 @@
+--- daemon_wazuh_coverage.py
++++ daemon_wazuh_coverage.py
+@@ -44,0 +45,4 @@
++ import sys
++ sys.path.insert(0,"/usr/local/libexec")
++ import package_index_consistency
++ package_index_consistency.enrich(agents)
