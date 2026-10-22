@@ -1,0 +1,15 @@
+--- daemon-internet-update-control.before
++++ daemon-internet-update-control.after
+@@ -93,0 +94,12 @@
++   if h['role']=='core':
++    try:
++     import sys
++     sys.path.insert(0,'/usr/local/libexec')
++     from daemon_core_reboot_evidence import collect
++     evidence=collect(remote)
++     item['reboot_members']=evidence['members']
++     item.setdefault('receipts',{}).update(evidence['receipts'])
++     for member in evidence['members']:
++      if member.get('required') is True:out['issues'].append(member['name'].upper()+': current reboot marker present; coordinate activation separately.')
++      if member.get('error'):out['issues'].append(member['name'].upper()+': current activation evidence unavailable.')
++    except Exception:out['issues'].append('Core member activation collector unavailable; do not infer healthy.')

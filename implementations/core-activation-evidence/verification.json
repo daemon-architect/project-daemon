@@ -1,0 +1,15 @@
+{
+  "observer_exit": 0,
+  "observer_state": "ready",
+  "core_members": 5,
+  "markers_present": 0,
+  "negative_activation_claim": false,
+  "unit_tests": 5,
+  "verification_date": "2026-10-21",
+  "browser": {
+    "authenticated_updates_view": true,
+    "core_members_visible": 5,
+    "limitation_visible": true,
+    "javascript_errors": 0
+  }
+}

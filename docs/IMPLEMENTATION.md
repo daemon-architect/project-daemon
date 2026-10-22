@@ -274,3 +274,8 @@ The following links are generated from repository files. Consult each component 
 ## Kernel applicability and bounded retention
 
 [Implementation, deployment and rollback](../implementations/kernel-applicability/README.md): running-versus-retained kernel evidence, bounded retention, guarded cleanup and post-patch verification. Sanitized source and tests; no runtime media records or screenshots.
+
+
+## Per-host core activation evidence
+
+[Implementation, deployment and rollback](../implementations/core-activation-evidence/README.md): Read-only current kernel and reboot-marker evidence for each core rollout member, with explicit limitations, tests and rollback.
