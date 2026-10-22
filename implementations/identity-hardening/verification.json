@@ -1,0 +1,52 @@
+{
+  "configuration_assessment": {
+    "hypervisor": {
+      "before_score": 48,
+      "after_score": 49,
+      "identity_control": "passed"
+    },
+    "controller": {
+      "before_score": 50,
+      "after_score": 50,
+      "identity_control": "passed"
+    },
+    "log collector": {
+      "before_score": 49,
+      "after_score": 50,
+      "identity_control": "passed"
+    },
+    "monitoring": {
+      "before_score": 52,
+      "after_score": 53,
+      "identity_control": "passed"
+    },
+    "issuing CA": {
+      "before_score": 53,
+      "after_score": 53,
+      "identity_control": "passed"
+    },
+    "operations": {
+      "before_score": 46,
+      "after_score": 47,
+      "identity_control": "passed"
+    },
+    "Git workstation": {
+      "before_score": 48,
+      "after_score": 48,
+      "identity_control": "passed"
+    }
+  },
+  "identity_delivery": {
+    "hosts": 7,
+    "all_verified": true,
+    "latency_seconds_min": 0.529,
+    "latency_seconds_max": 1.158,
+    "probes_removed": true
+  },
+  "dns_libraries": {
+    "hosts": 7,
+    "packages_upgraded": 19,
+    "fresh_vulnerability_scan": "pending"
+  },
+  "assessment_complete": false
+}

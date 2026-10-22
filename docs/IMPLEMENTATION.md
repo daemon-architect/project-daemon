@@ -299,3 +299,8 @@ The following links are generated from repository files. Consult each component 
 ## Phoenix R62: Priorities evidence access
 
 [Implementation, deployment and rollback](../implementations/phoenix-priority-review/README.md): least-privilege index read access, persistent publisher permissions and explicit empty states. Sanitized implementation and real-browser verification.
+
+
+## Enterprise identity audit and DNS-library remediation
+
+[Implementation, deployment and rollback](../implementations/identity-hardening/README.md): Seven-host identity audit acceptance and targeted DNS-library updates, with honest configuration-score limits.
