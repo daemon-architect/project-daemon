@@ -1,5 +1,7 @@
 # Enterprise login notices and human-action audit coverage
 
+> **Later activation acceptance:** Both remaining media guests passed coordinated reboot, service, mount and API checks. Phoenix shows zero confirmed pending reboots. Earlier pending-activation and torrent-check statements below are historical; future unattended execution remains separate. [Acceptance and limits](../media-activation/README.md).
+
 Seven Enterprise hosts gained 48 passed configuration checks across their fresh assessments. Scores rose from 47–53% to 51–57%; this is measured progress, not complete baseline compliance. No policy checks were suppressed or modified.
 
 ## Deployed changes

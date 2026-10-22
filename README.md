@@ -23,7 +23,7 @@ This repository is the project's showcase and technical documentation home. It c
 
 **[Current delivery status — reviewed 22 October 2026](docs/CURRENT-STATUS.md)** · [Delivery board](https://github.com/users/daemon-architect/projects/1)
 
-Encryption migration and controller replacement are complete. Phoenix is at **R62**. Configuration hardening, remaining media activation and full rebuild reproducibility remain in progress; see the evidence-backed status index.
+Encryption migration and controller replacement are complete. Phoenix is at **R62**. Configuration hardening, unattended update acceptance and full rebuild reproducibility remain in progress; see the evidence-backed status index.
 
 ## The connected lab
 
