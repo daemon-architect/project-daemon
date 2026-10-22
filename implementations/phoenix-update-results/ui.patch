@@ -1,0 +1,18 @@
+--- a/command.css
++++ b/command.css
+@@ -194,3 +194,7 @@
+-.update-owners{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,580px),1fr))}.update-owner{min-width:0}.update-table{overflow-x:auto;max-width:100%}.update-table table{min-width:540px}.update-warning{border-left:3px solid #e8bb63;padding-left:14px}.update-overview{margin-bottom:20px}
+-
+-.update-table td:nth-child(2){white-space:nowrap;word-break:normal;overflow-wrap:normal}
++.update-owners{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,580px),1fr))}.update-owner{min-width:0}.update-table{overflow-x:auto;max-width:100%}.update-table table{width:100%;min-width:600px;table-layout:fixed}.update-warning{border-left:3px solid #e8bb63;padding-left:14px}.update-overview{margin-bottom:20px}
++
++.update-owner{box-sizing:border-box;width:100%}
++.update-owner>p{white-space:normal;word-break:normal;overflow-wrap:break-word;max-width:100%}
++.update-table th,.update-table td{white-space:normal;word-break:normal;overflow-wrap:break-word;vertical-align:top}
++.update-table th:first-child{width:23%}
++.update-table th:nth-child(2){width:37%}
+--- a/command.js
++++ b/command.js
+@@ -898 +898 @@
+- $("#source-status").textContent=state.signedIn?(state.failures.size?state.failures.size+" sources unavailable":"Page source checks completed · Version R59"):"Protected workspace";
++ $("#source-status").textContent=state.signedIn?(state.failures.size?state.failures.size+" sources unavailable":"Page source checks completed · Version R61"):"Protected workspace";
