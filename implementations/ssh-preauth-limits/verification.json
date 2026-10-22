@@ -1,0 +1,68 @@
+{
+  "scope": "seven Enterprise hosts",
+  "observed_date": "2026-10-22",
+  "ssh": {
+    "maxstartups": "10:30:60",
+    "login_grace_seconds": 60,
+    "all_other_effective_settings_preserved": true,
+    "all_host_acceptance_passed": true
+  },
+  "assessments": {
+    "hypervisor": {
+      "completed_at": 1792662022,
+      "before": 52,
+      "after": 53,
+      "additional_passed": 2
+    },
+    "controller": {
+      "completed_at": 1792662014,
+      "before": 54,
+      "after": 55,
+      "additional_passed": 2
+    },
+    "log collector": {
+      "completed_at": 1792661996,
+      "before": 54,
+      "after": 55,
+      "additional_passed": 2
+    },
+    "monitoring": {
+      "completed_at": 1792661985,
+      "before": 57,
+      "after": 58,
+      "additional_passed": 2
+    },
+    "issuing CA": {
+      "completed_at": 1792662003,
+      "before": 57,
+      "after": 58,
+      "additional_passed": 2
+    },
+    "operations": {
+      "completed_at": 1792662045,
+      "before": 51,
+      "after": 52,
+      "additional_passed": 2
+    },
+    "Git workstation": {
+      "completed_at": 1792662034,
+      "before": 52,
+      "after": 53,
+      "additional_passed": 2
+    }
+  },
+  "additional_passed_controls": 14,
+  "unattended_updates": {
+    "core_five_host_cycle": "accepted",
+    "core_completed_at": 1792651834.6643658,
+    "plex": "accepted",
+    "downloader": "accepted",
+    "media_operations": "successful pre-activation timer run; next post-activation timer acceptance pending"
+  },
+  "manager_package_index": {
+    "remote_agent_ids_represented": 11,
+    "manager_local_packages": 445,
+    "manager_indexed": false
+  },
+  "overall_remediation_complete": false
+}

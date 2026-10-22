@@ -316,3 +316,8 @@ The following links are generated from repository files. Consult each component 
 ## Coordinated media activation and current Phoenix evidence
 
 [Implementation, deployment and rollback](../implementations/media-activation/README.md): Sequential downloader and media operations activation, real service and mount acceptance, and refreshed Phoenix indicators.
+
+
+## SSH pre-authentication limits and native update acceptance
+
+[Source, runbook, verification and rollback](../implementations/ssh-preauth-limits/README.md). Seven-host bounded SSH hardening with authentication preserved; dated native update-cycle evidence and remaining limits.
