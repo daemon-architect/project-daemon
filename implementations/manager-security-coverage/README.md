@@ -1,5 +1,7 @@
 # Wazuh manager coverage and initial vulnerability acceptance
 
+> **Later acceptance (October 22, Phoenix R63):** The manager package-index gap below was repaired. All 445 manager package identities match across source/database/index after blank-architecture normalization; all twelve inventory counts agree. Earlier outstanding-index statements are historical. [Repair, recurring checks and verification](../inventory-consistency/README.md).
+
 Implemented 2026-10-21. After repairing indexer delivery, all eleven remote agents appeared in inventory, but the manager (000) did not. The installed default explicitly contained `vulnerability-detection.disable_scan_manager=1`. Its local database synchronization was healthy; the omission was a scanning policy, not proof of failed collection.
 
 ## Persistent manager coverage

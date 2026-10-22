@@ -321,3 +321,8 @@ The following links are generated from repository files. Consult each component 
 ## SSH pre-authentication limits and native update acceptance
 
 [Source, runbook, verification and rollback](../implementations/ssh-preauth-limits/README.md). Seven-host bounded SSH hardening with authentication preserved; dated native update-cycle evidence and remaining limits.
+
+
+## Phoenix R63: package inventory consistency
+
+[Implementation, deployment and rollback](../implementations/inventory-consistency/README.md): Manager package resynchronization, recurring collected/indexed comparison, explicit warnings and real-browser verification.

@@ -1,5 +1,7 @@
 # Enterprise inventory indexing and audit detection repair
 
+> **Later acceptance (October 22, Phoenix R63):** The manager package-index gap below was repaired. All 445 manager package identities match across source/database/index after blank-architecture normalization; all twelve inventory counts agree. Earlier outstanding-index statements are historical. [Repair, recurring checks and verification](../inventory-consistency/README.md).
+
 Implemented 2026-10-21. All twelve local agent inventories synchronized, while the inventory search indexes represented only one agent. Recent alerts existed for all twelve agents; registration and alert delivery did not prove inventory indexing. Rotated manager logs showed repeated indexer connector initialization and synchronization failures.
 
 ## Repair and dependencies

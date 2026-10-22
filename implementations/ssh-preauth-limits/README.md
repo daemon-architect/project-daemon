@@ -1,5 +1,7 @@
 # SSH pre-authentication resource limits and unattended update evidence
 
+> **Later acceptance (October 22, Phoenix R63):** The manager package-index gap below was repaired. All 445 manager package identities match across source/database/index after blank-architecture normalization; all twelve inventory counts agree. Earlier outstanding-index statements are historical. [Repair, recurring checks and verification](../inventory-consistency/README.md).
+
 Fresh assessments pass 14 additional controls; scores now range from 52 to 58 percent. This remains partial hardening.
 
 Seven Enterprise hosts now bound unauthenticated SSH connections to `MaxStartups 10:30:60` and a 60-second login grace period. Existing sessions, password/key authentication, root-login policy, forwarding and network rules remain unchanged. This limits unauthenticated resource consumption; it does not establish complete SSH hardening or complete benchmark compliance.

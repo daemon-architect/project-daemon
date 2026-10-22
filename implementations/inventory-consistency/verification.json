@@ -1,0 +1,22 @@
+{
+  "observed_at": 1792689007.951433,
+  "source_packages": 445,
+  "database_rows": 445,
+  "indexed_documents": 445,
+  "package_identity_sets_equal": true,
+  "normalization": "Whitespace-only and absent architecture treated as the same unspecified architecture",
+  "normalized_missing_indexed_identities": 0,
+  "database_integrity": "ok",
+  "services": {
+    "wazuh-manager": true,
+    "wazuh-indexer": true,
+    "filebeat": true
+  },
+  "remote_inventory_ids_preserved": 11,
+  "total_matching_inventory_rows": 12,
+  "history_and_indexes_deleted": false,
+  "unit_tests_passed": 4,
+  "partial_response_cases_tested": 4,
+  "release": "R63",
+  "automatic_destructive_repair": false
+}
