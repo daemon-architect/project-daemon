@@ -1,0 +1,165 @@
+{
+  "download": {
+    "boot_changed": true,
+    "reboot": {
+      "observed_at": 1792643966.975655,
+      "running_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+      "available": true,
+      "required": false,
+      "boot_at": 1792643874.9056604,
+      "method": "dnf needs-restarting -r"
+    },
+    "services": {
+      "daemon-sabnzbd.service": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "qbittorrent-nox@media-download.service": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "wazuh-agent.service": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "daemon-proton-guard.service": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "daemon-proton-policy.service": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "daemon-sab-egress-lease.service": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "firewalld.service": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "wg-quick@proton-media.service": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited"
+      }
+    }
+  },
+  "media_operations": {
+    "boot_changed": true,
+    "reboot": {
+      "observed_at": 1792644115.0579486,
+      "running_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+      "available": true,
+      "required": false,
+      "boot_at": 1792644028.8279607,
+      "method": "dnf needs-restarting -r"
+    },
+    "services": {
+      "radarr": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "sonarr": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "prowlarr": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "seerr": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "nginx": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "wazuh-agent": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "daemon-media-egress-guard": {
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited"
+      }
+    },
+    "http": {
+      "radarr": 200,
+      "sonarr": 200,
+      "prowlarr": 200,
+      "seerr": 200
+    }
+  },
+  "mounts": {
+    "download": {
+      "real_filesystem": "virtiofs",
+      "directory_access": true,
+      "failed_units": 0
+    },
+    "media_ops": {
+      "real_filesystem": "virtiofs",
+      "directory_access": true,
+      "failed_units": 0
+    }
+  },
+  "torrent_status": {
+    "available": true,
+    "tls_trust_verified": true,
+    "torrents": 0,
+    "active": 0
+  },
+  "sab_status": {
+    "available": true,
+    "status": "Idle",
+    "queue_slots": 0
+  },
+  "coverage_browser": {
+    "authenticated_coverage_view": true,
+    "seven_updated_scores_visible": {
+      "FORGE": true,
+      "CTRL": true,
+      "LOG": true,
+      "MON": true,
+      "CA-ISSUING": true,
+      "OPS": true,
+      "GIT": true
+    },
+    "javascript_errors": 0
+  },
+  "updates_browser": {
+    "authenticated_updates_view": true,
+    "zero_current_reboot_requirements_visible": true,
+    "javascript_errors": 0
+  }
+}

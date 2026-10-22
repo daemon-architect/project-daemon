@@ -13,7 +13,7 @@ Reviewed **22 October 2026**, against merged implementation and dated acceptance
 | Core recovery copy chain | **Complete acceptance** | Seven selected archives verified locally and on Caladan; obsolete migration hold released. [Recovery acceptance](../implementations/media-update-recovery/README.md). |
 | Controller expandable filesystem | **Complete** | Production controller promoted to 64 GiB local disk, 56 GiB ext4 LVM root and approximately 7 GiB reserve; recovery copies verified. Old root retained inactive. [Cutover](../implementations/controller-lvm-replacement/CUTOVER.md). |
 | Five-host Enterprise security rollout | **Complete recorded execution** | MON, LOG, CA, controller and Forge passed service checks. No automatic reboot. [Outcome](../implementations/controller-update-headroom/README.md#completed-acceptance). |
-| Media recovery and OS updates | **Complete recovery/install acceptance; activation partial** | Three independent recovery copies and three guarded update runs accepted. [Implementation](../implementations/media-audit-acceptance/README.md). Plex subsequently rebooted and passed bounded checks; Media Ops and Download activation remains pending. Future unattended execution is separate acceptance. |
+| Media recovery and OS updates | **Complete recovery, install and coordinated activation acceptance** | Three independent recovery copies and three guarded update runs accepted. [Implementation](../implementations/media-audit-acceptance/README.md). All three media guests now have accepted activation with no current reboot requirement; [remaining-guest acceptance](../implementations/media-activation/README.md). Future unattended execution is separate acceptance. |
 | Plex activation | **Complete bounded acceptance** | Changed boot identity, active service, HTTP 200, readable media path, running kernel and no reboot requirement. [Sanitized receipt](../evidence/plex-activation-2026-10-21.json). Not a full playback/transcode test. |
 | Phoenix release | **R62 deployed and browser-verified** | R60 mobile sidebar labels; R61 update-result wrapping; R62 priority evidence access and useful empty states. [R60](../implementations/phoenix-mobile-sidebar/README.md), [R61](../implementations/phoenix-update-results/README.md), [R62](../implementations/phoenix-priority-review/README.md). |
 | Priority Review empty dropdown | **Fixed** | Derived event-index access repaired without granting API write access; 845 linked observations retrieved and selectable. [Acceptance](../implementations/phoenix-priority-review/README.md). |
@@ -28,7 +28,7 @@ Reviewed **22 October 2026**, against merged implementation and dated acceptance
 ## Next work that is genuinely open
 
 1. Role-aware security-configuration remediation and fresh vulnerability reassessment.
-2. Remaining Media Ops/Download activation after activity, dependency and recovery checks; unattended update-window acceptance.
+2. Unattended update-window acceptance; the coordinated media activations are complete.
 3. Manager package-index verification and remaining security coverage gaps.
 4. Complete rebuild inputs and demonstrate an isolated rebuild for issue #58.
 5. Broader Range/BSD learner workflows and delegated access; outstanding historical IOC integration and capture/performance work require their own acceptance evidence.

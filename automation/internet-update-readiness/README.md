@@ -1,6 +1,8 @@
 # Autonomous update readiness and Plex stable releases
 
-> **Status reconciled 22 October 2026:** The deployment-time migration/recovery holds were resolved; core and three media security runs subsequently passed. Plex activation is accepted, while Media Ops/Download activation and future unattended-window acceptance remain outstanding. Historical startup failures below are not current universal holds. [Current delivery status](../../docs/CURRENT-STATUS.md).
+> **Later activation acceptance:** Both remaining media guests passed coordinated reboot, service, mount and API checks. Phoenix shows zero confirmed pending reboots. Earlier pending-activation and torrent-check statements below are historical; future unattended execution remains separate. [Acceptance and limits](../../implementations/media-activation/README.md).
+
+> **Status reconciled 22 October 2026:** The deployment-time migration/recovery holds were resolved; core and three media security runs subsequently passed. All three media activations are accepted; future unattended-window acceptance remains outstanding. Historical startup failures below are not current universal holds. [Current delivery status](../../docs/CURRENT-STATUS.md).
 
 Deployed on 18 October 2026. Scheduled checks and permit enforcement are active; installation is intentionally held during the Arrakis encryption migration. This is not evidence that every Enterprise system is patched.
 

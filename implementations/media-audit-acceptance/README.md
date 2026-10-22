@@ -1,12 +1,14 @@
 # Media update acceptance and engineering-host audit coverage
 
+> **Later activation acceptance:** Both remaining media guests passed coordinated reboot, service, mount and API checks. Phoenix shows zero confirmed pending reboots. Earlier pending-activation and torrent-check statements below are historical; future unattended execution remains separate. [Acceptance and limits](../media-activation/README.md).
+
 ## Media: enabled schedules are not successful executions
 
 All three media OS timers were enabled, but their last services had `Result=exec-condition`: the safety-permit gate had skipped execution. Their older completion receipts therefore were not fresh acceptance. Current recovery gates and short-lived permits passed. After repository-preview and disk checks, the existing guarded systemd services were started one host at a time.
 
 All three completed with exit zero and new receipts. Plex, Radarr, Sonarr, Prowlarr, Seerr and SABnzbd returned HTTP 200 on their actual local/bound endpoints. A first SABnzbd probe used an incorrect assumed loopback endpoint; inspection of its real listener corrected the test. No configuration change was needed.
 
-At the installation checkpoint, all three reported reboot required and no restart had been performed. Later on 21 October, Plex underwent a coordinated graceful reboot; its changed boot identity, active service, HTTP 200, readable media path and cleared reboot requirement were verified. Media Ops and Download activation remains pending. See the [Plex activation receipt](../../evidence/plex-activation-2026-10-21.json). Automatic reboots remain disabled. Tests are bounded health checks, not playback/download acceptance or complete security certification.
+At the installation checkpoint, all three reported reboot required and no restart had been performed. Later on 21 October, Plex underwent a coordinated graceful reboot; its changed boot identity, active service, HTTP 200, readable media path and cleared reboot requirement were verified. Media Ops and Download activation subsequently passed; see the acceptance link above. See the [Plex activation receipt](../../evidence/plex-activation-2026-10-21.json). Automatic reboots remain disabled. Tests are bounded health checks, not playback/download acceptance or complete security certification.
 
 The earlier preview included candidates not installed by the final security transaction. Actual receipts/package versions are authoritative; the downloader transaction installed five glibc packages and did not install the previewed new kernel. A subsequent security-only dry run returned `Nothing to do` on all three with then-current cached metadata. This does not establish why the earlier candidate selection differed, or prove every package is current. These were operator-triggered executions of the timer's service; the next unattended timer firing remains distinct acceptance.
 

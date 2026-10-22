@@ -311,3 +311,8 @@ The following links are generated from repository files. Consult each component 
 ## Enterprise user-action audit and login notices
 
 [Implementation, deployment and rollback](../implementations/user-action-hardening/README.md): Seven-host end-to-end human-action audit acceptance, login notices and 48 additional passed controls.
+
+
+## Coordinated media activation and current Phoenix evidence
+
+[Implementation, deployment and rollback](../implementations/media-activation/README.md): Sequential downloader and media operations activation, real service and mount acceptance, and refreshed Phoenix indicators.
