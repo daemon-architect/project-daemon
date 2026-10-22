@@ -1,15 +1,18 @@
 {
+  "verified_date": "2026-10-21",
   "observer_exit": 0,
-  "observer_state": "ready",
-  "core_members": 5,
-  "markers_present": 0,
-  "negative_activation_claim": false,
-  "unit_tests": 5,
-  "verification_date": "2026-10-21",
+  "state": "ready",
+  "members": 5,
+  "affected_processes": 0,
+  "permission_failures": 0,
+  "kernel_symlinks_matching": 4,
+  "kernel_symlinks_unavailable": 1,
+  "tests_passed": 6,
   "browser": {
     "authenticated_updates_view": true,
     "core_members_visible": 5,
     "limitation_visible": true,
+    "deleted_mapping_counts_visible": true,
     "javascript_errors": 0
   }
 }

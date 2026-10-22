@@ -18,6 +18,15 @@ class CoreEvidenceTests(unittest.TestCase):
    self.assertIsNone(result['members'][0]['required'])
    self.assertFalse(result['members'][1]['available'])
    self.assertNotIn('must not expose',str(result))
+ def test_activation_limits_visible(self):
+  with tempfile.TemporaryDirectory() as d:
+   p=pathlib.Path(d)/'cycle';p.write_text("TARGETS=[('ctrl',None)]")
+   result=collect(lambda *a:dict(observed_at=1,running_kernel='example',marker_present=False,required=None,available=False,activation_checks={'processes_using_deleted_system_code':2,'unreadable_processes':1,'kernel_symlink_matches_running':None}),str(p))
+   text=result['receipts']['Current activation: CTRL']['state']
+   self.assertIn('deleted system-code processes: 2',text)
+   self.assertIn('unreadable processes: 1',text)
+   self.assertIn('kernel symlink: not available',text)
+   self.assertIsNone(result['members'][0]['required'])
  def test_required(self):
   with tempfile.TemporaryDirectory() as d:
    p=pathlib.Path(d)/'cycle';p.write_text("TARGETS=[('ctrl',None)]")
