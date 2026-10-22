@@ -289,3 +289,8 @@ The following links are generated from repository files. Consult each component 
 ## Media update acceptance and engineering-host audit coverage
 
 [Implementation, deployment and rollback](../implementations/media-audit-acceptance/README.md): Guarded media security update acceptance and verified audit collection on Git and operations guests, with deployment and rollback inputs.
+
+
+## Phoenix R61: update-result wrapping
+
+[Implementation, deployment and rollback](../implementations/phoenix-update-results/README.md): stable table columns, normal result wrapping and preserved mobile navigation. Sanitized source and browser evidence.

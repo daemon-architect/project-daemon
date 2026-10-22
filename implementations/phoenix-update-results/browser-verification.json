@@ -1,0 +1,159 @@
+{
+  "viewports": [
+    {
+      "width": 390,
+      "bodyOverflow": false,
+      "tables": [
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "bodyOverflow": false,
+      "tables": [
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 138,
+          "resultWrap": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "bodyOverflow": false,
+      "tables": [
+        {
+          "fixed": true,
+          "firstWidth": 229.53125,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 229.53125,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 229.53125,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 229.53125,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 229.53125,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 229.53125,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 229.53125,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 229.53125,
+          "resultWrap": true
+        },
+        {
+          "fixed": true,
+          "firstWidth": 229.53125,
+          "resultWrap": true
+        }
+      ]
+    }
+  ],
+  "javascript_errors": 0,
+  "release": "R61"
+}
