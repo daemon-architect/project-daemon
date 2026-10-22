@@ -1,0 +1,68 @@
+{
+  "scores": {
+    "hypervisor": {
+      "before": 49,
+      "after": 52,
+      "additional_passed_controls": 6,
+      "assessment_ended_at": 1792643250
+    },
+    "controller": {
+      "before": 50,
+      "after": 54,
+      "additional_passed_controls": 7,
+      "assessment_ended_at": 1792643245
+    },
+    "log collector": {
+      "before": 50,
+      "after": 54,
+      "additional_passed_controls": 7,
+      "assessment_ended_at": 1792643224
+    },
+    "monitoring": {
+      "before": 53,
+      "after": 57,
+      "additional_passed_controls": 7,
+      "assessment_ended_at": 1792643215
+    },
+    "issuing CA": {
+      "before": 53,
+      "after": 57,
+      "additional_passed_controls": 7,
+      "assessment_ended_at": 1792643232
+    },
+    "operations": {
+      "before": 47,
+      "after": 51,
+      "additional_passed_controls": 7,
+      "assessment_ended_at": 1792643273
+    },
+    "Git workstation": {
+      "before": 48,
+      "after": 52,
+      "additional_passed_controls": 7,
+      "assessment_ended_at": 1792643259
+    }
+  },
+  "additional_passed_controls": 48,
+  "audit_rules_added": 88,
+  "end_to_end_delivery": {
+    "hosts": 7,
+    "rule_id": "120561",
+    "all_verified": true,
+    "maximum_latency_seconds": 1.348,
+    "lost_events": 0,
+    "backlog": 0,
+    "temporary_probes_removed": true
+  },
+  "login_notices": {
+    "hosts": 7,
+    "authentication_settings_unchanged": true
+  },
+  "package_reassessment": {
+    "seven_debian_hosts_assessed": true,
+    "fix_available_matches_each": 0,
+    "completed_at": 1792643199.9694443,
+    "not_a_zero_vulnerability_claim": true
+  },
+  "overall_remediation_complete": false
+}
