@@ -306,3 +306,8 @@ The following links are generated from repository files. Consult each component 
 ## Enterprise identity audit and DNS-library remediation
 
 [Implementation, deployment and rollback](../implementations/identity-hardening/README.md): Seven-host identity audit acceptance and targeted DNS-library updates, with honest configuration-score limits.
+
+
+## Enterprise user-action audit and login notices
+
+[Implementation, deployment and rollback](../implementations/user-action-hardening/README.md): Seven-host end-to-end human-action audit acceptance, login notices and 48 additional passed controls.
