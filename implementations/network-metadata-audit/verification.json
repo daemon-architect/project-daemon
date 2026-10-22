@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-21",
+  "added_watches": 14,
+  "hosts": {
+    "forge": {
+      "local_audit_event": true,
+      "probe_removed": true,
+      "manager_alert": true,
+      "rule_id": "120560",
+      "agent_id": "003",
+      "latency_seconds": 1.114
+    },
+    "ctrl": {
+      "local_audit_event": true,
+      "probe_removed": true,
+      "manager_alert": true,
+      "rule_id": "120560",
+      "agent_id": "004",
+      "latency_seconds": 0.272
+    },
+    "mon": {
+      "local_audit_event": true,
+      "probe_removed": true,
+      "manager_alert": true,
+      "rule_id": "120560",
+      "agent_id": "006",
+      "latency_seconds": 0.133
+    },
+    "log": {
+      "local_audit_event": true,
+      "probe_removed": true,
+      "manager_alert": true,
+      "rule_id": "120560",
+      "agent_id": "005",
+      "latency_seconds": 0.35
+    },
+    "ca": {
+      "local_audit_event": true,
+      "probe_removed": true,
+      "manager_alert": true,
+      "rule_id": "120560",
+      "agent_id": "007",
+      "latency_seconds": 0.34
+    },
+    "wazuh": {
+      "local_audit_event": true,
+      "probe_removed": true,
+      "manager_alert": true,
+      "rule_id": "120560",
+      "agent_id": "000",
+      "latency_seconds": 0.172
+    }
+  },
+  "forge_boot_selection": {
+    "running_kernel": "7.0.14-22-pve",
+    "grub_default": "0",
+    "first_configured_kernel_matches": true,
+    "explicit_kernel_pin": false,
+    "saved_or_next_entry": false,
+    "reboot_test_performed": false
+  },
+  "post_change_health": {
+    "ctrl": {
+      "audit_enabled": "1",
+      "lost": 0,
+      "backlog": 0,
+      "audit_active": true,
+      "ssh_active": true,
+      "wazuh_active": true
+    },
+    "forge": {
+      "audit_enabled": "1",
+      "lost": 0,
+      "backlog": 0,
+      "audit_active": true,
+      "ssh_active": true,
+      "wazuh_active": true
+    },
+    "mon": {
+      "audit_enabled": "1",
+      "lost": 0,
+      "backlog": 0,
+      "audit_active": true,
+      "ssh_active": true,
+      "wazuh_active": true
+    },
+    "log": {
+      "audit_enabled": "1",
+      "lost": 0,
+      "backlog": 0,
+      "audit_active": true,
+      "ssh_active": true,
+      "wazuh_active": true
+    },
+    "ca": {
+      "audit_enabled": "1",
+      "lost": 0,
+      "backlog": 0,
+      "audit_active": true,
+      "ssh_active": true,
+      "wazuh_active": true
+    },
+    "wazuh": {
+      "audit_enabled": "1",
+      "lost": 0,
+      "backlog": 0,
+      "audit_active": true,
+      "ssh_active": true,
+      "wazuh_active": true
+    }
+  }
+}

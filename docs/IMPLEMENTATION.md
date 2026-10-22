@@ -279,3 +279,8 @@ The following links are generated from repository files. Consult each component 
 ## Per-host core activation evidence
 
 [Implementation, deployment and rollback](../implementations/core-activation-evidence/README.md): Read-only current kernel and reboot-marker evidence for each core rollout member, with explicit limitations, tests and rollback.
+
+
+## Network configuration change detection
+
+[Implementation, deployment and rollback](../implementations/network-metadata-audit/README.md): Bounded network configuration metadata audit watches, end-to-end Wazuh acceptance and rollback.
