@@ -1,5 +1,7 @@
 # Encrypted working-data cutover
 
+> **Status reconciled 22 October 2026:** **Historical migration-phase record.** Production migration, scheduled recovery acceptance and subsequent original retirement are complete. The phase-local pending statements below describe the earlier checkpoint, not the current backlog. See [final retirement acceptance](../../implementations/verified-original-retirement/README.md) and [rolling verification](../../implementations/rolling-recovery-retention/README.md). Do not rerun one-time migration/deletion commands from an old phase record. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 Status: production cutover completed and verified on 20 October 2026. All thirteen encrypted working datasets are serving production; ten shares and two home references point to them. Both final copies passed bounded acceptance, real client storage I/O passed, media services are active, and native key retention is verified. Originals remain read-only. This record must be read with the timestamped acceptance receipts, not as permission to rerun a migration.
 
 ## Scope and evidence

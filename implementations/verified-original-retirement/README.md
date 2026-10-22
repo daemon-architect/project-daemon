@@ -1,5 +1,7 @@
 # Verified original-filesystem retirement
 
+> **Status reconciled 22 October 2026:** Original retirement is complete. The previously outstanding destination-retention policy was subsequently implemented with [rolling verification](../rolling-recovery-retention/README.md); future expiry acceptance remains distinct. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 This worker retires only original unencrypted dataset trees named in the accepted local cutover checkpoint. It does not discover candidates by age or broad filesystem globbing. Production encrypted datasets and independent recovery datasets are outside its deletion set.
 
 ## Preconditions

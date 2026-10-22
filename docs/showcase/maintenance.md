@@ -43,3 +43,7 @@ Historical Wazuh IOC collection, remaining BSD service workflows and performance
 ## Documentation depth standard
 
 A system or capability page must put its purpose, provided services, implementation sequence, source/tools, design decisions, dependency impact, operating checks, evidence dates and recovery limits together. Link it directly from the infrastructure index and relevant landing page. Do not force readers to reconstruct implementation from chronological work records. Link source and acceptance separately; label private-only or missing evidence. Update superseded claims across navigation and summary pages as well as the detailed page.
+
+## Status reconciliation is part of publication
+
+Update [current delivery status](../CURRENT-STATUS.md), affected landing pages, issue checklists and Project statuses before closing significant work. Link later acceptance from older phase records. Preserve original measurements and receipts; label them historical rather than letting an old pending statement look current. Verify issue and board state through the GitHub API, and run the existing documentation checks before publication.

@@ -1,5 +1,7 @@
 # Recovery capacity and update-gate dependency repair
 
+> **Status reconciled 22 October 2026:** The seven-archive local/Caladan recovery chain completed acceptance and the obsolete migration hold was released. The copying/pending statements below are the original deployment checkpoint; see [later acceptance](../media-update-recovery/README.md). [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 Implemented 2026-10-21. Nightly VM backups to the encrypted NAS were succeeding, but the separate Forge-local and Caladan recovery chain had stopped. Update permits correctly remained held because their verified recovery receipt was stale. Do not bypass that gate to clear a dashboard warning.
 
 ## Root cause and measured repair

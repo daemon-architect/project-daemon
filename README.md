@@ -21,6 +21,10 @@ The objective is practical: **understand what is happening, inspect the evidence
 
 This repository is the project's showcase and technical documentation home. It contains curated implementation evidence—not a raw export of private operations notes. Documentation distinguishes deployed capabilities, historical acceptance results, and unfinished work.
 
+**[Current delivery status — reviewed 22 October 2026](docs/CURRENT-STATUS.md)** · [Delivery board](https://github.com/users/daemon-architect/projects/1)
+
+Encryption migration and controller replacement are complete. Phoenix is at **R62**. Configuration hardening, remaining media activation and full rebuild reproducibility remain in progress; see the evidence-backed status index.
+
 ## The connected lab
 
 [![Project DAEMON architecture map: physical infrastructure, security platforms, storage dependencies, media workflows and isolated exercise environments](docs/screenshots/daemon-public-master.png)](docs/screenshots/daemon-public-master.png)

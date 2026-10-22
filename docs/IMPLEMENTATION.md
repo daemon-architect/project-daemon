@@ -1,5 +1,7 @@
 # Implementation and rebuild entry point
 
+**[Current delivery and acceptance status](CURRENT-STATUS.md)** — distinguish checked-in source, deployed acceptance and unfinished rebuild work.
+
 The repository is not yet a complete clean-room rebuild of Project DAEMON. Narrative capability pages describe outcomes; the source links below expose the actual checked-in implementation. Source presence alone does not mean all provisioning prerequisites are captured.
 
 ## Start with a command-level implementation

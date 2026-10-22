@@ -1,5 +1,7 @@
 # Encrypted recovery copy: post-transfer acceptance
 
+> **Status reconciled 22 October 2026:** **Historical migration-phase record.** Production migration, scheduled recovery acceptance and subsequent original retirement are complete. The phase-local pending statements below describe the earlier checkpoint, not the current backlog. See [final retirement acceptance](../../implementations/verified-original-retirement/README.md) and [rolling verification](../../implementations/rolling-recovery-retention/README.md). Do not rerun one-time migration/deletion commands from an old phase record. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 Observed 19 October 2026. All eight native replication tasks completed. All eight roots pass the existing snapshot-GUID, selected-property, encryption, read-only and partial-receive checks. Fresh native snapshot-root ACL comparisons match for all eight. This is recovery staging on Caladan; production Arrakis encryption and cutover remain unfinished.
 
 ## New verification

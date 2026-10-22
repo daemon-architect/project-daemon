@@ -1,5 +1,7 @@
 # Refresh independent recovery before production cutover
 
+> **Status reconciled 22 October 2026:** **Historical migration-phase record.** Production migration, scheduled recovery acceptance and subsequent original retirement are complete. The phase-local pending statements below describe the earlier checkpoint, not the current backlog. See [final retirement acceptance](../../implementations/verified-original-retirement/README.md) and [rolling verification](../../implementations/rolling-recovery-retention/README.md). Do not rerun one-time migration/deletion commands from an old phase record. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 ## Current checkpoint — 20 October 2026
 
 The thirteen Arrakis working datasets finished their online catch-up. Automatic acceptance passed 25 bounded content samples, all root ACLs, and the four empty/container structure checks against the catch-up snapshot. Original datasets and production paths remain unchanged.

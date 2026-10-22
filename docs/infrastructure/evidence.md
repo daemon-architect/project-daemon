@@ -1,5 +1,7 @@
 # Evidence register and documentation boundaries
 
+> **Status reconciled 22 October 2026:** Evidence now includes completed migration/retirement, controller promotion, update acceptance, audit delivery and Phoenix R62. Follow the current index rather than treating the original evidence dates below as the latest review. [Current delivery status](../CURRENT-STATUS.md).
+
 [Infrastructure index](README.md) · [Machine-readable review](../../evidence/infrastructure-review-2026-10-18.json)
 
 This guide reconciles implementation records with targeted receipts and existing reviewed source. It does not republish raw project notes or certify present health from old screenshots.

@@ -1,5 +1,7 @@
 # Verified media recovery automation and migration hold release
 
+> **Status reconciled 22 October 2026:** All three media recovery copies subsequently completed verification and their guarded OS updates ran successfully. See [accepted execution](../media-audit-acceptance/README.md). The copying state below is historical. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 Implemented 2026-10-21. The repaired critical-recovery chain completed successfully: all seven critical archives were verified locally and on Caladan for the same current set. The existing update coordinator accepted core recovery and the native scheduled NAS recovery check passed. The obsolete migration maintenance hold was released. Core update permits resumed; media permits remained false because their independent backup copies were stale. Automatic reboots and appliance firmware updates remain disabled.
 
 ## Media backup dependency repair

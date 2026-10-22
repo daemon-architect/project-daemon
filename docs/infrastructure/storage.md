@@ -1,5 +1,7 @@
 # Arrakis and Caladan — storage, integrity and recovery
 
+> **Status reconciled 22 October 2026:** Production migration and original retirement are complete; hardware descriptions and measurements below retain their recorded dates. [Current delivery status](../CURRENT-STATUS.md).
+
 [Infrastructure index](README.md) · [Forge dependencies](forge.md) · [Evidence register](evidence.md)
 
 ## Arrakis
@@ -8,7 +10,7 @@ Arrakis provides the original production shared datasets and backup storage. Rec
 
 The 18 October pool review reports ONLINE and no known data errors, but also records a canceled scrub and supported features not yet enabled. Neither an ONLINE state nor the absence of recorded errors substitutes for a completed scrub or restore. Feature upgrades are not performed merely to remove a warning because they can affect backward compatibility.
 
-Arrakis encryption is **in progress**, staged through an encrypted recovery copy on Caladan. The original source, snapshots and retention holds remain part of the safety boundary. Copy completion alone does not authorize share cutover or deletion of originals.
+Arrakis encrypted production migration is **complete**. Production cutover, scheduled recovery and isolated controller restore were accepted; all eight original trees were subsequently retired through dependency-aware gates. See [retirement acceptance](../../implementations/verified-original-retirement/README.md) and [rolling recovery](../../implementations/rolling-recovery-retention/README.md).
 
 ## Caladan
 
@@ -22,7 +24,7 @@ The encrypted Enterprise dataset hierarchy separates backups, media, lab baselin
 | Operational archives | `archives-caladan` with bounded retention and holds | Expiry and snapshot policies must agree or deleted archives still consume space |
 | Media capacity | Recorded 12 TiB quota ceiling | A maximum, not preallocated or guaranteed free space |
 | Baselines, files and operations | Separate dataset boundaries and purpose-based quotas | Policy isolation without separate physical disks |
-| Migration recovery staging | Encrypted destination, capacity guard, retained recovery material | Temporary recovery role; migration acceptance is still required |
+| Migration recovery staging | Encrypted destination, capacity guard, retained recovery material | Accepted encrypted recovery; daily verification and coordinated retention continue |
 
 Initial policy reserved roughly twenty percent pool headroom through a parent quota. Later migration staging has its own capacity decisions. Never sum child quota ceilings and call that additional physical capacity.
 
@@ -47,7 +49,7 @@ Caladan's provisioning records describe periodic disk-health collection, short a
 
 Arrakis has recorded disk-health baselines and scheduled maintenance. Earlier hardware/controller constraints affected whether drive self-tests were appropriate. Native middleware and actual controller capabilities must be checked before copying a maintenance recipe between the two NAS systems.
 
-Snapshot retention, archive deletion and filesystem reclamation are different processes. The migration's backup pruning removed older successful full archives while retaining ten successful copies per eligible VM. Existing snapshots still reference deleted blocks, so logical deletion did not immediately accelerate the snapshot-based transfer or free equivalent physical capacity.
+Snapshot retention, archive deletion and filesystem reclamation are different processes. Early migration pruning retained ten successful copies per eligible VM. The later [workload policy](../../implementations/workload-backup-retention/README.md) replaced that with five active Enterprise/production DMZ copies and lower exercise-system counts. Existing snapshots still reference deleted blocks, so logical deletion did not immediately accelerate the snapshot-based transfer or free equivalent physical capacity.
 
 ## Encryption migration workflow and implementation
 
@@ -62,7 +64,7 @@ flowchart LR
     T --> A[Acceptance with originals retained]
 ```
 
-Stages after recovery copying are **gates**, not statements that they have already happened. Recovery material must be recoverable independently of the systems being changed. Native replication, guard processes and verification jobs continue independently of the interactive assistant.
+The diagram records the completed migration sequence through retained-original acceptance. Original retirement was a later, separately verified step. These are historical safety gates, not outstanding migration work. Recovery material must be recoverable independently of the systems being changed. Native replication, guard processes and verification jobs continue independently of the interactive assistant.
 
 | Question | Direct implementation / evidence |
 |---|---|
@@ -71,7 +73,7 @@ Stages after recovery copying are **gates**, not statements that they have alrea
 | Do received snapshots and properties match? | [Completion verifier](../../assessments/arrakis-encryption-migration/completion_verifier.py) · [Coverage receipt](../../assessments/arrakis-encryption-migration/snapshot-coverage-verification.json) |
 | Was any file content actually compared? | [ISO content receipt](../../assessments/arrakis-encryption-migration/iso-content-verification.json) · [VM-image receipt](../../assessments/arrakis-encryption-migration/vm-content-verification.json) |
 | Was the local encryption approach rehearsed? | [Rehearsal](../../assessments/arrakis-encryption-migration/rehearse_local_encryption.py) · [Result](../../assessments/arrakis-encryption-migration/local-encryption-rehearsal.json) |
-| What blocks cutover? | [Cutover preflight](../../assessments/arrakis-encryption-migration/CUTOVER-PREFLIGHT.md) · [Post-prune acceptance](../../assessments/arrakis-encryption-migration/POST-PRUNE-ACCEPTANCE.md) |
+| What were the historical cutover gates? | [Cutover preflight](../../assessments/arrakis-encryption-migration/CUTOVER-PREFLIGHT.md) · [Post-prune acceptance](../../assessments/arrakis-encryption-migration/POST-PRUNE-ACCEPTANCE.md) |
 | What was retained during pruning? | [Retention policy and limits](../../assessments/arrakis-encryption-migration/BACKUP-RETENTION.md) |
 
 ## Recovery constraints

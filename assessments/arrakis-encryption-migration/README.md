@@ -1,6 +1,8 @@
 # Arrakis encryption migration
 
-Updated 2026-10-18. **The first production recovery copy is running; Arrakis itself has not been encrypted or cut over.** Arrakis remains the active source, and Caladan retains its existing RAIDZ3 layout. Original datasets and production shares remain intact. No zero-risk guarantee is possible.
+> **Status reconciled 22 October 2026:** **Historical migration-phase record.** Production migration, scheduled recovery acceptance and subsequent original retirement are complete. The phase-local pending statements below describe the earlier checkpoint, not the current backlog. See [final retirement acceptance](../../implementations/verified-original-retirement/README.md) and [rolling verification](../../implementations/rolling-recovery-retention/README.md). Do not rerun one-time migration/deletion commands from an old phase record. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
+Historical checkpoint, 2026-10-18: **the first recovery copy was running and cutover had not yet occurred. This checkpoint is superseded by completed production acceptance and retirement linked above.** Arrakis remains the active source, and Caladan retains its existing RAIDZ3 layout. Original datasets and production shares remain intact. No zero-risk guarantee is possible.
 
 ## Recovery gates already verified
 

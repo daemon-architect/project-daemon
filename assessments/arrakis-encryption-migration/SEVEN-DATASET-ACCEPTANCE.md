@@ -1,5 +1,7 @@
 # Seven-dataset recovery acceptance checkpoint
 
+> **Status reconciled 22 October 2026:** **Historical migration-phase record.** Production migration, scheduled recovery acceptance and subsequent original retirement are complete. The phase-local pending statements below describe the earlier checkpoint, not the current backlog. See [final retirement acceptance](../../implementations/verified-original-retirement/README.md) and [rolling verification](../../implementations/rolling-recovery-retention/README.md). Do not rerun one-time migration/deletion commands from an old phase record. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 Observed 18 October 2026. Seven native recovery tasks are FINISHED: MEDIA, TIME_MACHINE_X, VM, ISO, daemon-logs, HOME and DATA. BACKUP remains RUNNING. This is encrypted recovery staging on Caladan, not completion of Arrakis encryption or a production cutover.
 
 The independent verifier reports PASS for all seven completed roots: expected snapshot GUIDs, selected filesystem properties, encryption/key availability, read-only state and absence of partial-receive state. Their expected snapshot counts are 60, 76, 30, 30, 30, 30 and 60 respectively (316 total). Snapshot counts are not transfer-byte percentages.

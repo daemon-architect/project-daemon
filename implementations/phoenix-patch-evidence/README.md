@@ -1,5 +1,7 @@
 # Phoenix R59 — Current patch evidence
 
+> **Status reconciled 22 October 2026:** R59 is a historical release; R62 is the latest recorded deployed release. The controller headroom blocker below was resolved and all five core update targets completed. See [successful rollout](../controller-update-headroom/README.md) and [controller replacement](../controller-lvm-replacement/CUTOVER.md). Journal deletion was not used. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 Deployed and authenticated-browser verified on 21 October 2026. Operate → Updates (`/#updates`) distinguishes installation eligibility from dated installation outcomes. Historical reboot flags no longer imply a current pending reboot. Current observations must be less than thirty minutes old; absent core-group evidence is explicitly unknown. Inventory uses the last synchronization timestamp rather than a package-record change date. Maintenance holds show the current reason instead of hardcoded migration text.
 
 ## Implementation and dependencies

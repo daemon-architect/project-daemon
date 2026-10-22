@@ -1,5 +1,7 @@
 # Post-prune recovery acceptance checkpoint
 
+> **Status reconciled 22 October 2026:** **Historical migration-phase record.** Production migration, scheduled recovery acceptance and subsequent original retirement are complete. The phase-local pending statements below describe the earlier checkpoint, not the current backlog. See [final retirement acceptance](../../implementations/verified-original-retirement/README.md) and [rolling verification](../../implementations/rolling-recovery-retention/README.md). Do not rerun one-time migration/deletion commands from an old phase record. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 Verified 2026-10-18 after native backup cleanup.
 
 The VM dataset completed replication. All 30 expected snapshot GUIDs match; selected dataset properties match; encrypted keys are available; received datasets are read-only and have no resume token. Native snapshot-root NFSv4 ACL comparisons match between source and destination. This is metadata and root-ACL acceptance, not recursive content validation or a boot/restore test.

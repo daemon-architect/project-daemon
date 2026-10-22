@@ -1,5 +1,7 @@
 # Backup retention during encryption migration
 
+> **Status reconciled 22 October 2026:** **Historical migration-phase record.** Production migration, scheduled recovery acceptance and subsequent original retirement are complete. The phase-local pending statements below describe the earlier checkpoint, not the current backlog. See [final retirement acceptance](../../implementations/verified-original-retirement/README.md) and [rolling verification](../../implementations/rolling-recovery-retention/README.md). Do not rerun one-time migration/deletion commands from an old phase record. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 Completed 2026-10-18: user-authorized one-time cleanup of the Arrakis BACKUP store, retaining ten newest successful-log backup copies per eligible VM. This is not an unattended retention schedule.
 
 ## Verified outcome

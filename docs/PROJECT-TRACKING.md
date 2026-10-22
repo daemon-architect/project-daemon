@@ -1,12 +1,14 @@
 # Project DAEMON delivery tracking
 
+> **Status reconciled 22 October 2026:** Migration status and rebuild scope are reconciled to later implementation evidence; dated bootstrap instructions remain below. [Current delivery status](CURRENT-STATUS.md).
+
 The repository is the implementation and rebuild source of truth. Issues define work, dependencies and acceptance. A linked GitHub Project will organize those issues without replacing implementation evidence.
 
 ## Current setup
 
-[Open the private Project DAEMON board](https://github.com/users/daemon-architect/projects/1). GitHub authorization is verified. The board is linked to this repository and uses a Delivery board view with the six workflow statuses below. Issues #57 and #58 are both In progress. Privacy, repository linkage, issue membership and statuses were checked through the GitHub API. Phoenix R49 now provides a verified direct Project board link from Records and its Git view, alongside the Work queue link.
+[Open the private Project DAEMON board](https://github.com/users/daemon-architect/projects/1). GitHub authorization is verified. The board is linked to this repository and uses a Delivery board view with the six workflow statuses below. Issue #57 is complete; issue #58 remains In progress because isolated full rebuild acceptance is still outstanding. Privacy, repository linkage, issue membership and statuses were checked through the GitHub API. The board link was introduced in Phoenix R49; the current recorded release is R62. Phoenix provides a verified direct Project board link from Records and its Git view, alongside the Work queue link.
 
-- [Encrypted storage migration](https://github.com/daemon-architect/project-daemon/issues/57) — in progress; production acceptance is pending.
+- [Encrypted storage migration](https://github.com/daemon-architect/project-daemon/issues/57) — complete; encrypted production, scheduled recovery, isolated controller restore and subsequent original retirement have recorded acceptance.
 - [Rebuild reproducibility](https://github.com/daemon-architect/project-daemon/issues/58) — in progress; complete inventory and isolated rebuild acceptance are pending.
 
 ## Deployed workflow

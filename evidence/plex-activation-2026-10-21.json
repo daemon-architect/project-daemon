@@ -1,0 +1,13 @@
+{
+  "plex_active": true,
+  "http": 200,
+  "media_path_readable": true,
+  "boot_changed": true,
+  "reboot": {
+    "observed_at": 1792638687.5623705,
+    "running_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+    "available": true,
+    "required": false,
+    "method": "dnf needs-restarting -r"
+  }
+}

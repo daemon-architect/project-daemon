@@ -1,5 +1,7 @@
 # Arrakis encrypted working datasets — preflight, not deployment
 
+> **Status reconciled 22 October 2026:** **Historical migration-phase record.** Production migration, scheduled recovery acceptance and subsequent original retirement are complete. The phase-local pending statements below describe the earlier checkpoint, not the current backlog. See [final retirement acceptance](../../implementations/verified-original-retirement/README.md) and [rolling verification](../../implementations/rolling-recovery-retention/README.md). Do not rerun one-time migration/deletion commands from an old phase record. [Current delivery status](../../docs/CURRENT-STATUS.md).
+
 Observed 2026-10-18 while the encrypted Caladan recovery copy remains active. No Arrakis encrypted working datasets have been created by this preflight, and no shares or guest state changed.
 
 ## Current evidence
