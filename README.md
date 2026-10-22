@@ -21,6 +21,14 @@ The objective is practical: **understand what is happening, inspect the evidence
 
 This repository is the project's showcase and technical documentation home. It contains curated implementation evidence—not a raw export of private operations notes. Documentation distinguishes deployed capabilities, historical acceptance results, and unfinished work.
 
+## The connected lab
+
+[![Project DAEMON architecture map: physical infrastructure, security platforms, storage dependencies, media workflows and isolated exercise environments](docs/screenshots/daemon-public-master.png)](docs/screenshots/daemon-public-master.png)
+
+**[Open the full-size map](docs/screenshots/daemon-public-master.png) · [Read the paths and explore the implementation](docs/showcase/network-map.md)**
+
+*October 2026 architecture snapshot. Follow the network, storage, application, logging, metrics and trust paths from physical hardware to the services it supports. This illustration is documentation, not a live health or security assessment.*
+
 ## Understand the infrastructure
 
 Every system page explains **purpose → implementation → analysis tools → operating checks → evidence → recovery limits**.
