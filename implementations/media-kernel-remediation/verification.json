@@ -1,0 +1,243 @@
+{
+  "collected_at": 1792751366.4613357,
+  "status": "PASS for the bounded checks below; not a fleet-wide security clearance",
+  "kernel_activation": {
+    "plex": {
+      "running_kernel": "6.12.0-211.67.1.el10_2.x86_64",
+      "boot_changed": true,
+      "reboot_required": false,
+      "api_http": {
+        "sessions": 200,
+        "activities": 200,
+        "libraries": 200
+      },
+      "standard_library_mounts_readable": true,
+      "observed_at": 1792750320.8276713
+    },
+    "media": {
+      "running_kernel": "6.12.0-211.67.1.el10_2.x86_64",
+      "boot_changed": true,
+      "reboot_required": false,
+      "api_http": {
+        "radarr": 200,
+        "sonarr": 200,
+        "prowlarr": 200,
+        "seerr": 200
+      },
+      "all_selected_services_active": true,
+      "observed_at": 1792750023.5729413
+    },
+    "download": {
+      "running_kernel": "6.12.0-211.67.1.el10_2.x86_64",
+      "boot_changed": true,
+      "reboot_required": false,
+      "all_selected_services_active": true,
+      "staging_mounted": true,
+      "service_uid_route": [
+        {
+          "dev": "proton-media",
+          "table": "201"
+        }
+      ],
+      "peer_count": 1,
+      "handshake_age_seconds": 43,
+      "observed_at": 1792749664.8240705,
+      "route_receipt_written_at": 1792749667.7015648,
+      "handshake_receipt_written_at": 1792749668.3855658
+    }
+  },
+  "restored_schedules": {
+    "boot_changed": true,
+    "timer_count": 4,
+    "all_timers_active": true,
+    "all_timers_enabled": true
+  },
+  "internal_https": {
+    "checked_at": 1792751085.3478227,
+    "front_doors": {
+      "seerr": {
+        "http": 200,
+        "tls_trust_verified": true
+      },
+      "sabnzbd": {
+        "http": 200,
+        "tls_trust_verified": true
+      },
+      "qbittorrent": {
+        "http": 200,
+        "tls_trust_verified": true
+      },
+      "radarr": {
+        "http": 200,
+        "tls_trust_verified": true
+      },
+      "sonarr": {
+        "http": 200,
+        "tls_trust_verified": true
+      },
+      "prowlarr": {
+        "http": 200,
+        "tls_trust_verified": true
+      }
+    }
+  },
+  "phoenix_updates": {
+    "authenticated": true,
+    "zero_pending_reboots_visible": true,
+    "historical_reboot_warning_visible": false,
+    "javascript_errors": 0,
+    "local_receipt_written_at": 1792750749.9218276
+  },
+  "phoenix_coverage": {
+    "authenticated_coverage_view": true,
+    "seven_updated_scores_visible": {
+      "FORGE": true,
+      "CTRL": true,
+      "LOG": true,
+      "MON": true,
+      "CA-ISSUING": true,
+      "OPS": true,
+      "GIT": true
+    },
+    "javascript_errors": 0,
+    "local_receipt_written_at": 1792750935.4947948
+  },
+  "media_wazuh_agents": [
+    {
+      "role": "plex",
+      "connection_status": "active",
+      "version": "Wazuh v4.14.8",
+      "last_keepalive_age_seconds": 69.2
+    },
+    {
+      "role": "media",
+      "connection_status": "active",
+      "version": "Wazuh v4.14.8",
+      "last_keepalive_age_seconds": 74.2
+    },
+    {
+      "role": "download",
+      "connection_status": "active",
+      "version": "Wazuh v4.14.8",
+      "last_keepalive_age_seconds": 71.2
+    }
+  ],
+  "client_removal": {
+    "mon": {
+      "removed_packages": [
+        "inetutils-telnet"
+      ],
+      "version_before": "2:2.6-3+deb13u3",
+      "authentication_preserved": true,
+      "active_services_preserved": true,
+      "active_source_references_before": 0,
+      "fresh_management_session_accepted": true,
+      "rollback_requires_repository_access": true
+    },
+    "log": {
+      "removed_packages": [
+        "inetutils-telnet"
+      ],
+      "version_before": "2:2.6-3+deb13u3",
+      "authentication_preserved": true,
+      "active_services_preserved": true,
+      "active_source_references_before": 0,
+      "fresh_management_session_accepted": true,
+      "rollback_requires_repository_access": true
+    },
+    "ca": {
+      "removed_packages": [
+        "inetutils-telnet"
+      ],
+      "version_before": "2:2.6-3+deb13u3",
+      "authentication_preserved": true,
+      "active_services_preserved": true,
+      "active_source_references_before": 0,
+      "fresh_management_session_accepted": true,
+      "rollback_requires_repository_access": true
+    },
+    "forge": {
+      "removed_packages": [
+        "inetutils-telnet"
+      ],
+      "version_before": "2:2.6-3+deb13u3",
+      "authentication_preserved": true,
+      "active_services_preserved": true,
+      "active_source_references_before": 0,
+      "fresh_management_session_accepted": true,
+      "rollback_requires_repository_access": true
+    }
+  },
+  "tests": {
+    "method_count": 2,
+    "guard_scenarios": 10,
+    "result": "PASS"
+  },
+  "limits": [
+    "No full playback/transcode stress test performed",
+    "No live watchdog-expiry failure injected; schedule restoration after real reboot verified",
+    "No tunnel failure or route changes performed; observed current protected UID route and handshake only",
+    "Historical update receipts retained unchanged",
+    "Broader vulnerability/configuration remediation remains in progress",
+    "Controller Telnet retained pending consumer-reference review; Git/Ops already absent"
+  ],
+  "media_wazuh_agents_observed_at": 1792750338.1629987,
+  "latest_vendor_assessments": {
+    "forge": {
+      "ended_at": 1792750711,
+      "score": 54,
+      "passed": 105,
+      "failed": 86,
+      "not_applicable": 16,
+      "telnet_control": "passed"
+    },
+    "ctrl": {
+      "ended_at": 1792730782,
+      "score": 56,
+      "passed": 104,
+      "failed": 79,
+      "not_applicable": 24,
+      "telnet_control": "failed"
+    },
+    "log": {
+      "ended_at": 1792750691,
+      "score": 56,
+      "passed": 104,
+      "failed": 79,
+      "not_applicable": 24,
+      "telnet_control": "passed"
+    },
+    "mon": {
+      "ended_at": 1792750682,
+      "score": 59,
+      "passed": 113,
+      "failed": 76,
+      "not_applicable": 18,
+      "telnet_control": "passed"
+    },
+    "ca": {
+      "ended_at": 1792750699,
+      "score": 60,
+      "passed": 113,
+      "failed": 75,
+      "not_applicable": 19,
+      "telnet_control": "passed"
+    },
+    "ops": {
+      "ended_at": 1792730811,
+      "score": 54,
+      "passed": 102,
+      "failed": 86,
+      "not_applicable": 19,
+      "telnet_control": "passed"
+    },
+    "git": {
+      "ended_at": 1792730801,
+      "score": 55,
+      "passed": 106,
+      "failed": 86,
+      "not_applicable": 15,
+      "telnet_control": "passed"
+    }
+  }
+}

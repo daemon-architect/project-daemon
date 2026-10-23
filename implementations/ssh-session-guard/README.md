@@ -1,5 +1,8 @@
 # Enterprise SSH connection health and resource inventory
 
+> Subsequent acceptance, October 23: the native unattended media window and newer installed-kernel activations are complete. [Current source, runbook and dated verification](../media-kernel-remediation/README.md). Earlier measurements below remain historical.
+
+
 Verified October 23, 2026. This component contains executable deployment, independent verification, rollback and an allowlisted snapshot of sixteen selected Enterprise/recovery guests. It complements the fifteen-system OS/hardware inventory in [the privilege audit component](../privilege-module-audit/README.md).
 
 ## What changed

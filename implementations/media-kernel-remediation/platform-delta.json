@@ -1,0 +1,29 @@
+{
+  "plex": {
+    "checked_at": 1792751087.6018414,
+    "os": {
+      "ID": "rocky",
+      "VERSION_ID": "10.2",
+      "PRETTY_NAME": "Rocky Linux 10.2 (Red Quartz)"
+    },
+    "running_kernel": "6.12.0-211.67.1.el10_2.x86_64"
+  },
+  "media": {
+    "checked_at": 1792751088.1876128,
+    "os": {
+      "ID": "rocky",
+      "VERSION_ID": "10.2",
+      "PRETTY_NAME": "Rocky Linux 10.2 (Red Quartz)"
+    },
+    "running_kernel": "6.12.0-211.67.1.el10_2.x86_64"
+  },
+  "download": {
+    "checked_at": 1792751087.2545257,
+    "os": {
+      "ID": "rocky",
+      "VERSION_ID": "10.2",
+      "PRETTY_NAME": "Rocky Linux 10.2 (Red Quartz)"
+    },
+    "running_kernel": "6.12.0-211.67.1.el10_2.x86_64"
+  }
+}

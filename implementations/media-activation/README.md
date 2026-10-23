@@ -1,5 +1,8 @@
 # Coordinated media security-update activation
 
+> Subsequent acceptance, October 23: the native unattended media window and newer installed-kernel activations are complete. [Current source, runbook and dated verification](../media-kernel-remediation/README.md). Earlier measurements below remain historical.
+
+
 Plex activation was already accepted. The two remaining guests—download and media operations—have now been gracefully rebooted sequentially and accepted. Current distribution evidence reports no reboot required on either guest. Phoenix Updates shows zero confirmed pending reboots; this does not imply every core host has complete activation evidence or every package is current.
 
 ## Dependency-aware sequence
