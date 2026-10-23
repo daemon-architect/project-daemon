@@ -48,3 +48,8 @@ Seven Enterprise hosts have verified pre-authentication SSH limits with existing
 ### October 22: Seerr navigation and CA repair
 
 Deployed the regression-tested navigation preload fallback repair and minimal CA-directory traversal correction. Four simulated navigation tests pass; the patched worker, login and public-settings API are served successfully over verified HTTPS. Seerr starts without the prior CA permission warning. This is not confirmation that the reported phone connectivity incident is resolved; affected-client acceptance remains pending. [Implementation](../implementations/seerr-navigation-recovery/README.md).
+
+
+### October 22: seven-host audit acceptance and inventory extension
+
+Privilege-transition and kernel-module audit rules are deployed on seven Enterprise hosts. Every controlled module-version probe reached local audit, Wazuh alerting and its search index; manager event latency was 0.381–1.588 seconds. Vendor SCA scores remain 52–58 percent: no score increase or blanket security clearance is claimed. Fifteen-system current platform evidence is included. [Implementation, acceptance and limitations](../implementations/privilege-module-audit/README.md). Media Operations next native unattended cycle, full dependency/rebuild acceptance, scanner isolation and coordinated RelayX maintenance remain pending.

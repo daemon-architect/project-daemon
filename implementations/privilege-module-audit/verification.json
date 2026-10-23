@@ -1,0 +1,158 @@
+{
+  "observed_at": 1792717113.258983,
+  "hosts": {
+    "mon": {
+      "local_event": true,
+      "manager_alert": true,
+      "indexed_event": true,
+      "rule_id": "120561",
+      "agent_id": "006",
+      "latency_seconds": 0.381,
+      "indexed_count": 1,
+      "partial": false
+    },
+    "log": {
+      "local_event": true,
+      "manager_alert": true,
+      "indexed_event": true,
+      "rule_id": "120561",
+      "agent_id": "005",
+      "latency_seconds": 1.251,
+      "indexed_count": 1,
+      "partial": false
+    },
+    "ca": {
+      "local_event": true,
+      "manager_alert": true,
+      "indexed_event": true,
+      "rule_id": "120561",
+      "agent_id": "007",
+      "latency_seconds": 0.699,
+      "indexed_count": 1,
+      "partial": false
+    },
+    "ctrl": {
+      "local_event": true,
+      "manager_alert": true,
+      "indexed_event": true,
+      "rule_id": "120561",
+      "agent_id": "004",
+      "latency_seconds": 1.528,
+      "indexed_count": 1,
+      "partial": false
+    },
+    "forge": {
+      "local_event": true,
+      "manager_alert": true,
+      "indexed_event": true,
+      "rule_id": "120561",
+      "agent_id": "003",
+      "latency_seconds": 1.354,
+      "indexed_count": 1,
+      "partial": false
+    },
+    "git": {
+      "local_event": true,
+      "manager_alert": true,
+      "indexed_event": true,
+      "rule_id": "120561",
+      "agent_id": "011",
+      "latency_seconds": 1.097,
+      "indexed_count": 1,
+      "partial": false
+    },
+    "ops": {
+      "local_event": true,
+      "manager_alert": true,
+      "indexed_event": true,
+      "rule_id": "120561",
+      "agent_id": "010",
+      "latency_seconds": 1.588,
+      "indexed_count": 1,
+      "partial": false
+    }
+  },
+  "configuration_assessment": {
+    "observed_at": 1792717405.634565,
+    "agents": {
+      "003": {
+        "ended_at": 1792717170,
+        "score": 53,
+        "passed": 102,
+        "failed": 89,
+        "not_applicable": 16,
+        "target_controls": {
+          "33254": "failed",
+          "33271": "failed"
+        }
+      },
+      "004": {
+        "ended_at": 1792717161,
+        "score": 55,
+        "passed": 102,
+        "failed": 81,
+        "not_applicable": 24,
+        "target_controls": {
+          "33254": "failed",
+          "33271": "failed"
+        }
+      },
+      "005": {
+        "ended_at": 1792717140,
+        "score": 55,
+        "passed": 101,
+        "failed": 82,
+        "not_applicable": 24,
+        "target_controls": {
+          "33254": "failed",
+          "33271": "failed"
+        }
+      },
+      "006": {
+        "ended_at": 1792717131,
+        "score": 58,
+        "passed": 110,
+        "failed": 79,
+        "not_applicable": 18,
+        "target_controls": {
+          "33254": "failed",
+          "33271": "failed"
+        }
+      },
+      "007": {
+        "ended_at": 1792717148,
+        "score": 58,
+        "passed": 110,
+        "failed": 78,
+        "not_applicable": 19,
+        "target_controls": {
+          "33254": "failed",
+          "33271": "failed"
+        }
+      },
+      "010": {
+        "ended_at": 1792717191,
+        "score": 52,
+        "passed": 98,
+        "failed": 90,
+        "not_applicable": 19,
+        "target_controls": {
+          "33254": "failed",
+          "33271": "failed"
+        }
+      },
+      "011": {
+        "ended_at": 1792717181,
+        "score": 53,
+        "passed": 103,
+        "failed": 89,
+        "not_applicable": 15,
+        "target_controls": {
+          "33254": "failed",
+          "33271": "failed"
+        }
+      }
+    }
+  },
+  "scope": "Seven Enterprise Linux hosts; harmless kmod --version probes. No module was loaded or unloaded. Vendor SCA scores did not improve."
+}

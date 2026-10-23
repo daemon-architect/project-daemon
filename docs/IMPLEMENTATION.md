@@ -331,3 +331,8 @@ The following links are generated from repository files. Consult each component 
 ## Seerr navigation recovery
 
 [Repair source, regression tests, persistence and rollback](../implementations/seerr-navigation-recovery/README.md). A rejected navigation preload now falls back to normal fetch; internal CA traversal is repaired. Phone end-to-end acceptance remains unconfirmed.
+
+
+## Privilege and module audit coverage
+
+[Executable source, deployment, rollback and verified delivery](../implementations/privilege-module-audit/README.md). Seven-host local-to-index event acceptance; vendor score limitations remain explicit. Includes current fifteen-system OS/hardware inventory.
