@@ -26,3 +26,8 @@ Acceptance: inspect the JSON, verify the target independently and retain the col
 ## Remaining rebuild inputs
 
 Boot media/provenance, disk and NIC layouts, bonds and switch relationships, firmware versions, guest resource allocations, service placement, deployment order, dependency versions and complete configuration templates remain to be reconciled. No installation or restart was performed for this inventory. Follow the reproducibility issue for completion criteria; an isolated rebuild is still required.
+
+
+## Current Enterprise platform extension — October 22, 2026
+
+[Allowlisted fifteen-system platform inventory](../../implementations/privilege-module-audit/enterprise-platforms.json) supersedes the earlier four-host snapshot for OS/kernel/visible hardware. [Collector and interpretation](../../implementations/privilege-module-audit/README.md). Full service/resource/dependency mappings and isolated rebuild acceptance remain unfinished.

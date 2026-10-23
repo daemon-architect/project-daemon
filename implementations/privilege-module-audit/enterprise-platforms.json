@@ -1,0 +1,388 @@
+{
+  "forge": {
+    "checked_at": 1792717158.2424889,
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "VERSION_ID": "13",
+      "ID": "debian"
+    },
+    "kernel": "7.0.14-22-pve",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "56",
+      "Model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+      "Thread(s) per core": "2",
+      "Core(s) per socket": "14",
+      "Socket(s)": "2"
+    },
+    "guest_or_host_visible_memory_bytes": 270340558848,
+    "hardware": {
+      "sys_vendor": "Dell Inc.",
+      "product_name": "PowerEdge R630",
+      "board_vendor": "Dell Inc.",
+      "board_name": "0CNCJW"
+    },
+    "platform_versions": {
+      "hypervisor": "pve-manager/9.2.21/4f6e0ac86f9e8c7f (running kernel: 7.0.14-22-pve)"
+    }
+  },
+  "arrakis": {
+    "checked_at": 1792717159.0663216,
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 12 (bookworm)",
+      "VERSION_ID": "12",
+      "ID": "debian"
+    },
+    "kernel": "6.12.105-production+truenas",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "64",
+      "Model name": "Intel(R) Xeon(R) CPU E5-2698 v3 @ 2.30GHz",
+      "Thread(s) per core": "2",
+      "Core(s) per socket": "16",
+      "Socket(s)": "2"
+    },
+    "guest_or_host_visible_memory_bytes": 270356303872,
+    "hardware": {
+      "sys_vendor": "Dell Inc.",
+      "product_name": "PowerEdge R730xd",
+      "board_vendor": "Dell Inc.",
+      "board_name": "072T6D"
+    },
+    "platform_versions": {
+      "platform": "25.10.7"
+    }
+  },
+  "ctrl": {
+    "checked_at": 1792717159.4905052,
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "VERSION_ID": "13",
+      "ID": "debian"
+    },
+    "kernel": "6.12.113+deb13-amd64",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "4",
+      "Model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "4",
+      "Socket(s)": "1",
+      "Hypervisor vendor": "KVM",
+      "Virtualization type": "full"
+    },
+    "guest_or_host_visible_memory_bytes": 8262782976,
+    "hardware": {
+      "sys_vendor": "QEMU",
+      "product_name": "Standard PC (Q35 + ICH9, 2009)",
+      "board_vendor": "UNAVAILABLE",
+      "board_name": "UNAVAILABLE"
+    },
+    "platform_versions": {}
+  },
+  "mon": {
+    "checked_at": 1792717160.085378,
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "VERSION_ID": "13",
+      "ID": "debian"
+    },
+    "kernel": "6.12.113+deb13-amd64",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "2",
+      "Model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "2",
+      "Socket(s)": "1",
+      "Hypervisor vendor": "KVM",
+      "Virtualization type": "full"
+    },
+    "guest_or_host_visible_memory_bytes": 4041781248,
+    "hardware": {
+      "sys_vendor": "QEMU",
+      "product_name": "Standard PC (Q35 + ICH9, 2009)",
+      "board_vendor": "UNAVAILABLE",
+      "board_name": "UNAVAILABLE"
+    },
+    "platform_versions": {}
+  },
+  "log": {
+    "checked_at": 1792717160.8379688,
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "VERSION_ID": "13",
+      "ID": "debian"
+    },
+    "kernel": "6.12.113+deb13-amd64",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "2",
+      "Model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "2",
+      "Socket(s)": "1",
+      "Hypervisor vendor": "KVM",
+      "Virtualization type": "full"
+    },
+    "guest_or_host_visible_memory_bytes": 1998897152,
+    "hardware": {
+      "sys_vendor": "QEMU",
+      "product_name": "Standard PC (Q35 + ICH9, 2009)",
+      "board_vendor": "UNAVAILABLE",
+      "board_name": "UNAVAILABLE"
+    },
+    "platform_versions": {}
+  },
+  "ca": {
+    "checked_at": 1792717161.7258863,
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "VERSION_ID": "13",
+      "ID": "debian"
+    },
+    "kernel": "6.12.113+deb13-amd64",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "2",
+      "Model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "2",
+      "Socket(s)": "1",
+      "Hypervisor vendor": "KVM",
+      "Virtualization type": "full"
+    },
+    "guest_or_host_visible_memory_bytes": 1998893056,
+    "hardware": {
+      "sys_vendor": "QEMU",
+      "product_name": "Standard PC (Q35 + ICH9, 2009)",
+      "board_vendor": "UNAVAILABLE",
+      "board_name": "UNAVAILABLE"
+    },
+    "platform_versions": {}
+  },
+  "plex": {
+    "checked_at": 1792717162.3470268,
+    "os": {
+      "ID": "rocky",
+      "VERSION_ID": "10.2",
+      "PRETTY_NAME": "Rocky Linux 10.2 (Red Quartz)"
+    },
+    "kernel": "6.12.0-211.66.1.el10_2.x86_64",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "16",
+      "Model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "16",
+      "Socket(s)": "1",
+      "Hypervisor vendor": "KVM",
+      "Virtualization type": "full"
+    },
+    "guest_or_host_visible_memory_bytes": 16420941824,
+    "hardware": {
+      "sys_vendor": "QEMU",
+      "product_name": "Standard PC (Q35 + ICH9, 2009)",
+      "board_vendor": "UNAVAILABLE",
+      "board_name": "UNAVAILABLE"
+    },
+    "platform_versions": {}
+  },
+  "media": {
+    "checked_at": 1792717163.0004508,
+    "os": {
+      "ID": "rocky",
+      "VERSION_ID": "10.2",
+      "PRETTY_NAME": "Rocky Linux 10.2 (Red Quartz)"
+    },
+    "kernel": "6.12.0-211.66.1.el10_2.x86_64",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "4",
+      "Model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "4",
+      "Socket(s)": "1",
+      "Hypervisor vendor": "KVM",
+      "Virtualization type": "full"
+    },
+    "guest_or_host_visible_memory_bytes": 7981015040,
+    "hardware": {
+      "sys_vendor": "QEMU",
+      "product_name": "Standard PC (Q35 + ICH9, 2009)",
+      "board_vendor": "UNAVAILABLE",
+      "board_name": "UNAVAILABLE"
+    },
+    "platform_versions": {}
+  },
+  "download": {
+    "checked_at": 1792717161.636009,
+    "os": {
+      "ID": "rocky",
+      "VERSION_ID": "10.2",
+      "PRETTY_NAME": "Rocky Linux 10.2 (Red Quartz)"
+    },
+    "kernel": "6.12.0-211.66.1.el10_2.x86_64",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "4",
+      "Model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "4",
+      "Socket(s)": "1",
+      "Hypervisor vendor": "KVM",
+      "Virtualization type": "full"
+    },
+    "guest_or_host_visible_memory_bytes": 7981015040,
+    "hardware": {
+      "sys_vendor": "QEMU",
+      "product_name": "Standard PC (Q35 + ICH9, 2009)",
+      "board_vendor": "UNAVAILABLE",
+      "board_name": "UNAVAILABLE"
+    },
+    "platform_versions": {}
+  },
+  "argus": {
+    "checked_at": 1792717164.2362375,
+    "os": {
+      "ID": "ol",
+      "VERSION_ID": "9.8",
+      "PRETTY_NAME": "Oracle Linux Server 9.8"
+    },
+    "kernel": "6.12.0-207.111.5.4.el9uek.x86_64",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "16",
+      "Model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "8",
+      "Socket(s)": "2",
+      "Hypervisor vendor": "KVM",
+      "Virtualization type": "full"
+    },
+    "guest_or_host_visible_memory_bytes": 65485197312,
+    "hardware": {
+      "sys_vendor": "QEMU",
+      "product_name": "Standard PC (Q35 + ICH9, 2009)",
+      "board_vendor": "UNAVAILABLE",
+      "board_name": "UNAVAILABLE"
+    },
+    "platform_versions": {}
+  },
+  "git": {
+    "checked_at": 1792717167.1544828,
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "VERSION_ID": "13",
+      "ID": "debian"
+    },
+    "kernel": "6.12.113+deb13-cloud-amd64",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "4",
+      "Model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "4",
+      "Socket(s)": "1",
+      "Hypervisor vendor": "KVM",
+      "Virtualization type": "full"
+    },
+    "guest_or_host_visible_memory_bytes": 8263593984,
+    "hardware": {
+      "sys_vendor": "QEMU",
+      "product_name": "Standard PC (Q35 + ICH9, 2009)",
+      "board_vendor": "UNAVAILABLE",
+      "board_name": "UNAVAILABLE"
+    },
+    "platform_versions": {}
+  },
+  "ops": {
+    "checked_at": 1792717171.0589848,
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "VERSION_ID": "13",
+      "ID": "debian"
+    },
+    "kernel": "6.12.113+deb13-cloud-amd64",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "2",
+      "Model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "2",
+      "Socket(s)": "1",
+      "Hypervisor vendor": "KVM",
+      "Virtualization type": "full"
+    },
+    "guest_or_host_visible_memory_bytes": 4112961536,
+    "hardware": {
+      "sys_vendor": "QEMU",
+      "product_name": "Standard PC (i440FX + PIIX, 1996)",
+      "board_vendor": "UNAVAILABLE",
+      "board_name": "UNAVAILABLE"
+    },
+    "platform_versions": {}
+  },
+  "caladan": {
+    "checked_at": 1792717212.052241,
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 12 (bookworm)",
+      "VERSION_ID": "12",
+      "ID": "debian"
+    },
+    "kernel": "6.12.105-production+truenas",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "24",
+      "Model name": "Intel(R) Xeon(R) CPU E5-2630 0 @ 2.30GHz",
+      "Thread(s) per core": "2",
+      "Core(s) per socket": "6",
+      "Socket(s)": "2"
+    },
+    "guest_or_host_visible_memory_bytes": 139335839744,
+    "hardware": {
+      "sys_vendor": "",
+      "product_name": "",
+      "board_vendor": "",
+      "board_name": "0JP31P"
+    },
+    "platform_versions": {
+      "platform": "25.10.7"
+    }
+  },
+  "wazuh": {
+    "checked_at": 1792717374.7346807,
+    "os": {
+      "ID": "rocky",
+      "VERSION_ID": "9.8",
+      "PRETTY_NAME": "Rocky Linux 9.8 (Blue Onyx)"
+    },
+    "kernel": "5.14.0-687.54.1.el9_8.x86_64",
+    "cpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "4",
+      "Model name": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "4",
+      "Socket(s)": "1",
+      "Hypervisor vendor": "KVM",
+      "Virtualization type": "full"
+    },
+    "guest_or_host_visible_memory_bytes": 8054075392,
+    "hardware": {
+      "sys_vendor": "QEMU",
+      "product_name": "Standard PC (i440FX + PIIX, 1996)",
+      "board_vendor": "UNAVAILABLE",
+      "board_name": "UNAVAILABLE"
+    },
+    "platform_versions": {}
+  },
+  "cerberus": {
+    "kernel": "15.1-RELEASE-p4",
+    "platform_version": "OPNsense 26.7.6_3 (amd64)",
+    "cpu_model": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+    "cpu_count": 8,
+    "memory_bytes": 34200326144,
+    "checked_at": 1792717374
+  }
+}
