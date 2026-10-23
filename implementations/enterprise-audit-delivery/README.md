@@ -1,5 +1,8 @@
 # Enterprise metadata auditing: verified delivery
 
+> Subsequent October 23 evidence: [sixteen Enterprise syslog sources and ten-host recurring delivery proof](../enterprise-delivery-proof/README.md). This supplements earlier event-specific evidence rather than proving every event type.
+
+
 Completed 2026-10-21 on Forge, CTRL, MON, LOG, Issuing CA and the Wazuh manager. Installed the missing CTRL audit daemon, added 21 missing configuration watches across the six hosts, and connected existing audit logs to Wazuh on CTRL, MON and Issuing CA. Local audit generation alone had left a gap in central detection.
 
 ## Implementation and dependencies

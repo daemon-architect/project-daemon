@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "collected_date": "2026-10-23",
+  "sha256": {
+    "media-audit-verification.json": "22be62c672daa25c5bcef46e8d15cc1a28c6f72e9672a5c80b2a2b701f16ddd9",
+    "scheduled-verification.json": "87ce33a3b3bcd0cba1eddb615c2d4cdc3adcf77dd20e717d8aae74fb0f23e04e",
+    "phoenix-verification.json": "3358ad4be5be4e612dbc5cc54aa8979ee6eda5fc31153e208769bf9a971724eb",
+    "README.md": "c01809c4d97d54afc0091ad244a33e24211b039497dd94f34f22e378bb43a0f5",
+    "aggregate.py": "11c35fb93e17dc789eb5d6a6f4dda3af9df627f96f88d47d355f388bbde68570",
+    "audit_privilege.py": "6ae2c2630b7dd6aa62d94bf62a02d1324ae4ba9ec83e3c6319ec47f556f3399e",
+    "RUNBOOK.md": "2b811183bc2fdaef04c29151720ace1cf924e1149f1fc79b072d63cdafc10604",
+    "delivery_query.py": "8d5149607c62586296e921f8c152ee19dc444c175b6dd69dff2f4e990f12daf1",
+    "install_host.py": "f5067e7585e3d913bfc871e35e17f93fc17b7ad9c2f6b281605a6699bd202ab6",
+    "enterprise-log-verification.json": "bfbaeaea490dcd19aa62367642ede9656f58331fb587113a8d7987c8d859af23",
+    "test_delivery.py": "1aefbe12db7405fb4aab23f9ea39cf3c22d483a86bc488f98e84ef12e657bee9",
+    "test_guard.py": "3acbcd9f8e77789bf33872068187e5ab56e87e5d2d097d3aacfb8db4cb119369",
+    "upgrade_guard_local.py": "2923168a667462127239d8712927df9fb235cf5a1e9ee9ec3011d251a4eb966c",
+    "upgrade_collector_local.py": "f2929b8d20efc3421b9675f2b9f2c92c0a44ee7a19a1b730b067c33823e4e33e",
+    "agent_guard.py": "e1575f6ac6c5a878544dc4d3e158f7d9950fd74871b70cc68104228fe92a97aa",
+    "probe_audit_local.py": "2f7f7e640cb2f919458b735902253aa2484d2b2fd849eb309e67815058d214aa",
+    "media-postcheck.json": "740c82481ddd50349ba727cf099ddd00987a7ff4e8d66a1a37d734bc520dc752"
+  },
+  "source_paths": {
+    "agent_guard.py": "Managed Linux: /usr/local/sbin/daemon-coverage-guard",
+    "aggregate.py": "Controller: /usr/local/sbin/daemon-coverage-receipts",
+    "delivery_query.py": "Controller: /usr/local/libexec/daemon-delivery-query.py; read-only execution on Security Onion",
+    "audit_privilege.py": "Reviewed installer; media: /etc/audit/rules.d/65-daemon-privilege-module.rules",
+    "scheduled-verification.json": "Protected guard receipts and controller state, 2026-10-23",
+    "phoenix-verification.json": "Authenticated deployed Phoenix /#security-coverage, 2026-10-23",
+    "media-audit-verification.json": "Bounded local audit/Wazuh manager/index receipt, 2026-10-23",
+    "enterprise-log-verification.json": "Bounded source-identity Security Onion test, 2026-10-23",
+    "media-postcheck.json": "Three media guests: auditctl and systemd status, 2026-10-23"
+  },
+  "review": "Exact source, allowlisted receipts and prose reviewed; raw marker state, logs, credentials, account material and unrelated telemetry excluded."
+}

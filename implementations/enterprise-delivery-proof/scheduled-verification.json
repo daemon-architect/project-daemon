@@ -1,0 +1,209 @@
+{
+  "guards": {
+    "ctrl": {
+      "observed_at": 1792779584.340095,
+      "probe_started_at": 1792779260.6581328,
+      "collection_state": "healthy",
+      "changes": [],
+      "timer_active": true,
+      "worker_sha256": "e1575f6ac6c5a878544dc4d3e158f7d9950fd74871b70cc68104228fe92a97aa",
+      "address_families": "AF_UNIX",
+      "advanced_on_native_timer": true,
+      "marker_rate_limit_preserved": true
+    },
+    "log": {
+      "observed_at": 1792779594.5336773,
+      "probe_started_at": 1792779261.1944816,
+      "collection_state": "healthy",
+      "changes": [],
+      "timer_active": true,
+      "worker_sha256": "e1575f6ac6c5a878544dc4d3e158f7d9950fd74871b70cc68104228fe92a97aa",
+      "address_families": "AF_UNIX",
+      "advanced_on_native_timer": true,
+      "marker_rate_limit_preserved": true
+    },
+    "mon": {
+      "observed_at": 1792779604.325233,
+      "probe_started_at": 1792779261.017507,
+      "collection_state": "healthy",
+      "changes": [],
+      "timer_active": true,
+      "worker_sha256": "e1575f6ac6c5a878544dc4d3e158f7d9950fd74871b70cc68104228fe92a97aa",
+      "address_families": "AF_UNIX",
+      "advanced_on_native_timer": true,
+      "marker_rate_limit_preserved": true
+    },
+    "ca": {
+      "observed_at": 1792779604.833319,
+      "probe_started_at": 1792779261.0409806,
+      "collection_state": "healthy",
+      "changes": [],
+      "timer_active": true,
+      "worker_sha256": "e1575f6ac6c5a878544dc4d3e158f7d9950fd74871b70cc68104228fe92a97aa",
+      "address_families": "AF_UNIX",
+      "advanced_on_native_timer": true,
+      "marker_rate_limit_preserved": true
+    },
+    "forge": {
+      "observed_at": 1792779610.6041822,
+      "probe_started_at": 1792779261.7097592,
+      "collection_state": "healthy",
+      "changes": [],
+      "timer_active": true,
+      "worker_sha256": "e1575f6ac6c5a878544dc4d3e158f7d9950fd74871b70cc68104228fe92a97aa",
+      "address_families": "AF_UNIX",
+      "advanced_on_native_timer": true,
+      "marker_rate_limit_preserved": true
+    },
+    "plex": {
+      "observed_at": 1792779583.812277,
+      "probe_started_at": 1792779262.1031008,
+      "collection_state": "healthy",
+      "changes": [],
+      "timer_active": true,
+      "worker_sha256": "e1575f6ac6c5a878544dc4d3e158f7d9950fd74871b70cc68104228fe92a97aa",
+      "address_families": "AF_UNIX",
+      "advanced_on_native_timer": true,
+      "marker_rate_limit_preserved": true
+    },
+    "media": {
+      "observed_at": 1792779597.7254705,
+      "probe_started_at": 1792779262.0792382,
+      "collection_state": "healthy",
+      "changes": [],
+      "timer_active": true,
+      "worker_sha256": "e1575f6ac6c5a878544dc4d3e158f7d9950fd74871b70cc68104228fe92a97aa",
+      "address_families": "AF_UNIX",
+      "advanced_on_native_timer": true,
+      "marker_rate_limit_preserved": true
+    },
+    "download": {
+      "observed_at": 1792779565.214437,
+      "probe_started_at": 1792779260.4992468,
+      "collection_state": "healthy",
+      "changes": [],
+      "timer_active": true,
+      "worker_sha256": "e1575f6ac6c5a878544dc4d3e158f7d9950fd74871b70cc68104228fe92a97aa",
+      "address_families": "AF_UNIX",
+      "advanced_on_native_timer": true,
+      "marker_rate_limit_preserved": true
+    },
+    "git": {
+      "observed_at": 1792779595.486064,
+      "probe_started_at": 1792779264.8428967,
+      "collection_state": "healthy",
+      "changes": [],
+      "timer_active": true,
+      "worker_sha256": "e1575f6ac6c5a878544dc4d3e158f7d9950fd74871b70cc68104228fe92a97aa",
+      "address_families": "AF_UNIX",
+      "advanced_on_native_timer": true,
+      "marker_rate_limit_preserved": true
+    },
+    "ops": {
+      "observed_at": 1792779600.821645,
+      "probe_started_at": 1792779265.3321128,
+      "collection_state": "healthy",
+      "changes": [],
+      "timer_active": true,
+      "worker_sha256": "e1575f6ac6c5a878544dc4d3e158f7d9950fd74871b70cc68104228fe92a97aa",
+      "address_families": "AF_UNIX",
+      "advanced_on_native_timer": true,
+      "marker_rate_limit_preserved": true
+    }
+  },
+  "collector": {
+    "observed_at": 1792779597.79599,
+    "delivery_summary": {
+      "verified": 10,
+      "pending": 0,
+      "unverified": 0,
+      "stale": 0,
+      "not-submitted": 0,
+      "query-failed": 0,
+      "identity-review": 0
+    },
+    "hosts": {
+      "CTRL-01": {
+        "collection": "healthy",
+        "delivery": "verified",
+        "checked_at": 1792779269.5098188,
+        "last_verified_at": 1792779269.5098188,
+        "cached": true
+      },
+      "DAEMON-LOG-01": {
+        "collection": "healthy",
+        "delivery": "verified",
+        "checked_at": 1792779597.7852342,
+        "last_verified_at": 1792779597.7852342,
+        "cached": false
+      },
+      "DAEMON-MON-01": {
+        "collection": "healthy",
+        "delivery": "verified",
+        "checked_at": 1792779597.7852342,
+        "last_verified_at": 1792779597.7852342,
+        "cached": false
+      },
+      "DAEMON-CA-ISSUING": {
+        "collection": "healthy",
+        "delivery": "verified",
+        "checked_at": 1792779597.7852342,
+        "last_verified_at": 1792779597.7852342,
+        "cached": false
+      },
+      "FORGE-01": {
+        "collection": "healthy",
+        "delivery": "verified",
+        "checked_at": 1792779269.5098188,
+        "last_verified_at": 1792779269.5098188,
+        "cached": true
+      },
+      "PLEX-01": {
+        "collection": "healthy",
+        "delivery": "verified",
+        "checked_at": 1792779597.7852342,
+        "last_verified_at": 1792779597.7852342,
+        "cached": false
+      },
+      "MEDIA-OPS-01": {
+        "collection": "healthy",
+        "delivery": "verified",
+        "checked_at": 1792779597.7852342,
+        "last_verified_at": 1792779597.7852342,
+        "cached": false
+      },
+      "MEDIA-DOWNLOAD-01": {
+        "collection": "healthy",
+        "delivery": "verified",
+        "checked_at": 1792779269.5098188,
+        "last_verified_at": 1792779269.5098188,
+        "cached": true
+      },
+      "DAEMON-OPS-01": {
+        "collection": "healthy",
+        "delivery": "verified",
+        "checked_at": 1792779597.7852342,
+        "last_verified_at": 1792779597.7852342,
+        "cached": false
+      },
+      "DAEMON-GIT-01": {
+        "collection": "healthy",
+        "delivery": "verified",
+        "checked_at": 1792779597.7852342,
+        "last_verified_at": 1792779597.7852342,
+        "cached": false
+      }
+    },
+    "service": "Result=success\nExecMainStartTimestamp=Fri 2026-10-23 14:19:54 EDT\nExecMainStatus=0\n",
+    "timer_last_trigger": "LastTriggerUSec=Fri 2026-10-23 14:19:54 EDT\n",
+    "timer_active": true,
+    "checked_at": 1792779625.2310226,
+    "advanced_on_native_timer": true
+  },
+  "scope": "Native timer observation after controlled worker deployment; no manual service start during this verification.",
+  "acceptance_limits": [
+    "First native post-deployment guard/collector cycle accepted.",
+    "Fifteen-minute marker reissuance and stale/partial/query-failure transitions are unit-tested; a full later rotation cycle was not part of this acceptance.",
+    "This proof covers a fixed harmless log route, not every event type."
+  ]
+}

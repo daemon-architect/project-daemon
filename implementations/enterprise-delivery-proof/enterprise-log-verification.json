@@ -1,0 +1,176 @@
+{
+  "checked_at": 1792778511.7844234,
+  "sources": {
+    "ctrl": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 2,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "host-log",
+        "parsed-syslog"
+      ]
+    },
+    "log": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 2,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "host-log",
+        "parsed-syslog"
+      ]
+    },
+    "mon": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 2,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "host-log",
+        "parsed-syslog"
+      ]
+    },
+    "ca": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 2,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "host-log",
+        "parsed-syslog"
+      ]
+    },
+    "forge": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 2,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "host-log",
+        "parsed-syslog"
+      ]
+    },
+    "plex": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 2,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "host-log",
+        "parsed-syslog"
+      ]
+    },
+    "media": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 2,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "host-log",
+        "parsed-syslog"
+      ]
+    },
+    "download": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 2,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "host-log",
+        "parsed-syslog"
+      ]
+    },
+    "git": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 2,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "host-log"
+      ]
+    },
+    "ops": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 2,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "host-log"
+      ]
+    },
+    "argus": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 1,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "host-log",
+        "parsed-syslog"
+      ]
+    },
+    "wazuh": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 2,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "host-log",
+        "parsed-syslog"
+      ]
+    },
+    "arrakis": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 1,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "parsed-syslog"
+      ]
+    },
+    "caladan": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 1,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "parsed-syslog"
+      ]
+    },
+    "cerberus": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 1,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "parsed-syslog"
+      ]
+    },
+    "relayx": {
+      "submitted": true,
+      "state": "verified",
+      "indexed_count": 1,
+      "source_identity_matched": true,
+      "partial": false,
+      "observed_paths": [
+        "parsed-syslog"
+      ]
+    }
+  },
+  "scope": "One harmless syslog marker per Enterprise source. Source identity matched; no universal event-type, lossless-delivery or encryption claim."
+}

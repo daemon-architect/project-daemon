@@ -346,3 +346,8 @@ The following links are generated from repository files. Consult each component 
 ## Current media kernel activation and unused-client remediation
 
 [Native collectors, schedule quiescing with restoration watchdog, guarded APT removal, tests, operating commands, rollback and measured acceptance](../implementations/media-kernel-remediation/README.md). Includes October 23 OS/kernel deltas, real internal HTTPS and Phoenix checks; no blanket security-clearance claim.
+
+
+## Recurring Enterprise delivery proof
+
+[Native guard/collector source, exact-fingerprint upgrade workers, tests, commands, rollback and dated delivery acceptance](../implementations/enterprise-delivery-proof/README.md). Sixteen-source one-time syslog proof, three media audit paths and ten-host native scheduled evidence are distinct scopes.

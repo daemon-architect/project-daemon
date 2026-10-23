@@ -1,0 +1,36 @@
+{
+  "observed_at": 1792778344.8398626,
+  "hosts": {
+    "plex": {
+      "local_event": true,
+      "manager_alert": true,
+      "indexed_event": true,
+      "rule_id": "120561",
+      "agent_id": "002",
+      "latency_seconds": 0.119,
+      "indexed_count": 1,
+      "partial": false
+    },
+    "media": {
+      "local_event": true,
+      "manager_alert": true,
+      "indexed_event": true,
+      "rule_id": "120561",
+      "agent_id": "008",
+      "latency_seconds": 1.738,
+      "indexed_count": 1,
+      "partial": false
+    },
+    "download": {
+      "local_event": true,
+      "manager_alert": true,
+      "indexed_event": true,
+      "rule_id": "120561",
+      "agent_id": "009",
+      "latency_seconds": 1.86,
+      "indexed_count": 1,
+      "partial": false
+    }
+  },
+  "scope": "Three media guests; harmless child kmod --version; not module loading or prevention"
+}
