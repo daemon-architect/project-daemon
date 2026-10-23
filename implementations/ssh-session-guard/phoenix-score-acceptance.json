@@ -1,0 +1,13 @@
+{
+  "authenticated_coverage_view": true,
+  "seven_updated_scores_visible": {
+    "FORGE": true,
+    "CTRL": true,
+    "LOG": true,
+    "MON": true,
+    "CA-ISSUING": true,
+    "OPS": true,
+    "GIT": true
+  },
+  "javascript_errors": 0
+}

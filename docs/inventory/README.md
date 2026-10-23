@@ -31,3 +31,8 @@ Boot media/provenance, disk and NIC layouts, bonds and switch relationships, fir
 ## Current Enterprise platform extension — October 22, 2026
 
 [Allowlisted fifteen-system platform inventory](../../implementations/privilege-module-audit/enterprise-platforms.json) supersedes the earlier four-host snapshot for OS/kernel/visible hardware. [Collector and interpretation](../../implementations/privilege-module-audit/README.md). Full service/resource/dependency mappings and isolated rebuild acceptance remain unfinished.
+
+
+## Enterprise guest allocation extension — October 23, 2026
+
+[Sixteen selected Enterprise and retained recovery guests](../../implementations/ssh-session-guard/guest-resources.json), including CPU/memory, firmware, boot order, disk storage IDs and virtual NIC bridge/VLAN configuration. [Native collector and interpretation](../../implementations/ssh-session-guard/README.md). Supplements the fifteen-system platform inventory; it does not prove a complete clean-room rebuild or discover stopped-guest operating systems.

@@ -1,0 +1,165 @@
+{
+  "verified_at": 1792731313.4460294,
+  "host_checks": {
+    "mon": {
+      "syntax_valid": true,
+      "ssh_protocol_ready": true,
+      "services": {
+        "ssh": true,
+        "wazuh-agent": true
+      },
+      "authentication_preserved": true,
+      "limits": {
+        "maxauthtries": 4,
+        "clientaliveinterval": 300,
+        "clientalivecountmax": 3
+      },
+      "cron_directory_count": 3
+    },
+    "log": {
+      "syntax_valid": true,
+      "ssh_protocol_ready": true,
+      "services": {
+        "ssh": true,
+        "wazuh-agent": true
+      },
+      "authentication_preserved": true,
+      "limits": {
+        "maxauthtries": 4,
+        "clientaliveinterval": 300,
+        "clientalivecountmax": 3
+      },
+      "cron_directory_count": 3
+    },
+    "ca": {
+      "syntax_valid": true,
+      "ssh_protocol_ready": true,
+      "services": {
+        "ssh": true,
+        "wazuh-agent": true
+      },
+      "authentication_preserved": true,
+      "limits": {
+        "maxauthtries": 4,
+        "clientaliveinterval": 300,
+        "clientalivecountmax": 3
+      },
+      "cron_directory_count": 3
+    },
+    "ctrl": {
+      "syntax_valid": true,
+      "ssh_protocol_ready": true,
+      "services": {
+        "ssh": true,
+        "wazuh-agent": true
+      },
+      "authentication_preserved": true,
+      "limits": {
+        "maxauthtries": 4,
+        "clientaliveinterval": 300,
+        "clientalivecountmax": 3
+      },
+      "cron_directory_count": 3
+    },
+    "forge": {
+      "syntax_valid": true,
+      "ssh_protocol_ready": true,
+      "services": {
+        "ssh": true,
+        "wazuh-agent": true
+      },
+      "authentication_preserved": true,
+      "limits": {
+        "maxauthtries": 4,
+        "clientaliveinterval": 300,
+        "clientalivecountmax": 3
+      },
+      "cron_directory_count": 3
+    },
+    "git": {
+      "syntax_valid": true,
+      "ssh_protocol_ready": true,
+      "services": {
+        "ssh": true,
+        "wazuh-agent": true
+      },
+      "authentication_preserved": true,
+      "limits": {
+        "maxauthtries": 4,
+        "clientaliveinterval": 120,
+        "clientalivecountmax": 3
+      },
+      "cron_directory_count": 3
+    },
+    "ops": {
+      "syntax_valid": true,
+      "ssh_protocol_ready": true,
+      "services": {
+        "ssh": true,
+        "wazuh-agent": true
+      },
+      "authentication_preserved": true,
+      "limits": {
+        "maxauthtries": 4,
+        "clientaliveinterval": 120,
+        "clientalivecountmax": 3
+      },
+      "cron_directory_count": 3
+    }
+  },
+  "vendor_policies_modified": false,
+  "scores": {
+    "003": {
+      "before": 53,
+      "after": 54,
+      "passed": 104,
+      "failed": 87,
+      "assessment_ended_at": 1792730792
+    },
+    "004": {
+      "before": 55,
+      "after": 56,
+      "passed": 104,
+      "failed": 79,
+      "assessment_ended_at": 1792730782
+    },
+    "005": {
+      "before": 55,
+      "after": 56,
+      "passed": 103,
+      "failed": 80,
+      "assessment_ended_at": 1792730763
+    },
+    "006": {
+      "before": 58,
+      "after": 59,
+      "passed": 112,
+      "failed": 77,
+      "assessment_ended_at": 1792730754
+    },
+    "007": {
+      "before": 58,
+      "after": 59,
+      "passed": 112,
+      "failed": 76,
+      "assessment_ended_at": 1792730771
+    },
+    "010": {
+      "before": 52,
+      "after": 54,
+      "passed": 102,
+      "failed": 86,
+      "assessment_ended_at": 1792730811
+    },
+    "011": {
+      "before": 53,
+      "after": 55,
+      "passed": 106,
+      "failed": 86,
+      "assessment_ended_at": 1792730801
+    }
+  },
+  "additional_passing_controls": 17,
+  "no_host_reboot": true,
+  "external_client_limit": "Git/Ops operational acceptance used their guest-agent path; every external SSH client was not tested."
+}

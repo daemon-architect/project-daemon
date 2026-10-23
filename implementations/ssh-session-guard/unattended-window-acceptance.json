@@ -1,0 +1,33 @@
+{
+  "method": "Observed native systemd timer starts and completed receipts; no manual trigger used.",
+  "hosts": {
+    "plex": {
+      "observed_at": 1792731527.887412,
+      "native_timer_triggered": "Fri 2026-10-23 04:26:06 UTC",
+      "start": "Fri 2026-10-23 04:26:06 UTC",
+      "finished": "Fri 2026-10-23 04:27:43 UTC",
+      "result": "success",
+      "phase": "complete",
+      "reboot_required": true
+    },
+    "media": {
+      "observed_at": 1792731528.5271487,
+      "native_timer_triggered": "Fri 2026-10-23 04:56:29 UTC",
+      "start": "Fri 2026-10-23 04:56:29 UTC",
+      "finished": "Fri 2026-10-23 04:58:24 UTC",
+      "result": "success",
+      "phase": "complete",
+      "reboot_required": true
+    },
+    "download": {
+      "observed_at": 1792731527.1497033,
+      "native_timer_triggered": "Fri 2026-10-23 04:34:19 UTC",
+      "start": "Fri 2026-10-23 04:34:19 UTC",
+      "finished": "Fri 2026-10-23 04:35:44 UTC",
+      "result": "success",
+      "phase": "complete",
+      "reboot_required": true
+    }
+  },
+  "kernel_activation": "Controlled reboot remains separate from successful unattended installation."
+}
