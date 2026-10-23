@@ -1,5 +1,8 @@
 # Media update acceptance and engineering-host audit coverage
 
+> Subsequent acceptance, October 23: the native unattended media window and newer installed-kernel activations are complete. [Current source, runbook and dated verification](../media-kernel-remediation/README.md). Earlier measurements below remain historical.
+
+
 > **Later activation acceptance:** Both remaining media guests passed coordinated reboot, service, mount and API checks. Phoenix shows zero confirmed pending reboots. Earlier pending-activation and torrent-check statements below are historical; future unattended execution remains separate. [Acceptance and limits](../media-activation/README.md).
 
 ## Media: enabled schedules are not successful executions

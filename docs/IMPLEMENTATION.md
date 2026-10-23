@@ -341,3 +341,8 @@ The following links are generated from repository files. Consult each component 
 ## Enterprise SSH connection health and guest resources
 
 [Native deployment, independent verification, rollback, sixteen-guest resource snapshot and scheduled-update acceptance](../implementations/ssh-session-guard/README.md). Seventeen additional passing configuration controls; authentication and protected access preserved.
+
+
+## Current media kernel activation and unused-client remediation
+
+[Native collectors, schedule quiescing with restoration watchdog, guarded APT removal, tests, operating commands, rollback and measured acceptance](../implementations/media-kernel-remediation/README.md). Includes October 23 OS/kernel deltas, real internal HTTPS and Phoenix checks; no blanket security-clearance claim.

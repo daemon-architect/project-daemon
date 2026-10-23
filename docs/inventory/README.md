@@ -36,3 +36,8 @@ Boot media/provenance, disk and NIC layouts, bonds and switch relationships, fir
 ## Enterprise guest allocation extension — October 23, 2026
 
 [Sixteen selected Enterprise and retained recovery guests](../../implementations/ssh-session-guard/guest-resources.json), including CPU/memory, firmware, boot order, disk storage IDs and virtual NIC bridge/VLAN configuration. [Native collector and interpretation](../../implementations/ssh-session-guard/README.md). Supplements the fifteen-system platform inventory; it does not prove a complete clean-room rebuild or discover stopped-guest operating systems.
+
+
+## Current media platform delta — October 23, 2026
+
+The earlier platform/resource inventories remain dated snapshots. [Fresh OS/kernel delta](../../implementations/media-kernel-remediation/platform-delta.json) records all three media guests on Rocky Linux 10.2 and running kernel `6.12.0-211.67.1.el10_2.x86_64`. [Current acceptance](../../implementations/media-kernel-remediation/README.md) also records four Debian 13 hosts with the unused Telnet client removed. This does not relabel older hardware/package inventories as newly collected.
