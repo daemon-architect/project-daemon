@@ -53,3 +53,8 @@ Deployed the regression-tested navigation preload fallback repair and minimal CA
 ### October 22: seven-host audit acceptance and inventory extension
 
 Privilege-transition and kernel-module audit rules are deployed on seven Enterprise hosts. Every controlled module-version probe reached local audit, Wazuh alerting and its search index; manager event latency was 0.381–1.588 seconds. Vendor SCA scores remain 52–58 percent: no score increase or blanket security clearance is claimed. Fifteen-system current platform evidence is included. [Implementation, acceptance and limitations](../implementations/privilege-module-audit/README.md). Media Operations next native unattended cycle, full dependency/rebuild acceptance, scanner isolation and coordinated RelayX maintenance remain pending.
+
+
+### October 23: SSH hardening and native media update acceptance
+
+Seven Enterprise hosts now enforce at most four SSH authentication attempts and bounded peer-liveness checks, preserving existing authentication. Git/Ops existing cron directories are root-only. Independent checks passed; fresh vendor SCA scores are now 54 to 59 percent with seventeen additional passing controls, and authenticated Phoenix rendering passed. The October 23 native unattended update window completed on all three media hosts, including Media Operations at 04:58:24 UTC. Newly installed kernel boot activation remains separate and pending. [Implementation, resource inventory and measured limits](../implementations/ssh-session-guard/README.md). Broader configuration/vulnerability remediation, scan-origin isolation, coordinated RelayX maintenance and clean rebuild acceptance remain unfinished.

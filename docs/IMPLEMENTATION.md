@@ -336,3 +336,8 @@ The following links are generated from repository files. Consult each component 
 ## Privilege and module audit coverage
 
 [Executable source, deployment, rollback and verified delivery](../implementations/privilege-module-audit/README.md). Seven-host local-to-index event acceptance; vendor score limitations remain explicit. Includes current fifteen-system OS/hardware inventory.
+
+
+## Enterprise SSH connection health and guest resources
+
+[Native deployment, independent verification, rollback, sixteen-guest resource snapshot and scheduled-update acceptance](../implementations/ssh-session-guard/README.md). Seventeen additional passing configuration controls; authentication and protected access preserved.
