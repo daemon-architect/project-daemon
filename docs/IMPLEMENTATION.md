@@ -326,3 +326,8 @@ The following links are generated from repository files. Consult each component 
 ## Phoenix R63: package inventory consistency
 
 [Implementation, deployment and rollback](../implementations/inventory-consistency/README.md): Manager package resynchronization, recurring collected/indexed comparison, explicit warnings and real-browser verification.
+
+
+## Seerr navigation recovery
+
+[Repair source, regression tests, persistence and rollback](../implementations/seerr-navigation-recovery/README.md). A rejected navigation preload now falls back to normal fetch; internal CA traversal is repaired. Phone end-to-end acceptance remains unconfirmed.

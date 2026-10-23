@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-22",
+  "deployed": true,
+  "baseline_rejected_preload_test_failed": true,
+  "patched_regression_cases_passed": 4,
+  "served_worker_contains_fix": true,
+  "worker_cache_control": "public, max-age=0",
+  "login_final_https_status": 200,
+  "public_settings_https_status": 200,
+  "seerr_running": true,
+  "startup_ca_permission_warning_present": false,
+  "startup_persistence_installed": true,
+  "firewall_scope_changed": false,
+  "iphone_acceptance": "not yet confirmed",
+  "incident_root_cause": "preload failure class reproduced; exact phone failure not proven"
+}
