@@ -1,6 +1,6 @@
 # Current delivery status
 
-Reviewed **23 October 2026**, against merged implementation and the dated acceptance linked below. Latest live checks cover three media kernel activations, four unused-client removals, current configuration assessments and Phoenix rendering; this is not a fresh audit of the entire fleet. Historical receipts retain their dates and limits.
+Reviewed **23 October 2026**, against merged source and dated acceptance. Latest checks add three-host audit delivery, a sixteen-source Enterprise syslog test, ten-host recurring delivery verification and actual Phoenix rendering. Earlier kernel, inventory and score receipts retain their dates; this is not a blanket security clearance.
 
 [Project home](../README.md) · [Private delivery board](https://github.com/users/daemon-architect/projects/1) · [Implementation index](IMPLEMENTATION.md)
 
@@ -18,6 +18,7 @@ Reviewed **23 October 2026**, against merged implementation and the dated accept
 | Phoenix release | **R63 deployed and browser-verified** | R60 mobile sidebar labels; R61 update-result wrapping; R62 priority evidence access; R63 collected/indexed package consistency and explicit gap warnings. [R60](../implementations/phoenix-mobile-sidebar/README.md), [R61](../implementations/phoenix-update-results/README.md), [R62](../implementations/phoenix-priority-review/README.md), [R63](../implementations/inventory-consistency/README.md). |
 | Priority Review empty dropdown | **Fixed** | Derived event-index access repaired without granting API write access; 845 linked observations retrieved and selectable. [Acceptance](../implementations/phoenix-priority-review/README.md). |
 | Wazuh inventory and alert pipeline | **Repaired; coverage limits remain** | Remote-agent inventory indexed and controlled audit events delivered. Manager system/hardware self-inventory accepted; all 445 manager packages now indexed and identity-verified. Twelve collected/indexed counts agree; recurring consistency checks expose regressions. [Pipeline](../implementations/enterprise-security-pipeline/README.md), [manager](../implementations/manager-security-coverage/README.md). |
+| Enterprise log delivery | **Sixteen-source test accepted; ten-host recurring proof deployed and scheduled acceptance passed** | Source identity matched for every one-time marker. Three media audit probes reached Wazuh manager/index. Native timers now expose missing/stale Security Onion delivery in Phoenix, preserving bounded agent repair. [Source, command-level runbook, tests and measured limits](../implementations/enterprise-delivery-proof/README.md). Other event types and appliance recurring probes remain separate scope. |
 | Configuration hardening | **In progress; seven-host scores 54–60%** | SSH limits/liveness preserved authentication; four unused Telnet clients removed with fresh vendor control passes, service/management checks and no scoring changes. Issuing CA increased from 59% to 60%; other integer scores may remain unchanged after a passing control. [Current source and results](../implementations/media-kernel-remediation/README.md), [SSH rollout](../implementations/ssh-session-guard/README.md). Broader role-aware remediation remains. |
 | Vulnerable package remediation | **Targeted fixes and current media kernel activation accepted; wider reassessment ongoing** | Earlier DNS/library fixes remain dated evidence. All three media guests now run the newer installed kernel with the previous working version retained. Four unused Telnet clients removed. [Current acceptance and limits](../implementations/media-kernel-remediation/README.md). These results do not clear every outstanding vulnerability. |
 | Proton profile activation | **Implemented and live accepted** | Supersedes early upload-only staging notes. [Activation](../automation/proton-activation/README.md), [recovery validation](../automation/proton-activation/RECOVERY-VALIDATION.md). |
@@ -28,7 +29,7 @@ Reviewed **23 October 2026**, against merged implementation and the dated accept
 ## Next work that is genuinely open
 
 1. Role-aware security-configuration remediation and current vulnerability applicability.
-2. Full Enterprise source-to-index proof across required event types; current agent connectivity alone is insufficient.
+2. Extend event-type-specific source-to-index proof beyond the accepted sixteen-source syslog test and three media audit probes; validate sustained delivery and appliance recurring checks separately.
 3. Complete rebuild inputs and an isolated rebuild for issue #58.
 4. Retention-expiry acceptance and remaining legacy dependency review.
 5. Coordinated manual RelayX security maintenance with protected management/storage access.
@@ -67,3 +68,7 @@ Seven Enterprise hosts now enforce at most four SSH authentication attempts and 
 ### October 23: subsequent media boot and client-removal acceptance
 
 Three media guests booted the installed security kernel sequentially, with idle/recovery gates, actual API/storage/egress checks and no forced stop. Six internal HTTPS front doors passed CA trust/hostname verification and HTTP 200. Four unused Telnet clients were removed; fresh vendor checks passed and protected authentication remained unchanged. Phoenix shows zero confirmed pending reboots and current scores. [Source, component runbook and dated limits](../implementations/media-kernel-remediation/README.md).
+
+### October 23: recurring source-to-index delivery acceptance
+
+Focused privilege/module auditing is extended to the three media guests; each harmless probe reached Wazuh alerting and its index. Sixteen Enterprise sources delivered identified test logs to Security Onion. Ten existing Linux guards now emit rate-limited local markers and the read-only collector checks arrival; native scheduled runs and Phoenix rendering are accepted. Missing/partial/stale evidence cannot appear healthy, and missing test logs never trigger restarts. [Source, runbook and exact scope](../implementations/enterprise-delivery-proof/README.md). Vendor scores are not redefined by these probes.

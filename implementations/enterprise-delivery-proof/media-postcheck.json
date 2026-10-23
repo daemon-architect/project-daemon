@@ -1,0 +1,44 @@
+{
+  "plex": {
+    "observed_at": 1792779793.6028073,
+    "audit_enabled": 1,
+    "audit_lost": 0,
+    "audit_backlog": 0,
+    "privilege_key_present": true,
+    "module_key_present": true,
+    "audit_active": true,
+    "wazuh_active": true,
+    "application_units": {
+      "plexmediaserver.service": "active"
+    }
+  },
+  "media": {
+    "observed_at": 1792779793.6031613,
+    "audit_enabled": 1,
+    "audit_lost": 0,
+    "audit_backlog": 0,
+    "privilege_key_present": true,
+    "module_key_present": true,
+    "audit_active": true,
+    "wazuh_active": true,
+    "application_units": {
+      "prowlarr.service": "active",
+      "radarr.service": "active",
+      "seerr.service": "active",
+      "sonarr.service": "active"
+    }
+  },
+  "download": {
+    "observed_at": 1792779791.8692214,
+    "audit_enabled": 1,
+    "audit_lost": 0,
+    "audit_backlog": 0,
+    "privilege_key_present": true,
+    "module_key_present": true,
+    "audit_active": true,
+    "wazuh_active": true,
+    "application_units": {
+      "daemon-sabnzbd.service": "active"
+    }
+  }
+}

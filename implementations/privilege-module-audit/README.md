@@ -1,5 +1,8 @@
 # Privilege and module audit coverage
 
+> October 23 extension: [three media audit paths plus Enterprise log-delivery automation](../enterprise-delivery-proof/README.md) are accepted separately. The seven-host measurements below retain their original date and scope.
+
+
 Deployed on Forge, CTRL, MON, LOG, issuing CA, Git and operations hosts on October 22, 2026. These changes capture privilege-changing execution and kernel-module activity; they do not prevent those operations or establish that an event is malicious.
 
 ## Implementation and dependencies

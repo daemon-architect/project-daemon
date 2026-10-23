@@ -1,0 +1,18 @@
+{
+  "authenticated_coverage_view": true,
+  "verified_delivery_visible": {
+    "CTRL": true,
+    "LOG": true,
+    "MON": true,
+    "CA-ISSUING": true,
+    "FORGE": true,
+    "PLEX": true,
+    "MEDIA-OPS": true,
+    "MEDIA-DOWNLOAD": true,
+    "DAEMON-OPS": true,
+    "DAEMON-GIT": true
+  },
+  "freshness_and_limits_visible": true,
+  "javascript_errors": 0,
+  "observed_at": 1792779716.5992508
+}
