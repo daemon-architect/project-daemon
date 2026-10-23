@@ -43,3 +43,8 @@ For each significant delivery, update this index, affected current system pages,
 ### October 22: SSH limits and unattended execution
 
 Seven Enterprise hosts have verified pre-authentication SSH limits with existing authentication and sessions preserved. The native core update cycle passed for all five targets. Plex and downloader have matching successful timer executions; media operations post-activation unattended acceptance remains pending. Manager package indexing subsequently recovered in R63; wider configuration remediation remains open. [Implementation and evidence](../implementations/ssh-preauth-limits/README.md).
+
+
+### October 22: Seerr navigation and CA repair
+
+Deployed the regression-tested navigation preload fallback repair and minimal CA-directory traversal correction. Four simulated navigation tests pass; the patched worker, login and public-settings API are served successfully over verified HTTPS. Seerr starts without the prior CA permission warning. This is not confirmation that the reported phone connectivity incident is resolved; affected-client acceptance remains pending. [Implementation](../implementations/seerr-navigation-recovery/README.md).
