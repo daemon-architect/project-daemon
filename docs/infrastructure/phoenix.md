@@ -94,3 +94,7 @@ The [recovered scanner bundle](../../implementations/phoenix-scanner-recovery/RE
 ## R66 scanner evidence dialogs
 
 [Current scanner UI source](../../implementations/phoenix-scanner-ui/README.md) opens evidence at the current viewport with Close/Escape/backdrop dismissal and preserved selections. Fourteen offline tests and live existing-history desktop/mobile checks passed without submitting operations or restarting services.
+
+## Scanner acquisition evidence
+
+[Engine provenance](../../implementations/phoenix-scanner-provenance/README.md) now records installed hashes and version receipts, the original acquisition source, and its limitations. This closes the identity evidence gap without claiming a production-ready pinned installer.

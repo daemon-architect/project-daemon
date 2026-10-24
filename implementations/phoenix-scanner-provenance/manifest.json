@@ -1,0 +1,8 @@
+{
+  "collection_date": "2026-10-24",
+  "status": "historical acquisition source; installed binary identity verified",
+  "sha256": {
+    "README.md": "eeac2202fded200e90f581d915da2f998f2dbd7804f75fefddbc8167899c3131",
+    "historical_stage_engines.py": "b316fd1bf72deaeaaf61cb7fe8175bd761c1fd645416037b96da4d7b2fb7063e"
+  }
+}
