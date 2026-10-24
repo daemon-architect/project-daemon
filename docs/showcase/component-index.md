@@ -2,7 +2,7 @@
 
 [Project home](../../README.md) · [Evidence map](evidence-map.md) · [Rebuild entry point](../IMPLEMENTATION.md)
 
-This index began with tracked files on main at the start of the 24 October review and now includes the subsequently recovered deployed simulator controller. It lists 64 in-scope component directories. Links go straight to source, tests and each component's deployment/acceptance guide. A file existing is not proof it was deployed or that a whole-environment build works. Historical components retain their dates; consult the current acceptance register before reusing code. Private operational dependencies are not invented or exported.
+This index began with tracked files on main at the start of the 24 October review and now includes the subsequently recovered deployed simulator controller. It lists 65 in-scope component directories. Links go straight to source, tests and each component's deployment/acceptance guide. A file existing is not proof it was deployed or that a whole-environment build works. Historical components retain their dates; consult the current acceptance register before reusing code. Private operational dependencies are not invented or exported.
 
 ## Security evidence and hardening
 
@@ -103,3 +103,7 @@ This index began with tracked files on main at the start of the 24 October revie
 | Component | Source and runbook | Evidence |
 |---|---|---|
 | [Phoenix staging broker](../../implementations/phoenix-broker-recovery/README.md) | Deployed client, peer-checked bridge, attribution helper and units | Twelve isolated tests and effective service properties |
+
+| Component | Source and runbook | Evidence |
+|---|---|---|
+| [Phoenix task records](../../implementations/phoenix-records-recovery/README.md) | Deployed persistence module, schema behavior and recovery prerequisites | Twelve temporary-state tests; no task content exported |
