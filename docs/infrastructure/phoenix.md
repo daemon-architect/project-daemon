@@ -58,3 +58,7 @@ Use the source module to understand implementation, the receipt to understand wh
 ## Storage and update evidence added 18 October 2026
 
 [Shared storage paths](../../automation/storage-network/README.md) connect both NAS systems to RelayX in one pane. [Enterprise update readiness](../../automation/internet-update-readiness/README.md) connects schedules, permits, recovery gates, results and pending reboots to Operate and Records. Both include actual implementation fragments and genuine screenshots.
+
+## Recovered startup and authentication implementation
+
+[Actual deployed helpers, effective unit/drop-in structure and reconstruction prerequisites](../../implementations/phoenix-startup-recovery/README.md) are now published. Eight drop-ins override the root base unit: the effective API and running process use phoenix-web. Six offline authentication/broker checks passed; full handler and clean-install acceptance remain separate.

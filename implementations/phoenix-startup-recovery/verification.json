@@ -1,0 +1,105 @@
+{
+  "collected_at": 1792858982.9424279,
+  "scope": "Phoenix primary API identity, startup prerequisites and recovered security helpers",
+  "effective_service": {
+    "MainPID": "1139",
+    "EnvironmentFiles": "/opt/daemon/phoenix/phoenix-api.env (ignore_errors=no)",
+    "WorkingDirectory": "",
+    "CapabilityBoundingSet": "",
+    "User": "phoenix-web",
+    "Group": "phoenix-web",
+    "ReadWritePaths": "/opt/daemon/state/phoenix/operations/requests /opt/daemon/state/phoenix/operations/.submission.lock /opt/daemon/state/phoenix/traffic-requests /opt/daemon/state/phoenix/reminders /opt/daemon/state/phoenix/shodan-cache /var/lib/phoenix-exercises/requests /var/lib/phoenix-proton-profiles/incoming /var/lib/phoenix-proton-profiles/activation-requests /var/lib/phoenix-soc/requests /var/lib/phoenix-tools/requests /var/lib/phoenix-tools/cancel",
+    "ReadOnlyPaths": "",
+    "PrivateTmp": "yes",
+    "ProtectHome": "yes",
+    "ProtectSystem": "strict",
+    "NoNewPrivileges": "yes",
+    "RestrictAddressFamilies": "AF_INET AF_INET6 AF_UNIX",
+    "ActiveState": "active",
+    "SubState": "running",
+    "FragmentPath": "/etc/systemd/system/phoenix-api.service",
+    "DropInPaths": "/etc/systemd/system/phoenix-api.service.d/90-primary-ui.conf /etc/systemd/system/phoenix-api.service.d/95-isolation.conf /etc/systemd/system/phoenix-api.service.d/96-web-user.conf /etc/systemd/system/phoenix-api.service.d/exercises.conf /etc/systemd/system/phoenix-api.service.d/override.conf /etc/systemd/system/phoenix-api.service.d/proton-profiles.conf /etc/systemd/system/phoenix-api.service.d/soc.conf /etc/systemd/system/phoenix-api.service.d/tools.conf"
+  },
+  "process_identity": {
+    "Uid": "999\t999\t999\t999",
+    "Gid": "989\t989\t989\t989",
+    "NoNewPrivs": "1"
+  },
+  "python_version": "Python 3.13.5",
+  "environment_keys": [
+    "PHOENIX_API_HOST",
+    "PHOENIX_API_PORT"
+  ],
+  "unit_sources": [
+    {
+      "source_path": "/etc/systemd/system/phoenix-api.service",
+      "source_sha256": "2ef5d5042a798c7295faf422042802f71e1ef9082d14a9ff049c8314f4c5f67a",
+      "export": "units/phoenix-api.service.reference",
+      "environment_values_omitted": true
+    },
+    {
+      "source_path": "/etc/systemd/system/phoenix-api.service.d/90-primary-ui.conf",
+      "source_sha256": "8f1afe910c97b538590abd434929f34d5e9a76344958c54e905dd5dab2d9542c",
+      "export": "units/phoenix-api.service.d/90-primary-ui.conf.reference",
+      "environment_values_omitted": true
+    },
+    {
+      "source_path": "/etc/systemd/system/phoenix-api.service.d/95-isolation.conf",
+      "source_sha256": "dbd186163b245e54b8aade1052873d68331c39c34c30e3de13ffdd19081a5bbf",
+      "export": "units/phoenix-api.service.d/95-isolation.conf.reference",
+      "environment_values_omitted": true
+    },
+    {
+      "source_path": "/etc/systemd/system/phoenix-api.service.d/96-web-user.conf",
+      "source_sha256": "e47942a4bf1d2345ffe5a754a6c0e1e20a20a21457faf7da59160bffc6c021b2",
+      "export": "units/phoenix-api.service.d/96-web-user.conf.reference",
+      "environment_values_omitted": true
+    },
+    {
+      "source_path": "/etc/systemd/system/phoenix-api.service.d/exercises.conf",
+      "source_sha256": "d893eb565770c7a8c919e950a3ff3dd34cf32b246a53b986056638372ab613f7",
+      "export": "units/phoenix-api.service.d/exercises.conf.reference",
+      "environment_values_omitted": true
+    },
+    {
+      "source_path": "/etc/systemd/system/phoenix-api.service.d/override.conf",
+      "source_sha256": "4b03e033b8689884aabad3712e011d7c47575152f8bc5a1afb3f082d26fb6842",
+      "export": "units/phoenix-api.service.d/override.conf.reference",
+      "environment_values_omitted": true
+    },
+    {
+      "source_path": "/etc/systemd/system/phoenix-api.service.d/proton-profiles.conf",
+      "source_sha256": "b4e444a9a680ad0a1cf5b6584d8ce7f364fa0ad2b9f37014f86b7c89d37cb2dd",
+      "export": "units/phoenix-api.service.d/proton-profiles.conf.reference",
+      "environment_values_omitted": true
+    },
+    {
+      "source_path": "/etc/systemd/system/phoenix-api.service.d/soc.conf",
+      "source_sha256": "69202f799cfa9490a288d47e9c82a3f949ed6350fdfdacb9b19a9d2ccfd3b50b",
+      "export": "units/phoenix-api.service.d/soc.conf.reference",
+      "environment_values_omitted": true
+    },
+    {
+      "source_path": "/etc/systemd/system/phoenix-api.service.d/tools.conf",
+      "source_sha256": "4d2c36775ccec085130d3b301f7221db08e92862f42c3d10bb46cfbc14b80e08",
+      "export": "units/phoenix-api.service.d/tools.conf.reference",
+      "environment_values_omitted": true
+    }
+  ],
+  "recovered_source": [
+    {
+      "path": "/opt/daemon/phoenix/api/broker_auth.py",
+      "sha256": "9f3d551af1f1c6c42ea4b2bb9e92e60e64adec1affbec13f15999e221a0c1cf3"
+    },
+    {
+      "path": "/opt/daemon/phoenix/api/secure_transport.py",
+      "sha256": "92551deb10211d76a93d4321dd0bae0cd22bbde322f061000104c1cd2378d1f2"
+    },
+    {
+      "path": "/opt/daemon/phoenix/api/session_auth.py",
+      "sha256": "5d5f7afd4b8b09ca468040c59cf902dacd1e909180fb49613fd1f1ba5588970f"
+    }
+  ],
+  "production_changed": false,
+  "clean_install_tested": false
+}

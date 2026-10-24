@@ -1,0 +1,22 @@
+[Unit]
+Description=PHOENIX Control Plane API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+EnvironmentFile=/opt/daemon/phoenix/phoenix-api.env
+ExecStart=/usr/bin/python3 /opt/daemon/phoenix/api/server.py
+Restart=on-failure
+RestartSec=3
+
+# PHOENIX API v0.1 is deliberately read-only.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

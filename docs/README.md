@@ -23,7 +23,7 @@ Choose a question below. Each route leads directly to the relevant system, code 
 - **Historical:** a preserved earlier checkpoint; consult current guidance before acting.
 - **Planned or unverified:** no successful execution is implied by a document or source file existing.
 
-The [59-component catalogue](showcase/component-index.md) is the code directory. The [evidence map](showcase/evidence-map.md) connects claims to results. Neither replaces full rebuild acceptance, which remains incomplete.
+The [60-component catalogue](showcase/component-index.md) is the code directory. The [evidence map](showcase/evidence-map.md) connects claims to results. Neither replaces full rebuild acceptance, which remains incomplete.
 
 ## Repository layout
 

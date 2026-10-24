@@ -22,3 +22,5 @@ These are direct entry points into checked-in component procedures. Follow each 
 | Review media OS maintenance | [Kernel remediation](../../implementations/media-kernel-remediation/README.md) | Dated execution and boot acceptance |
 
 Before applying a procedure, inspect its actual source and dated evidence via the [evidence map](../showcase/evidence-map.md). Do not substitute a historical screenshot for current health checks.
+
+[Phoenix startup reconstruction](../../implementations/phoenix-startup-recovery/README.md) now provides actual entry points, dependency/permission requirements, safe inspection commands, offline tests and explicit installation stop conditions.

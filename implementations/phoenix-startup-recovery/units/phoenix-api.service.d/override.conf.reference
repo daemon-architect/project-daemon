@@ -1,0 +1,16 @@
+[Service]
+
+# PHOENIX is a continuously operational control-plane service.
+Restart=on-failure
+RestartSec=3s
+
+# Prevent rapid crash loops from consuming the host.
+StartLimitIntervalSec=60
+StartLimitBurst=10
+
+# Make failure visible.
+StandardOutput=journal
+StandardError=journal
+
+# Give the API enough time to terminate cleanly.
+TimeoutStopSec=10

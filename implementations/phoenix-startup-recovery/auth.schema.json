@@ -1,0 +1,23 @@
+{
+  "description": "Shape recovered from session_auth.py. This file is documentation, not runtime credentials. Generate unique protected values outside Git.",
+  "type": "object",
+  "required": [
+    "salt",
+    "password_hash",
+    "session_key"
+  ],
+  "properties": {
+    "salt": {
+      "type": "string",
+      "description": "Hex-encoded salt used by PBKDF2-HMAC-SHA256"
+    },
+    "password_hash": {
+      "type": "string",
+      "description": "Hex-encoded PBKDF2 result, 310000 iterations"
+    },
+    "session_key": {
+      "type": "string",
+      "description": "Unique protected HMAC signing key, hex-encoded"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+[Service]
+User=phoenix-web
+Group=phoenix-web
+ExecStartPre=+/usr/bin/python3 /usr/local/sbin/daemon-phoenix-web-permissions
+ReadWritePaths=
+ReadWritePaths=/opt/daemon/state/phoenix/operations/requests /opt/daemon/state/phoenix/operations/.submission.lock /opt/daemon/state/phoenix/traffic-requests /opt/daemon/state/phoenix/reminders /opt/daemon/state/phoenix/shodan-cache
