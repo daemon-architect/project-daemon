@@ -50,3 +50,7 @@ Published [deployed task persistence](../implementations/phoenix-records-recover
 ## Connected evidence APIs recovered
 
 Published [four deployed modules](../implementations/phoenix-evidence-recovery/README.md) with source-match verification, sixteen synthetic-state tests and collector/worker dependency limits. No exercises or resets were run. Complete collectors, portable configuration and isolated whole-application acceptance remain pending.
+
+## Scanner dependencies recovered
+
+Published the [scanner backend and maintenance bundle](../implementations/phoenix-scanner-recovery/README.md) with current schedules, directory permissions, engine hashes, disabled examples and fifteen offline checks. Engine artifacts, complete UI/config inputs and isolated full-system acceptance remain dependencies; no scan or download was run for this collection.

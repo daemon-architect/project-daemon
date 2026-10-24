@@ -1,0 +1,11 @@
+[Unit]
+Description=Assess approved immutable image inventory without running containers
+After=daemon-scanner-database.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/daemon/phoenix-tools/refresh_artifacts.py
+Nice=15
+CPUQuota=50%
+MemoryMax=2G
+TimeoutStartSec=400
+UMask=0027

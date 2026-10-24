@@ -1,0 +1,10 @@
+[Unit]
+Description=Maintain reviewed signed TLS checks and watch scanner releases
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/daemon/phoenix-tools/maintain_templates.py
+CPUQuota=50%
+MemoryMax=768M
+Nice=15
+TimeoutStartSec=300
+UMask=0027

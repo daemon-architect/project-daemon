@@ -2,7 +2,7 @@
 
 [Project home](../../README.md) · [Evidence map](evidence-map.md) · [Rebuild entry point](../IMPLEMENTATION.md)
 
-This index began with tracked files on main at the start of the 24 October review and now includes the subsequently recovered deployed simulator controller. It lists 67 in-scope component directories. Links go straight to source, tests and each component's deployment/acceptance guide. A file existing is not proof it was deployed or that a whole-environment build works. Historical components retain their dates; consult the current acceptance register before reusing code. Private operational dependencies are not invented or exported.
+This index began with tracked files on main at the start of the 24 October review and now includes the subsequently recovered deployed simulator controller. It lists 68 in-scope component directories. Links go straight to source, tests and each component's deployment/acceptance guide. A file existing is not proof it was deployed or that a whole-environment build works. Historical components retain their dates; consult the current acceptance register before reusing code. Private operational dependencies are not invented or exported.
 
 ## Security evidence and hardening
 
@@ -115,3 +115,7 @@ This index began with tracked files on main at the start of the 24 October revie
 | Component | Source and runbook | Evidence |
 |---|---|---|
 | [Environment, investigations and Range APIs](../../implementations/phoenix-evidence-recovery/README.md) | Four deployed modules, routes and worker/collector dependencies | Sixteen synthetic-state tests and current deployed source match |
+
+| Component | Source and runbook | Evidence |
+|---|---|---|
+| [Bounded scanner backend](../../implementations/phoenix-scanner-recovery/README.md) | API, catalogue, worker, engines, diagnostics, correlation and maintenance | Fifteen offline checks; current units, schedules, permissions and engine hashes |
