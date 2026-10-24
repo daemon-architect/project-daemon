@@ -92,7 +92,5 @@ This index began with tracked files on main at the start of the 24 October revie
 | Component | Source | Verification |
 |---|---|---|
 | [Traffic simulator controller](../../implementations/traffic-simulator-recovered/README.md) | [API](../../implementations/traffic-simulator-recovered/traffic.py), [controller](../../implementations/traffic-simulator-recovered/traffic_monitor.py) | [Deployed hashes and timer metadata](../../implementations/traffic-simulator-recovered/verification.json); syntax checked, no live execution |
-
 | [Phoenix startup recovery](../../implementations/phoenix-startup-recovery/README.md) | Recovered auth/TLS/ACL code and unit references | [Effective configuration](../../implementations/phoenix-startup-recovery/verification.json), [six offline tests](../../implementations/phoenix-startup-recovery/offline-tests.json) |
-
 | [Phoenix access recovery](../../implementations/phoenix-access-recovery/README.md) | Extracted deployed handler, static route literals and offline harness | [Twelve tests](../../implementations/phoenix-access-recovery/offline-tests.json), [documentation audit](../../implementations/phoenix-access-recovery/DOCUMENTATION-AUDIT.md) |
