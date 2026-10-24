@@ -1,0 +1,44 @@
+{
+  "optimization_suspended": true,
+  "cause_established": false,
+  "recovery": {
+    "shell_responding": true,
+    "boot_complete": true,
+    "spotify_stop_exit": 124,
+    "home_key_exit": 124,
+    "restore_results": {
+      "com.spotify.tv.android": 0,
+      "com.espn.score_center": 0,
+      "com.hulu.livingroomplus": 0,
+      "com.disney.disneyplus": 0,
+      "com.netflix.ninja": 0,
+      "com.amazon.amazonvideo.livingroom": 0,
+      "com.amazon.aiv.us": 0,
+      "air.com.vudu.air.DownloaderTablet": 0,
+      "com.crackle.androidtv": 0,
+      "com.google.android.videos": 0,
+      "com.google.android.music": 0,
+      "tv.samba.ssm": 0,
+      "com.sony.dtv.sonyselect": 0,
+      "window_animation_scale": 124,
+      "transition_animation_scale": 124,
+      "animator_duration_scale": 124
+    },
+    "restoration_commands_passed": false,
+    "spotify_running": true,
+    "system_server_responding": false
+  },
+  "reboot": {
+    "event_markers": {
+      "am_anr": 0,
+      "am_crash": 0,
+      "am_low_memory": 1,
+      "watchdog": 0
+    },
+    "spotify_anr_present": false,
+    "uptime_before_seconds": 2212.88,
+    "normal_reboot_command_exit": 0
+  },
+  "owner_report": "Android startup logo observed after power reset",
+  "recovery_verified": false
+}

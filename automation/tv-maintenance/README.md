@@ -2,9 +2,17 @@
 
 Deployed and checked on 23 October 2026 on an owner-authorized Sony Android TV 8.0 device with about 1.5 GiB RAM. The owner selected Plex and YouTube as the streaming apps to preserve. No application data was erased and no packages were uninstalled.
 
-## Current configuration correction
+## Suspended following a reported lockup
 
-The owner clarified that Spotify streaming is required. Spotify is now a protected package in the worker and must remain enabled alongside Plex and YouTube. The original 13-package deployment and measurements below are historical; the current intended disabled set is the remaining 12 packages. No new memory or startup improvement is inferred from the earlier measurements after this correction.
+The owner reported that Spotify and the TV froze after Spotify was restored. The cause is not established. The optimization worker is now blocked from running pending diagnosis. Earlier successful launch checks did not establish stable playback.
+
+Recovery found ADB shell access working but app stop, HOME and Android service commands timing out. All 13 original package-state restore commands returned success, but readback is pending; original animation-setting restoration timed out. A normal reboot was accepted. Network services had not returned at the last check. The owner performed a power reset and reported seeing the Android startup logo; completed boot and functional recovery remain unverified.
+
+A bounded pre-reboot event sample contained one low-memory marker and no ANR or crash marker. This is not proof of the cause. No application data was cleared, no factory reset was performed, and the original configuration checkpoint remains local. Further tuning is suspended until recovery and sustained playback are verified.
+
+## Historical Spotify clarification
+
+The owner clarified that Spotify streaming is required. Spotify is now a protected package in the worker and must remain enabled alongside Plex and YouTube. The original 13-package deployment and measurements below are historical; the intended disabled set at that stage was the remaining 12 packages. No new memory or startup improvement is inferred from the earlier measurements after this correction.
 
 ## Original applied changes
 
