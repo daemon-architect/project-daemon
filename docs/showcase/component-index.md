@@ -2,7 +2,7 @@
 
 [Project home](../../README.md) · [Evidence map](evidence-map.md) · [Rebuild entry point](../IMPLEMENTATION.md)
 
-This index began with tracked files on main at the start of the 24 October review and now includes the subsequently recovered deployed simulator controller. It lists 63 in-scope component directories. Links go straight to source, tests and each component's deployment/acceptance guide. A file existing is not proof it was deployed or that a whole-environment build works. Historical components retain their dates; consult the current acceptance register before reusing code. Private operational dependencies are not invented or exported.
+This index began with tracked files on main at the start of the 24 October review and now includes the subsequently recovered deployed simulator controller. It lists 64 in-scope component directories. Links go straight to source, tests and each component's deployment/acceptance guide. A file existing is not proof it was deployed or that a whole-environment build works. Historical components retain their dates; consult the current acceptance register before reusing code. Private operational dependencies are not invented or exported.
 
 ## Security evidence and hardening
 
@@ -99,3 +99,7 @@ This index began with tracked files on main at the start of the 24 October revie
 |---|---|---|
 | [Guarded Plex orphan cleanup](../../implementations/plex-orphan-cleanup/README.md) | Storage-owner worker, Plex inventory, coordinator, broker action and timer | Eight tests, initial live receipt, desktop/mobile screenshots; production age gate still pending |
 | [Phoenix browser client](../../implementations/phoenix-client-recovery/README.md) | Native request, freshness and URL helpers | Seventeen offline browser checks |
+
+| Component | Source and runbook | Evidence |
+|---|---|---|
+| [Phoenix staging broker](../../implementations/phoenix-broker-recovery/README.md) | Deployed client, peer-checked bridge, attribution helper and units | Twelve isolated tests and effective service properties |

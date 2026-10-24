@@ -70,3 +70,7 @@ The [recovered handler policy and twelve offline checks](../../implementations/p
 ## R64 media cleanup and recovered browser client
 
 R64 adds [guarded Plex orphan cleanup](../../implementations/plex-orphan-cleanup/README.md), a thirty-minute timer and measured storage results. Initial live execution found candidates but removed nothing during the mandatory confirmation gate. The [browser API client](../../implementations/phoenix-client-recovery/README.md) is also recovered with seventeen offline checks. Full source/config separation and isolated installation remain incomplete.
+
+## Fixed-action staging bridge
+
+The [deployed broker, client, attribution helper and units](../../implementations/phoenix-broker-recovery/README.md) now have twelve isolated boundary checks. The runbook traces socket permissions, peer credentials, action dispatch and the independent coordinator boundary. Existing staging worker configuration separation remains a reconstruction dependency.

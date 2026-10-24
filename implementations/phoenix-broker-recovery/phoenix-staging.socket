@@ -1,0 +1,11 @@
+# /etc/systemd/system/phoenix-staging.socket
+[Unit]
+Description=Local Phoenix staging action socket
+[Socket]
+ListenStream=/run/phoenix-staging.sock
+SocketUser=root
+SocketGroup=phoenix-web
+SocketMode=0660
+RemoveOnStop=true
+[Install]
+WantedBy=sockets.target
