@@ -1,3 +1,4 @@
+raise RuntimeError('TV optimization suspended after reported lockup; diagnose before reapplying')
 import json, pathlib, re, subprocess, sys, time
 v=json.load(sys.stdin)
 target=v['ip']+':5555'
