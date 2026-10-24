@@ -1,0 +1,103 @@
+{
+  "checkpoint": "[LOCAL_ROLLBACK_DIRECTORY]",
+  "before": {
+    "memory_kib": {
+      "MemTotal": 1558368,
+      "MemFree": 101404,
+      "Cached": 208268,
+      "SwapTotal": 1196348,
+      "SwapFree": 995492
+    },
+    "target_processes": [
+      {
+        "package": "com.google.android.music:main",
+        "rss_kib": 24804
+      },
+      {
+        "package": "com.netflix.ninja",
+        "rss_kib": 90740
+      },
+      {
+        "package": "tv.samba.ssm",
+        "rss_kib": 19584
+      },
+      {
+        "package": "com.spotify.tv.android",
+        "rss_kib": 28744
+      },
+      {
+        "package": "com.google.android.videos",
+        "rss_kib": 29460
+      },
+      {
+        "package": "com.espn.score_center",
+        "rss_kib": 40548
+      },
+      {
+        "package": "air.com.vudu.air.DownloaderTablet",
+        "rss_kib": 32340
+      },
+      {
+        "package": "com.amazon.amazonvideo.livingroom",
+        "rss_kib": 35828
+      }
+    ],
+    "cpu_busy_percent": 2.46
+  },
+  "changes": [
+    "com.spotify.tv.android",
+    "com.espn.score_center",
+    "com.hulu.livingroomplus",
+    "com.disney.disneyplus",
+    "com.netflix.ninja",
+    "com.amazon.amazonvideo.livingroom",
+    "com.amazon.aiv.us",
+    "air.com.vudu.air.DownloaderTablet",
+    "com.crackle.androidtv",
+    "com.google.android.videos",
+    "com.google.android.music",
+    "tv.samba.ssm",
+    "com.sony.dtv.sonyselect"
+  ],
+  "after": {
+    "memory_kib": {
+      "MemTotal": 1558368,
+      "MemFree": 112836,
+      "Cached": 290096,
+      "SwapTotal": 1196348,
+      "SwapFree": 996128
+    },
+    "target_processes": [],
+    "cpu_busy_percent": 3.66
+  },
+  "protected_states_unchanged": true,
+  "animations": {
+    "window_animation_scale": "0.5",
+    "transition_animation_scale": "0.5",
+    "animator_duration_scale": "0.5"
+  },
+  "launch_checks": {
+    "com.plexapp.android": {
+      "exit": 0,
+      "status_ok": true,
+      "total_time_ms": 2512
+    },
+    "com.google.android.youtube.tv": {
+      "exit": 0,
+      "status_ok": true,
+      "total_time_ms": 3675
+    }
+  },
+  "home_resolves": true,
+  "success": true,
+  "followup": {
+    "all_target_packages_still_disabled": true,
+    "target_processes_remaining": 0,
+    "animations_verified": true,
+    "boot_complete": true,
+    "playback_observed": false,
+    "visual_playback_verified": false,
+    "reboot_persistence_tested": false,
+    "reminder_updated": true
+  }
+}
