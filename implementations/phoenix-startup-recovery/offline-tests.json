@@ -1,0 +1,22 @@
+{
+  "recorded_at": 1792859236.304725,
+  "command": "python3 -m unittest -v test_recovered_auth.py",
+  "tests": 6,
+  "result": "PASS",
+  "duration_seconds": 3.075,
+  "production_modified": false,
+  "test_scope": [
+    "synthetic login/logout",
+    "forged cookie rejection",
+    "expired session rejection",
+    "in-memory session loss on restart",
+    "failed-login rate limit",
+    "service broker credential separation"
+  ],
+  "not_tested": [
+    "full HTTP handler authorization",
+    "TLS handshake",
+    "startup ACL changes",
+    "isolated full installation"
+  ]
+}

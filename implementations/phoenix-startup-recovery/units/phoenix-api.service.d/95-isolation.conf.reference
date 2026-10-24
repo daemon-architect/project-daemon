@@ -1,0 +1,18 @@
+[Service]
+# Preserve the existing fixed-action queues; application/configuration are immutable here.
+ProtectSystem=strict
+ReadWritePaths=/opt/daemon/state/phoenix
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+# Queue consumers are scheduled independently. The web API must not control the host manager.
+InaccessiblePaths=-/run/systemd/private -/run/dbus/system_bus_socket
+# Environment values withheld; inspect protected runtime configuration on host.
+UMask=0027

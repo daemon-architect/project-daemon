@@ -1,0 +1,2 @@
+[Service]
+ReadWritePaths=/var/lib/phoenix-tools/requests /var/lib/phoenix-tools/cancel

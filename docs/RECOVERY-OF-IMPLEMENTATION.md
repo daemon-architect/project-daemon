@@ -22,3 +22,7 @@ The [traffic simulator API and controller](../implementations/traffic-simulator-
 Each item must link actual recovered source/configuration to its guide and dated result. Secrets, raw databases, private content, packet payloads and unreviewed appliance exports do not belong in Git. Sanitization may require explicit placeholders and independently provisioned secrets; it must not silently omit a dependency needed to rebuild.
 
 Read-only discovery can establish installed versions, code, dependencies and schedules. It cannot prove that a fresh installation or disaster recovery succeeds. Those claims require separately scoped isolated execution and must not be fabricated from file presence.
+
+## Phoenix startup recovery — 24 October
+
+[Recovered source and configuration](../implementations/phoenix-startup-recovery/README.md): session authentication, broker authentication, TLS transport, privileged ACL preparation and the primary service plus eight overrides. Effective identity/process checks resolve the misleading root base-unit declaration. Six synthetic offline tests passed. Full frontend/API source, handler policy, feature deployment and isolated installation remain outstanding.
