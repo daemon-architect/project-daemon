@@ -90,3 +90,7 @@ The [environment, investigation, exercise and recovery bundle](../../implementat
 ## Scanner implementation and maintenance
 
 The [recovered scanner bundle](../../implementations/phoenix-scanner-recovery/README.md) includes catalogue/API/worker, Nmap/Nuclei/Trivy command construction, diagnostics, evidence correlation, maintenance scripts and actual units/drop-ins. Fifteen offline tests pass. The guide separates maintenance activation, queued inspection and proven coverage.
+
+## R66 scanner evidence dialogs
+
+[Current scanner UI source](../../implementations/phoenix-scanner-ui/README.md) opens evidence at the current viewport with Close/Escape/backdrop dismissal and preserved selections. Fourteen offline tests and live existing-history desktop/mobile checks passed without submitting operations or restarting services.

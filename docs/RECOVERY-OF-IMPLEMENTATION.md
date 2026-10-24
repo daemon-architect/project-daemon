@@ -54,3 +54,7 @@ Published [four deployed modules](../implementations/phoenix-evidence-recovery/R
 ## Scanner dependencies recovered
 
 Published the [scanner backend and maintenance bundle](../implementations/phoenix-scanner-recovery/README.md) with current schedules, directory permissions, engine hashes, disabled examples and fifteen offline checks. Engine artifacts, complete UI/config inputs and isolated full-system acceptance remain dependencies; no scan or download was run for this collection.
+
+## Scanner frontend recovered and corrected
+
+The [deployed R66 scanner interface](../implementations/phoenix-scanner-ui/README.md) now accompanies its backend bundle. Its evidence view was changed from a bottom-of-page section to a dialog. Remaining command-center frontend, engine acquisition/configuration and isolated full rebuild acceptance are still pending.

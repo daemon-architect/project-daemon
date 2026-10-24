@@ -1,6 +1,6 @@
 {
   "sha256": {
-    "README.md": "c889ae986d091ba75fb1489a4612411a8a1040c093575fbe704bda9ff2ba73bc",
+    "README.md": "88f187757e02a9abcd7a3dd76b241202d4e2f4c477c60a4e81e4354547af915e",
     "artifacts.example.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
     "catalog_worker.py": "a759956701cf6a376b4f65b08077a38ebeeb9751f76f39b1c96b40f463a308c6",
     "core.py": "038da01a99ff31dbc435b0159ab73a10e35230eb5712ded41b3cf92dec69bc1a",

@@ -82,3 +82,7 @@ sudo systemctl is-active phoenix-tools.path phoenix-tools-catalog.timer
 Install unit/drop-in files to their corresponding `/etc/systemd/system/` paths only after role policy, engine trust and filesystem prerequisites pass review. Do not enable the path trigger with an unreviewed existing inbox. Live acceptance should use a separately authorized single target; this recovery ran only synthetic tests. Stop on stale inventory, mismatched targets, absent trust/database, missing worker permissions or incomplete output. Do not open firewall paths automatically.
 
 Rollback restores checkpointed code/configuration/units and performs daemon-reload. Disable the path trigger first if preventing new work; cancel or allow an active inspection to finish before changing engines/templates. Preserve dated result receipts. This source bundle materially improves reconstruction coverage but does not claim a full isolated Phoenix rebuild or new successful scan.
+
+## Frontend dependency now recovered
+
+The [actual R66 scanner interface](../phoenix-scanner-ui/README.md) is now published with offline and live acceptance. This resolves the missing scanner HTML source noted above. Engine acquisition/provenance and other full-environment inputs remain required.
