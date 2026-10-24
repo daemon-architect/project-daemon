@@ -1,5 +1,8 @@
 # Guarded package cleanup and assessment freshness
 
+> Subsequent October 24 work: [targeted library fixes and recurring runtime activation evidence](../enterprise-library-activation/README.md). This earlier cleanup/trust checkpoint retains its dated results.
+
+
 Completed October 23, 2026, on the Enterprise controller and three production
 media guests. This component removes an unused client and obsolete kernel
 artifacts, repairs default internal certificate trust and makes the existing
