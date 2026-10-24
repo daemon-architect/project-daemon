@@ -1,0 +1,32 @@
+{
+  "service": "Result=success\nActiveState=inactive\n",
+  "timer": "enabled",
+  "result": {
+    "observed_at": 1792861104.4075735,
+    "state": "healthy",
+    "plex": {
+      "observed_at": 1792861105.97065,
+      "state": "healthy",
+      "removed_files": 0,
+      "removed_bytes": 0,
+      "freed_bytes": 0,
+      "candidates": 132,
+      "eligible_files": 0,
+      "grace_hours": 24,
+      "minimum_file_age_hours": 48,
+      "storage": [
+        {
+          "volume_id": "a68b412c4282",
+          "free_before_bytes": 5612522962944,
+          "free_after_bytes": 5612522962944,
+          "change_bytes": 0
+        }
+      ],
+      "reason": "Cleanup completed; remaining candidates await stability and completed scan checks.",
+      "finished_at": 1792861110.7062535
+    },
+    "archive": "requested",
+    "scan_requested": true,
+    "finished_at": 1792861111.0075672
+  }
+}

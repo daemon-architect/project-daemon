@@ -1,0 +1,14 @@
+[Unit]
+Description=Guarded archive and Plex orphan cleanup
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-media-cleanup-coordinator
+User=root
+UMask=0077
+TimeoutStartSec=330
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/daemon/state/phoenix
+PrivateTmp=yes

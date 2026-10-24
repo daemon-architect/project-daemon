@@ -1,0 +1,17 @@
+{
+  "collected": "2026-10-24",
+  "sha256": {
+    "README.md": "0575a08365cdd58ad16abf1c7efe2c8ca6b3e3197831d33117a4072fb0290c11",
+    "action.py": "9f2004aa6048b0cb60f0066e205ab31c5318c9acf4236bed9a9d4f8a4864d4f8",
+    "cleanup-desktop.png": "414d116e3fdfde7d252d56a8a52baeb448b289d0c4777c9980e1312b925ac992",
+    "cleanup-mobile.png": "01582f2279a7d6877c57d1df8a4050431c7eb54c1f6501aadb3271ef353e8b06",
+    "coordinator.py": "663b946b17fe1efd26a95c816fae6032317b1d3c0c8f4af982434ca06de223ca",
+    "daemon-media-cleanup-coordinator.service": "3ec0b8a26c2f34e0015c725187e6c67fd957fe663f042345caa74cf627756e1f",
+    "daemon-media-cleanup-coordinator.timer": "aa1ae8107d0ecd69a279fb1afb3717366d094e4b3952827a7eeb5001e83dca5f",
+    "live-verification.json": "60c2b65eab6e1a9b61c775069b53c71ca0694df8bfc5c1b0f0a913949a16aa13",
+    "orphan_worker.py": "6368e35270aa1557b79698b035fff48a9aa0a4301a162405f572926dabc42dfe",
+    "plex_inventory.py": "eadc6d5c1023a76f37173ae605ab73d60f5d920481661dcbd72a43f0042e86e6",
+    "refresh.py": "a83146bd4f53019cc3c076caa174072cc730acaa44bf91b5b3a46a0012db2852",
+    "test_worker.py": "97cd812e87e3fc641cf5489a1d9967c329c7093e338bc4f5cf9f3ce63e54546e"
+  }
+}
