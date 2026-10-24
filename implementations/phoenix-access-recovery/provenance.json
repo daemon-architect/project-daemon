@@ -1,0 +1,9 @@
+{
+  "source_path": "/opt/daemon/phoenix/api/server.py",
+  "source_sha256": "170e321fc81f1fdb4a404ce77fd1bbe214ebdd7f411f422f1e8f5989450d71d2",
+  "function": "Handler.access",
+  "sanitization": "Site-specific addresses and DNS names replaced with documentation values; imports supplied for isolated harness; UI mapping injected by tests.",
+  "extracted_sha256": "a95958994315276336d5fbd57b2c3f5a16e9c3241e382677ea8a73daa92436e8",
+  "production_changed": false,
+  "source_execution_during_collection": false
+}

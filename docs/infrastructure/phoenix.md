@@ -62,3 +62,7 @@ Use the source module to understand implementation, the receipt to understand wh
 ## Recovered startup and authentication implementation
 
 [Actual deployed helpers, effective unit/drop-in structure and reconstruction prerequisites](../../implementations/phoenix-startup-recovery/README.md) are now published. Eight drop-ins override the root base unit: the effective API and running process use phoenix-web. Six offline authentication/broker checks passed; full handler and clean-install acceptance remain separate.
+
+## Actual HTTP access boundary
+
+The [recovered handler policy and twelve offline checks](../../implementations/phoenix-access-recovery/README.md) distinguish public page assets, session-protected remote API reads, required mutation headers and the narrow plaintext loopback read exception. Passing the initial boundary does not authorize every downstream action. No production policy was changed by recovery.

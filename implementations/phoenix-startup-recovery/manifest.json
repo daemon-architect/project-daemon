@@ -1,6 +1,6 @@
 {
   "sha256": {
-    "README.md": "46032ae5e348e7b7fd01874f5f3064e6e12c62b8aa0da5031254d4bedfa089f5",
+    "README.md": "cecefa6c28d54fc5bbeffd403975be438b9ca3baf83c3d7d5d920f95a4045821",
     "offline-tests.json": "cde6c2e90af848b3b6afb9af035841d195fdc7548d63aaaa396360f646857bbc",
     "broker_auth.py": "9f3d551af1f1c6c42ea4b2bb9e92e60e64adec1affbec13f15999e221a0c1cf3",
     "verification.json": "6ff8ea31af576784881cf10cd648a7b71fe75bdfae9bc02d07509ed958860781",

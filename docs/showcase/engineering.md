@@ -14,7 +14,7 @@ This keeps page responsiveness separate from a slow collector. Each source carri
 
 The project progressed from a tightly constrained API process to a dedicated web identity. Request publication and operation execution are separate responsibilities. The privileged worker owns completed results; the web account cannot overwrite them or edit its own application code.
 
-Console and terminal brokers require distinct service credentials. Loopback location alone is not treated as authentication. Browser sessions still authorize access to the permitted capabilities, so a stolen authorized session remains a serious risk.
+Console and terminal brokers require distinct service credentials; loopback location alone is not their authentication. Separately, the main API explicitly permits selected plaintext loopback reads without a browser session. That exception excludes console API prefixes and all mutations. [Exact recovered access decisions and tests](../../implementations/phoenix-access-recovery/README.md). Browser sessions still authorize access to the permitted capabilities, so a stolen authorized session remains a serious risk.
 
 **Tradeoff:** useful administration requires controlled authority. The design narrows and records it rather than pretending a dashboard can have no privileges.
 
