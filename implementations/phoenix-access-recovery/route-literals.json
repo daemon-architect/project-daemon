@@ -1,0 +1,128 @@
+[
+  {
+    "module": "exercise_api.py",
+    "literal_route_or_prefix": [
+      "/api/v1/exercises",
+      "/api/v1/exercises/actions",
+      "/api/v1/exercises/results/"
+    ],
+    "interpretation": "Static literal inventory; includes prefixes and comparisons, not proof each route is reachable or authorized."
+  },
+  {
+    "module": "guest_console.py",
+    "literal_route_or_prefix": [
+      "/api/v1/console/socket"
+    ],
+    "interpretation": "Static literal inventory; includes prefixes and comparisons, not proof each route is reachable or authorized."
+  },
+  {
+    "module": "proton_api.py",
+    "literal_route_or_prefix": [
+      "/api/v1/proton-profiles",
+      "/api/v1/proton-profiles/activate"
+    ],
+    "interpretation": "Static literal inventory; includes prefixes and comparisons, not proof each route is reachable or authorized."
+  },
+  {
+    "module": "server.py",
+    "literal_route_or_prefix": [
+      "/api/",
+      "/api/v1/arrakis",
+      "/api/v1/authorization",
+      "/api/v1/bandwidth",
+      "/api/v1/bandwidth/activity",
+      "/api/v1/caladan/network",
+      "/api/v1/cerberus",
+      "/api/v1/console/",
+      "/api/v1/console/session",
+      "/api/v1/decisions",
+      "/api/v1/enterprise-record",
+      "/api/v1/environment",
+      "/api/v1/events",
+      "/api/v1/events/archive",
+      "/api/v1/experiments",
+      "/api/v1/experiments/findings",
+      "/api/v1/health",
+      "/api/v1/inventory",
+      "/api/v1/lab-recovery",
+      "/api/v1/lab-security",
+      "/api/v1/labs",
+      "/api/v1/login",
+      "/api/v1/logout",
+      "/api/v1/media-automation",
+      "/api/v1/media/encrypted-cleanup",
+      "/api/v1/media/pipeline",
+      "/api/v1/media/staging-action",
+      "/api/v1/operations",
+      "/api/v1/operator-attention",
+      "/api/v1/pki",
+      "/api/v1/plex",
+      "/api/v1/plex/usage",
+      "/api/v1/project-record",
+      "/api/v1/proton-egress",
+      "/api/v1/range/ground-truth",
+      "/api/v1/recovery",
+      "/api/v1/reminders",
+      "/api/v1/scanner",
+      "/api/v1/security/alert-detail",
+      "/api/v1/security/attention",
+      "/api/v1/security/baseline",
+      "/api/v1/security/brief",
+      "/api/v1/security/cases",
+      "/api/v1/security/cases/",
+      "/api/v1/security/confidence",
+      "/api/v1/security/correlation",
+      "/api/v1/security/corroboration",
+      "/api/v1/security/deep-status",
+      "/api/v1/security/delta",
+      "/api/v1/security/evidence",
+      "/api/v1/security/impact",
+      "/api/v1/security/improvements",
+      "/api/v1/security/infrastructure",
+      "/api/v1/security/integrity",
+      "/api/v1/security/pattern-reasoning",
+      "/api/v1/security/patterns",
+      "/api/v1/security/proposals",
+      "/api/v1/security/provenance",
+      "/api/v1/security/sequence",
+      "/api/v1/security/situations",
+      "/api/v1/security/synthesis",
+      "/api/v1/security/timeline",
+      "/api/v1/security/trends",
+      "/api/v1/services",
+      "/api/v1/session",
+      "/api/v1/shodan",
+      "/api/v1/shodan/lookup",
+      "/api/v1/situations",
+      "/api/v1/ssh-launcher",
+      "/api/v1/ssh-target",
+      "/api/v1/startup-reconciliation",
+      "/api/v1/state",
+      "/api/v1/terminal",
+      "/api/v1/traffic",
+      "/api/v1/transaction-health",
+      "/api/v1/world"
+    ],
+    "interpretation": "Static literal inventory; includes prefixes and comparisons, not proof each route is reachable or authorized."
+  },
+  {
+    "module": "soc_api.py",
+    "literal_route_or_prefix": [
+      "/api/v1/soc/",
+      "/api/v1/soc/coverage",
+      "/api/v1/soc/exports",
+      "/api/v1/soc/exports/"
+    ],
+    "interpretation": "Static literal inventory; includes prefixes and comparisons, not proof each route is reachable or authorized."
+  },
+  {
+    "module": "tools_api.py",
+    "literal_route_or_prefix": [
+      "/api/v1/tools",
+      "/api/v1/tools/cancel",
+      "/api/v1/tools/results/",
+      "/api/v1/tools/run"
+    ],
+    "interpretation": "Static literal inventory; includes prefixes and comparisons, not proof each route is reachable or authorized."
+  }
+]

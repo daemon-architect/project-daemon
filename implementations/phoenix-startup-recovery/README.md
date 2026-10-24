@@ -44,7 +44,7 @@ Do not infer secret values from examples or reuse the synthetic credentials in t
 - [Permission helper](daemon-phoenix-web-permissions): creates/owns selected queues; grants named-user read/traverse ACLs to observations and required protected files; keeps operation result ownership root. It changes filesystem permissions and **must not be run as an inspection command**. Additional feature queues depend on their separate installers/owners.
 - [Session authentication](session_auth.py): PBKDF2-HMAC-SHA256 with 310000 iterations, signed expiring cookies, eight-hour TTL, process-local session revocation and per-address failed-login tracking. Cookie flags are Secure, HttpOnly and SameSite=Strict. Restart loses the in-memory session registry and requires sign-in again. This is one admin identity, not delegated learner RBAC.
 - [Broker authentication](broker_auth.py): separate service token lookup, strict format checks and constant-time comparison. These tokens are available to the authorized web identity; this reduces and attributes authority rather than making that identity harmless if compromised.
-- [Transport](secure_transport.py): TLS 1.2 minimum for TLS connections, no compression, HTTP/1.1 ALPN and context refresh when certificate/key modification times change. It accepts an initial TLS handshake or passes plaintext to the request handler. **This helper alone does not prove HTTPS-only access**; the main handler's access policy remains a reconstruction dependency.
+- [Transport](secure_transport.py): TLS 1.2 minimum for TLS connections, no compression, HTTP/1.1 ALPN and context refresh when certificate/key modification times change. It accepts an initial TLS handshake or passes plaintext to the request handler. **This helper alone does not prove HTTPS-only access**; the [main handler access policy](../phoenix-access-recovery/README.md) has now been recovered and tested separately; full request dispatch and live TLS acceptance remain reconstruction dependencies.
 
 Console and terminal transports were active root services at collection. The staging socket was listening while its service was inactive; socket activation means that pair is not automatically a failure. No nginx service fragment was loaded on CTRL. Do not invent a reverse-proxy dependency for this API without tracing the deployed listener and handler.
 
@@ -68,7 +68,7 @@ From this component directory in an isolated checkout:
 python3 -m unittest -v test_recovered_auth.py
 ```
 
-Tests create disposable synthetic credentials, patch file locations and check successful login/logout, forged cookies, expiry, restart invalidation, rate limiting and broker separation. No production authentication, service start, ACL helper or outbound connection is used. See [test result](offline-tests.json). This does not establish handler-wide authorization, TLS handshake acceptance or full installation success.
+Tests create disposable synthetic credentials, patch file locations and check successful login/logout, forged cookies, expiry, restart invalidation, rate limiting and broker separation. No production authentication, service start, ACL helper or outbound connection is used. See [test result](offline-tests.json). This does not establish handler-wide authorization, TLS handshake acceptance or full installation success. The separately [recovered handler policy](../phoenix-access-recovery/README.md) now has twelve offline boundary checks.
 
 ## Ordered reconstruction work and stop conditions
 

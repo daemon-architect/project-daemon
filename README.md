@@ -19,7 +19,7 @@ DAEMON is a cybersecurity home lab built around a custom command center, **Phoen
 | **Phoenix** | Investigations, source health, consoles, guarded actions and dated result receipts | [Implementation and control flow](docs/infrastructure/phoenix.md) |
 | **Security** | Network evidence, host events, verified delivery, configuration checks and bounded investigation | [Detection and coverage](docs/infrastructure/security.md) |
 | **Range** | Windows, Linux and BSD roles; vulnerable targets; OWASP exercises; lab detection and reset | [Complete training estate](docs/showcase/range.md) |
-| **Automation** | Scheduled owners, update/recovery gates, bounded workers and explicit failure states | [60 source components](docs/showcase/component-index.md) |
+| **Automation** | Scheduled owners, update/recovery gates, bounded workers and explicit failure states | [61 source components](docs/showcase/component-index.md) |
 | **Recovery** | Backup identity checks, isolation controls, restore verification and workload retention | [Deployment and recovery runbooks](docs/runbooks/README.md) |
 | **Media** | Requests through acquisition, staging, verification, indexing and playback | [Pipeline and dependencies](docs/showcase/architecture.md#7-media-is-a-dependency-pipeline-not-one-vm) |
 

@@ -25,4 +25,8 @@ Read-only discovery can establish installed versions, code, dependencies and sch
 
 ## Phoenix startup recovery — 24 October
 
-[Recovered source and configuration](../implementations/phoenix-startup-recovery/README.md): session authentication, broker authentication, TLS transport, privileged ACL preparation and the primary service plus eight overrides. Effective identity/process checks resolve the misleading root base-unit declaration. Six synthetic offline tests passed. Full frontend/API source, handler policy, feature deployment and isolated installation remain outstanding.
+[Recovered source and configuration](../implementations/phoenix-startup-recovery/README.md): session authentication, broker authentication, TLS transport, privileged ACL preparation and the primary service plus eight overrides. Effective identity/process checks resolve the misleading root base-unit declaration. Six synthetic offline tests passed. Full frontend/API source, complete request dispatch, feature deployment and isolated installation remain outstanding. The initial access-policy function is now recovered below.
+
+## Phoenix application recovery and documentation reconciliation
+
+Thirty-nine deployed application files have been recovered into protected local review. The [access-policy excerpt, route-literal map and twelve tests](../implementations/phoenix-access-recovery/README.md) are now published. [Documentation reconciliation](../implementations/phoenix-access-recovery/DOCUMENTATION-AUDIT.md) records corrections and remaining inputs. Full source publication and isolated installation remain incomplete.

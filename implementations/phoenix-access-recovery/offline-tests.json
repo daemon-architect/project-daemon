@@ -1,0 +1,10 @@
+{
+  "recorded_at": 1792859613.7897658,
+  "command": "python3 -m unittest -v test_access_policy.py",
+  "result": "PASS",
+  "tests": 12,
+  "duration_seconds": 0.003,
+  "network_connections": false,
+  "production_changes": false,
+  "scope": "Extracted handler decision logic with synthetic TLS/session context; not full server or cryptographic acceptance"
+}
