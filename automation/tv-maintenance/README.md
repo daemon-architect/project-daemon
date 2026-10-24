@@ -1,5 +1,15 @@
 # Android TV responsiveness maintenance
 
+## Current state: recovery verified; performance issue unresolved
+
+The owner confirmed that the home screen, remote arrows and volume controls work again. Android boot, home foreground, all 13 original package enabled states and the three original animation settings were verified after connectivity returned. The broad optimization worker remains suspended. Spotify is installed and enabled, but its sustained streaming stability is unverified.
+
+The owner clarified that opening or using streaming apps is slow. Subsequent targeted trials did not establish a fix: disabling home video/audio previews increased measured delayed frames from 26.96% to 36.98%, so both preview toggles were restored. Restarting only the launcher produced no material improvement. Full Plex compilation changed the median first-window launch from 1110 ms to 1137 ms across three launches per condition, so its original speed-profile compilation mode was restored. No application data or logins were cleared.
+
+These navigation samples used injected keys and are not controlled user-experience benchmarks; first-window timing excludes content loading. An earlier high CPU report was historical: a fresh sample was 3.1%. Wi-Fi reported -56 dBm and an 866 Mbps link; these link metrics do not establish end-to-end throughput. Android reported normal memory pressure. A subsequent short sample remained on the home screen, with 1.6–8.3% CPU use, and did not capture the reported slow app action. Diagnosis remains open pending reproduction; there is no accepted performance fix.
+
+## Historical optimization and recovery record
+
 Deployed and checked on 23 October 2026 on an owner-authorized Sony Android TV 8.0 device with about 1.5 GiB RAM. The owner selected Plex and YouTube as the streaming apps to preserve. No application data was erased and no packages were uninstalled.
 
 ## Suspended following a reported lockup

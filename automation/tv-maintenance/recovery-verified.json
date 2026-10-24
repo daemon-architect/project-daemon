@@ -1,0 +1,37 @@
+{
+  "authorized": true,
+  "authorization_needed": false,
+  "uptime_seconds": [
+    "169.51"
+  ],
+  "boot_complete": true,
+  "spotify_stop_exit": 0,
+  "android_service_responding": true,
+  "settings_restored": {
+    "window_animation_scale": true,
+    "transition_animation_scale": true,
+    "animator_duration_scale": true
+  },
+  "package_states_verified": {
+    "com.spotify.tv.android": true,
+    "com.espn.score_center": true,
+    "com.hulu.livingroomplus": true,
+    "com.disney.disneyplus": true,
+    "com.netflix.ninja": true,
+    "com.amazon.amazonvideo.livingroom": true,
+    "com.amazon.aiv.us": true,
+    "air.com.vudu.air.DownloaderTablet": true,
+    "com.crackle.androidtv": true,
+    "com.google.android.videos": true,
+    "com.google.android.music": true,
+    "tv.samba.ssm": true,
+    "com.sony.dtv.sonyselect": true
+  },
+  "rollback_verified": true,
+  "home_key_exit": 0,
+  "spotify_running": false,
+  "home_foreground": true,
+  "owner_verified_home_and_remote": true,
+  "optimization_suspended": true,
+  "spotify_streaming_verified": false
+}
