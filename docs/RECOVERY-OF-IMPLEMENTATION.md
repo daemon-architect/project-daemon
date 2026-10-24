@@ -58,3 +58,7 @@ Published the [scanner backend and maintenance bundle](../implementations/phoeni
 ## Scanner frontend recovered and corrected
 
 The [deployed R66 scanner interface](../implementations/phoenix-scanner-ui/README.md) now accompanies its backend bundle. Its evidence view was changed from a bottom-of-page section to a dialog. Remaining command-center frontend, engine acquisition/configuration and isolated full rebuild acceptance are still pending.
+
+## Scanner engine identity verified
+
+The [engine provenance bundle](../implementations/phoenix-scanner-provenance/README.md) records matching live binary hashes, historical publisher/antivirus receipts and original acquisition source. A hardened pinned installer and isolated complete rebuild acceptance remain pending.
