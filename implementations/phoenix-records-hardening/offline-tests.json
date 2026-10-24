@@ -1,0 +1,6 @@
+{
+  "date": "2026-10-24",
+  "tests": 17,
+  "result": "PASS",
+  "scope": "temporary-state tests including injected write, directory-flush and audit failures"
+}

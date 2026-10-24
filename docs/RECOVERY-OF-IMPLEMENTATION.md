@@ -42,3 +42,7 @@ Published the [actual fixed-action client/broker](../implementations/phoenix-bro
 ## Task-board source recovered
 
 Published [deployed task persistence](../implementations/phoenix-records-recovery/README.md), twelve isolated tests and rebuild prerequisites. Full frontend/collector recovery, portable configuration and isolated full installation remain incomplete.
+
+## Task persistence remediation
+
+[Current R65 source and handler change](../implementations/phoenix-records-hardening/README.md) supersede the earlier no-fsync and optional HTTP conflict checks. Direct Python callers retain compatibility; full isolated rebuild acceptance remains pending.

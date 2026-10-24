@@ -19,7 +19,7 @@ DAEMON is a cybersecurity home lab built around a custom command center, **Phoen
 | **Phoenix** | Investigations, source health, consoles, guarded actions and dated result receipts | [Implementation and control flow](docs/infrastructure/phoenix.md) |
 | **Security** | Network evidence, host events, verified delivery, configuration checks and bounded investigation | [Detection and coverage](docs/infrastructure/security.md) |
 | **Range** | Windows, Linux and BSD roles; vulnerable targets; OWASP exercises; lab detection and reset | [Complete training estate](docs/showcase/range.md) |
-| **Automation** | Scheduled owners, update/recovery gates, bounded workers and explicit failure states | [65 source components](docs/showcase/component-index.md) |
+| **Automation** | Scheduled owners, update/recovery gates, bounded workers and explicit failure states | [66 source components](docs/showcase/component-index.md) |
 | **Recovery** | Backup identity checks, isolation controls, restore verification and workload retention | [Deployment and recovery runbooks](docs/runbooks/README.md) |
 | **Media** | Requests through acquisition, staging, verification, indexing and playback | [Pipeline and dependencies](docs/showcase/architecture.md#7-media-is-a-dependency-pipeline-not-one-vm) |
 
@@ -56,4 +56,4 @@ Use [current status](docs/CURRENT-STATUS.md) for accepted outcomes, [project tra
 
 [Documentation standard](docs/MAINTAINING.md) · [Publication and sanitization procedure](docs/showcase/maintenance.md). Credentials, WAN/VPN addresses and sensitive operational material are excluded. Production operations do not run through GitHub Actions.
 
-Latest deployed Phoenix release: **R64** — [guarded cleanup, storage results and evidence](implementations/plex-orphan-cleanup/README.md). Earlier receipts retain their original release labels.
+Latest deployed Phoenix release: **R65** — [durable task records and verified conflict handling](implementations/phoenix-records-hardening/README.md). [R64 media cleanup](implementations/plex-orphan-cleanup/README.md) remains active. Earlier receipts retain their original release labels.

@@ -1,0 +1,10 @@
+Within the existing authenticated /api/v1/reminders POST handler, replace:
+    self.send_json(reminders.submit(json.loads(self.rfile.read(size))),201)
+with:
+    payload=json.loads(self.rfile.read(size))
+    if isinstance(payload,dict) and payload.get('action') in {'update','complete','reopen'} and not isinstance(payload.get('expected_updated_at'),str):
+        raise ValueError('Refresh the task before saving; its current version is required.')
+    self.send_json(reminders.submit(payload),201)
+
+Keep the surrounding session, operation-header, Origin and body-size checks.
+This is an exact deployed handler excerpt, not a complete standalone server.

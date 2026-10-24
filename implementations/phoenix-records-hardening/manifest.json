@@ -1,0 +1,10 @@
+{
+  "sha256": {
+    "README.md": "d230f0ae1154f2784d60bbdb1febfc88e36156ab3adfe4797957ca0f632f81b2",
+    "http-boundary.txt": "6c377b2b2884ec939e984279b50e73cc75b611463d43fe6e5a00afee8861a5e4",
+    "live-verification.json": "d39640f124ebe9c9de08ff1573813f3469fdd7b2b36c910886117bf6e8517573",
+    "offline-tests.json": "390c0b67d3e88eee511295db93af2848c7481d306ac11e56dc79f595949fc0a7",
+    "reminders.py": "7184fc1be956137cacaf876edc8b1dcb325c725fccd2fc23d6c26d0f84e9f984",
+    "test_reminders.py": "da270d1151ca0c0068d3e5b1ea914f38eefaf228a2cbd22f5d43004a03762d15"
+  }
+}
