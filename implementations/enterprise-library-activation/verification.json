@@ -1,0 +1,331 @@
+{
+  "date": "2026-10-24",
+  "manual_updates": {
+    "git": {
+      "role": "git",
+      "started_at": 1792835944.2155838,
+      "package": "libbrotli1",
+      "fixed_version": "1.1.0-2+deb13u1",
+      "state": "verified",
+      "backup_age_seconds": 5745.671526432037,
+      "reboot_performed": false,
+      "installed_before": "1.1.0-2+b7",
+      "archive_sha256": "db46824c60fee46aff3cc0be3e5f736bc606cae669b1fb17516a41e8073251a9",
+      "installed_after": "1.1.0-2+deb13u1",
+      "completed_at": 1792835948.8388338,
+      "services_active": true,
+      "ssh_effective_policy_unchanged": true,
+      "boot_identity_unchanged": true
+    },
+    "ops": {
+      "role": "ops",
+      "started_at": 1792835952.3452199,
+      "package": "libbrotli1",
+      "fixed_version": "1.1.0-2+deb13u1",
+      "state": "verified",
+      "backup_age_seconds": 5918.266783237457,
+      "reboot_performed": false,
+      "installed_before": "1.1.0-2+b7",
+      "archive_sha256": "db46824c60fee46aff3cc0be3e5f736bc606cae669b1fb17516a41e8073251a9",
+      "installed_after": "1.1.0-2+deb13u1",
+      "completed_at": 1792835956.8953793,
+      "services_active": true,
+      "ssh_effective_policy_unchanged": true,
+      "boot_identity_unchanged": true
+    }
+  },
+  "tests": {
+    "passed": 19
+  },
+  "assessment": {
+    "completed_at": 1792836218.7926295,
+    "targets": {
+      "CTRL-01": {
+        "state": "assessed",
+        "reported_library_matches": []
+      },
+      "FORGE-01": {
+        "state": "assessed",
+        "reported_library_matches": []
+      },
+      "DAEMON-LOG-01": {
+        "state": "assessed",
+        "reported_library_matches": []
+      },
+      "DAEMON-MON-01": {
+        "state": "assessed",
+        "reported_library_matches": []
+      },
+      "DAEMON-CA-ISSUING": {
+        "state": "assessed",
+        "reported_library_matches": []
+      },
+      "DAEMON-GIT-01": {
+        "state": "assessed",
+        "reported_library_matches": []
+      },
+      "DAEMON-OPS-01": {
+        "state": "assessed",
+        "reported_library_matches": []
+      },
+      "PLEX-01": {
+        "state": "assessed",
+        "reported_library_matches": []
+      },
+      "MEDIA-OPS-01": {
+        "state": "assessed",
+        "reported_library_matches": []
+      },
+      "MEDIA-DOWNLOAD-01": {
+        "state": "assessed",
+        "reported_library_matches": []
+      },
+      "ARGUS-01": {
+        "state": "assessed",
+        "reported_library_matches": []
+      }
+    }
+  },
+  "activation": {
+    "observed_at": 1792836471.1396806,
+    "hosts": [
+      {
+        "name": "CTRL-01",
+        "state": "activation_required",
+        "affected_processes": 1,
+        "error_type": null
+      },
+      {
+        "name": "FORGE-01",
+        "state": "activation_required",
+        "affected_processes": 24,
+        "error_type": null
+      },
+      {
+        "name": "DAEMON-LOG-01",
+        "state": "no_replaced_target_libraries",
+        "affected_processes": 0,
+        "error_type": null
+      },
+      {
+        "name": "DAEMON-MON-01",
+        "state": "no_replaced_target_libraries",
+        "affected_processes": 0,
+        "error_type": null
+      },
+      {
+        "name": "DAEMON-CA-ISSUING",
+        "state": "no_replaced_target_libraries",
+        "affected_processes": 0,
+        "error_type": null
+      },
+      {
+        "name": "DAEMON-GIT-01",
+        "state": "no_replaced_target_libraries",
+        "affected_processes": 0,
+        "error_type": null
+      },
+      {
+        "name": "DAEMON-OPS-01",
+        "state": "no_replaced_target_libraries",
+        "affected_processes": 0,
+        "error_type": null
+      },
+      {
+        "name": "PLEX-01",
+        "state": "no_replaced_target_libraries",
+        "affected_processes": 0,
+        "error_type": null
+      },
+      {
+        "name": "MEDIA-OPS-01",
+        "state": "no_replaced_target_libraries",
+        "affected_processes": 0,
+        "error_type": null
+      },
+      {
+        "name": "MEDIA-DOWNLOAD-01",
+        "state": "no_replaced_target_libraries",
+        "affected_processes": 0,
+        "error_type": null
+      },
+      {
+        "name": "ARGUS-01",
+        "state": "no_replaced_target_libraries",
+        "affected_processes": 0,
+        "error_type": null
+      }
+    ],
+    "issues": [
+      "CTRL-01: 1 processes retain replaced security libraries. Plan service restart or VM-process maintenance; no automatic restart is performed.",
+      "FORGE-01: 24 processes retain replaced security libraries. Plan service restart or VM-process maintenance; no automatic restart is performed."
+    ],
+    "notification_delivered": true
+  },
+  "phoenix": {
+    "observed_at": 1792836601.2046962,
+    "route": "/#updates",
+    "authenticated": true,
+    "runtime_warnings_visible": true,
+    "controller_and_forge_warnings_visible": true,
+    "mobile_overflow": false,
+    "javascript_errors": 0,
+    "mutating_controls_executed": false,
+    "scope": "Real rendered read-only attention panel; TLS verified separately using native default trust."
+  },
+  "manager_inventory_verification": {
+    "status": "accepted",
+    "manager": {
+      "observed_at": 1792841770.302207,
+      "agents": {
+        "010": {
+          "versions": [
+            "1.1.0-2+deb13u1"
+          ],
+          "patched_version_collected": true
+        },
+        "011": {
+          "versions": [
+            "1.1.0-2+deb13u1"
+          ],
+          "patched_version_collected": true
+        }
+      },
+      "manager_services": {
+        "wazuh-manager": true,
+        "wazuh-indexer": true,
+        "filebeat": true
+      }
+    },
+    "identity": {
+      "agents": [
+        {
+          "id": "010",
+          "name": "DAEMON-OPS-01"
+        },
+        {
+          "id": "011",
+          "name": "DAEMON-GIT-01"
+        }
+      ]
+    },
+    "scope": "Manager-collected package versions and identity; search-index package contents not queried in this check"
+  },
+  "scope": "Library package fixes and explicit partial runtime activation; not a complete security clearance",
+  "installer_check": {
+    "current_installation_matches": true,
+    "native_target_scope": 11,
+    "configuration_changed": false,
+    "services_restarted": false
+  },
+  "latest_runtime_observation": {
+    "ctrl": {
+      "observed_at": 1792841680.9981866,
+      "state": "activation_required",
+      "scope": "Deleted mappings of Brotli decoder and Unbound shared libraries only; not a complete runtime vulnerability assessment",
+      "observed_processes": 219,
+      "processes_vanished": 0,
+      "access_denied": 0,
+      "affected_processes": 1,
+      "groups": [
+        {
+          "kind": "other-process",
+          "units": [],
+          "process_count": 1,
+          "libraries": [
+            "libbrotlidec.so"
+          ]
+        }
+      ]
+    },
+    "forge": {
+      "observed_at": 1792841681.5295851,
+      "state": "activation_required",
+      "scope": "Deleted mappings of Brotli decoder and Unbound shared libraries only; not a complete runtime vulnerability assessment",
+      "observed_processes": 925,
+      "processes_vanished": 0,
+      "access_denied": 0,
+      "affected_processes": 23,
+      "groups": [
+        {
+          "kind": "service",
+          "units": [
+            "rrdcached.service"
+          ],
+          "process_count": 1,
+          "libraries": [
+            "libbrotlidec.so"
+          ]
+        },
+        {
+          "kind": "service",
+          "units": [
+            "pve-cluster.service"
+          ],
+          "process_count": 1,
+          "libraries": [
+            "libbrotlidec.so"
+          ]
+        },
+        {
+          "kind": "service",
+          "units": [
+            "pvedaemon.service"
+          ],
+          "process_count": 4,
+          "libraries": [
+            "libbrotlidec.so"
+          ]
+        },
+        {
+          "kind": "service",
+          "units": [
+            "pve-ha-crm.service"
+          ],
+          "process_count": 1,
+          "libraries": [
+            "libbrotlidec.so"
+          ]
+        },
+        {
+          "kind": "service",
+          "units": [
+            "pveproxy.service"
+          ],
+          "process_count": 4,
+          "libraries": [
+            "libbrotlidec.so"
+          ]
+        },
+        {
+          "kind": "service",
+          "units": [
+            "pve-ha-lrm.service"
+          ],
+          "process_count": 1,
+          "libraries": [
+            "libbrotlidec.so"
+          ]
+        },
+        {
+          "kind": "virtual-machine-process",
+          "units": [],
+          "process_count": 10,
+          "libraries": [
+            "libbrotlidec.so"
+          ]
+        },
+        {
+          "kind": "service",
+          "units": [
+            "pvescheduler.service"
+          ],
+          "process_count": 1,
+          "libraries": [
+            "libbrotlidec.so"
+          ]
+        }
+      ]
+    }
+  }
+}

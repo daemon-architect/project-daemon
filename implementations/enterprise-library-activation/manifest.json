@@ -1,0 +1,20 @@
+{
+  "sha256": {
+    "README.md": "ab5457981e5c8314a5ad9b5c23e114a427b8166011fe91742366a2ff643ad824",
+    "RUNBOOK.md": "24292499afe5ed1f719e241e2b2ed4ec40d78799366d93511812d0079eef5918",
+    "apply_library_fix.py": "256aa02cbc6906bb936532619b5022ae81322cd8c3ef4df797f6d735a3b52adc",
+    "preflight.py": "405ab9bff1e1fb3b0604ceceb32717f93608fdd41b95c7e30464a8be87c31505",
+    "runtime_probe.py": "8ed90bdfbf7242dc3e43b6aed302f9f2d9491449f1b41fd50c28b791b03c5ea2",
+    "runtime_observer.py": "69018f5389d6d3d2ec360dbb3c4b468ff2677564e7d428e623560c405fbcba5b",
+    "patch_observer.py": "69d640fe1a955cc7b92dbf3d702868761dbec72f9b130a6e0c9cba9b53b1909f",
+    "install_observer.py": "3bfe8e923cec297ceec70314615a4131996f6479308058286b6921bbb8d12517",
+    "test_transaction.py": "244023df02dc10d9ffe6547ce259498530eda9735a64e582ebe4370369e011b8",
+    "test_runtime.py": "249949986c04b2fb51006d18d9236c595aae025dec647d3052213660040ce014",
+    "test_install.py": "365005c94bec1f5e16c30e4d611f739bf0298e097a4eed47a4ee9624d5437080",
+    "verification.json": "3779c90f641301f562cdc99d75d3092ceeec55a70c8879f02043d6bef6f75db2",
+    "installer-check.json": "f3b1f4230288c0dc876d2cd97f06f9ddee28b990a92d11c224d82a7968febaea",
+    "runtime-attention-desktop.png": "74662dcbf3e03140908fd2a0ea6d1768f07cb1485fcc79097a433e93405ea417",
+    "runtime-attention-mobile.png": "b23b7a43892999ea6f0bc25db5e4fb3b3f362ab3784aa071e87e6b95509ff0cd"
+  },
+  "purpose": "Reviewed source and dated operational evidence; screenshots preserve their original dated counts"
+}

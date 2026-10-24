@@ -1,5 +1,10 @@
 # Implementation and rebuild entry point
 
+## Current library remediation and activation evidence — October 24
+
+[Enterprise library activation](../implementations/enterprise-library-activation/README.md) contains exact-package guards, the deployed eleven-target observer extension, an idempotent guarded installer, nineteen tests, dated receipts, real Phoenix screenshots, and command-level operations/recovery. Manager-collected versions are accepted; runtime activation remains explicitly unfinished. Full clean environment rebuild acceptance remains open.
+
+
 ## Current security-assurance inputs — October 23
 
 Use [current delivery guard/query/collector source and deployment inputs](../implementations/enterprise-delivery-proof/README.md) and [current package cleanup, controller trust and refresh-before-assessment workers](../implementations/enterprise-package-hardening/README.md). The earlier Enterprise assurance directory remains a dated checkpoint; the links here identify its accepted successors directly. Full clean environment rebuild acceptance remains unfinished.
