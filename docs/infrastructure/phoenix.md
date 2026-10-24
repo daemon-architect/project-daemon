@@ -78,3 +78,7 @@ The [deployed broker, client, attribution helper and units](../../implementation
 ## Task-board persistence
 
 The [recovered records module](../../implementations/phoenix-records-recovery/README.md) includes twelve temporary-state tests and exact persistence, conflict, audit and rollback behavior. It documents power-loss and optional conflict-check limits; no production task contents are exported.
+
+## R65 durable task records
+
+[Deployed R65](../../implementations/phoenix-records-hardening/README.md) flushes task data and audit writes, rejects symlink temporary files and requires HTTP edit revisions. Seventeen isolated tests and live desktop/mobile acceptance passed. Earlier recovery source remains historical.

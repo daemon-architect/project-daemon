@@ -1,0 +1,10 @@
+{
+  "release": "R65",
+  "unauthenticated_cleanup_status": 401,
+  "missing_revision_status": 400,
+  "stale_revision_status": 400,
+  "records_preserved": true,
+  "workqueue_visible": true,
+  "mobile_no_overflow": true,
+  "javascript_errors": 0
+}

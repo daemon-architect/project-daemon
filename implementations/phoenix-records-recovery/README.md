@@ -37,3 +37,7 @@ Restore task and release files from a trusted local backup if migrating an exist
 Twelve isolated tests passed: persistence/permissions, complete/reopen, stale-update rejection, replacement-update behavior, date handling, input bounds, missing targets, separate release metadata, content-minimal audit and fail-closed corrupt JSON. Tests patch ROOT to a temporary directory and never read real tasks. Stop if source/schema or permissions differ from the intended version. Full frontend-to-backend clean-install acceptance remains pending.
 
 Rollback restores the checkpointed module and matching task/release data using the established Phoenix maintenance procedure. Restoring older task data loses subsequent edits; preserve a current copy first. A module rollback alone does not undo task changes.
+
+## Superseded by R65
+
+This file and source preserve the original recovery checkpoint. The [deployed durability and HTTP conflict remediation](../phoenix-records-hardening/README.md) is current. Its storage flushes and mandatory HTTP revision checks supersede the corresponding limitations above; direct-module callers and remaining audit-recovery limits are documented there.

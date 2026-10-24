@@ -1,6 +1,6 @@
 {
   "sha256": {
-    "README.md": "bcab9c974a341fba34ece5a5c85165cbe4d8d46ea0e7cfa8e5ddcc27e5bb9776",
+    "README.md": "e0a6db15430040d2ac4d543f45a9848b16af1c952ca3e81334b7d4709defe276",
     "offline-tests.json": "cdbe496af03879240bbdfada3d44594aa7c29883e6c904e6fa7ee32883682515",
     "reminders.py": "7805f0690dfb1ba51c4341849251773b05673c70eb67808497e2edbc3efd5124",
     "test_reminders.py": "789a567c4e455e7491a4068b8180d4a1fc03c9a59d103670462a7bd9a57fb87e"
