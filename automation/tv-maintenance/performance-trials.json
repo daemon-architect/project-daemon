@@ -1,0 +1,86 @@
+{
+  "previews": {
+    "original": {
+      "Enable video previews": true,
+      "Enable audio previews": true
+    },
+    "before": {
+      "frames": 382.0,
+      "janky_frames": 103.0,
+      "janky_percent": 26.96,
+      "p90_ms": 22.0,
+      "p95_ms": 26.0
+    },
+    "change": "Disable home video and audio previews only",
+    "after_settings": {
+      "Enable video previews": false,
+      "Enable audio previews": false
+    },
+    "after": {
+      "frames": 338.0,
+      "janky_frames": 125.0,
+      "janky_percent": 36.98,
+      "p90_ms": 27.0,
+      "p95_ms": 31.0
+    },
+    "protected_apps_enabled": {
+      "com.plexapp.android": true,
+      "com.google.android.youtube.tv": true,
+      "com.spotify.tv.android": true,
+      "com.google.android.apps.mediashell": true
+    },
+    "success": true
+  },
+  "launcher_restart": {
+    "action": "Restore original previews and restart only home launcher",
+    "prior_original_preview_sample": {
+      "frames": 382.0,
+      "janky_frames": 103.0,
+      "janky_percent": 26.96,
+      "p90_ms": 22.0,
+      "p95_ms": 26.0
+    },
+    "previews_restored": {
+      "Enable video previews": true,
+      "Enable audio previews": true
+    },
+    "old_launcher_pid_present": true,
+    "home_launch_passed": true,
+    "launcher_process_replaced": true,
+    "after_launcher_restart": {
+      "frames": 400.0,
+      "janky_frames": 101.0,
+      "janky_percent": 25.25,
+      "p90_ms": 27.0,
+      "p95_ms": 36.0
+    },
+    "launcher_rss_kib": 222636,
+    "app_data_cleared": false,
+    "permanent_settings_changed": false
+  },
+  "plex_compilation": {
+    "package": "com.plexapp.android",
+    "original_filter": "kOatUpToDate,compilation_filter=speed-profile",
+    "before_ms": [
+      1638,
+      1110,
+      1098
+    ],
+    "playback_verified": false,
+    "compile_seconds": 64.0,
+    "compile_success": true,
+    "compiled_filter": "kOatUpToDate,compilation_filter=speed",
+    "after_ms": [
+      1137,
+      1648,
+      944
+    ],
+    "median_before_ms": 1110,
+    "median_after_ms": 1137,
+    "median_reduction_percent": -2.4,
+    "kept_full_compilation": false,
+    "original_filter_restored": true,
+    "app_data_cleared": false
+  },
+  "outcome": "No demonstrated app-performance improvement. Preview toggles and Plex compilation restored to original values. Awaiting reproduction of the specific slow app action."
+}
