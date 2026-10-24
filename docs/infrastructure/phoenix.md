@@ -74,3 +74,7 @@ R64 adds [guarded Plex orphan cleanup](../../implementations/plex-orphan-cleanup
 ## Fixed-action staging bridge
 
 The [deployed broker, client, attribution helper and units](../../implementations/phoenix-broker-recovery/README.md) now have twelve isolated boundary checks. The runbook traces socket permissions, peer credentials, action dispatch and the independent coordinator boundary. Existing staging worker configuration separation remains a reconstruction dependency.
+
+## Task-board persistence
+
+The [recovered records module](../../implementations/phoenix-records-recovery/README.md) includes twelve temporary-state tests and exact persistence, conflict, audit and rollback behavior. It documents power-loss and optional conflict-check limits; no production task contents are exported.

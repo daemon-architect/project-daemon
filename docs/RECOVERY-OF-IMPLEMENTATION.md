@@ -38,3 +38,7 @@ Published the [native browser API client](../implementations/phoenix-client-reco
 ## Staging broker dependency recovered
 
 Published the [actual fixed-action client/broker](../implementations/phoenix-broker-recovery/README.md), effective unit properties, operation-attribution helper and twelve passing isolated tests. Socket restrictions do not automatically extend to services started through systemd. The remaining staging action, collector/frontend recovery and isolated full installation remain incomplete. No production change was needed.
+
+## Task-board source recovered
+
+Published [deployed task persistence](../implementations/phoenix-records-recovery/README.md), twelve isolated tests and rebuild prerequisites. Full frontend/collector recovery, portable configuration and isolated full installation remain incomplete.
