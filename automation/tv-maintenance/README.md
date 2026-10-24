@@ -2,7 +2,11 @@
 
 Deployed and checked on 23 October 2026 on an owner-authorized Sony Android TV 8.0 device with about 1.5 GiB RAM. The owner selected Plex and YouTube as the streaming apps to preserve. No application data was erased and no packages were uninstalled.
 
-## Applied changes
+## Current configuration correction
+
+The owner clarified that Spotify streaming is required. Spotify is now a protected package in the worker and must remain enabled alongside Plex and YouTube. The original 13-package deployment and measurements below are historical; the current intended disabled set is the remaining 12 packages. No new memory or startup improvement is inferred from the earlier measurements after this correction.
+
+## Original applied changes
 
 Disabled 13 optional packages for Android user 0: Spotify, ESPN, Hulu, Disney+, Netflix, two Amazon video packages, Vudu, Crackle, Google video, retired Google Play Music, Samba TV and Sony Select. Twelve had boot receivers. Their enabled states were captured before changes. Package inspection found no shared-user or declared shared-library dependency in these candidates; functional verification remains necessary for vendor integrations.
 
