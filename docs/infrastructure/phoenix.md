@@ -1,6 +1,6 @@
 # Phoenix / CTRL — the operator's entry point
 
-> **Status reconciled 22 October 2026:** Latest recorded deployed release is R62, including mobile sidebar labels, update-result wrapping and functional priority evidence. Earlier UI descriptions and screenshots remain dated evidence. [Current delivery status](../CURRENT-STATUS.md).
+> **Status reconciled 24 October 2026:** Latest recorded deployed frontend release is R63, including collected/indexed inventory consistency in addition to the mobile and evidence fixes. Backend maintenance is recorded separately. [Architecture/workflow map](../showcase/architecture.md#6-phoenix-is-the-integration-layer) · [Current delivery status](../CURRENT-STATUS.md).
 
 [Infrastructure index](README.md) · [Full capability map](../showcase/capabilities.md) · [Real screenshot gallery](../screenshots/README.md)
 
@@ -11,7 +11,7 @@ Phoenix joins observations from independent infrastructure systems and exposes g
 | Workspace / workflow | Visible result and operator action | Implementation, evidence and limitations |
 |---|---|---|
 | Overview / availability | Inspect service and network status, dependencies and reasons for degraded state | [Capability map](../showcase/capabilities.md); a stale collector is not healthy availability |
-| Network Atlas | Filter environments, expand topology, select systems and inspect connection evidence | [Observed Atlas](../screenshots/phoenix-atlas.png), [storage paths](../screenshots/caladan-storage-paths.png); observed topology is distinct from design/rollout views |
+| Network Atlas | Filter environments, expand topology, select systems and inspect connection evidence | [Observed Atlas](../screenshots/phoenix-atlas.png), [physical storage paths and current evidence](../showcase/architecture.md#2-physical-storage-transport); observed topology is distinct from design/rollout views |
 | Systems and Services | Navigate by machine/service purpose and open authorized management links | [Services screenshot](../screenshots/phoenix-services.png); reachability and certificate trust are separate checks |
 | Focused system context | Carry a system selection into coverage and network evidence | [Context-flow source](../../automation/phoenix-context-flow/README.md) and [navigation implementation](../../automation/phoenix-navigation-coverage/README.md) |
 | Security coverage | Expand endpoint registration, collection, indexing and vulnerability details | [Assurance implementation](../../automation/enterprise-security-assurance/README.md); connected does not mean compliant |

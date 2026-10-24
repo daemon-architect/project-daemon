@@ -2,7 +2,15 @@
 
 Deployed and browser-verified on 18 October 2026. Phoenix Network Atlas and Storage use one graphical pane for RelayX, Arrakis and Caladan. The pane renders current NAS observations, dated switch mappings and expandable interface evidence. It is not a throughput benchmark.
 
-![Shared storage pane](../../docs/screenshots/phoenix-shared-storage.png)
+[![Physical storage paths including Forge](../../docs/diagrams/storage-paths.svg)](../../docs/diagrams/storage-paths.svg)
+
+**24 October documentation correction:** Forge uses `vmbr0.80 → vmbr0 → nic5 → RelayX sfp-sfpplus4`, negotiated at 10 Gb/s full duplex. [Actual host/switch evidence and protocol path](../../docs/showcase/architecture.md#2-physical-storage-transport). This is a documentation diagram; the live Phoenix component described below is unchanged and its old dotted relationship remains a known UI limitation.
+
+<details><summary>Historical 18 October Phoenix screenshot</summary>
+
+![Historical shared storage pane](../../docs/screenshots/phoenix-shared-storage.png)
+
+</details>
 
 ## Operator workflow and actual paths
 

@@ -18,7 +18,7 @@ Phoenix now provides ten synthetic OWASP Top 10:2025 exercises with session-scop
 
 Phoenix has a protected profile-upload page and a primary-hop location label. The collector matches the runtime peer to known profile metadata and clears unmatched/conflicting labels. The pure [location matcher and tests](../../automation/proton-location/README.md) are included. The [staging UI receipt](../../evidence/proton/staging-ui-verification.json) records authentication, request rejection and desktop/mobile checks.
 
-Uploads are staged only. Live switching, rollback and download-gate acceptance remain unfinished; activation is disabled. No existing management tunnel was changed for these tests. No VPN profile or address is exported.
+The upload-only state above was the earlier staging checkpoint. Later live switching and guarded recovery passed their separately recorded acceptance: [current activation implementation](../../automation/proton-activation/README.md) and [recovery tests](../../automation/proton-activation/RECOVERY-VALIDATION.md). No VPN profile or address is exported. [Full Range guide](range.md) covers the broader training estate.
 
 ## Remaining work
 

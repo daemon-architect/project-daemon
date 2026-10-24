@@ -1,5 +1,8 @@
 # The infrastructure behind Project DAEMON
 
+Start with the [complete architecture and actual system roles](../showcase/architecture.md), then use the [evidence map](../showcase/evidence-map.md) for direct source and result links. The [Range guide](../showcase/range.md) covers the full training estate.
+
+
 [Project home](../../README.md) · [Evidence register](evidence.md) · [Operations schedule](operations.md)
 
 Phoenix is the operator interface. Compute, storage, switching, routing, identity, telemetry and recovery are separate systems with separate failure modes. This guide explains those systems directly: what each provides, how it works, where the implementation can be inspected, and what the evidence does **not** establish.

@@ -23,6 +23,10 @@ The 12 October hardening record documents ten switch-local IPv4 input rules, tag
 
 Management-affecting work used a timed rollback guard. Switching offload and Wi-Fi/TAP membership were preserved. No RouterOS upgrade or switch reboot was performed in that change. RouterOS/firmware updates remain deliberate maintenance, excluded from unattended OS patching.
 
+## Compute-to-storage physical path
+
+Forge `nic5` is dynamically learned on `sfp-sfpplus4` in VLAN 80; 24 October link monitoring confirmed 10 Gb/s full duplex and bridge hardware offload. Arrakis uses its recorded `sfp-sfpplus3` path and Caladan the four-member bond. [Complete physical diagram and evidence](../showcase/architecture.md#2-physical-storage-transport). The local NAS route does not require a Cerberus gateway hop.
+
 ## Switch telemetry and the detection path
 
 ```mermaid

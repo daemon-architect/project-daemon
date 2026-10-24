@@ -1,0 +1,375 @@
+{
+  "checked_at": 1792854590.8626602,
+  "scope": "Current hypervisor guest metadata; capacity is allocated/visible, not dedicated hardware or application health",
+  "guests": [
+    {
+      "vmid": 100,
+      "name": "ARGUS-01",
+      "status": "running",
+      "template": null,
+      "cpus": 16,
+      "maxmem": 67209527296,
+      "maxdisk": 536870912000
+    },
+    {
+      "vmid": 101,
+      "name": "DAEMON-PHX-CANARY-01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 1,
+      "maxmem": 268435456,
+      "maxdisk": 0
+    },
+    {
+      "vmid": 103,
+      "name": "KALI",
+      "status": "stopped",
+      "template": null,
+      "cpus": 8,
+      "maxmem": 34359738368,
+      "maxdisk": 536870912000
+    },
+    {
+      "vmid": 500,
+      "name": "DAEMON-CA-ROOT",
+      "status": "stopped",
+      "template": null,
+      "cpus": 1,
+      "maxmem": 1073741824,
+      "maxdisk": 17179869184
+    },
+    {
+      "vmid": 501,
+      "name": "DAEMON-CA-ISSUING",
+      "status": "running",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 34359738368
+    },
+    {
+      "vmid": 521,
+      "name": "DAEMON-LOG-01",
+      "status": "running",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 34359738368
+    },
+    {
+      "vmid": 522,
+      "name": "DAEMON-MON-1",
+      "status": "running",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 4294967296,
+      "maxdisk": 34359738368
+    },
+    {
+      "vmid": 523,
+      "name": "DAEMON-CTRL-01",
+      "status": "running",
+      "template": null,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 68719476736
+    },
+    {
+      "vmid": 525,
+      "name": "DAEMON-WAZUH-01",
+      "status": "running",
+      "template": null,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 64424509440
+    },
+    {
+      "vmid": 526,
+      "name": "PLEX-R9-RECOVERY",
+      "status": "stopped",
+      "template": null,
+      "cpus": 8,
+      "maxmem": 17179869184,
+      "maxdisk": 85899345920
+    },
+    {
+      "vmid": 527,
+      "name": "MEDIA-OPS-R9-RECOVERY",
+      "status": "stopped",
+      "template": null,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 85899345920
+    },
+    {
+      "vmid": 528,
+      "name": "MEDIA-DOWNLOAD-R9-RECOVERY",
+      "status": "stopped",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 4294967296,
+      "maxdisk": 85899345920
+    },
+    {
+      "vmid": 529,
+      "name": "PLEX-01",
+      "status": "running",
+      "template": null,
+      "cpus": 16,
+      "maxmem": 17179869184,
+      "maxdisk": 85899345920
+    },
+    {
+      "vmid": 530,
+      "name": "RANGE-CTL-01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 68719476736
+    },
+    {
+      "vmid": 531,
+      "name": "MEDIA-OPS-01",
+      "status": "running",
+      "template": null,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 85899345920
+    },
+    {
+      "vmid": 532,
+      "name": "MEDIA-DOWNLOAD-01",
+      "status": "running",
+      "template": null,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 85899345920
+    },
+    {
+      "vmid": 540,
+      "name": "daemon-ops-01",
+      "status": "running",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 4294967296,
+      "maxdisk": 34359738368
+    },
+    {
+      "vmid": 541,
+      "name": "DAEMON-GIT-01",
+      "status": "running",
+      "template": null,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 137438953472
+    },
+    {
+      "vmid": 600,
+      "name": "RANGE-TPL-DEBIAN13",
+      "status": "stopped",
+      "template": 1,
+      "cpus": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184
+    },
+    {
+      "vmid": 602,
+      "name": "RANGE-TPL-WINSERVER",
+      "status": "stopped",
+      "template": 1,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 85899345920
+    },
+    {
+      "vmid": 604,
+      "name": "RANGE-TPL-WIN11",
+      "status": "stopped",
+      "template": 1,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 68719476736
+    },
+    {
+      "vmid": 610,
+      "name": "RANGE-DC-01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 85899345920
+    },
+    {
+      "vmid": 611,
+      "name": "RANGE-DC-02",
+      "status": "stopped",
+      "template": null,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 85899345920
+    },
+    {
+      "vmid": 620,
+      "name": "RANGE-SRV-APP01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184
+    },
+    {
+      "vmid": 621,
+      "name": "RANGE-SRV-DB01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 4294967296,
+      "maxdisk": 17179869184
+    },
+    {
+      "vmid": 622,
+      "name": "RANGE-SRV-FILE01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184
+    },
+    {
+      "vmid": 630,
+      "name": "RANGE-DMZ-WEB01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184
+    },
+    {
+      "vmid": 640,
+      "name": "RANGE-WKS001",
+      "status": "stopped",
+      "template": null,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 68719476736
+    },
+    {
+      "vmid": 641,
+      "name": "RANGE-WKS002",
+      "status": "stopped",
+      "template": null,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 68719476736
+    },
+    {
+      "vmid": 642,
+      "name": "RANGE-LNX001",
+      "status": "stopped",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184
+    },
+    {
+      "vmid": 650,
+      "name": "RANGE-RED01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 4294967296,
+      "maxdisk": 17179869184
+    },
+    {
+      "vmid": 660,
+      "name": "RANGE-SENSOR01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 4294967296,
+      "maxdisk": 17179869184
+    },
+    {
+      "vmid": 670,
+      "name": "RANGE-LAB-WAZUH01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 0
+    },
+    {
+      "vmid": 680,
+      "name": "RANGE-SRV-SCAN01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 85899345920
+    },
+    {
+      "vmid": 681,
+      "name": "RANGE-SRV-OPENBSD01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 21474836480
+    },
+    {
+      "vmid": 682,
+      "name": "RANGE-SRV-FREEBSD01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 4294967296,
+      "maxdisk": 21474836480
+    },
+    {
+      "vmid": 700,
+      "name": "RANGE-SBX-LNX01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184
+    },
+    {
+      "vmid": 701,
+      "name": "RANGE-SBX-LNX02",
+      "status": "stopped",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184
+    },
+    {
+      "vmid": 702,
+      "name": "RANGE-SBX-JUICE01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184
+    },
+    {
+      "vmid": 703,
+      "name": "RANGE-SBX-META01",
+      "status": "stopped",
+      "template": null,
+      "cpus": 1,
+      "maxmem": 1073741824,
+      "maxdisk": 8589934592
+    },
+    {
+      "vmid": 992,
+      "name": "SO3-REHEARSAL-ISOLATED",
+      "status": "stopped",
+      "template": null,
+      "cpus": 16,
+      "maxmem": 67209527296,
+      "maxdisk": 536870912000
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "interfaces": [
+    {
+      "name": "nic1",
+      "kind": null,
+      "master": "vmbr1",
+      "parent": null,
+      "vlan": null,
+      "carrier": "1",
+      "speed_mbps": "10000",
+      "switch_matches": []
+    },
+    {
+      "name": "nic5",
+      "kind": null,
+      "master": "vmbr0",
+      "parent": null,
+      "vlan": null,
+      "carrier": "1",
+      "speed_mbps": "10000",
+      "switch_matches": [
+        {
+          "on-interface": "sfp-sfpplus4",
+          "bridge": "VLAN-BRIDGE",
+          "vid": 80,
+          "local": false,
+          "dynamic": true
+        }
+      ]
+    },
+    {
+      "name": "vmbr0",
+      "kind": "bridge",
+      "master": null,
+      "parent": null,
+      "vlan": null,
+      "carrier": "1",
+      "speed_mbps": "10000",
+      "switch_matches": [
+        {
+          "on-interface": "sfp-sfpplus4",
+          "bridge": "VLAN-BRIDGE",
+          "vid": 80,
+          "local": false,
+          "dynamic": true
+        }
+      ]
+    },
+    {
+      "name": "vmbr0.80",
+      "kind": "vlan",
+      "master": null,
+      "parent": "vmbr0",
+      "vlan": 80,
+      "carrier": "1",
+      "speed_mbps": "10000",
+      "switch_matches": [
+        {
+          "on-interface": "sfp-sfpplus4",
+          "bridge": "VLAN-BRIDGE",
+          "vid": 80,
+          "local": false,
+          "dynamic": true
+        }
+      ]
+    },
+    {
+      "name": "vmbr1",
+      "kind": "bridge",
+      "master": null,
+      "parent": null,
+      "vlan": null,
+      "carrier": "1",
+      "speed_mbps": "10000",
+      "switch_matches": []
+    }
+  ],
+  "routes": {
+    "arrakis": {
+      "device": "vmbr0.80",
+      "gateway_present": false
+    },
+    "caladan": {
+      "device": "vmbr0.80",
+      "gateway_present": false
+    }
+  },
+  "switch_uplink": {
+    "port": "sfp-sfpplus4",
+    "monitor": {
+      "status": "link-ok",
+      "rate": "10Gbps",
+      "full-duplex": true
+    },
+    "bridge_port": [
+      {
+        "interface": "sfp-sfpplus4",
+        "bridge": "VLAN-BRIDGE",
+        "pvid": 1,
+        "hw": true,
+        "hw-offload": true,
+        "inactive": false,
+        "frame-types": "admit-only-vlan-tagged",
+        "ingress-filtering": null
+      }
+    ],
+    "vlan80": [
+      {
+        "vlan-ids": [
+          80.0
+        ],
+        "tagged": null,
+        "current-tagged": [
+          "VLAN-BRIDGE",
+          "ether1",
+          "sfp-sfpplus3",
+          "bond-caladan",
+          "sfp-sfpplus4"
+        ],
+        "untagged": null,
+        "current-untagged": [
+          "ether37",
+          "ether38"
+        ]
+      }
+    ]
+  },
+  "checked_at": 1792854243.841198,
+  "method": "Read-only Forge kernel route/interface state and RelayX physical-MAC forwarding-table correlation, VLAN table and negotiated link monitor; no traffic or failover test."
+}
