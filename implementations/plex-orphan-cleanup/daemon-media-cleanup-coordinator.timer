@@ -1,0 +1,8 @@
+[Unit]
+Description=Check archives and Plex orphans every thirty minutes
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=30min
+Unit=daemon-media-cleanup-coordinator.service
+[Install]
+WantedBy=timers.target

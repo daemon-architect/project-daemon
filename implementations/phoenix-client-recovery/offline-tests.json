@@ -1,0 +1,76 @@
+{
+  "tests": 17,
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "same-origin request and JSON result",
+      "result": "PASS"
+    },
+    {
+      "name": "API 401 expires session",
+      "result": "PASS"
+    },
+    {
+      "name": "login 401 is not session expiry",
+      "result": "PASS"
+    },
+    {
+      "name": "login rate limit explained",
+      "result": "PASS"
+    },
+    {
+      "name": "bounded operation error preserved",
+      "result": "PASS"
+    },
+    {
+      "name": "generic errors do not expose response body",
+      "result": "PASS"
+    },
+    {
+      "name": "network failure explains connection and trust",
+      "result": "PASS"
+    },
+    {
+      "name": "owned timeout reported",
+      "result": "PASS"
+    },
+    {
+      "name": "owned deadline is fifteen seconds",
+      "result": "PASS"
+    },
+    {
+      "name": "caller signal owns cancellation deadline",
+      "result": "PASS"
+    },
+    {
+      "name": "explicit unavailable overrides recent timestamp",
+      "result": "PASS"
+    },
+    {
+      "name": "missing timestamp is unverified",
+      "result": "PASS"
+    },
+    {
+      "name": "old timestamp is stale",
+      "result": "PASS"
+    },
+    {
+      "name": "millisecond timestamp recognized",
+      "result": "PASS"
+    },
+    {
+      "name": "future timestamp clamps age",
+      "result": "PASS"
+    },
+    {
+      "name": "unsafe URL schemes rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "HTTP and HTTPS allowed by URL helper",
+      "result": "PASS"
+    }
+  ],
+  "network": "browser context offline; fetch stubbed",
+  "production_changed": false
+}

@@ -2,7 +2,7 @@
 
 [Project home](../../README.md) · [Evidence map](evidence-map.md) · [Rebuild entry point](../IMPLEMENTATION.md)
 
-This index began with tracked files on main at the start of the 24 October review and now includes the subsequently recovered deployed simulator controller. It lists 61 in-scope component directories. Links go straight to source, tests and each component's deployment/acceptance guide. A file existing is not proof it was deployed or that a whole-environment build works. Historical components retain their dates; consult the current acceptance register before reusing code. Private operational dependencies are not invented or exported.
+This index began with tracked files on main at the start of the 24 October review and now includes the subsequently recovered deployed simulator controller. It lists 63 in-scope component directories. Links go straight to source, tests and each component's deployment/acceptance guide. A file existing is not proof it was deployed or that a whole-environment build works. Historical components retain their dates; consult the current acceptance register before reusing code. Private operational dependencies are not invented or exported.
 
 ## Security evidence and hardening
 
@@ -94,3 +94,8 @@ This index began with tracked files on main at the start of the 24 October revie
 | [Traffic simulator controller](../../implementations/traffic-simulator-recovered/README.md) | [API](../../implementations/traffic-simulator-recovered/traffic.py), [controller](../../implementations/traffic-simulator-recovered/traffic_monitor.py) | [Deployed hashes and timer metadata](../../implementations/traffic-simulator-recovered/verification.json); syntax checked, no live execution |
 | [Phoenix startup recovery](../../implementations/phoenix-startup-recovery/README.md) | Recovered auth/TLS/ACL code and unit references | [Effective configuration](../../implementations/phoenix-startup-recovery/verification.json), [six offline tests](../../implementations/phoenix-startup-recovery/offline-tests.json) |
 | [Phoenix access recovery](../../implementations/phoenix-access-recovery/README.md) | Extracted deployed handler, static route literals and offline harness | [Twelve tests](../../implementations/phoenix-access-recovery/offline-tests.json), [documentation audit](../../implementations/phoenix-access-recovery/DOCUMENTATION-AUDIT.md) |
+
+| Component | Source and runbook | Evidence |
+|---|---|---|
+| [Guarded Plex orphan cleanup](../../implementations/plex-orphan-cleanup/README.md) | Storage-owner worker, Plex inventory, coordinator, broker action and timer | Eight tests, initial live receipt, desktop/mobile screenshots; production age gate still pending |
+| [Phoenix browser client](../../implementations/phoenix-client-recovery/README.md) | Native request, freshness and URL helpers | Seventeen offline browser checks |

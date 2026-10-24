@@ -30,3 +30,7 @@ Read-only discovery can establish installed versions, code, dependencies and sch
 ## Phoenix application recovery and documentation reconciliation
 
 Thirty-nine deployed application files have been recovered into protected local review. The [access-policy excerpt, route-literal map and twelve tests](../implementations/phoenix-access-recovery/README.md) are now published. [Documentation reconciliation](../implementations/phoenix-access-recovery/DOCUMENTATION-AUDIT.md) records corrections and remaining inputs. Full source publication and isolated installation remain incomplete.
+
+## Additional recovered implementation — 2026-10-24
+
+Published the [native browser API client](../implementations/phoenix-client-recovery/README.md) with seventeen offline checks and the [deployed media cleanup workers](../implementations/plex-orphan-cleanup/README.md) with eight guard/integration tests, service/timer, aggregate receipt and genuine R64 screenshots. Full frontend, collector and clean-install acceptance remain pending; this is component evidence, not a completed rebuild claim.

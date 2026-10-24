@@ -66,3 +66,7 @@ Use the source module to understand implementation, the receipt to understand wh
 ## Actual HTTP access boundary
 
 The [recovered handler policy and twelve offline checks](../../implementations/phoenix-access-recovery/README.md) distinguish public page assets, session-protected remote API reads, required mutation headers and the narrow plaintext loopback read exception. Passing the initial boundary does not authorize every downstream action. No production policy was changed by recovery.
+
+## R64 media cleanup and recovered browser client
+
+R64 adds [guarded Plex orphan cleanup](../../implementations/plex-orphan-cleanup/README.md), a thirty-minute timer and measured storage results. Initial live execution found candidates but removed nothing during the mandatory confirmation gate. The [browser API client](../../implementations/phoenix-client-recovery/README.md) is also recovered with seventeen offline checks. Full source/config separation and isolated installation remain incomplete.

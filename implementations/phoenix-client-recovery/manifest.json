@@ -1,0 +1,9 @@
+{
+  "collected": "2026-10-24",
+  "sha256": {
+    "README.md": "069dbed3a605a5f2709651db54bef9e4e4fc6a4959b869780173b7a32f47f192",
+    "api.js": "4aae00f9eb8d017ce90a30cf0e0fa9f1414efb3472c2ac0227b945d051bc3772",
+    "offline-tests.json": "a46f8ec9792113c7a43f197a3ddfa64b59c1367570d56aa5e06fd1b4fdaea5f1",
+    "test_client.py": "5dabb5dbe9dec0b694e0e782087f7fdc86c09531e48bc59b181d03fa8756709b"
+  }
+}
