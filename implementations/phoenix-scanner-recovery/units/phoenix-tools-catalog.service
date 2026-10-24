@@ -1,0 +1,14 @@
+[Unit]
+Description=Publish minimal Phoenix scan inventory
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/daemon/phoenix-tools/catalog_worker.py
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/phoenix-tools-catalog
+MemoryMax=64M
+TimeoutStartSec=15
+UMask=0027

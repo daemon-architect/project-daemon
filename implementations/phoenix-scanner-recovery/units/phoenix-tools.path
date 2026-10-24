@@ -1,0 +1,7 @@
+[Unit]
+Description=Phoenix network tool queue
+[Path]
+PathExistsGlob=/var/lib/phoenix-tools/requests/*.json
+Unit=phoenix-tools.service
+[Install]
+WantedBy=multi-user.target

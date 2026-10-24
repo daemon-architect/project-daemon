@@ -1,0 +1,18 @@
+[Unit]
+Description=Refresh vulnerability database for bounded Phoenix artifact scans
+After=network-online.target
+[Service]
+Type=oneshot
+User=phoenix-scanner
+Group=phoenix-scanner
+Environment=HOME=/var/lib/phoenix-tools/engine-home
+ExecStart=/opt/daemon/phoenix-tools/engines/trivy --cache-dir /var/lib/phoenix-tools/trivy-cache image --download-db-only --timeout 5m
+UMask=0027
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/phoenix-tools/trivy-cache /var/lib/phoenix-tools/engine-home
+MemoryMax=2G
+CPUQuota=100%
+TimeoutStartSec=360

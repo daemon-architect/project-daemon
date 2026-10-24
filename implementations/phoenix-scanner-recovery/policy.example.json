@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "id": "example-enterprise",
+      "environment": "enterprise",
+      "name": "Example Enterprise",
+      "cidr": "192.168.123.0/24",
+      "enabled": false
+    }
+  ]
+}

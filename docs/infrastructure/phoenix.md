@@ -86,3 +86,7 @@ The [recovered records module](../../implementations/phoenix-records-recovery/RE
 ## Evidence and Range API implementation
 
 The [environment, investigation, exercise and recovery bundle](../../implementations/phoenix-evidence-recovery/README.md) publishes four deployed modules, a workflow diagram, exact routes/data dependencies and sixteen isolated checks. It distinguishes freshness thresholds from collection schedules, queue acceptance from execution and detection from compromise.
+
+## Scanner implementation and maintenance
+
+The [recovered scanner bundle](../../implementations/phoenix-scanner-recovery/README.md) includes catalogue/API/worker, Nmap/Nuclei/Trivy command construction, diagnostics, evidence correlation, maintenance scripts and actual units/drop-ins. Fifteen offline tests pass. The guide separates maintenance activation, queued inspection and proven coverage.

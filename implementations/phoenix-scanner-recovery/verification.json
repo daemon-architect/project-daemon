@@ -1,0 +1,62 @@
+{
+  "collected": "2026-10-24",
+  "production_changed": false,
+  "verification_scope": "source, permissions, hashes and schedule state; no scan executed",
+  "permissions": [
+    {
+      "path": "/opt/daemon/phoenix-tools",
+      "owner": "root",
+      "group": "root",
+      "mode": "0o755"
+    },
+    {
+      "path": "/var/lib/phoenix-tools",
+      "owner": "phoenix-scanner",
+      "group": "phoenix-web",
+      "mode": "0o750"
+    },
+    {
+      "path": "/var/lib/phoenix-tools/requests",
+      "owner": "phoenix-scanner",
+      "group": "phoenix-web",
+      "mode": "0o770"
+    },
+    {
+      "path": "/var/lib/phoenix-tools/results",
+      "owner": "phoenix-scanner",
+      "group": "phoenix-web",
+      "mode": "0o750"
+    },
+    {
+      "path": "/var/lib/phoenix-tools/scratch",
+      "owner": "phoenix-scanner",
+      "group": "phoenix-web",
+      "mode": "0o750"
+    },
+    {
+      "path": "/var/lib/phoenix-tools/cancel",
+      "owner": "phoenix-scanner",
+      "group": "phoenix-web",
+      "mode": "0o770"
+    },
+    {
+      "path": "/var/lib/phoenix-tools-catalog",
+      "owner": "root",
+      "group": "phoenix-web",
+      "mode": "0o750"
+    }
+  ],
+  "units": {
+    "phoenix-tools.path": "ActiveState=active\nUnitFileState=enabled",
+    "phoenix-tools.timer": "ActiveState=active\nUnitFileState=enabled",
+    "phoenix-tools-catalog.timer": "ActiveState=active\nUnitFileState=enabled",
+    "daemon-scanner-templates.timer": "ActiveState=active\nUnitFileState=enabled",
+    "daemon-scanner-artifacts.timer": "ActiveState=active\nUnitFileState=enabled",
+    "daemon-scanner-database.timer": "ActiveState=active\nUnitFileState=enabled"
+  },
+  "nmap_package": "7.95+dfsg-3",
+  "engine_hashes": {
+    "nuclei": "c49588140f357cbdddd5436dec11201953a4c5390faeec90777f9ee2cfd70251",
+    "trivy": "1f889576636db0623539cb339df7d06c40ebf39e7919489eafa1160e29808f19"
+  }
+}

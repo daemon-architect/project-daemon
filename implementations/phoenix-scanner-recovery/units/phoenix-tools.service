@@ -1,0 +1,31 @@
+[Unit]
+Description=Phoenix bounded inventory Nmap worker
+After=network-online.target
+[Service]
+Type=oneshot
+User=phoenix-scanner
+Group=phoenix-web
+ExecStart=/usr/bin/python3 /opt/daemon/phoenix-tools/worker.py
+TimeoutStartSec=200
+MemoryMax=192M
+CPUQuota=25%
+TasksMax=32
+Nice=10
+UMask=0027
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_UNIX AF_NETLINK
+ReadWritePaths=/var/lib/phoenix-tools
+IPAddressDeny=any
+IPAddressAllow=192.168.80.0/24
+IPAddressAllow=192.168.60.0/24
+IPAddressAllow=192.168.70.0/24
+IPAddressAllow=192.168.20.0/24
