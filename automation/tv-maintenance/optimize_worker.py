@@ -5,9 +5,9 @@ root=pathlib.Path('/var/lib/daemon/bravia-maintenance')
 root.mkdir(mode=0o700,parents=True,exist_ok=True)
 checkpoint=root/('optimization-'+str(time.time_ns()))
 checkpoint.mkdir(mode=0o700)
-packages=['com.spotify.tv.android','com.espn.score_center','com.hulu.livingroomplus','com.disney.disneyplus','com.netflix.ninja','com.amazon.amazonvideo.livingroom','com.amazon.aiv.us','air.com.vudu.air.DownloaderTablet','com.crackle.androidtv','com.google.android.videos','com.google.android.music','tv.samba.ssm','com.sony.dtv.sonyselect']
+packages=['com.espn.score_center','com.hulu.livingroomplus','com.disney.disneyplus','com.netflix.ninja','com.amazon.amazonvideo.livingroom','com.amazon.aiv.us','air.com.vudu.air.DownloaderTablet','com.crackle.androidtv','com.google.android.videos','com.google.android.music','tv.samba.ssm','com.sony.dtv.sonyselect']
 keys=['window_animation_scale','transition_animation_scale','animator_duration_scale']
-protected=['com.plexapp.android','com.google.android.youtube.tv','com.google.android.tvlauncher','com.google.android.tvrecommendations','com.google.android.apps.mediashell','com.google.android.gms','com.android.vending','com.android.bluetooth','com.sony.dtv.braviasyncservice','com.sony.dtv.tvinput.external','com.sony.dtv.tvinput.tuner','com.google.android.tv.remote.service','com.sony.dtv.braviabluetoothservice','com.google.android.inputmethod.latin']
+protected=['com.spotify.tv.android','com.plexapp.android','com.google.android.youtube.tv','com.google.android.tvlauncher','com.google.android.tvrecommendations','com.google.android.apps.mediashell','com.google.android.gms','com.android.vending','com.android.bluetooth','com.sony.dtv.braviasyncservice','com.sony.dtv.tvinput.external','com.sony.dtv.tvinput.tuner','com.google.android.tv.remote.service','com.sony.dtv.braviabluetoothservice','com.google.android.inputmethod.latin']
 def a(*args,timeout=30):
  p=subprocess.run(['adb','-s',target,'shell',*args],capture_output=True,text=True,timeout=timeout)
  return p.returncode,p.stdout,p.stderr
