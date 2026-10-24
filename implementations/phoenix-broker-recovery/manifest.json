@@ -1,0 +1,13 @@
+{
+  "sha256": {
+    "README.md": "0809a05f38d0ace4506f702bf293499c0bda8605f53153dffbbedbe77f60a13f",
+    "offline-tests.json": "85b962fd23d527f3fd5712c30f670a4a485498cbfb283f2f75f3cc081aa2a7c7",
+    "operation_audit.py": "d8e2145b15e16b75f90b28652fc8ce34ae4055658ecacbf0109cc29fb68b9298",
+    "phoenix-staging.service": "3dc735c66d8726b9d0411130880cc995ba288208783247b44710d9cbb89f4d2b",
+    "phoenix-staging.socket": "97ecee1f19723af99420af18f18444b03cc43fa0b73f4c2d7fa2baf606654079",
+    "staging_broker.py": "49f75c98782bb758ec3fcdb22705d2963ab228fcd2ffc872e7eb497d904716cc",
+    "staging_client.py": "6482deede5de54f1fb6981c73ed3acaf8f39d7ec338d1b3f0e08af3545173be7",
+    "test_broker.py": "3f4221ee730625e3ca912c77e3aa8d59f4a6feca0fada8e2b08b0cccfd201a8a",
+    "verification.json": "755dba2e36a964745ad5958b2b3d02c5c1aa874938601299139f4747416944ec"
+  }
+}

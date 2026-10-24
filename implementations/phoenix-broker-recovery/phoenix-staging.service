@@ -1,0 +1,26 @@
+# /etc/systemd/system/phoenix-staging.service
+[Unit]
+Description=Fixed Phoenix staging control bridge
+Requires=phoenix-staging.socket
+After=network-online.target
+[Service]
+ExecStart=/usr/bin/python3 /opt/daemon/phoenix/api/staging_broker.py
+User=root
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+PrivateDevices=true
+CapabilityBoundingSet=
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=192.168.20.26
+IPAddressAllow=192.168.70.26
+ReadWritePaths=/opt/daemon/state/phoenix
+MemoryMax=128M
+TasksMax=16

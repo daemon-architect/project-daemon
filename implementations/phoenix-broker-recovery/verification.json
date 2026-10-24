@@ -1,0 +1,13 @@
+{
+  "collected": "2026-10-24",
+  "source_host": "controller",
+  "source_paths": [
+    "/opt/daemon/phoenix/api/staging_client.py",
+    "/opt/daemon/phoenix/api/staging_broker.py",
+    "/opt/daemon/phoenix/api/operation_audit.py",
+    "/etc/systemd/system/phoenix-staging.service",
+    "/etc/systemd/system/phoenix-staging.socket"
+  ],
+  "effective_service": "User=root\nGroup=\nReadWritePaths=/opt/daemon/state/phoenix\nProtectSystem=strict\nNoNewPrivileges=yes\n",
+  "production_changed": false
+}
