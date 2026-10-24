@@ -1,0 +1,25 @@
+{
+  "observed_at": 1792807091.0810268,
+  "authenticated_coverage_view": true,
+  "seven_current_scores_visible": {
+    "FORGE": true,
+    "CTRL": true,
+    "LOG": true,
+    "MON": true,
+    "CA-ISSUING": true,
+    "DAEMON-OPS": true,
+    "DAEMON-GIT": true
+  },
+  "three_current_package_match_counts_visible": {
+    "PLEX-01": true,
+    "MEDIA-OPS-01": true,
+    "MEDIA-DOWNLOAD-01": true
+  },
+  "three_current_kernels_visible": {
+    "PLEX-01": true,
+    "MEDIA-OPS-01": true,
+    "MEDIA-DOWNLOAD-01": true
+  },
+  "javascript_errors": 0,
+  "scope": "UI rendering only; trusted HTTPS independently verified using native default certificate validation."
+}

@@ -1,5 +1,8 @@
 # Enterprise security assurance — 18 October 2026
 
+> **Current source, October 23:** [delivery-proof workers and acceptance](../../implementations/enterprise-delivery-proof/README.md) extend the older guard/collector snapshot here. [Package cleanup, default trust and assessment/database ordering](../../implementations/enterprise-package-hardening/README.md) provide the subsequent source and runbook. The implementation narrative and then-pending requests below are historical checkpoint material; consult [current status](../../docs/CURRENT-STATUS.md) for live delivery.
+
+
 > **Status reconciled 22 October 2026:** Later Wazuh inventory and audit repairs, targeted package remediation and current score receipts supersede the initial remediation checkpoint; see the current index. Unaccepted browser/platform-specific checks are not silently marked passed. [Current delivery status](../../docs/CURRENT-STATUS.md).
 
 This increment follows the navigation and evidence work in PRs 17 and 18. It records deployed capabilities and their limits. It does not certify that the Enterprise is vulnerability-free.
@@ -64,7 +67,7 @@ Per-appliance indexed-alert counts use fixed source paths for Arrakis, Caladan, 
 
 Scheduled package assessment is integrated into the existing Security coverage table and Evidence & gaps dialog. It shows advisory/package/version evidence and clearly distinguishes unassessed, failed, stale and current results. It does not label a connected agent or an SCA percentage as compliant.
 
-## Active work and remaining requests
+## Historical work and requests at this checkpoint
 
 - Wazuh 4.14.9 central-component upgrade: completed for indexer, manager and dashboard. The index is green, Filebeat output was verified, protected configuration was preserved, and no reboot was performed. A service-consistent VM checkpoint is retained. Post-upgrade browser and fresh-event validation remain pending.
 - Patched Nuclei build: compilation succeeded and malware/dependency review reduced its candidate findings to one unknown-severity advisory without a listed fix. Signed-template validation and a restricted controller TLS scan passed as an unprivileged user; production promotion remains pending.

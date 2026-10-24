@@ -1,0 +1,427 @@
+{
+  "observed_at": 1792806975.1643019,
+  "runs": [
+    {
+      "state": "assessed",
+      "observed_at": 1792747472.9326272,
+      "completed_at": 1792747536.835865,
+      "database_updated_at": 1792718289.482141,
+      "hosts": [
+        {
+          "name": "CTRL-01",
+          "state": "assessed",
+          "packages": 548,
+          "finding_count": 2863,
+          "severity_counts": {
+            "HIGH": 433,
+            "MEDIUM": 1127,
+            "LOW": 1254,
+            "UNKNOWN": 36,
+            "CRITICAL": 13
+          },
+          "fix_available": 0,
+          "running_kernel": "6.12.113+deb13-amd64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "FORGE-01",
+          "state": "assessed",
+          "packages": 881,
+          "finding_count": 2197,
+          "severity_counts": {
+            "HIGH": 398,
+            "MEDIUM": 594,
+            "LOW": 1165,
+            "CRITICAL": 22,
+            "UNKNOWN": 18
+          },
+          "fix_available": 0,
+          "running_kernel": "7.0.14-22-pve",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "DAEMON-LOG-01",
+          "state": "assessed",
+          "packages": 343,
+          "finding_count": 826,
+          "severity_counts": {
+            "HIGH": 208,
+            "MEDIUM": 315,
+            "LOW": 281,
+            "UNKNOWN": 15,
+            "CRITICAL": 7
+          },
+          "fix_available": 0,
+          "running_kernel": "6.12.113+deb13-amd64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "DAEMON-MON-01",
+          "state": "assessed",
+          "packages": 463,
+          "finding_count": 2867,
+          "severity_counts": {
+            "LOW": 1214,
+            "HIGH": 464,
+            "MEDIUM": 1144,
+            "CRITICAL": 24,
+            "UNKNOWN": 21
+          },
+          "fix_available": 0,
+          "running_kernel": "6.12.113+deb13-amd64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "DAEMON-CA-ISSUING",
+          "state": "assessed",
+          "packages": 361,
+          "finding_count": 948,
+          "severity_counts": {
+            "LOW": 371,
+            "HIGH": 221,
+            "MEDIUM": 334,
+            "UNKNOWN": 15,
+            "CRITICAL": 7
+          },
+          "fix_available": 0,
+          "running_kernel": "6.12.113+deb13-amd64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "DAEMON-GIT-01",
+          "state": "assessed",
+          "packages": 356,
+          "finding_count": 1063,
+          "severity_counts": {
+            "LOW": 403,
+            "HIGH": 260,
+            "MEDIUM": 370,
+            "UNKNOWN": 20,
+            "CRITICAL": 10
+          },
+          "fix_available": 0,
+          "running_kernel": "6.12.113+deb13-cloud-amd64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "DAEMON-OPS-01",
+          "state": "assessed",
+          "packages": 348,
+          "finding_count": 1058,
+          "severity_counts": {
+            "LOW": 399,
+            "HIGH": 259,
+            "MEDIUM": 370,
+            "UNKNOWN": 20,
+            "CRITICAL": 10
+          },
+          "fix_available": 0,
+          "running_kernel": "6.12.113+deb13-cloud-amd64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "PLEX-01",
+          "state": "assessed",
+          "packages": 696,
+          "finding_count": 216,
+          "severity_counts": {
+            "HIGH": 216
+          },
+          "fix_available": 216,
+          "running_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+          "kernel_applicability": {
+            "running_kernel_matches": 68,
+            "other_installed_kernel_matches": 148,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "MEDIA-OPS-01",
+          "state": "assessed",
+          "packages": 786,
+          "finding_count": 216,
+          "severity_counts": {
+            "HIGH": 216
+          },
+          "fix_available": 216,
+          "running_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+          "kernel_applicability": {
+            "running_kernel_matches": 68,
+            "other_installed_kernel_matches": 148,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "MEDIA-DOWNLOAD-01",
+          "state": "assessed",
+          "packages": 516,
+          "finding_count": 216,
+          "severity_counts": {
+            "HIGH": 216
+          },
+          "fix_available": 216,
+          "running_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+          "kernel_applicability": {
+            "running_kernel_matches": 68,
+            "other_installed_kernel_matches": 148,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "ARGUS-01",
+          "state": "assessed",
+          "packages": 551,
+          "finding_count": 0,
+          "severity_counts": {},
+          "fix_available": 0,
+          "running_kernel": "6.12.0-207.111.5.4.el9uek.x86_64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        }
+      ]
+    },
+    {
+      "state": "assessed",
+      "observed_at": 1792806879.597156,
+      "completed_at": 1792806940.9136677,
+      "database_updated_at": 1792804699.81488,
+      "hosts": [
+        {
+          "name": "CTRL-01",
+          "state": "assessed",
+          "packages": 555,
+          "finding_count": 2923,
+          "severity_counts": {
+            "HIGH": 436,
+            "MEDIUM": 1133,
+            "LOW": 1250,
+            "UNKNOWN": 91,
+            "CRITICAL": 13
+          },
+          "fix_available": 1,
+          "running_kernel": "6.12.113+deb13-amd64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "FORGE-01",
+          "state": "assessed",
+          "packages": 880,
+          "finding_count": 2214,
+          "severity_counts": {
+            "HIGH": 399,
+            "MEDIUM": 607,
+            "LOW": 1166,
+            "CRITICAL": 22,
+            "UNKNOWN": 20
+          },
+          "fix_available": 6,
+          "running_kernel": "7.0.14-22-pve",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "DAEMON-LOG-01",
+          "state": "assessed",
+          "packages": 342,
+          "finding_count": 830,
+          "severity_counts": {
+            "HIGH": 209,
+            "MEDIUM": 316,
+            "LOW": 281,
+            "UNKNOWN": 17,
+            "CRITICAL": 7
+          },
+          "fix_available": 1,
+          "running_kernel": "6.12.113+deb13-amd64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "DAEMON-MON-01",
+          "state": "assessed",
+          "packages": 462,
+          "finding_count": 2919,
+          "severity_counts": {
+            "LOW": 1209,
+            "HIGH": 466,
+            "MEDIUM": 1149,
+            "CRITICAL": 24,
+            "UNKNOWN": 71
+          },
+          "fix_available": 1,
+          "running_kernel": "6.12.113+deb13-amd64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "DAEMON-CA-ISSUING",
+          "state": "assessed",
+          "packages": 360,
+          "finding_count": 952,
+          "severity_counts": {
+            "LOW": 371,
+            "HIGH": 222,
+            "MEDIUM": 335,
+            "UNKNOWN": 17,
+            "CRITICAL": 7
+          },
+          "fix_available": 1,
+          "running_kernel": "6.12.113+deb13-amd64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "DAEMON-GIT-01",
+          "state": "assessed",
+          "packages": 356,
+          "finding_count": 1071,
+          "severity_counts": {
+            "LOW": 403,
+            "HIGH": 261,
+            "MEDIUM": 372,
+            "UNKNOWN": 25,
+            "CRITICAL": 10
+          },
+          "fix_available": 1,
+          "running_kernel": "6.12.113+deb13-cloud-amd64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "DAEMON-OPS-01",
+          "state": "assessed",
+          "packages": 348,
+          "finding_count": 1066,
+          "severity_counts": {
+            "LOW": 399,
+            "HIGH": 260,
+            "MEDIUM": 372,
+            "UNKNOWN": 25,
+            "CRITICAL": 10
+          },
+          "fix_available": 1,
+          "running_kernel": "6.12.113+deb13-cloud-amd64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "PLEX-01",
+          "state": "assessed",
+          "packages": 692,
+          "finding_count": 72,
+          "severity_counts": {
+            "HIGH": 72
+          },
+          "fix_available": 72,
+          "running_kernel": "6.12.0-211.67.1.el10_2.x86_64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 72,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "MEDIA-OPS-01",
+          "state": "assessed",
+          "packages": 782,
+          "finding_count": 72,
+          "severity_counts": {
+            "HIGH": 72
+          },
+          "fix_available": 72,
+          "running_kernel": "6.12.0-211.67.1.el10_2.x86_64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 72,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "MEDIA-DOWNLOAD-01",
+          "state": "assessed",
+          "packages": 512,
+          "finding_count": 72,
+          "severity_counts": {
+            "HIGH": 72
+          },
+          "fix_available": 72,
+          "running_kernel": "6.12.0-211.67.1.el10_2.x86_64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 72,
+            "unresolved_kernel_matches": 0
+          }
+        },
+        {
+          "name": "ARGUS-01",
+          "state": "assessed",
+          "packages": 551,
+          "finding_count": 13,
+          "severity_counts": {
+            "HIGH": 13
+          },
+          "fix_available": 13,
+          "running_kernel": "6.12.0-207.111.5.4.el9uek.x86_64",
+          "kernel_applicability": {
+            "running_kernel_matches": 0,
+            "other_installed_kernel_matches": 0,
+            "unresolved_kernel_matches": 0
+          }
+        }
+      ]
+    }
+  ]
+}
