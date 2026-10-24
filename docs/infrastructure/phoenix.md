@@ -82,3 +82,7 @@ The [recovered records module](../../implementations/phoenix-records-recovery/RE
 ## R65 durable task records
 
 [Deployed R65](../../implementations/phoenix-records-hardening/README.md) flushes task data and audit writes, rejects symlink temporary files and requires HTTP edit revisions. Seventeen isolated tests and live desktop/mobile acceptance passed. Earlier recovery source remains historical.
+
+## Evidence and Range API implementation
+
+The [environment, investigation, exercise and recovery bundle](../../implementations/phoenix-evidence-recovery/README.md) publishes four deployed modules, a workflow diagram, exact routes/data dependencies and sixteen isolated checks. It distinguishes freshness thresholds from collection schedules, queue acceptance from execution and detection from compromise.
