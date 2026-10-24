@@ -76,7 +76,7 @@ OpenBSD provides a staged PF/httpd/relayd exercise foundation. FreeBSD has a sep
 
 The project separates clean baselines, disposable exercise data and production services. Deliberately vulnerable targets are not indiscriminately updated into different training systems.
 
-**Explore:** [BSD design](../architecture/range-bsd.md), [phase-one runbook](../runbooks/bsd-range-phase-one.md), [jail foundations](../runbooks/range-jail-foundations.md).
+**Explore:** [Full Range guide: Windows/Linux/BSD, Kali, vulnerable targets, lab detection, ten-category exercises, tools and recovery](range.md). BSD is one branch of this estate. Current guest/network evidence and remaining integration gates are linked directly there.
 
 ## 8. Operate a media delivery pipeline
 
@@ -110,4 +110,4 @@ Private PKI supports service HTTPS and verified logging identities. The recorded
 
 [Forge compute](../infrastructure/forge.md) · [Arrakis and Caladan storage](../infrastructure/storage.md) · [RelayX switching](../infrastructure/relayx.md) · [Cerberus routing](../infrastructure/cerberus.md) · [Security services](../infrastructure/security.md) · [Phoenix workflows](../infrastructure/phoenix.md) · [Scheduled operations](../infrastructure/operations.md)
 
-These pages bring purpose, implementation references, analysis tools, decisions, evidence and recovery limits together. Historical acceptance is labeled; active migration and unresolved coverage limits are not represented as completed work.
+These pages bring purpose, implementation references, analysis tools, decisions, evidence and recovery limits together. Historical acceptance is labeled. Encryption migration is complete; current coverage and full-rebuild limitations remain explicit. [Claim-to-source-and-result map](evidence-map.md).

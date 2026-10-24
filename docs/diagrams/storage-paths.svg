@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" role="img" aria-labelledby="title desc">
+<title id="title">Project DAEMON physical storage network — Forge, RelayX, Arrakis and Caladan</title>
+<desc id="desc">Forge uses VLAN interface vmbr0.80 on bridge vmbr0 and physical NIC nic5, a ten gigabit full duplex link to RelayX sfp-sfpplus4. RelayX connects Arrakis through sfp-sfpplus3 to eno1 and vlan80, and Caladan through four one gigabit LACP members. Storage services are NFS and SMB over the same switched VLAN80 fabric. This is dated documentation, not live health.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#e5edf9;font-size:20px}.title{font-size:34px;font-weight:bold}.name{font-size:28px;font-weight:bold}.small{font-size:17px;fill:#aabbd1}.label{font-size:18px;fill:#73e1ba}.box{fill:#142036;stroke:#344b69;stroke-width:2}.chip{fill:#1e3150;stroke:#426083}.wire{stroke:#73e1ba;stroke-width:5;fill:none}.inside{stroke:#8ab5ef;stroke-width:3;fill:none}</style></defs>
+<rect width="1440" height="860" rx="18" fill="#0b1220"/>
+<text x="40" y="55" class="title">Storage paths — the physical connection, end to end</text>
+<text x="40" y="88" class="small">Project DAEMON · Read-only observations, 24 October 2026 · Solid green lines are physical links</text>
+<rect class="box" x="35" y="145" width="360" height="425" rx="16"/>
+<text x="60" y="188" class="name">Forge-01</text>
+<text x="60" y="220" class="small">Proxmox host / storage consumer</text>
+<rect class="chip" x="60" y="245" width="310" height="65" rx="8"/><text x="80" y="273">vmbr0.80</text><text x="80" y="298" class="small">Host VLAN interface · tag 80</text>
+<path class="inside" d="M215 310 V340"/>
+<rect class="chip" x="60" y="340" width="310" height="65" rx="8"/><text x="80" y="368">vmbr0</text><text x="80" y="393" class="small">Linux bridge · nic5 is a member</text>
+<path class="inside" d="M215 405 V435"/>
+<rect class="chip" x="60" y="435" width="310" height="70" rx="8"/><text x="80" y="464">nic5 · physical uplink</text><text x="80" y="490" class="small">10 Gb/s · full duplex</text>
+<text x="60" y="540" class="small">nic1 / vmbr1 is not this storage route</text>
+<rect class="box" x="585" y="145" width="310" height="505" rx="16"/>
+<text x="610" y="188" class="name">RelayX</text><text x="610" y="220" class="small">VLAN-BRIDGE · switched VLAN 80</text>
+<text x="610" y="275">sfp-sfpplus3</text><text x="610" y="302" class="small">Arrakis uplink</text>
+<text x="610" y="380">bond-caladan</text><text x="610" y="408" class="small">802.3ad / LACP</text>
+<text x="610" y="476">sfp-sfpplus4</text><text x="610" y="504" class="small">Forge uplink · hardware offload</text>
+<text x="610" y="560" class="small">ether35 / 36 / 39 / 40</text><text x="610" y="588" class="small">Four physical Caladan members</text>
+<path class="wire" d="M370 470 H585"/><text x="477" y="430" text-anchor="middle" class="label">10 Gb/s</text><text x="477" y="453" text-anchor="middle" class="small">Tagged VLAN 80</text>
+<rect class="box" x="1080" y="145" width="325" height="190" rx="16"/>
+<text x="1105" y="188" class="name">Arrakis</text><text x="1105" y="228">eno1 → vlan80</text><text x="1105" y="261" class="small">10 Gb/s negotiated</text><text x="1105" y="300" class="small">NFS storage services</text>
+<path class="wire" d="M895 270 H1080"/><text x="985" y="242" text-anchor="middle" class="label">10 Gb/s</text>
+<rect class="box" x="1080" y="365" width="325" height="285" rx="16"/>
+<text x="1105" y="405" class="name">Caladan</text><text x="1105" y="435" class="small">bond0 · four distributing members</text>
+<path class="wire" d="M895 467 H1080"/><text x="985" y="455" text-anchor="middle" class="small">ether35 · 1 Gb/s</text><text x="1105" y="474">eno4</text>
+<path class="wire" d="M895 513 H1080"/><text x="985" y="501" text-anchor="middle" class="small">ether36 · 1 Gb/s</text><text x="1105" y="520">eno1</text>
+<path class="wire" d="M895 559 H1080"/><text x="985" y="547" text-anchor="middle" class="small">ether39 · 1 Gb/s</text><text x="1105" y="566">eno3</text>
+<path class="wire" d="M895 605 H1080"/><text x="985" y="593" text-anchor="middle" class="small">ether40 · 1 Gb/s</text><text x="1105" y="612">eno2</text>
+<rect x="35" y="685" width="1370" height="130" rx="12" fill="#17293e"/>
+<text x="60" y="720">Storage traffic uses the physical fabric above — no additional dotted “Forge cable”.</text>
+<text x="60" y="751" class="small">Configured Forge NFS and SMB/CIFS stores route through vmbr0.80 without a gateway hop. No Cerberus routing on this path.</text>
+<text x="60" y="778" class="small">Caladan: 4 Gb/s aggregate across flows; a normal single flow remains limited to one 1 Gb/s member. Speeds are not throughput tests.</text>
+<text x="40" y="843" class="small">Forge port matched live on 24 October. NAS port mappings retain dated acceptance; current NAS link/member state was rechecked.</text>
+</svg>

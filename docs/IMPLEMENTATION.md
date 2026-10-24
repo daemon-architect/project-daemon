@@ -1,5 +1,8 @@
 # Implementation and rebuild entry point
 
+[All in-scope source components](showcase/component-index.md) · [Capability-to-result map](showcase/evidence-map.md) · [Actual architecture](showcase/architecture.md). These direct indexes distinguish inspectable source from deployment/acceptance and from missing rebuild inputs.
+
+
 ## Runtime activation and recovery inputs — October 24
 
 [Enterprise runtime acceptance](../implementations/enterprise-runtime-acceptance/README.md) provides the actual staged worker, command logging and audit-rule implementation, receipt collector, isolation verifier, 24 tests, command-level deployment/rollback and dated acceptance. It distinguishes the pending operations restart and full clean rebuild from completed component work.

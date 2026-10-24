@@ -30,7 +30,9 @@ Initial policy reserved roughly twenty percent pool headroom through a parent qu
 
 ## Network paths
 
-![Recorded Caladan storage links](../screenshots/caladan-storage-paths.png)
+[![Forge, RelayX, Arrakis and Caladan physical storage paths](../diagrams/storage-paths.svg)](../diagrams/storage-paths.svg)
+
+Forge's physical route is now explicit: `vmbr0.80 → vmbr0 → nic5 → RelayX sfp-sfpplus4`, verified 24 October at 10 Gb/s full duplex. NFS and CIFS stores use the same local VLAN 80 route without a gateway hop. [Complete path and sanitized receipt](../showcase/architecture.md#2-physical-storage-transport). The earlier Caladan-only screenshot remains in the dated gallery.
 
 The 15 October deployment changed Caladan to four-port IEEE 802.3ad LACP, with FAST negotiation and layer3+4 hashing. The four negotiated links are 1 Gb each; aggregate capacity can serve distributed flows while a normal single flow remains limited to a member's speed. The earlier failed 10 Gb path is not the active four-member design.
 

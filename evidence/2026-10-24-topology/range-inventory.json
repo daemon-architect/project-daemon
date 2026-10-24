@@ -1,0 +1,271 @@
+{
+  "checked_at": 1792854433.3449066,
+  "scope": "Hypervisor metadata only; guests not powered on or tested",
+  "guests": [
+    {
+      "name": "RANGE-SRV-DB01",
+      "vmid": 621,
+      "status": "stopped",
+      "template": false,
+      "cores": 2,
+      "memory_mib": "4096",
+      "vlans": [
+        "60"
+      ]
+    },
+    {
+      "name": "RANGE-SBX-META01",
+      "vmid": 703,
+      "status": "stopped",
+      "template": false,
+      "cores": 1,
+      "memory_mib": "1024",
+      "vlans": [
+        "160"
+      ]
+    },
+    {
+      "name": "RANGE-DC-02",
+      "vmid": 611,
+      "status": "stopped",
+      "template": false,
+      "cores": 4,
+      "memory_mib": "8192",
+      "vlans": [
+        "60"
+      ]
+    },
+    {
+      "name": "RANGE-SRV-FILE01",
+      "vmid": 622,
+      "status": "stopped",
+      "template": false,
+      "cores": 2,
+      "memory_mib": "2048",
+      "vlans": [
+        "60"
+      ]
+    },
+    {
+      "name": "RANGE-TPL-WINSERVER",
+      "vmid": 602,
+      "status": "stopped",
+      "template": true,
+      "cores": 4,
+      "memory_mib": "8192",
+      "vlans": [
+        "60"
+      ]
+    },
+    {
+      "name": "RANGE-SBX-LNX02",
+      "vmid": 701,
+      "status": "stopped",
+      "template": false,
+      "cores": 2,
+      "memory_mib": "2048",
+      "vlans": [
+        "160"
+      ]
+    },
+    {
+      "name": "RANGE-CTL-01",
+      "vmid": 530,
+      "status": "stopped",
+      "template": false,
+      "cores": 4,
+      "memory_mib": "8192",
+      "vlans": [
+        "80"
+      ]
+    },
+    {
+      "name": "RANGE-SRV-SCAN01",
+      "vmid": 680,
+      "status": "stopped",
+      "template": false,
+      "cores": 4,
+      "memory_mib": "8192",
+      "vlans": [
+        "60"
+      ]
+    },
+    {
+      "name": "RANGE-SBX-JUICE01",
+      "vmid": 702,
+      "status": "stopped",
+      "template": false,
+      "cores": 2,
+      "memory_mib": "2048",
+      "vlans": [
+        "160"
+      ]
+    },
+    {
+      "name": "RANGE-WKS001",
+      "vmid": 640,
+      "status": "stopped",
+      "template": false,
+      "cores": 4,
+      "memory_mib": "8192",
+      "vlans": [
+        "60"
+      ]
+    },
+    {
+      "name": "RANGE-SENSOR01",
+      "vmid": 660,
+      "status": "stopped",
+      "template": false,
+      "cores": 2,
+      "memory_mib": "4096",
+      "vlans": [
+        "60"
+      ]
+    },
+    {
+      "name": "RANGE-LAB-WAZUH01",
+      "vmid": 670,
+      "status": "stopped",
+      "template": false,
+      "cores": 4,
+      "memory_mib": "8192",
+      "vlans": [
+        "160"
+      ]
+    },
+    {
+      "name": "RANGE-WKS002",
+      "vmid": 641,
+      "status": "stopped",
+      "template": false,
+      "cores": 4,
+      "memory_mib": "8192",
+      "vlans": [
+        "60"
+      ]
+    },
+    {
+      "name": "RANGE-LNX001",
+      "vmid": 642,
+      "status": "stopped",
+      "template": false,
+      "cores": 2,
+      "memory_mib": "2048",
+      "vlans": [
+        "60"
+      ]
+    },
+    {
+      "name": "RANGE-TPL-WIN11",
+      "vmid": 604,
+      "status": "stopped",
+      "template": true,
+      "cores": 4,
+      "memory_mib": "8192",
+      "vlans": [
+        "60"
+      ]
+    },
+    {
+      "name": "RANGE-RED01",
+      "vmid": 650,
+      "status": "stopped",
+      "template": false,
+      "cores": 2,
+      "memory_mib": "4096",
+      "vlans": [
+        "160"
+      ]
+    },
+    {
+      "name": "RANGE-TPL-DEBIAN13",
+      "vmid": 600,
+      "status": "stopped",
+      "template": true,
+      "cores": 2,
+      "memory_mib": "2048",
+      "vlans": [
+        "60"
+      ]
+    },
+    {
+      "name": "RANGE-SRV-APP01",
+      "vmid": 620,
+      "status": "stopped",
+      "template": false,
+      "cores": 2,
+      "memory_mib": "2048",
+      "vlans": [
+        "60"
+      ]
+    },
+    {
+      "name": "RANGE-DC-01",
+      "vmid": 610,
+      "status": "stopped",
+      "template": false,
+      "cores": 4,
+      "memory_mib": "8192",
+      "vlans": [
+        "60"
+      ]
+    },
+    {
+      "name": "KALI",
+      "vmid": 103,
+      "status": "stopped",
+      "template": false,
+      "cores": 4,
+      "memory_mib": "32768",
+      "vlans": [
+        "160",
+        "60"
+      ]
+    },
+    {
+      "name": "RANGE-SBX-LNX01",
+      "vmid": 700,
+      "status": "stopped",
+      "template": false,
+      "cores": 2,
+      "memory_mib": "2048",
+      "vlans": [
+        "160"
+      ]
+    },
+    {
+      "name": "RANGE-DMZ-WEB01",
+      "vmid": 630,
+      "status": "stopped",
+      "template": false,
+      "cores": 2,
+      "memory_mib": "2048",
+      "vlans": [
+        "70"
+      ]
+    },
+    {
+      "name": "RANGE-SRV-FREEBSD01",
+      "vmid": 682,
+      "status": "stopped",
+      "template": false,
+      "cores": 2,
+      "memory_mib": "4096",
+      "vlans": [
+        "60"
+      ]
+    },
+    {
+      "name": "RANGE-SRV-OPENBSD01",
+      "vmid": 681,
+      "status": "stopped",
+      "template": false,
+      "cores": 2,
+      "memory_mib": "2048",
+      "vlans": [
+        "60"
+      ]
+    }
+  ]
+}

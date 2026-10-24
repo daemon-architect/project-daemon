@@ -1,0 +1,106 @@
+{
+  "checked_at": 1792854324.7798245,
+  "arrakis": {
+    "available": true,
+    "observed_at": 1792854310.2242417,
+    "storage_route_interface": "vlan80",
+    "switch_mapping": {
+      "eno1": "sfp-sfpplus3"
+    },
+    "switch_mapping_verified_at": 1792372724.198147,
+    "vlans": [
+      {
+        "name": "vlan80",
+        "tag": 80,
+        "parent": "eno1"
+      }
+    ],
+    "bonds": [],
+    "interfaces": [
+      {
+        "name": "eno3",
+        "state": "up",
+        "carrier": true,
+        "speed_mbps": 1000,
+        "mtu": 1500,
+        "ipv4_configured": false,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 0,
+        "tx_dropped": 0
+      },
+      {
+        "name": "eno4",
+        "state": "down",
+        "carrier": false,
+        "speed_mbps": null,
+        "mtu": 1500,
+        "ipv4_configured": false,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 0,
+        "tx_dropped": 0
+      },
+      {
+        "name": "eno1",
+        "state": "up",
+        "carrier": true,
+        "speed_mbps": 10000,
+        "mtu": 1500,
+        "ipv4_configured": false,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 0,
+        "tx_dropped": 0
+      },
+      {
+        "name": "eno2",
+        "state": "down",
+        "carrier": false,
+        "speed_mbps": null,
+        "mtu": 1500,
+        "ipv4_configured": false,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 0,
+        "tx_dropped": 0
+      }
+    ]
+  },
+  "caladan": {
+    "available": true,
+    "observed_at": 1792854310.759382,
+    "mode": "802.3ad",
+    "active": null
+  },
+  "caladan_members": [
+    {
+      "name": "eno3",
+      "link": "up",
+      "speed": "1000 Mbps",
+      "distributing": true,
+      "collecting": null
+    },
+    {
+      "name": "eno4",
+      "link": "up",
+      "speed": "1000 Mbps",
+      "distributing": true,
+      "collecting": null
+    },
+    {
+      "name": "eno1",
+      "link": "up",
+      "speed": "1000 Mbps",
+      "distributing": true,
+      "collecting": null
+    },
+    {
+      "name": "eno2",
+      "link": "up",
+      "speed": "1000 Mbps",
+      "distributing": true,
+      "collecting": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "New reviewed documentation and allowlisted topology receipts",
+  "sha256": {
+    "README.md": "e8cc6f5e26e1b80392470b444f2c0f4c908964d5602b54668f9ee3c1e4f8b461",
+    "docs/diagrams/storage-paths.svg": "dc9d485e4838550d445a40cb4304ebe78698fca4cc3dfe7ec98351752fe7a811",
+    "docs/showcase/architecture.md": "601b07f1fc46cb617f3fc4816a10f1327b7af61b1c7c16b9cea692acca3bf6c3",
+    "docs/showcase/component-index.md": "fc842e20ab1f533fed7c9ab48a62d1c0cd5dc26117150d1b1561579eb603ce5d",
+    "docs/showcase/evidence-map.md": "5c0636d74db5d5289cf00e064920838b944aa4698e462a2a76a89fd23199aaac",
+    "docs/showcase/range.md": "6be4eb3c10ab892df6cb5e536eff142ed064ec08481d8c68c5cb722e3e32c3b6",
+    "evidence/2026-10-24-topology/README.md": "d8a7ee5c5f0adec7717e3779e0e8f32cf141edcd4a779077342cc604cdcb0bfc",
+    "evidence/2026-10-24-topology/collect.py": "03abb7f30ed89adf6e882335875c3be97c64696e68c992ab028d325d35b61be3",
+    "evidence/2026-10-24-topology/forge-path-evidence.json": "2f481cc4cf0a7108f99b90f2bdb393ce46bad6969ac489c0620f8276684ba4ae",
+    "evidence/2026-10-24-topology/guest-inventory.json": "8d6bd1aa241f64ae06c4621576514564650be96889cbe1630f93d3ea80859cc7",
+    "evidence/2026-10-24-topology/nas-evidence.json": "4a67e00990da1e5764d0644463721c01c2ffcefb0b66c52a6f424ef5d54f4262",
+    "evidence/2026-10-24-topology/range-inventory.json": "5005120aed64747e5e108fb0e54cfe66a58da3538dec1eb454db0bd73450d015",
+    "evidence/2026-10-24-topology/storage-routes.json": "dc57068a01584cae695bd876dc3a1b4e7bac73c2cc52b72bbe7e911d67093e2c"
+  }
+}

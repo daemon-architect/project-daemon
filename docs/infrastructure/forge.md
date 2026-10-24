@@ -27,6 +27,12 @@ This table describes roles, not a claim that every listed guest is powered on. E
 
 **Purpose-based startup.** The intended boot policy starts necessary enterprise services, rather than automatically starting every exercise machine. Startup policy must be inspected alongside shared storage and service dependencies; a powered-on VM is not proof its application is ready.
 
+## Physical storage attachment
+
+[![Forge physical storage uplink](../diagrams/storage-paths.svg)](../diagrams/storage-paths.svg)
+
+Current 24 October kernel and switch evidence maps `vmbr0.80` through `vmbr0` and `nic5` to RelayX `sfp-sfpplus4`. Both physical ends negotiated 10 Gb/s; the switch reports full duplex and hardware offload. All inspected NFS/CIFS stores route through this VLAN 80 interface without a gateway. The separate `nic1/vmbr1` path is not this storage route. [Detailed evidence and protocols](../showcase/architecture.md#2-physical-storage-transport).
+
 ## Backup versus tested recovery
 
 The recorded MON restore used a temporary VM with all virtual NICs removed before boot, onboot disabled, limited resources and rate-limited input. Local checks verified the root filesystem, Grafana, Prometheus and Alertmanager, followed by ownership-checked cleanup. A separate LOG test established restore and OS boot from Caladan storage. Neither is a test of all guests or whole-site failover.

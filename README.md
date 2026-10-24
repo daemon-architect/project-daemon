@@ -1,202 +1,104 @@
-<div align="center">
+# Project DAEMON
 
-**Build and operate:** [commands, operating systems, source files and rebuild coverage](docs/IMPLEMENTATION.md).
+**A cybersecurity home lab with a production control plane, a segregated training estate, shared storage, a media pipeline and an evidence-driven command center.**
 
-# PROJECT DAEMON
-### A cyber range. An observed enterprise. A command center built to operate both.
+[Architecture and actual system roles](docs/showcase/architecture.md) · [Implementation and proof](docs/showcase/evidence-map.md) · [Explore the full Range](docs/showcase/range.md) · [Current delivery status](docs/CURRENT-STATUS.md)
 
-**Architecture · Detection engineering · Automation · Recovery · Operator experience**
+DAEMON integrates Proxmox, TrueNAS, MikroTik, OPNsense, Security Onion, Wazuh, private PKI, Prometheus/Grafana and a custom interface called **Phoenix**. Its engineering focus is the dependency between systems: where traffic goes, which service owns an action, whether evidence actually arrived, and what must pass before a change or recovery is accepted.
 
-Built and maintained by **Anansi**.
+## The environment, at a glance
 
-[Explore the capabilities](docs/showcase/capabilities.md) · [Case studies](docs/showcase/case-studies.md) · [Engineering decisions](docs/showcase/engineering.md) · [Delivery record](docs/showcase/delivery-record.md) · [Screenshot gallery](docs/screenshots/README.md)
+| Layer | What is actually here | Inspect it |
+|---|---|---|
+| Physical compute | Forge-01, Dell R630, 28 physical cores / 56 threads; current hypervisor inventory has 41 VM records, 11 running and 3 templates | [Hardware, guest allocations and roles](docs/showcase/architecture.md#1-the-physical-foundation) |
+| Shared storage | Arrakis production storage and Caladan encrypted storage/recovery; distinct RAIDZ2/RAIDZ3 layouts and workload policies | [Storage paths and protocols](docs/showcase/architecture.md#2-physical-storage-transport) |
+| Network | RelayX VLAN switching and storage/TAP transport; Cerberus routed policy and separate management/provider VPN functions | [Network boundaries](docs/showcase/architecture.md#3-network-responsibilities-and-boundaries) |
+| Security visibility | Argus network/host evidence, Enterprise Wazuh, source-attributed LOG, MON metrics, internal certificate identities | [Collection and detection paths](docs/showcase/architecture.md#5-security-visibility-has-several-independent-paths) |
+| Control and automation | Phoenix observations, bounded workers, operation receipts, update gates, recovery verification and visible task records | [Control flow](docs/showcase/architecture.md#6-phoenix-is-the-integration-layer) |
+| Training | Windows/Linux/BSD roles, Kali, deliberately vulnerable targets, ten-category OWASP fixtures, separate lab detection and recovery foundations | [Range systems and exercise walkthrough](docs/showcase/range.md) |
+| Media | Separate Plex, request/catalog and download guests; storage-aware acquisition, verification, indexing and playback | [Pipeline and published implementation](docs/showcase/architecture.md#7-media-is-a-dependency-pipeline-not-one-vm) |
 
-</div>
+Guest counts are a **24 October 2026 observation**, not an always-running target or a count of physical machines. Hardware/OS receipts retain their individual dates. [Raw allowlisted inventory](evidence/2026-10-24-topology/guest-inventory.json) · [Platform versions and collection method](docs/inventory/README.md).
 
----
+## See the connected lab
 
-Project DAEMON is a working home-lab engineering project: physical compute and storage, segmented environments, network and endpoint security monitoring, private PKI, automated operations, and a custom web command center called **Phoenix**. It also supports a media platform whose acquisition, processing, verification, cleanup, and playback dependencies are visible to the operator.
+[![Project DAEMON architecture map](docs/screenshots/daemon-public-master.png)](docs/screenshots/daemon-public-master.png)
 
-The objective is practical: **understand what is happening, inspect the evidence, perform a bounded action, and verify the result.** The lab is also a place to rehearse failures and build security exercises without treating production infrastructure as disposable.
+[Open the full-size architecture map](docs/screenshots/daemon-public-master.png) · [Read its recorded scope](docs/showcase/network-map.md). This is a dated architecture illustration; the evidence-backed guide below provides current observations and explicit limits.
 
-This repository is the project's showcase and technical documentation home. It contains curated implementation evidence—not a raw export of private operations notes. Documentation distinguishes deployed capabilities, historical acceptance results, and unfinished work.
+### Storage paths, explained
 
-**[Current delivery status — reviewed 22 October 2026](docs/CURRENT-STATUS.md)** · [Delivery board](https://github.com/users/daemon-architect/projects/1)
+[![Forge physical bridge and NIC path through RelayX to Arrakis and Caladan](docs/diagrams/storage-paths.svg)](docs/diagrams/storage-paths.svg)
 
-Encryption migration and controller replacement are complete. Phoenix is at **R62**. Configuration hardening, unattended update acceptance and full rebuild reproducibility remain in progress; see the evidence-backed status index.
+Forge's verified physical path is **`vmbr0.80 → vmbr0 → nic5 → RelayX sfp-sfpplus4`**, with a negotiated **10 Gb/s full-duplex** link. Configured network stores route over tagged VLAN 80 without a gateway hop. Arrakis has a 10 Gb/s path; Caladan has four 1Gb/s LACP members. The latter is aggregate capacity across flows, not a 4Gb/s single transfer. [Exact route, switch correlation, NAS observations and protocol evidence](docs/showcase/architecture.md#2-physical-storage-transport).
 
-## The connected lab
+## What an operator can actually do
 
-[![Project DAEMON architecture map: physical infrastructure, security platforms, storage dependencies, media workflows and isolated exercise environments](docs/screenshots/daemon-public-master.png)](docs/screenshots/daemon-public-master.png)
+### Follow an event from packet or host to a conclusion
 
-**[Open the full-size map](docs/screenshots/daemon-public-master.png) · [Read the paths and explore the implementation](docs/showcase/network-map.md)**
+A TAP/mirror observation, forwarded appliance log and endpoint-agent event are different evidence paths. Phoenix exposes source coverage, freshness, registration and indexing separately. Investigations retain the matching reason—such as exact flow context or a DNS association—and preserve references to the source records. Bounded packet exports and local CyberChef support analysis without making an unsupported automatic compromise verdict.
 
-*October 2026 architecture snapshot. Follow the network, storage, application, logging, metrics and trust paths from physical hardware to the services it supports. This illustration is documentation, not a live health or security assessment.*
+**Inspect the work:** [Security Onion workbench](docs/showcase/security-workbench.md) · [IOC worker and tests](automation/investigations/README.md) · [packet evidence broker](automation/packet-evidence/README.md) · [inventory consistency repair](implementations/inventory-consistency/README.md).
 
-## Understand the infrastructure
+### Make a controlled change and verify its effect
 
-Every system page explains **purpose → implementation → analysis tools → operating checks → evidence → recovery limits**.
+Phoenix's web identity reads cached observations and submits validated requests. Separate workers/brokers carry out scoped actions and publish receipts. Update eligibility, package installation, a running kernel and an activated shared library are distinct states. Scheduled owners keep checking without requiring an interactive assistant.
 
-| Compute | Storage | Network | Security and operations |
-|---|---|---|---|
-| [Forge-01](docs/infrastructure/forge.md) | [Arrakis](docs/infrastructure/storage.md#arrakis) | [RelayX](docs/infrastructure/relayx.md) | [Argus, Wazuh, LOG, MON and PKI](docs/infrastructure/security.md) |
-| [Phoenix / CTRL](docs/infrastructure/phoenix.md) | [Caladan](docs/infrastructure/storage.md#caladan) | [Cerberus](docs/infrastructure/cerberus.md) | [Scheduled operations](docs/infrastructure/operations.md) |
+**Inspect the work:** [Request-to-result sequence](docs/infrastructure/phoenix.md#request-and-evidence-flow) · [native update gates](automation/internet-update-readiness/README.md) · [actual staged activation worker and acceptance](implementations/enterprise-runtime-acceptance/README.md) · [work queue and release discipline](automation/phoenix-work-queue/README.md).
 
-[Start with the infrastructure map](docs/infrastructure/README.md) · [Inspect the evidence register](docs/infrastructure/evidence.md)
+### Learn, test a fix and recover an exercise
 
-## System and application updates
+The Range contains more than BSD. Windows identity/workstation roles, Linux application/database/file roles, Kali and vulnerable Sandbox targets support a broader training estate. The delivered OWASP administrator pilot supports briefings, hints, normal/abuse tests, evidence timelines, predefined teaching fixes and session reset/stop. Lab Wazuh has a separately verified synthetic event path. BSD adds PF/TLS and ZFS/jail foundations.
 
-**Phoenix now has a dedicated Updates workspace:** [schedules, results, holds and implementation](automation/internet-update-readiness/README.md#dedicated-updates-workspace--18-october-2026).
+**Inspect the work:** [Complete Range guide and actual attachments](docs/showcase/range.md) · [ten-category source, runbook and tests](automation/range-exercises/README.md) · [live lifecycle receipt](evidence/range-exercises/live-verification.json) · [scoped Nmap controls](automation/scanner-environments/README.md). Delegated learners and fully network-facing scenarios remain unfinished.
 
-[Update policy, schedules and verification](docs/infrastructure/system-updates.md) explains the guarded Enterprise package rollout, media OS updates, native application updaters, Seerr deployment checks, appliance exclusions and pending reboot/acceptance work. It separates recurring automation from one-time repairs.
+### Explain storage pressure, bandwidth and media dependencies
 
-## Recent engineering delivery
+Seerr requests, Radarr/Sonarr catalog state, Prowlarr indexers, SABnzbd acquisition, staging verification, shared storage and Plex playback form a chain. Phoenix can show where that chain is held and correlate a high-bandwidth interval with matching application history. An import is not automatically proof of indexing or playback; likely download attribution does not account for every WAN byte.
 
-[Shared RelayX / Arrakis / Caladan paths](automation/storage-network/README.md) and [autonomous update readiness](automation/internet-update-readiness/README.md): deployed source, live screenshots, exact freshness rules, operating checks, maintenance gates and honest verification limits.
+**Inspect the work:** [Media dependency diagram](docs/showcase/architecture.md#7-media-is-a-dependency-pipeline-not-one-vm) · [bandwidth correlator, exact limits and tests](implementations/phoenix-bandwidth-activity/README.md) · [signature automation](automation/media-signature-updates/README.md) · [native media update/boot acceptance](implementations/media-kernel-remediation/README.md).
 
-[Ten-category OWASP exercises and protected Proton operations](docs/showcase/range-and-vpn.md): inspectable source, eighteen new offline tests, live acceptance receipts, and a reviewed historical exercise screenshot. Provider profile activation subsequently passed a live user-selected switch; full Range integration and some recovery acceptance remain unfinished. See the [current activation record](automation/proton-activation/README.md).
+### Test recovery rather than count backup files
 
-## See the environment
+The project completed encrypted Arrakis cutover and guarded plaintext retirement. Recovery work checks archive identity, storage capacity and concurrent jobs, then uses isolated disposable guests for selected boot/service tests. Different retention policies apply to production and training workloads. A backup, an isolated boot and whole-environment restoration remain separate claims.
 
-![Phoenix observed Atlas: Enterprise, Range, Sandbox and DMZ](docs/screenshots/phoenix-atlas.png)
+**Inspect the work:** [Production recovery](assessments/arrakis-encryption-migration/PRODUCTION-RECOVERY.md) · [retirement source and gates](implementations/verified-original-retirement/README.md) · [retention policy and worker](implementations/workload-backup-retention/README.md) · [restore commands and isolation verifier](implementations/enterprise-runtime-acceptance/RESTORE-RUNBOOK.md).
 
-*The actual deployed Atlas, captured 15 October 2026. Environment membership and observed power/reachability are visible together. A green dot is an observation, not a security certification.*
+## Engineering results with inspectable proof
 
-| Area | What has been built |
-|---|---|
-| **Phoenix** | A dark operations interface with topology, dependencies, service access, telemetry, investigations, guarded operations, recovery evidence, media workflows, and project records. |
-| **Enterprise** | Proxmox compute, TrueNAS storage, OPNsense routing, MikroTik switching, PKI, monitoring, logging, and security platforms. |
-| **Security visibility** | Passive traffic analysis, DNS/connection/firewall context, endpoint telemetry, detection-health checks, and source freshness. |
-| **Range & Sandbox** | Separate exercise environments, Windows/Linux/BSD workloads, baseline/recovery mechanisms, traffic simulation, and isolated service foundations. |
-| **Autonomous operations** | Scheduled collectors, certificate renewal, scoped updates, capacity protection, import verification, backup checks, and bounded investigation jobs. |
-| **Media** | Plex, Seerr, Sonarr, Radarr, Prowlarr and SABnzbd, with dedicated staging, delivery checks, VPN-dependent acquisition controls, and public live-TV feeds. |
+| Problem | Implemented response | Evidence |
+|---|---|---|
+| Package collection existed but indexing was incomplete | Repaired manager synchronization and added recurring count/identity checks | [Source, native diagnosis, tests and real R63 screenshot](implementations/inventory-consistency/README.md) |
+| An agent appeared healthy without proof its logs arrived | Rate-limited markers, source-identity matching, expiry and explicit missing-data states | [Ten-host scheduled delivery implementation](implementations/enterprise-delivery-proof/README.md) |
+| Updated libraries were still mapped by running processes | Existing observer exposes activation debt; gated service/guest maintenance activates fixes | [Nine accepted guest cycles; Forge 23→1, CTRL 1→0; one operations guest pending](implementations/enterprise-runtime-acceptance/verification.json) |
+| Shared storage was shown as an unexplained dotted dependency | Correlated host NIC, bridge/VLAN route and physical switch port | [Fresh physical-path evidence](evidence/2026-10-24-topology/forge-path-evidence.json) |
+| Generic backup pruning and migration holds obscured usable capacity | Workload-specific retention, verified copy identity and separately accepted retirement | [Retention](implementations/workload-backup-retention/README.md) · [recovery chain](implementations/update-recovery-chain/README.md) |
+| Mobile navigation and evidence controls hid information | R60 labels, R61 wrapping, R62 priority evidence and R63 inventory consistency | [Current release/acceptance register](docs/CURRENT-STATUS.md) |
 
-## Follow an operator workflow
-
-**An alert appears → inspect related evidence.** Phoenix groups alert observations, links exact-flow and DNS context, and shows where each association came from. New scheduled IOC investigations gather historical Security Onion records and publish bounded results with source references. Missing endpoint coverage remains visible.
-
-**A service fails → inspect its dependencies.** The environment model connects workloads, storage, network paths, and services. Powered-off exercise systems are distinguished from unavailable production services; stale collectors cannot silently report healthy systems.
-
-**A change is needed → submit a guarded operation.** The browser submits a bounded request. Separate workers and authenticated brokers handle permitted actions, record results, and preserve an audit trail. This is not an unrestricted web shell.
-
-**A backup completes → test whether it restores.** Isolated restore checks boot selected copies without network interfaces and check local services. Phoenix distinguishes a backup file from a tested restore and makes the limits explicit.
-
-**A download finishes → verify delivery and reclaim staging.** Processing, import, verification, and cleanup are separate stages. Checkpointed work avoids repeating completed copies; staging deletion depends on delivery evidence and safety policy.
-
-[Walk through the complete capability map →](docs/showcase/capabilities.md)
-
-## Security analysis in the real interface
-
-![Automated investigation and source evidence](docs/screenshots/phoenix-investigations.png)
-
-*The worker collected related records and reported an inconclusive result with explicit limits. Evidence gathering is automated; uncertainty is not hidden.*
-
-## Architecture at a glance
-
-```mermaid
-flowchart TB
-    Operator[Authorized operator] --> Phoenix[Phoenix command center]
-    Phoenix --> Read[Cached collectors and evidence APIs]
-    Phoenix --> Queue[Guarded request inbox]
-    Queue --> Worker[Independent operation workers]
-    Phoenix --> Brokers[Authenticated console and terminal brokers]
-    Read --> Compute[Forge / Proxmox]
-    Read --> Storage[Arrakis and Caladan / TrueNAS]
-    Read --> Network[Cerberus / OPNsense and RelayX / MikroTik]
-    Read --> Security[Argus / Security Onion and Enterprise Wazuh]
-    Read --> Media[Plex and media services]
-    Worker --> Compute
-    Brokers --> Compute
-    Compute --> Enterprise[Enterprise workloads]
-    Compute --> Range[Range exercises]
-    Compute --> Sandbox[Sandbox workloads]
-    Compute --> DMZ[DMZ workloads]
-```
-
-*Logical responsibilities and integrations; arrows do not represent a complete firewall rule set or unrestricted network reachability.*
-
-## Enterprise security visibility
-
-![Security Onion coverage in Phoenix](docs/screenshots/phoenix-soc-coverage.png)
-
-*Agent registration, host logging and network observations are tracked separately. [Explore the workbench and packet-evidence implementation →](docs/showcase/security-workbench.md)*
-
-## Engineering you can inspect
-
-- **Protected management access:** preserve the operator's management VPN path through routing and firewall changes.
-- **Bounded collectors:** cached reads, explicit freshness, capped payloads and timeouts; remote collection is kept out of ordinary page requests.
-- **Privilege separation:** a dedicated web identity, protected request/result ownership, and separate broker authorization.
-- **Evidence-aware security:** source severity is not a compromise verdict; forwarded duplicates are not independent corroboration.
-- **Recovery beyond backup counts:** isolated boot tests, service checks, ownership checks, and cleanup receipts.
-- **Storage-aware automation:** dedicated staging, progress checkpoints, verified reclamation, and explicit dependency mapping.
-- **Honest networking:** four 1 Gb LACP members mean aggregate capacity across flows—not a 4 Gb single connection.
-
-[Read the decisions and tradeoffs →](docs/showcase/engineering.md)
-
-## Selected verified outcomes
-
-| Outcome | Evidence and limits |
-|---|---|
-| **Enterprise TLS logging** | The recorded migration delivered nine unique source tests exactly once; invalid identities and plaintext paths were tested. This proves those test deliveries, not every event's completeness. |
-| **Phoenix operations security** | Recorded acceptance checks cover unauthenticated denial, broker credential separation, guarded requests, and a dedicated unprivileged web identity. |
-| **Isolated recovery** | MON backup restore booted without network interfaces; Grafana, Prometheus and Alertmanager were checked locally. This is not whole-environment failover. |
-| **Media cleanup repair** | A repeated-copy checkpoint bug was corrected; one verified job reclaimed **23.47 GB** of staging while preserving library copies. |
-| **Public IPTV** | **16 channels** passed source/tuner checks after adding NHK WORLD-JAPAN; guide entries are generic live blocks, not full programme schedules. |
-| **Automated IOC evidence** | Scheduled read-only investigations are live; the latest UI verification found **23 enriched cases**. Results are bounded and are not automatic malware verdicts. |
-| **Responsive investigation UI** | Authenticated live-browser tests passed at **1600, 1280 and 390 px**, with no JavaScript errors in those checks. |
-
-These are dated implementation/acceptance observations, not continuous service guarantees. [Delivery record and evidence status →](docs/showcase/delivery-record.md)
-
-## Storage paths, explained
-
-![Observed Caladan LACP and logical storage paths](docs/screenshots/caladan-storage-paths.png)
-
-*Four negotiated 1 Gb links connect RelayX and Caladan. The dotted Forge line represents logical storage access, not a live physical link-health indicator. Sensitive address text is redacted.*
-
-## Operations and recovery
-
-![Operations intelligence and current attention items](docs/screenshots/phoenix-operations.png)
-
-*Dependencies and measured symptoms lead to inspectable evidence. Warnings remain visible in the showcase because identifying gaps is part of the work.*
-
-[View the capability screenshots →](docs/screenshots/README.md)
+[Full capability-to-source-and-result register](docs/showcase/evidence-map.md) · [All checked-in implementation components](docs/showcase/component-index.md) · [Actual dated screenshot gallery](docs/screenshots/README.md).
 
 ## Where to go next
 
-For a specific machine, start at the [system and capability index](docs/infrastructure/README.md). Each page links directly to its implementation and evidence.
-
-| Reader | Start here |
+| Reader | Direct starting point |
 |---|---|
-| Evaluating the project | [Capabilities and operator walkthroughs](docs/showcase/capabilities.md) |
-| Reviewing engineering decisions | [Architecture, constraints and tradeoffs](docs/showcase/engineering.md) |
-| Checking what actually shipped | [Delivery record](docs/showcase/delivery-record.md) |
-| Exploring the Range | [BSD architecture](docs/architecture/range-bsd.md) and [service foundations](docs/runbooks/range-jail-foundations.md) |
-| Reviewing recovery evidence | [Verification receipts](evidence/) |
-| Viewing the real interface | [Screenshot gallery](docs/screenshots/README.md) |
-| Operating or extending the lab | [Runbooks](docs/runbooks/) · [Automation](automation/) · [Tests](tests/) |
+| Understand the full network | [Architecture, system roles, resources and workflow diagrams](docs/showcase/architecture.md) |
+| Explore the Range | [Windows/Linux/BSD workloads, OWASP, lab detection, scanning and recovery](docs/showcase/range.md) |
+| Review the engineering | [Evidence map](docs/showcase/evidence-map.md) and [decisions/tradeoffs](docs/showcase/engineering.md) |
+| Inspect a particular machine | [Forge](docs/infrastructure/forge.md) · [Arrakis/Caladan](docs/infrastructure/storage.md) · [RelayX](docs/infrastructure/relayx.md) · [Cerberus](docs/infrastructure/cerberus.md) |
+| Inspect a platform | [Phoenix](docs/infrastructure/phoenix.md) · [Security services](docs/infrastructure/security.md) · [Operations](docs/infrastructure/operations.md) · [Updates](docs/infrastructure/system-updates.md) |
+| Rebuild or extend a component | [Implementation/runbook index](docs/IMPLEMENTATION.md) · [Source component catalogue](docs/showcase/component-index.md) |
+| Check completion and remaining work | [Current delivery status](docs/CURRENT-STATUS.md) · [Project tracking](docs/PROJECT-TRACKING.md) |
 
-## Current development
+## Current acceptance and remaining engineering
 
-Historical Wazuh queries for IOC investigations, stronger playbook-specific conclusions, remaining BSD service workflows, sensor capture-loss work, and a broader reviewed screenshot gallery remain active. High-quality PS5 playback still needs resolution; the server CPU increase did not establish a fix. A GTX 1660 SUPER has been acquired for a possible Plex acceleration upgrade; installation and performance acceptance remain pending. Encryption migration takes precedence over unrelated operational changes.
+Arrakis encrypted migration and original retirement are complete. Phoenix's latest recorded deployed frontend release is **R63**; backend maintenance receipts are tracked separately. The project has substantial executable source, runbooks and component acceptance, but **a complete clean environment rebuild from Git has not passed**.
 
-Some capabilities are documented from dated implementation records while their source and receipts are still being curated into this repository. Links and the delivery record identify the evidence level; the repository does not yet contain a complete rebuild package.
+Remaining work includes full bootstrap/configuration separation, the current operations guest's independent activation path, broader role-aware security hardening, sustained capture-capacity verification, appliance-specific event coverage, maintained isolated scanner origins and delegated/network-facing Range workflows. Some simulator, media and appliance implementation still needs curated publication. [Exact documentation gaps](docs/showcase/evidence-map.md#documentation-gaps-that-are-still-real).
 
-## Security and publication policy
+This is one primary compute host with shared-site storage. No installed UPS or accepted independent offline recovery destination is claimed. Configuration scores are not compliance certification; successful probes are not universal coverage. Documentation distinguishes current observation, dated acceptance, recorded capability and planned work.
 
-No WAN/VPN addresses, credentials, API keys, private keys, recovery material, raw packet captures, personal media, or unreviewed appliance exports belong here—even while this repository is private. Images and text are reviewed before publication. Production actions are not executed from GitHub Actions.
+## Publication and operating boundaries
 
-AI tools assisted engineering and documentation. The investigation workflow described here uses **deterministic code and rules**; it does not claim autonomous model inference, guaranteed malware attribution, or a breach-proof network.
+WAN/VPN addresses, credentials, API keys, private keys, tokens, recovery material, raw captures, personal media and unreviewed appliance exports are excluded from Git—even in the private repository. Publication follows an explicitly reviewed diff and pull request. Production operations are not run by GitHub Actions.
 
-## Contributing and operating boundaries
-
-Use a topic branch and pull request. Review the staged content for secrets and accuracy. Tests and documentation checks must not execute production operations. This repository is not a credential store or an unattended deployment channel.
-
-[Publication acceptance and maintenance procedure](docs/showcase/maintenance.md) explains what is complete, what is intentionally excluded, and how to update this showcase safely.
-
-
-Latest implementation: [Guarded Proton activation and Wi-Fi exceptions](automation/proton-activation/README.md), including source snapshots, tests, rollback design and explicit live-test limits.
-
-
-## Phoenix work queue and versioned releases
-
-Manage pending work in **Records → Work queue**. [Implementation, acceptance and release discipline](automation/phoenix-work-queue/README.md) describes the current **Phoenix R55** release and its retained-build history. Fingerprints identify deployed code; complete reproducible source coverage remains in progress. [RelayX security review](assessments/relayx/security-review-20261018.md) records required manual maintenance.
+AI tools assisted the engineering. The published investigation and maintenance workflows are deterministic code with bounded authority; undocumented runtime model inference and autonomous compromise verdicts are not claimed. [Publication procedure](docs/showcase/maintenance.md).

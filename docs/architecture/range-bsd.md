@@ -20,6 +20,6 @@ Follow-on components are a dedicated Range packet sensor, isolated exercise logg
 6. Return temporarily started guests to their prior stopped state after maintenance.
 
 ## Current evidence
-Both BSD guests have verified controller SSH administration. OpenBSD native TLS proxy and scoped port-access checks passed. FreeBSD has a separate healthy ZFS exercise pool and a successful disposable file snapshot/restore test. Both guests were gracefully stopped and post-change cold backups succeeded. See the phase-one runbook and evidence for scope and limitations. No application jails, dedicated sensor or scenario controller are claimed.
+Both BSD guests have verified controller SSH administration. OpenBSD native TLS proxy and scoped port-access checks passed. FreeBSD has a separate healthy ZFS exercise pool and a successful disposable file snapshot/restore test. Both guests were gracefully stopped and post-change cold backups succeeded. See the phase-one runbook and evidence for scope and limitations. At that phase-one checkpoint no application jails were claimed. Later [three jail foundations](../runbooks/range-jail-foundations.md) passed isolated lifecycle checks; networked applications remain unfinished. A provisioned sensor/control guest is not proof of an accepted sensor/scenario service. [Full Range guide and inventory](../showcase/range.md).
 
 This document contains no live addresses or authentication material.

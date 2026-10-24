@@ -1,0 +1,35 @@
+{
+  "checked_at": 1792854300.3999174,
+  "configured_storage_routes": [
+    {
+      "storage": "lab-baselines-caladan",
+      "protocol": "cifs",
+      "route_interface": "vmbr0.80",
+      "gateway_present": false
+    },
+    {
+      "storage": "ISO",
+      "protocol": "nfs",
+      "route_interface": "vmbr0.80",
+      "gateway_present": false
+    },
+    {
+      "storage": "BACKUP",
+      "protocol": "nfs",
+      "route_interface": "vmbr0.80",
+      "gateway_present": false
+    },
+    {
+      "storage": "VM",
+      "protocol": "nfs",
+      "route_interface": "vmbr0.80",
+      "gateway_present": false
+    },
+    {
+      "storage": "backup-caladan",
+      "protocol": "cifs",
+      "route_interface": "vmbr0.80",
+      "gateway_present": false
+    }
+  ]
+}

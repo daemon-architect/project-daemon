@@ -56,7 +56,7 @@ Automatic repair is intentionally narrower than diagnosis. Invalid configuration
 5. Validate the actual service path, its consumers, logs and failure handling.
 6. Resume the intended schedules and confirm fresh results.
 
-A NAS shutdown can affect guest data even if guest boot disks are local. A host shutdown can remove monitoring needed to supervise storage. During the active encryption migration, unrelated maintenance is paused unless specifically authorized. The documentation update itself changes no production schedule.
+A NAS shutdown can affect guest data even if guest boot disks are local. A host shutdown can remove monitoring needed to supervise storage. The historical migration maintenance hold has been released after accepted cutover/recovery; migration is complete. Current per-system recovery and idle gates remain. The documentation update itself changes no production schedule. [Current status](../CURRENT-STATUS.md).
 
 ## Direct sources
 
