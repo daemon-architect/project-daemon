@@ -1,0 +1,471 @@
+{
+  "recorded_at": 1792844560.5546112,
+  "tests": {
+    "count": 24,
+    "result": "PASS"
+  },
+  "scope": "Dated targeted runtime, audit and delivery maintenance; not a complete security clearance",
+  "receipts": {
+    "host-services-activation.json": {
+      "started_at": 1792842249.5542989,
+      "services": [
+        {
+          "unit": "rrdcached",
+          "active": true
+        },
+        {
+          "unit": "pvescheduler",
+          "active": true
+        },
+        {
+          "unit": "pveproxy",
+          "active": true
+        },
+        {
+          "unit": "pvedaemon",
+          "active": true
+        },
+        {
+          "unit": "pve-ha-crm",
+          "active": true
+        },
+        {
+          "unit": "pve-ha-lrm",
+          "active": true
+        },
+        {
+          "unit": "pve-cluster",
+          "active": true
+        }
+      ],
+      "completed_at": 1792842294.3667912,
+      "guest_processes_preserved": true,
+      "management_api_available": true,
+      "checkpoint": "/var/lib/daemon/security-hardening/host-library-activation-1792842250672671061"
+    },
+    "guest-activation-progress.json": {
+      "started_at": 1792844026.3095152,
+      "state": "completed",
+      "completed": [
+        {
+          "vmid": 541,
+          "new_qemu_process": true,
+          "boot_changed": true,
+          "services": [
+            "ssh",
+            "sshd",
+            "auditd",
+            "rsyslog",
+            "wazuh-agent",
+            "elastic-agent",
+            "ElasticEndpoint"
+          ],
+          "service_acceptance": true,
+          "replaced_decoder_mapping": false
+        },
+        {
+          "vmid": 522,
+          "new_qemu_process": true,
+          "boot_changed": true,
+          "services": [
+            "ssh",
+            "sshd",
+            "auditd",
+            "rsyslog",
+            "wazuh-agent",
+            "elastic-agent",
+            "ElasticEndpoint",
+            "grafana-server",
+            "prometheus"
+          ],
+          "service_acceptance": true,
+          "replaced_decoder_mapping": false
+        },
+        {
+          "vmid": 521,
+          "new_qemu_process": true,
+          "boot_changed": true,
+          "services": [
+            "ssh",
+            "sshd",
+            "auditd",
+            "rsyslog",
+            "wazuh-agent",
+            "elastic-agent",
+            "ElasticEndpoint"
+          ],
+          "service_acceptance": true,
+          "replaced_decoder_mapping": false
+        },
+        {
+          "vmid": 501,
+          "new_qemu_process": true,
+          "boot_changed": true,
+          "services": [
+            "ssh",
+            "sshd",
+            "auditd",
+            "rsyslog",
+            "wazuh-agent",
+            "elastic-agent",
+            "ElasticEndpoint",
+            "step-ca"
+          ],
+          "service_acceptance": true,
+          "replaced_decoder_mapping": false
+        },
+        {
+          "vmid": 525,
+          "new_qemu_process": true,
+          "boot_changed": true,
+          "services": [
+            "sshd",
+            "auditd",
+            "rsyslog",
+            "wazuh-manager",
+            "wazuh-indexer",
+            "filebeat",
+            "elastic-agent",
+            "ElasticEndpoint"
+          ],
+          "service_acceptance": true,
+          "replaced_decoder_mapping": false
+        },
+        {
+          "vmid": 100,
+          "new_qemu_process": true,
+          "boot_changed": true,
+          "services": [
+            "sshd",
+            "auditd",
+            "rsyslog",
+            "elastic-agent",
+            "docker"
+          ],
+          "service_acceptance": true,
+          "replaced_decoder_mapping": false
+        },
+        {
+          "vmid": 531,
+          "new_qemu_process": true,
+          "boot_changed": true,
+          "services": [
+            "sshd",
+            "auditd",
+            "rsyslog",
+            "wazuh-agent",
+            "elastic-agent",
+            "ElasticEndpoint",
+            "nginx",
+            "radarr",
+            "sonarr",
+            "prowlarr",
+            "seerr"
+          ],
+          "service_acceptance": true,
+          "replaced_decoder_mapping": false
+        },
+        {
+          "vmid": 532,
+          "new_qemu_process": true,
+          "boot_changed": true,
+          "services": [
+            "sshd",
+            "auditd",
+            "rsyslog",
+            "wazuh-agent",
+            "elastic-agent",
+            "ElasticEndpoint"
+          ],
+          "service_acceptance": true,
+          "replaced_decoder_mapping": false
+        },
+        {
+          "vmid": 523,
+          "new_qemu_process": true,
+          "boot_changed": true,
+          "services": [
+            "ssh",
+            "sshd",
+            "auditd",
+            "rsyslog",
+            "wazuh-agent",
+            "elastic-agent",
+            "ElasticEndpoint",
+            "phoenix-api"
+          ],
+          "service_acceptance": true,
+          "replaced_decoder_mapping": false
+        }
+      ],
+      "deferred": [],
+      "scope": "Nine reviewed Enterprise guests; current operations VM540 deliberately excluded",
+      "observed_at": 1792844292.0305943,
+      "current_vm": 523,
+      "phase": "service_acceptance",
+      "completed_at": 1792844292.0305917
+    },
+    "final-runtime.json": {
+      "checked_at": 1792844398.3825178,
+      "runtime": {
+        "forge": {
+          "observed_at": 1792844399.1684408,
+          "state": "activation_required",
+          "scope": "Deleted mappings of Brotli decoder and Unbound shared libraries only; not a complete runtime vulnerability assessment",
+          "observed_processes": 933,
+          "processes_vanished": 0,
+          "access_denied": 0,
+          "affected_processes": 1,
+          "groups": [
+            {
+              "kind": "virtual-machine-process",
+              "units": [],
+              "process_count": 1,
+              "libraries": [
+                "libbrotlidec.so"
+              ]
+            }
+          ]
+        },
+        "ctrl": {
+          "observed_at": 1792844399.6342745,
+          "state": "no_replaced_target_libraries",
+          "scope": "Deleted mappings of Brotli decoder and Unbound shared libraries only; not a complete runtime vulnerability assessment",
+          "observed_processes": 190,
+          "processes_vanished": 1,
+          "access_denied": 0,
+          "affected_processes": 0,
+          "groups": []
+        }
+      },
+      "refresh": {
+        "checked_at": 1792844400.0500422,
+        "owners": {
+          "daemon-internet-update-control.service": {
+            "request_accepted": true
+          },
+          "daemon-coverage-receipts.service": {
+            "request_accepted": true
+          },
+          "daemon-enterprise-vulnerability-monitor.service": {
+            "request_accepted": true
+          }
+        }
+      }
+    },
+    "git-sudo-logging.json": {
+      "completed_at": 1792842624.3296597,
+      "command_logged": true,
+      "file_mode": "0600",
+      "rotation_count": 7,
+      "native_rotation_active": true,
+      "persistent_audit_watch": true,
+      "protected_identity_files_unchanged": true,
+      "checkpoint": "/var/lib/daemon/security-hardening/sudo-log-1792842624283002635",
+      "test_command": "sudo -n /usr/bin/true"
+    },
+    "ops-sudo-logging.json": {
+      "completed_at": 1792842628.1660604,
+      "command_logged": true,
+      "file_mode": "0600",
+      "rotation_count": 7,
+      "native_rotation_active": true,
+      "persistent_audit_watch": true,
+      "protected_identity_files_unchanged": true,
+      "checkpoint": "/var/lib/daemon/security-hardening/sudo-log-1792842628099387615",
+      "test_command": "sudo -n /usr/bin/true"
+    },
+    "sudo-coverage-acceptance.json": {
+      "checked_at": 1792844214.098037,
+      "agents": {
+        "010": {
+          "scan_end": 1792843010,
+          "score": 54,
+          "passed": 103,
+          "failed": 85,
+          "not_applicable": 19,
+          "controls": {
+            "33178": "passed",
+            "33255": "passed"
+          },
+          "sudo_audit_manager_events": 1
+        },
+        "011": {
+          "scan_end": 1792842800,
+          "score": 56,
+          "passed": 108,
+          "failed": 84,
+          "not_applicable": 15,
+          "controls": {
+            "33178": "passed",
+            "33255": "passed"
+          },
+          "sudo_audit_manager_events": 1
+        }
+      },
+      "manager_services": {
+        "wazuh-manager": true,
+        "wazuh-indexer": true,
+        "filebeat": true
+      }
+    },
+    "sudo-index-acceptance.json": {
+      "checked_at": 1792844211.9859486,
+      "tls_hostname_verification": true,
+      "agents": {
+        "010": {
+          "indexed_count": 1,
+          "partial": false
+        },
+        "011": {
+          "indexed_count": 1,
+          "partial": false
+        }
+      }
+    },
+    "sudo-detection-deployment.json": {
+      "checked_at": 1792843702.8990602,
+      "rule_id": "120561",
+      "positive_cases": 3,
+      "unrelated_key_rejected": true,
+      "vendor_rules_changed": false,
+      "manager_services_active": true,
+      "checkpoint": "/var/lib/daemon/security-hardening/sudo-detection-1792843682164230719"
+    },
+    "index-grace-deployment.json": {
+      "deployed": true,
+      "checkpoint": "/var/lib/daemon/coverage-guard/index-grace-1792842908265955185",
+      "source_sha256": "a5420b0762600911ec0dafa6a167663ec64634d562b0dc94892c179a6f21bc31",
+      "delivery_summary": {
+        "verified": 10,
+        "pending": 0,
+        "unverified": 0,
+        "stale": 0,
+        "not-submitted": 0,
+        "query-failed": 0,
+        "identity-review": 0
+      },
+      "pending_is_not_verified": true,
+      "scheduled_timer_preserved": true
+    },
+    "scanner-current.json": {
+      "checked_at": 1792844102.7772536,
+      "engine_sha256": "1f889576636db0623539cb339df7d06c40ebf39e7919489eafa1160e29808f19",
+      "database_metadata": {
+        "Version": 2,
+        "NextUpdate": "2026-10-25T01:18:19.814880324Z",
+        "UpdatedAt": "2026-10-24T01:18:19.814880615Z",
+        "DownloadedAt": "2026-10-24T01:54:39.50430182Z"
+      },
+      "assessment_keys": [
+        "available",
+        "observed_at",
+        "state",
+        "scope",
+        "hosts",
+        "excluded",
+        "gaps",
+        "database_updated_at",
+        "completed_at"
+      ],
+      "assessment_time": 1792836158.9674993,
+      "database_timer": true,
+      "assessment_timer": true
+    },
+    "endpoint-acceptance.json": {
+      "checked_at": 1792844413.9140847,
+      "endpoints": {
+        "phoenix": {
+          "curl_exit": 60,
+          "http_status": "000",
+          "default_tls_verification": true
+        },
+        "media": {
+          "curl_exit": 28,
+          "http_status": "000",
+          "default_tls_verification": true
+        },
+        "requests": {
+          "curl_exit": 28,
+          "http_status": "000",
+          "default_tls_verification": true
+        },
+        "downloads": {
+          "curl_exit": 28,
+          "http_status": "000",
+          "default_tls_verification": true
+        }
+      }
+    },
+    "controller-endpoints.json": {
+      "checked_at": 1792844483.3518414,
+      "vantage": "controller",
+      "endpoints": {
+        "phoenix": {
+          "curl_exit": 0,
+          "http_status": "200",
+          "default_tls_verification": true
+        },
+        "media": {
+          "curl_exit": 0,
+          "http_status": "200",
+          "default_tls_verification": true
+        },
+        "requests": {
+          "curl_exit": 0,
+          "http_status": "307",
+          "default_tls_verification": true
+        },
+        "downloads": {
+          "curl_exit": 0,
+          "http_status": "303",
+          "default_tls_verification": true
+        }
+      }
+    },
+    "final-observers.json": {
+      "checked_at": 1792844548.512473,
+      "assessment": {
+        "observed_at": 1792844416.6134872,
+        "completed_at": 1792844504.016176,
+        "state": "assessed",
+        "host_count": 11,
+        "all_assessed": true,
+        "database_updated_at": 1792804699.81488,
+        "engine_matches_reviewed_artifact": true
+      },
+      "delivery": {
+        "observed_at": 1792844402.1169176,
+        "summary": {
+          "verified": 10,
+          "pending": 0,
+          "unverified": 0,
+          "stale": 0,
+          "not-submitted": 0,
+          "query-failed": 0,
+          "identity-review": 0
+        },
+        "all_collection_healthy": true,
+        "grace_seconds": 120
+      },
+      "timers": {
+        "daemon-coverage-receipts.timer": true,
+        "daemon-scanner-database.timer": true,
+        "daemon-enterprise-vulnerability-monitor.timer": true,
+        "daemon-internet-update-control.timer": true
+      }
+    }
+  },
+  "phoenix_rendering": {
+    "observed_at": 1792844616.0761156,
+    "route": "/#updates",
+    "authenticated": true,
+    "runtime_warnings_visible": true,
+    "forge_one_remaining_visible": true,
+    "obsolete_controller_warning_absent": true,
+    "mobile_overflow": false,
+    "javascript_errors": 0,
+    "mutating_controls_executed": false,
+    "scope": "Real rendered read-only attention panel; TLS verified separately using native default trust."
+  }
+}

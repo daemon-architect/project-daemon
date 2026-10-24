@@ -1,5 +1,8 @@
 # Enterprise library updates and runtime activation
 
+> Subsequent October 24 acceptance: [Forge services, nine guest processes, sudo audit delivery and restore inputs](../enterprise-runtime-acceptance/README.md). Earlier runtime counts below are historical; the operations guest remains pending.
+
+
 A successful package installation can leave long-running processes using the replaced library. This component separates repository eligibility, installed package state, process activation, and recovery evidence.
 
 ## Accepted implementation — 24 October 2026

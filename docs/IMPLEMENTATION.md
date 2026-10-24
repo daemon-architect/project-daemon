@@ -1,5 +1,10 @@
 # Implementation and rebuild entry point
 
+## Runtime activation and recovery inputs — October 24
+
+[Enterprise runtime acceptance](../implementations/enterprise-runtime-acceptance/README.md) provides the actual staged worker, command logging and audit-rule implementation, receipt collector, isolation verifier, 24 tests, command-level deployment/rollback and dated acceptance. It distinguishes the pending operations restart and full clean rebuild from completed component work.
+
+
 ## Current library remediation and activation evidence — October 24
 
 [Enterprise library activation](../implementations/enterprise-library-activation/README.md) contains exact-package guards, the deployed eleven-target observer extension, an idempotent guarded installer, nineteen tests, dated receipts, real Phoenix screenshots, and command-level operations/recovery. Manager-collected versions are accepted; runtime activation remains explicitly unfinished. Full clean environment rebuild acceptance remains open.

@@ -1,0 +1,21 @@
+{
+  "sha256": {
+    "PACKAGE-RUNBOOK.md": "b82241f40e688ced8bd797d7e55c5e9ab415c19c63d9f9ae583289b56ea64338",
+    "README.md": "7ea067a573bbb6703ea52884d27af24d14575b6ec9193da00cac4fbd5c86d844",
+    "RESTORE-RUNBOOK.md": "217396e93979ba3b347185ad357ec37d8df6a2c5456c9a0a2d19fd0cd02ddb7f",
+    "agent_guard.py": "e1575f6ac6c5a878544dc4d3e158f7d9950fd74871b70cc68104228fe92a97aa",
+    "aggregate.py": "a5420b0762600911ec0dafa6a167663ec64634d562b0dc94892c179a6f21bc31",
+    "delivery_query.py": "8d5149607c62586296e921f8c152ee19dc444c175b6dd69dff2f4e990f12daf1",
+    "extend_sudo_detection.py": "b78c9b00ef11647cec1cc9dc2699d6eb4e3dd0d007e46c86b143ec2a6a269393",
+    "guest_activation.py": "bec26cbb52afd78aeedac01623a4890a81e0a1d5c75701e576e9389cb63a9a66",
+    "runtime-attention-desktop.png": "f6e413679411582eee8e3892fe667d0cc36cf9c0b064d41aa7413b81d962610e",
+    "runtime-attention-mobile.png": "c34f6d5db2b4ea8125cbe0ccdfb4c3a3e760bbe8f5d57383dbfaf9eba593c026",
+    "sudo_logging.py": "761e7b2f087d6a394ccec73fac34a248490995a92c0125007438f868d9d864f0",
+    "test_delivery.py": "1aefbe12db7405fb4aab23f9ea39cf3c22d483a86bc488f98e84ef12e657bee9",
+    "test_guest_activation.py": "424de3e5929e6d3d2b9c9b9078a2a073e11bd0f85c61b9d1f8d039d2c159780c",
+    "test_index_grace.py": "a3d15b47575ab47d23c83f641d3769c3819c49eab8d615810294e3bc89e7662e",
+    "test_restore_isolation.py": "a11eb909c3d8e79b18b45d0ac3a87eb95a28fb5cc53e094a761b0543e06c40cc",
+    "verification.json": "f6087cfc301a7a310a9a9007d8cb2c18b93d8205c91ec5670cdb19ceff06ec03",
+    "verify_isolated_restore.py": "54d430a90f4495b36c8f0ad2b78ea6765e0a1dee6bc81cd628f5d5424c422590"
+  }
+}
