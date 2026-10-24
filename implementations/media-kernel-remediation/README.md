@@ -1,5 +1,8 @@
 # Media kernel activation and unused-client remediation
 
+> Subsequent October 23 acceptance: [oldest media kernel retirement, controller client removal/trust and fresh assessments](../enterprise-package-hardening/README.md). The running and tested fallback kernels remain; four earlier client removals below retain their dated scope.
+
+
 On 23 October 2026, the natural update window installed a newer security kernel
 on three Rocky Linux 10.2 media guests. Installation and boot acceptance were
 separate: the guests initially still ran `6.12.0-211.66.1.el10_2.x86_64`.

@@ -1,5 +1,10 @@
 # Implementation and rebuild entry point
 
+## Current security-assurance inputs — October 23
+
+Use [current delivery guard/query/collector source and deployment inputs](../implementations/enterprise-delivery-proof/README.md) and [current package cleanup, controller trust and refresh-before-assessment workers](../implementations/enterprise-package-hardening/README.md). The earlier Enterprise assurance directory remains a dated checkpoint; the links here identify its accepted successors directly. Full clean environment rebuild acceptance remains unfinished.
+
+
 **[Current delivery and acceptance status](CURRENT-STATUS.md)** — distinguish checked-in source, deployed acceptance and unfinished rebuild work.
 
 The repository is not yet a complete clean-room rebuild of Project DAEMON. Narrative capability pages describe outcomes; the source links below expose the actual checked-in implementation. Source presence alone does not mean all provisioning prerequisites are captured.

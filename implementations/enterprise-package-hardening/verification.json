@@ -1,0 +1,242 @@
+{
+  "media_kernel_retirement": {
+    "plex": {
+      "observed_at": 1792806348.2838545,
+      "completed_at": 1792806381.5646086,
+      "role": "plex",
+      "running_kernel": "6.12.0-211.67.1.el10_2.x86_64",
+      "fallback_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+      "removals": [
+        "kernel-core-6.12.0-211.65.1.el10_2.x86_64",
+        "kernel-modules-6.12.0-211.65.1.el10_2.x86_64",
+        "kernel-modules-core-6.12.0-211.65.1.el10_2.x86_64",
+        "kernel-modules-extra-6.12.0-211.65.1.el10_2.x86_64"
+      ],
+      "installs": [],
+      "executed": true,
+      "protected_boot_artifacts_unchanged": true,
+      "default_kernel_unchanged": true,
+      "required_services_active": true,
+      "boot_identity_unchanged": true,
+      "boot_bytes_reclaimed": 72802304,
+      "recovery": "Running kernel and previously tested fallback retained; no rollback reboot performed"
+    },
+    "media": {
+      "observed_at": 1792806581.9263792,
+      "completed_at": 1792806602.7662656,
+      "role": "media",
+      "running_kernel": "6.12.0-211.67.1.el10_2.x86_64",
+      "fallback_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+      "removals": [
+        "kernel-core-6.12.0-211.65.1.el10_2.x86_64",
+        "kernel-modules-6.12.0-211.65.1.el10_2.x86_64",
+        "kernel-modules-core-6.12.0-211.65.1.el10_2.x86_64",
+        "kernel-modules-extra-6.12.0-211.65.1.el10_2.x86_64"
+      ],
+      "installs": [],
+      "executed": true,
+      "protected_boot_artifacts_unchanged": true,
+      "default_kernel_unchanged": true,
+      "required_services_active": true,
+      "boot_identity_unchanged": true,
+      "boot_bytes_reclaimed": 72810496,
+      "recovery": "Running kernel and previously tested fallback retained; no rollback reboot performed"
+    },
+    "download": {
+      "observed_at": 1792806602.966718,
+      "completed_at": 1792806621.2316935,
+      "role": "download",
+      "running_kernel": "6.12.0-211.67.1.el10_2.x86_64",
+      "fallback_kernel": "6.12.0-211.66.1.el10_2.x86_64",
+      "removals": [
+        "kernel-core-6.12.0-211.65.1.el10_2.x86_64",
+        "kernel-modules-6.12.0-211.65.1.el10_2.x86_64",
+        "kernel-modules-core-6.12.0-211.65.1.el10_2.x86_64",
+        "kernel-modules-extra-6.12.0-211.65.1.el10_2.x86_64"
+      ],
+      "installs": [],
+      "executed": true,
+      "protected_boot_artifacts_unchanged": true,
+      "default_kernel_unchanged": true,
+      "required_services_active": true,
+      "boot_identity_unchanged": true,
+      "boot_bytes_reclaimed": 72818688,
+      "recovery": "Running kernel and previously tested fallback retained; no rollback reboot performed"
+    }
+  },
+  "controller_unused_client": {
+    "checked_at": 1792806038.417291,
+    "removed_packages": [
+      "inetutils-telnet"
+    ],
+    "installed_version_before": "2:2.6-3+deb13u3",
+    "authentication_preserved": true,
+    "active_services_preserved": true,
+    "rollback_requires_repository_access": true
+  },
+  "controller_client_preflight": {
+    "installed_clients": [
+      "inetutils-telnet"
+    ],
+    "active_source_reference_count": 0,
+    "passive_source_reference_count": 2,
+    "source_files_checked": 1070,
+    "simulation_remove_packages": [
+      "inetutils-telnet"
+    ],
+    "simulation_available": true,
+    "simulation_install_packages": []
+  },
+  "controller_root_trust": {
+    "observed_at": 1792806609.5329304,
+    "root_fingerprint_independently_verified": true,
+    "existing_authority_registered": true,
+    "only_expected_authority_added": true,
+    "previous_trust_anchors_preserved": true,
+    "default_trusted_phoenix_https": 200,
+    "authentication_unchanged": true,
+    "application_restart_required": false
+  },
+  "assessment_order": {
+    "observed_at": 1792806866.1585054,
+    "database_refresh_requested_before_assessment": true,
+    "parent_unit_unchanged": true,
+    "existing_freshness_gate_unchanged": true,
+    "database_service_privileges_unchanged": true
+  },
+  "native_assessment_completion": {
+    "observed_at": 1792806946.7681952,
+    "database_age_seconds": 2247,
+    "database_fresh": true,
+    "database_downloaded_at": "2026-10-24T01:54:39.50430182Z",
+    "services": "Result=success\nExecMainStartTimestamp=Fri 2026-10-23 21:54:26 EDT\nExecMainExitTimestamp=Fri 2026-10-23 21:54:39 EDT\nExecMainStatus=0\nId=daemon-scanner-database.service\nActiveState=inactive\nSubState=dead\n\nResult=success\nExecMainStartTimestamp=Fri 2026-10-23 21:54:39 EDT\nExecMainExitTimestamp=Fri 2026-10-23 21:55:40 EDT\nExecMainStatus=0\nId=daemon-enterprise-vulnerability-monitor.service\nActiveState=inactive\nSubState=dead\n",
+    "assessment_state": "assessed",
+    "assessment_completed_at": 1792806940.9136677
+  },
+  "vendor_configuration": {
+    "observed_at": 1792806894.8939643,
+    "agents": {
+      "003": {
+        "ended_at": 1792793909,
+        "score": 54,
+        "passed": 105,
+        "failed": 86,
+        "not_applicable": 16
+      },
+      "004": {
+        "ended_at": 1792806625,
+        "score": 57,
+        "passed": 105,
+        "failed": 78,
+        "not_applicable": 24,
+        "telnet_control": [
+          {
+            "id": 33089,
+            "result": "passed"
+          }
+        ],
+        "telnet_inventory_rows": 0
+      },
+      "005": {
+        "ended_at": 1792793891,
+        "score": 56,
+        "passed": 104,
+        "failed": 79,
+        "not_applicable": 24
+      },
+      "006": {
+        "ended_at": 1792793880,
+        "score": 59,
+        "passed": 113,
+        "failed": 76,
+        "not_applicable": 18
+      },
+      "007": {
+        "ended_at": 1792793897,
+        "score": 60,
+        "passed": 113,
+        "failed": 75,
+        "not_applicable": 19
+      },
+      "010": {
+        "ended_at": 1792774010,
+        "score": 54,
+        "passed": 102,
+        "failed": 86,
+        "not_applicable": 19
+      },
+      "011": {
+        "ended_at": 1792773997,
+        "score": 55,
+        "passed": 106,
+        "failed": 86,
+        "not_applicable": 15
+      }
+    }
+  },
+  "https": {
+    "observed_at": 1792806729.3741565,
+    "front_doors": {
+      "seerr": {
+        "http": 200,
+        "default_tls_trust_verified": true
+      },
+      "radarr": {
+        "http": 200,
+        "default_tls_trust_verified": true
+      },
+      "sonarr": {
+        "http": 200,
+        "default_tls_trust_verified": true
+      },
+      "prowlarr": {
+        "http": 200,
+        "default_tls_trust_verified": true
+      },
+      "sabnzbd": {
+        "http": 200,
+        "default_tls_trust_verified": true
+      },
+      "qbittorrent": {
+        "http": 200,
+        "default_tls_trust_verified": true
+      }
+    }
+  },
+  "coverage_delivery_after": {
+    "verified": 10,
+    "pending": 0,
+    "unverified": 0,
+    "stale": 0,
+    "not-submitted": 0,
+    "query-failed": 0,
+    "identity-review": 0
+  },
+  "tests": {
+    "unit_tests": 8,
+    "result": "PASS"
+  },
+  "limitations": [
+    "Package matches are not proof of exploitable exposure.",
+    "Database versions changed between the compared assessments; do not attribute every count delta to this batch.",
+    "Retained fallback kernel matches remain visible; no rollback boot was performed.",
+    "Neither this scan nor these tests establish a malware-free or universally secure environment."
+  ],
+  "remaining_media_finding_applicability": {
+    "observed_at": 1792807413.7060297,
+    "media": {
+      "PLEX-01": {
+        "total_matches": 72,
+        "all_matches_reference_retained_fallback": true
+      },
+      "MEDIA-OPS-01": {
+        "total_matches": 72,
+        "all_matches_reference_retained_fallback": true
+      },
+      "MEDIA-DOWNLOAD-01": {
+        "total_matches": 72,
+        "all_matches_reference_retained_fallback": true
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-23",
+  "sha256": {
+    "test_passive_dependencies.py": "d9b845dc546222e484d70abd170b6b490724519730c9cb3550b2191c323656d2",
+    "phoenix-verification.json": "adad3dab10d60fb4788b56f2f04434969fd5e92173da9f77c6d949e5cef64070",
+    "README.md": "1d0e4fe6e0892a373c6844c1f800299ffc79e5984406140d3d28e2d3fa315374",
+    "telnet_dependency_preflight.py": "1b159c59436663206f5485fadff2d0e020091a68957fa54ffa73dcb672760ee1",
+    "RUNBOOK.md": "f3bd191fd1d70ecbead0932137c62a645f0f5f5c241053869b9feefb700c34f8",
+    "test_controller_root.py": "1ad9db93baabecd20ee5deb08e2d129c2d044d85c4424807e715da60918e7e85",
+    "remove_unused_telnet.py": "8565959c7d2198b145dcc0c7a83ff80a3f2406dd23cc48ac1b5920cf9c48ac95",
+    "verification.json": "3e41f7df07d4b8a4bb18912546f84da5d9d8d85cab888cc76f26104e643179de",
+    "assessment-comparison.json": "bcad72c7ff29f6eae7198f8d6797d6bf636bd87a1de5c202378006db72a95611",
+    "test_kernel_retirement.py": "59fa78a6c200e9768e0e77804f25d0ecc6337b09e0eb2ef34a42db2009018aca",
+    "register_controller_root.py": "71ca83248208fac33ae868b69f545b198996fa98167b03d8a3611d9003ab0f93",
+    "order_assessment_database.py": "a33d0be14fd08d287c8559d5fb8709cce05151dabfbb33feb860fd79d9650c05",
+    "retire_obsolete_kernel.py": "5dfb612b8de1a6d8b53f47362448ada947d6327fb3e27e7097541c7ac64afa59"
+  },
+  "source_paths": {
+    "retire_obsolete_kernel.py": "Reviewed transient root worker on three media guests",
+    "telnet_dependency_preflight.py": "Reviewed transient controller collector with exact passive-source fingerprints",
+    "remove_unused_telnet.py": "Existing guarded removal worker; controller acceptance added",
+    "register_controller_root.py": "Reviewed transient controller CA registration worker",
+    "order_assessment_database.py": "Reviewed controller installer for /etc/systemd/system/daemon-enterprise-vulnerability-monitor.service.d/database.conf",
+    "verification.json": "Allowlisted native package/service/trust/assessment receipts",
+    "assessment-comparison.json": "Two dated summaries from /var/lib/daemon/enterprise-vulnerability-monitor",
+    "phoenix-verification.json": "Authenticated deployed Phoenix /#security-coverage rendering"
+  },
+  "review": "Exact source and prose reviewed, receipts field-allowlisted; no raw journals, package databases, endpoint identities, credentials, certificate material or unrelated content exported."
+}
