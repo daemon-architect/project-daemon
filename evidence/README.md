@@ -1,6 +1,6 @@
 # Evidence library
 
-[Project home](../README.md) · [Delivery record](../docs/showcase/delivery-record.md)
+[Project home](../README.md) · [Delivery record](../docs/archive/delivery-record.md)
 
 | Artifact | What it supports |
 |---|---|
@@ -13,4 +13,4 @@
 | [Git isolated restore](git-workstation-restore-2026-10-15.json) | Scope-limited restoration of the Git workstation backup. |
 | [Screenshot manifest](../docs/screenshots/manifest.json) | Capture timestamps, routes, captions, redaction review and image hashes. |
 
-Evidence is deliberately small and sanitized. Raw logs, packet payloads, credential-bearing notes and appliance backups are excluded. The [delivery record](../docs/showcase/delivery-record.md) distinguishes published receipts from claims backed by internal records awaiting export review.
+Evidence is deliberately small and sanitized. Raw logs, packet payloads, credential-bearing notes and appliance backups are excluded. The [delivery record](../docs/archive/delivery-record.md) distinguishes published receipts from claims backed by internal records awaiting export review.

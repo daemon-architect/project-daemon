@@ -20,7 +20,7 @@ Phoenix is the operator interface. Compute, storage, switching, routing, identit
 | **Enterprise Wazuh** | Host logging, security configuration evidence, agent coverage and package findings | [Coverage, recovery and assessment](security.md#enterprise-wazuh) |
 | **LOG, MON and PKI** | Attributed log transport, metrics/alerts, certificate identity and renewal | [Shared enterprise services](security.md#shared-enterprise-services) |
 | **Phoenix / CTRL** | Cached evidence, topology, service directory, investigation tools and guarded actions | [Operator workflow and implementation map](phoenix.md) |
-| **Range and Sandbox** | Isolated exercises, BSD services, baselines, recovery and telemetry validation | [Exercise implementation](../showcase/range-and-vpn.md) · [BSD design](../architecture/range-bsd.md) |
+| **Range and Sandbox** | Isolated exercises, BSD services, baselines, recovery and telemetry validation | [Complete Range and exercise implementation](../showcase/range.md) · [BSD design](../architecture/range-bsd.md) |
 | **System and application updates** | Guarded package rollout, application release checks and deliberate appliance maintenance | [Policy, schedules, verification and gaps](system-updates.md) |
 | **Scheduled operations** | Health collection, bounded repair, package assessment and restore eligibility | [Who runs what, how often, and under which gates](operations.md) |
 

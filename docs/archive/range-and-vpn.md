@@ -1,5 +1,7 @@
 # Verified exercises and protected VPN operations
 
+> **Historical checkpoint, archived 24 October 2026.** Earlier status statements below are retained as history, not current health or pending work. See the [archive index](README.md) for current replacements.
+
 ## What the operator can do
 
 Phoenix now provides ten synthetic OWASP Top 10:2025 exercises with session-scoped testing, a predefined teaching fix, positive/negative verification, reset and stop controls. Each category has a legitimate control and an abuse case where applicable. The logging exercise separately checks lab Wazuh evidence.
@@ -18,7 +20,7 @@ Phoenix now provides ten synthetic OWASP Top 10:2025 exercises with session-scop
 
 Phoenix has a protected profile-upload page and a primary-hop location label. The collector matches the runtime peer to known profile metadata and clears unmatched/conflicting labels. The pure [location matcher and tests](../../automation/proton-location/README.md) are included. The [staging UI receipt](../../evidence/proton/staging-ui-verification.json) records authentication, request rejection and desktop/mobile checks.
 
-The upload-only state above was the earlier staging checkpoint. Later live switching and guarded recovery passed their separately recorded acceptance: [current activation implementation](../../automation/proton-activation/README.md) and [recovery tests](../../automation/proton-activation/RECOVERY-VALIDATION.md). No VPN profile or address is exported. [Full Range guide](range.md) covers the broader training estate.
+The upload-only state above was the earlier staging checkpoint. Later live switching and guarded recovery passed their separately recorded acceptance: [current activation implementation](../../automation/proton-activation/README.md) and [recovery tests](../../automation/proton-activation/RECOVERY-VALIDATION.md). No VPN profile or address is exported. [Full Range guide](../showcase/range.md) covers the broader training estate.
 
 ## Remaining work
 

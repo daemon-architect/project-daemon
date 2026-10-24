@@ -1,0 +1,96 @@
+{
+  "collected_at": 1792856313.415435,
+  "host": "CTRL",
+  "method": "Read-only AST inventory and allowlisted systemd metadata; no module execution, environment values, command arguments or operational state payloads.",
+  "modules": [
+    {
+      "path": "/opt/daemon/phoenix/api/traffic.py",
+      "bytes": 2301,
+      "sha256": "29e1754d127c2a4ab299d57a731cbd9f0fc3f4eab49ff94a25a5628487a896cb",
+      "imports": [
+        "fcntl",
+        "json",
+        "os",
+        "pathlib",
+        "subprocess",
+        "time",
+        "uuid"
+      ],
+      "functions": [
+        "read",
+        "submit"
+      ]
+    },
+    {
+      "path": "/opt/daemon/phoenix/execution/traffic_monitor.py",
+      "bytes": 12170,
+      "sha256": "b89510e22696791a81c5bcc1486875855eecf47f356d8af45ae9f127b2e87b2c",
+      "imports": [
+        "argparse",
+        "datetime",
+        "fcntl",
+        "json",
+        "os",
+        "pathlib",
+        "shlex",
+        "subprocess",
+        "time",
+        "zoneinfo"
+      ],
+      "functions": [
+        "collect",
+        "main"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "name": "phoenix-traffic.timer",
+      "configuration": {
+        "OnBootSec": [
+          "15"
+        ],
+        "OnUnitInactiveSec": [
+          "20"
+        ],
+        "Unit": [
+          "phoenix-traffic.service"
+        ]
+      },
+      "state": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled"
+      }
+    },
+    {
+      "name": "phoenix-traffic.service",
+      "configuration": {
+        "After": [
+          "network-online.target"
+        ],
+        "User": [
+          "root"
+        ],
+        "NoNewPrivileges": [
+          "yes"
+        ],
+        "ProtectSystem": [
+          "strict"
+        ]
+      },
+      "state": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "static"
+      }
+    }
+  ],
+  "sanitized_source_sha256": {
+    "implementations/traffic-simulator-recovered/traffic.py": "29e1754d127c2a4ab299d57a731cbd9f0fc3f4eab49ff94a25a5628487a896cb",
+    "implementations/traffic-simulator-recovered/traffic_monitor.py": "5aa165443e0ffbb78175b5606c2d936992f8d91ee9f221cc434026a6e3a0fe60"
+  },
+  "source_execution_performed": false,
+  "guest_power_changes": false,
+  "live_simulation_test": false
+}
