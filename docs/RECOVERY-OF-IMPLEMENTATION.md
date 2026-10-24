@@ -46,3 +46,7 @@ Published [deployed task persistence](../implementations/phoenix-records-recover
 ## Task persistence remediation
 
 [Current R65 source and handler change](../implementations/phoenix-records-hardening/README.md) supersede the earlier no-fsync and optional HTTP conflict checks. Direct Python callers retain compatibility; full isolated rebuild acceptance remains pending.
+
+## Connected evidence APIs recovered
+
+Published [four deployed modules](../implementations/phoenix-evidence-recovery/README.md) with source-match verification, sixteen synthetic-state tests and collector/worker dependency limits. No exercises or resets were run. Complete collectors, portable configuration and isolated whole-application acceptance remain pending.

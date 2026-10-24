@@ -1,0 +1,12 @@
+{
+  "collected": "2026-10-24",
+  "deployed_source_matches_review": true,
+  "source_host": "controller",
+  "source_paths": [
+    "/opt/daemon/phoenix/api/environment_api.py",
+    "/opt/daemon/phoenix/api/exercise_api.py",
+    "/opt/daemon/phoenix/api/lab_recovery.py",
+    "/opt/daemon/phoenix/api/alert_details.py"
+  ],
+  "production_changed": false
+}

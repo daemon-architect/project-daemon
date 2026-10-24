@@ -1,0 +1,12 @@
+{
+  "sha256": {
+    "README.md": "5f634601794801b2a00d29b57e0c0d7b5ef6ca9f2dfd9c4c9a585fbd6b7d6b4a",
+    "alert_details.py": "4f1cbf1cb82ea158fec1567d28c2a8c99c6186b8fbb5d8a734aabbe76605cce9",
+    "environment_api.py": "dd28df6f2ce8c3da85d0dd843576485964aeaf46deccce3d4bac3545bb1c134a",
+    "exercise_api.py": "8d252caf5180fa3b81f7341a02d828298ce84442627261043f6f78b87bec9c9b",
+    "lab_recovery.py": "b8e52e06df204827c1925f091511c22fe5510cb3684533e9f23b1b5a8b2df724",
+    "offline-tests.json": "a4d3f085f553f617bfbd2cca537493c67f5bd06c15d7adc7250c9a5d2f77358b",
+    "test_evidence.py": "7998ffdd363da460c0eb7fd7e29e1e69fba9e3c688dfbd10477e1a51e440afb3",
+    "verification.json": "05265feaa19567cbe2f2d648943e0ba588a9f8b80af119f002875ecc24f9fc25"
+  }
+}
