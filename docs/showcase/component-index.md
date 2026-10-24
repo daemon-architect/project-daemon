@@ -2,7 +2,7 @@
 
 [Project home](../../README.md) · [Evidence map](evidence-map.md) · [Rebuild entry point](../IMPLEMENTATION.md)
 
-This index is generated from actual tracked files on main at the start of the 24 October review. It lists 58 in-scope component directories. Links go straight to source, tests and each component's deployment/acceptance guide. A file existing is not proof it was deployed or that a whole-environment build works. Historical components retain their dates; consult the current acceptance register before reusing code. Private operational dependencies are not invented or exported.
+This index began with tracked files on main at the start of the 24 October review and now includes the subsequently recovered deployed simulator controller. It lists 59 in-scope component directories. Links go straight to source, tests and each component's deployment/acceptance guide. A file existing is not proof it was deployed or that a whole-environment build works. Historical components retain their dates; consult the current acceptance register before reusing code. Private operational dependencies are not invented or exported.
 
 ## Security evidence and hardening
 
@@ -86,3 +86,9 @@ This index is generated from actual tracked files on main at the start of the 24
 | [scanner-environments](../../automation/scanner-environments/README.md) | [core.py](../../automation/scanner-environments/core.py) · [header-cleanup.patch](../../automation/scanner-environments/header-cleanup.patch) · [tools_api.py](../../automation/scanner-environments/tools_api.py) | [test_core.py](../../automation/scanner-environments/test_core.py) · [test_nse.py](../../automation/scanner-environments/test_nse.py) |
 | [phoenix-bandwidth-activity](../../implementations/phoenix-bandwidth-activity/README.md) | [activity.py](../../implementations/phoenix-bandwidth-activity/activity.py) · [deploy.py](../../implementations/phoenix-bandwidth-activity/deploy.py) · [probe.py](../../implementations/phoenix-bandwidth-activity/probe.py) | [test_activity.py](../../implementations/phoenix-bandwidth-activity/test_activity.py) |
 | [seerr-navigation-recovery](../../implementations/seerr-navigation-recovery/README.md) | [repair.py](../../implementations/seerr-navigation-recovery/repair.py) · [test-worker.js](../../implementations/seerr-navigation-recovery/test-worker.js) | See component guide; no standalone file in this index |
+
+## Recovered deployed implementation
+
+| Component | Source | Verification |
+|---|---|---|
+| [Traffic simulator controller](../../implementations/traffic-simulator-recovered/README.md) | [API](../../implementations/traffic-simulator-recovered/traffic.py), [controller](../../implementations/traffic-simulator-recovered/traffic_monitor.py) | [Deployed hashes and timer metadata](../../implementations/traffic-simulator-recovered/verification.json); syntax checked, no live execution |

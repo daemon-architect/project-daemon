@@ -60,7 +60,7 @@ The project should be reviewable without knowing an internal record number. Each
 This rewrite exposes existing engineering depth; it does not create evidence by writing about a capability. The following still need implementation publication or new acceptance:
 
 - Complete clean Phoenix bootstrap with source/configuration separation and ordered dependencies.
-- Complete traffic-simulator source, supported protocol list, deployment and real ground-truth receipts.
+- Traffic-simulator API/controller source and profile/protocol behavior are now [recovered](../../implementations/traffic-simulator-recovered/README.md). Guest generator/provisioning and new isolated ground-truth acceptance still require collection.
 - Full media provisioning/import/cleanup/IPTV source and sanitized rebuild acceptance.
 - Reusable reviewed switch/firewall templates; raw private appliance exports are not substitutes.
 - Whole-environment isolated rebuild, new generic restore-wrapper acceptance and independent recovery prerequisites.

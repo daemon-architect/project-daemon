@@ -1,0 +1,24 @@
+# Recovering the implementation behind the documentation
+
+[Start here](README.md) · [Published components](showcase/component-index.md)
+
+The lab is the evidence source. Missing publication is a collection and review task, not evidence that an implementation does not exist. Read-only recovery began on 24 October 2026 with the deployed controller: 57 Python modules and 196 service/timer definitions were inventoried locally using AST parsing and allowlisted systemd metadata. No source module was executed. The full local inventory is not blindly exported.
+
+## Recovered in this change
+
+The [traffic simulator API and controller](../implementations/traffic-simulator-recovered/README.md) now have real source, provenance hashes, observed timer metadata, profile/protocol details and documented side effects. This closes the missing controller-source gap; guest provisioning and live acceptance remain distinct work.
+
+## Collection order and acceptance
+
+| Area | Recover from the actual system | Completion evidence |
+|---|---|---|
+| Phoenix | Deployed web/API/worker source, units, reverse proxy structure, configuration schema, ownership and brokers | Sanitized build/deploy inputs, dependency order and isolated install checks |
+| Traffic simulation | Controller source (recovered), guest generator, GHOSTS version, confinement, services and fixtures | Supported protocol matrix, reproducible setup and isolated event receipts |
+| Infrastructure | Host inventories, network/interface policy, storage mounts and dataset/share policy | Cross-host path agreement and reviewed parameterized templates |
+| Security/PKI | Collectors, source-to-index routing, detection rules, renewal owners and trust bootstrap | Positive/negative delivery and trust receipts with scope stated |
+| Media | Service placement, processing workers, schedules and approved configuration structure | Dependency-aware deployment and synthetic acquisition/import checks |
+| Recovery | Backup owners, retention, restore workers, boot/storage dependencies | Isolated component restoration and ultimately full rebuild acceptance |
+
+Each item must link actual recovered source/configuration to its guide and dated result. Secrets, raw databases, private content, packet payloads and unreviewed appliance exports do not belong in Git. Sanitization may require explicit placeholders and independently provisioned secrets; it must not silently omit a dependency needed to rebuild.
+
+Read-only discovery can establish installed versions, code, dependencies and schedules. It cannot prove that a fresh installation or disaster recovery succeeds. Those claims require separately scoped isolated execution and must not be fabricated from file presence.

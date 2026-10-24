@@ -1,8 +1,10 @@
 # Delivery record and evidence map
 
+> **Historical checkpoint, archived 24 October 2026.** Earlier status statements below are retained as history, not current health or pending work. See the [archive index](README.md) for current replacements.
+
 > **Status reconciled 22 October 2026:** This chronological register preserves historical checkpoints. Use the current delivery index for completed migrations, Phoenix R62, accepted updates and genuinely remaining work. [Current delivery status](../CURRENT-STATUS.md).
 
-[Project home](../../README.md) · [Capabilities](capabilities.md) · [Engineering](engineering.md)
+[Project home](../../README.md) · [Capabilities](../showcase/capabilities.md) · [Engineering](../showcase/engineering.md)
 
 Curated from the private Project DAEMON enterprise implementation register and verification artifacts. The private register contains more than 270 numbered entries plus later work; it includes iterative fixes, superseded designs and sensitive operational references. It is intentionally not copied wholesale into Git.
 

@@ -77,7 +77,7 @@ All ten fixture categories have lifecycle acceptance. These are synthetic teachi
 
 **Lab detection.** The logging exercise emits synthetic events through an explicitly identified relay. Individual Wazuh rule 100420 and relay-correlation rule 100422 passed the fresh three-event test. Native frequency rule 100421 did not consistently trigger for three events; its separate six-event result is not substituted for that failed acceptance. Enterprise Fleet and Enterprise Wazuh are not the exercise detection back end.
 
-**Traffic simulation.** Recorded Phoenix capabilities include traffic profiles, protocols, schedules, deadlines and expected-observation/ground-truth context. This review did not start a simulator, and a complete simulator source/runbook/receipt package is still missing from Git. That gap is explicit rather than presenting an unsupported protocol inventory. [Recorded operator capability](capabilities.md#7-build-and-recover-exercise-environments).
+**Traffic simulation.** The [recovered deployed API/controller](../../implementations/traffic-simulator-recovered/README.md) establishes seven profiles, three intensities, duration/business-hour controls, GHOSTS HTTP activity and separate SMB2/PostgreSQL negotiation. Source and timer metadata were inspected without running simulation. Guest provisioning and new isolated ground-truth acceptance remain incomplete.
 
 **Network tools.** Phoenix provides environment selection, explicit targets, fixed Nmap profiles, bounded execution, history with the actual command and per-job Stop. Discovery, common TCP services and three reviewed NSE vulnerability checks have published source/tests. This is not an unrestricted shell or automatic exploitation. Existing live acceptance was against the controller; it does not prove a clean full Range scan. Sandbox execution remains held pending an isolated origin. [Source, workflow and exact limits](../../automation/scanner-environments/README.md).
 
@@ -100,3 +100,7 @@ OpenBSD has accepted native TLS proxy and scoped port-access checks. FreeBSD has
 ## What remains before calling this a complete cyber-range
 
 Bounded network-facing Kali exercise access, actual segmentation tests, pinned Juice Shop curriculum integration, delegated learner identities, per-environment authorization, power-on preflight, source-edit/retest workflows, complete simulator publication, dedicated scan origins and full scenario-to-baseline recovery acceptance remain open. Stopped guests are not failures, but they are not live demonstrations either.
+
+## Recovered simulator controller
+
+[Actual deployed API/controller, profiles, schedules and failure behavior](../../implementations/traffic-simulator-recovered/README.md) are now published with provenance. Guest provisioning and new isolated ground-truth acceptance remain separate. The monitor enforces policy and must not be executed as a read-only probe.

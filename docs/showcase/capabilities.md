@@ -1,6 +1,6 @@
 # What Project DAEMON can do
 
-[Project home](../../README.md) · [Engineering](engineering.md) · [Delivery record](delivery-record.md)
+[Project home](../../README.md) · [Engineering](engineering.md) · [Delivery record](../archive/delivery-record.md)
 
 This guide describes operator workflows and the systems behind them. “Recorded deployed” refers to the dated internal implementation record; it does not imply that every capability was re-tested during this documentation update.
 

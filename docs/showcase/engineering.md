@@ -1,6 +1,6 @@
 # Engineering decisions and tradeoffs
 
-[Project home](../../README.md) · [Capabilities](capabilities.md) · [Delivery record](delivery-record.md)
+[Project home](../../README.md) · [Capabilities](capabilities.md) · [Delivery record](../archive/delivery-record.md)
 
 ## A command center built around evidence
 
