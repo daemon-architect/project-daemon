@@ -41,3 +41,8 @@ Boot media/provenance, disk and NIC layouts, bonds and switch relationships, fir
 ## Current media platform delta — October 23, 2026
 
 The earlier platform/resource inventories remain dated snapshots. [Fresh OS/kernel delta](../../implementations/media-kernel-remediation/platform-delta.json) records all three media guests on Rocky Linux 10.2 and running kernel `6.12.0-211.67.1.el10_2.x86_64`. [Current acceptance](../../implementations/media-kernel-remediation/README.md) also records four Debian 13 hosts with the unused Telnet client removed. This does not relabel older hardware/package inventories as newly collected.
+
+
+## Current cluster guest/resource inventory — October 25
+
+[All guest allocations and installed OS evidence](../../implementations/proxmox/rebuild-inventory/GUESTS.md), [structured dependencies](../../implementations/proxmox/rebuild-inventory/cluster-inventory.json) and [collector/runbook](../../implementations/proxmox/rebuild-inventory/README.md). Eleven running OS versions verified; thirty stopped guest/template versions remain missing in this collection. Native NAS witness and physical appliances are outside this cluster collection.

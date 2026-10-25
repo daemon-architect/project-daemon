@@ -1,0 +1,71 @@
+{
+  "members": [
+    {
+      "interface": "eno1",
+      "MII Status": "up",
+      "Speed": "1000 Mbps",
+      "Duplex": "full",
+      "Link Failure Count": "0",
+      "Aggregator ID": "1"
+    },
+    {
+      "interface": "eno2",
+      "MII Status": "up",
+      "Speed": "1000 Mbps",
+      "Duplex": "full",
+      "Link Failure Count": "0",
+      "Aggregator ID": "1"
+    },
+    {
+      "interface": "eno3",
+      "MII Status": "down",
+      "Speed": "Unknown",
+      "Duplex": "Unknown",
+      "Link Failure Count": "0",
+      "Aggregator ID": "3"
+    },
+    {
+      "interface": "eno4",
+      "MII Status": "down",
+      "Speed": "Unknown",
+      "Duplex": "Unknown",
+      "Link Failure Count": "0",
+      "Aggregator ID": "4"
+    },
+    {
+      "interface": "enp5s0f0",
+      "MII Status": "down",
+      "Speed": "Unknown",
+      "Duplex": "Unknown",
+      "Link Failure Count": "0",
+      "Aggregator ID": "5"
+    },
+    {
+      "interface": "enp5s0f1",
+      "MII Status": "down",
+      "Speed": "Unknown",
+      "Duplex": "Unknown",
+      "Link Failure Count": "0",
+      "Aggregator ID": "6"
+    },
+    {
+      "interface": "enp5s0f2",
+      "MII Status": "down",
+      "Speed": "Unknown",
+      "Duplex": "Unknown",
+      "Link Failure Count": "0",
+      "Aggregator ID": "7"
+    },
+    {
+      "interface": "enp5s0f3",
+      "MII Status": "down",
+      "Speed": "Unknown",
+      "Duplex": "Unknown",
+      "Link Failure Count": "0",
+      "Aggregator ID": "8"
+    }
+  ],
+  "Bonding Mode": "IEEE 802.3ad Dynamic link aggregation",
+  "Transmit Hash Policy": "layer3+4 (1)",
+  "MII Status": "up"
+}

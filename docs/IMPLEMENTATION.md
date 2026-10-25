@@ -374,3 +374,8 @@ The following links are generated from repository files. Consult each component 
 ## Backup retention and generated boot-file protection
 
 [Executable policy transition, kernel hooks, acceptance and rollback](../implementations/storage/retention-hardening/README.md). Backup snapshots now have a separate seven-day policy; general NAS history remains 30 days. This component has live verification, while a complete clean rebuild remains unfinished.
+
+
+## Current cluster rebuild inputs
+
+[Read-only collector, all 41 guest resources, eleven verified running OS versions, bridge/storage dependencies and ordered rebuild checks](../implementations/proxmox/rebuild-inventory/README.md). Includes live LACP evidence distinguishing eight configured members from two links with carrier, and exact-plan AppArmor diagnostic tooling acceptance.
