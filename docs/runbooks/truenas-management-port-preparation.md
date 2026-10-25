@@ -36,3 +36,6 @@ Before repurposing: decide its role, verify existing configuration/data preserva
 If retained as a NAS, fix the boot/data separation and controller presentation before creating production pools. TrueNAS documents separate boot/storage requirements and recommends direct disk access rather than hardware RAID abstraction: https://cdn.truenas.com/docs/scale/gettingstarted/tnhardwareguide/ . Dell platform reference: https://i.dell.com/sites/doccontent/shared-content/data-sheets/en/Documents/DE9CHNE47509-PowerEdge-R430-Spec-Sheet.pdf .
 
 This inspection does not establish expected VM counts, IOPS, sustained transfer rates or Plex transcoding capacity. No workload benchmarks were run and no hardware purchase or migration is approved by this assessment.
+
+
+Current deployment: [Forge-02 unattended Proxmox installation and LACP](forge-02-proxmox-installation.md). The original assessment above is historical.

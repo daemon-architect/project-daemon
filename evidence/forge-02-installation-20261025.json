@@ -1,0 +1,18 @@
+{
+  "verified_utc_date": "2026-10-25",
+  "hardware": "PowerEdge R430",
+  "manager": "9.2.21",
+  "running_kernel": "7.0.14-25-pve",
+  "core_services_active": true,
+  "failed_units": 0,
+  "lacp_configured_members": 8,
+  "lacp_active_members": 2,
+  "single_member_failover_tests": 2,
+  "both_failover_tests_passed": true,
+  "broken_10g_driver_loaded": false,
+  "dns_a_verified": true,
+  "dns_ptr_verified": true,
+  "https_status": 200,
+  "https_certificate_trust_verified": false,
+  "cluster_joined": false
+}
