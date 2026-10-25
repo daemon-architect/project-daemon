@@ -108,3 +108,8 @@ The [recovered scanner bundle](../../implementations/phoenix-scanner-recovery/RE
 ## R68 cluster inventory
 
 Both Forge hosts now have explicit physical resource and storage observations in Machines and Storage. [Source, controller installer, tests, acceptance and rollback](../../implementations/phoenix-cluster-inventory/README.md) are included. Existing guest controls are preserved; this does not enable automatic guest failover or complete clean-install acceptance.
+
+
+## R69 guarded hypervisor updates
+
+[The actual implementation and rebuild runbook](../../implementations/proxmox/hypervisor-updates/README.md) provide serialized Forge-02/Forge-01 updates, fresh recovery gates, independently verified encrypted configuration copies, five-minute observations and bounded collector recovery. Updates shows the enabled schedule, dated installation results and installed/running kernels separately. The first cycle found no eligible package changes and preserved guest states. Forge-01 kernel activation remains planned; no automatic reboot or HA is implied.

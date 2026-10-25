@@ -1,0 +1,6 @@
+{
+  "release": "R69",
+  "previous_release": "/opt/daemon/phoenix-next/releases/phoenix-R68.1",
+  "checkpoint": "/opt/daemon/phoenix/checkpoints/hypervisor-updates-1792931979480555780",
+  "update_data_field": "hypervisor_updates"
+}

@@ -1,0 +1,9 @@
+#!/usr/bin/python3
+import pathlib,sys,json,ast,time,subprocess,shutil,os
+root=pathlib.Path(__file__).resolve().parent;v={'panel':(root/'panel.js').read_text()};p=pathlib.Path('/usr/local/sbin/daemon-internet-update-control');s=p.read_text();assert 'hypervisor_updates' not in s;t=ast.parse(s);f=next(n for n in t.body if isinstance(n,ast.FunctionDef) and n.name=='atomic');assert [a.arg for a in f.args.args]==['p','data','mode'];lines=s.splitlines(True);indent=' '*f.body[0].col_offset
+addition="if pathlib.Path(p).name=='security-improvements-current.json':\n try:\n  data['hypervisor_updates']=json.loads(pathlib.Path('/opt/daemon/state/phoenix/hypervisor-updates-current.json').read_text())\n except (OSError,ValueError):\n  data['hypervisor_updates']={'observed_at':0,'hosts':[],'cycle':{'state':'unavailable'}}\n"
+new=''.join(lines[:f.body[0].lineno-1])+''.join(indent+x+'\n' for x in addition.splitlines())+''.join(lines[f.body[0].lineno-1:]);compile(new,str(p),'exec')
+cp=pathlib.Path('/opt/daemon/phoenix/checkpoints')/('hypervisor-updates-'+str(time.time_ns()));cp.mkdir(mode=0o700);(cp/p.name).write_text(s)
+web=pathlib.Path('/opt/daemon/phoenix-next/web');previous=web.resolve();release=web.parent/'releases'/'phoenix-R69';assert not release.exists();shutil.copytree(previous,release);js=(release/'command.js').read_text();assert js.count('Version R68.1')==1;js=js.replace('Version R68.1','Version R69')+'\n'+v['panel'];(release/'command.js').write_text(js);subprocess.run(['node','--check',str(release/'command.js')],check=True,capture_output=True)
+p.write_text(new);subprocess.run(['systemctl','start','--no-block','daemon-internet-update-control.service'],check=True,capture_output=True)
+link=web.parent/'web.next';assert not link.exists();link.symlink_to(release);os.replace(link,web);print(json.dumps({'release':'R69','previous_release':str(previous),'checkpoint':str(cp),'update_data_field':'hypervisor_updates'}))
