@@ -95,3 +95,8 @@ Arrakis backup snapshots now use seven days separately from the general 30-day p
 ### October 25: resource inventory and applicability follow-up
 
 Published both hypervisors, 41 guest configurations, storage/bridge dependencies, eleven running OS versions and actual Forge-02 carrier state. Added Phoenix AppArmor diagnostic tools through an exact three-package native plan; profile enforcement was not changed. Protected recovery backup exceptions remain untouched and the first new retention cycle is still pending. [Evidence, commands and limitations](../implementations/proxmox/rebuild-inventory/README.md).
+
+
+### October 25: recovery-name exceptions resolved
+
+The previously held backup candidates had ordinary notes matching only current/original VM names, not separate protection instructions. Removed 21 redundant archives (102.4 GB logical) while retaining five successful copies for each recovery guest and verifying matching source/recovery snapshot fallback. No immediate physical reclamation is claimed. Two read-only Phoenix collectors gained kernel/module/cgroup/clock/SUID restrictions and passed fresh-output acceptance without restarting interactive services. [Source, tests and evidence](../implementations/storage/recovery-prune/README.md). Scheduled snapshot expiry and broader security/rebuild work remain pending.

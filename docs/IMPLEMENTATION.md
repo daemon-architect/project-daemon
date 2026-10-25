@@ -379,3 +379,8 @@ The following links are generated from repository files. Consult each component 
 ## Current cluster rebuild inputs
 
 [Read-only collector, all 41 guest resources, eleven verified running OS versions, bridge/storage dependencies and ordered rebuild checks](../implementations/proxmox/rebuild-inventory/README.md). Includes live LACP evidence distinguishing eight configured members from two links with carrier, and exact-plan AppArmor diagnostic tooling acceptance.
+
+
+## Recovery-archive pruning and collector isolation
+
+[Actual coordinator, native pruning guards, NAS fallback verifier, tests and rollback/runbook](../implementations/storage/recovery-prune/README.md). Resolves VM-name-only recovery matches, retains five successful copies each and tightens two read-only Phoenix collectors.
