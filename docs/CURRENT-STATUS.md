@@ -90,3 +90,8 @@ Nine staged guest shutdown/start cycles and Forge management-service activation 
 ### October 25: NAS retention and focused security remediation
 
 Arrakis backup snapshots now use seven days separately from the general 30-day policy. Existing five recent snapshots were preserved; no immediate space reclamation is claimed. Caladan rolling metadata verification passed with zero GUID mismatches and SOURCE retention on eight jobs. Git/Operations GRUB files are root-only with post-kernel-install/removal protection; services and boot identities were unchanged. [Sources, exact commands, evidence and remaining limits](../implementations/storage/retention-hardening/README.md). Next scheduled expiry acceptance and broader security/rebuild work remain pending.
+
+
+### October 25: resource inventory and applicability follow-up
+
+Published both hypervisors, 41 guest configurations, storage/bridge dependencies, eleven running OS versions and actual Forge-02 carrier state. Added Phoenix AppArmor diagnostic tools through an exact three-package native plan; profile enforcement was not changed. Protected recovery backup exceptions remain untouched and the first new retention cycle is still pending. [Evidence, commands and limitations](../implementations/proxmox/rebuild-inventory/README.md).

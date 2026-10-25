@@ -1,0 +1,2754 @@
+{
+  "observed_at": 1792954859.7138395,
+  "nodes": [
+    {
+      "node": "forge-01",
+      "status": "online",
+      "maxcpu": 56,
+      "maxmem": 270340558848,
+      "version": {
+        "version": "9.2.21",
+        "release": "9.2"
+      },
+      "interfaces": [
+        {
+          "iface": "nic7",
+          "type": "eth"
+        },
+        {
+          "iface": "nic1",
+          "type": "eth",
+          "active": 1
+        },
+        {
+          "iface": "vmbr1",
+          "type": "bridge",
+          "active": 1,
+          "autostart": 1,
+          "bridge_ports": "nic1"
+        },
+        {
+          "iface": "vmbr0.80",
+          "type": "vlan",
+          "active": 1,
+          "autostart": 1,
+          "vlan-id": "80",
+          "vlan-raw-device": "vmbr0"
+        },
+        {
+          "iface": "nic4",
+          "type": "eth"
+        },
+        {
+          "iface": "nic0",
+          "type": "eth"
+        },
+        {
+          "iface": "nic3",
+          "type": "eth"
+        },
+        {
+          "iface": "nic6",
+          "type": "eth"
+        },
+        {
+          "iface": "vmbr0",
+          "type": "bridge",
+          "active": 1,
+          "autostart": 1,
+          "bridge_ports": "nic5",
+          "bridge_vlan_aware": 1,
+          "bridge_vids": "10 20 30 40 50 60 70 80"
+        },
+        {
+          "iface": "nic5",
+          "type": "eth",
+          "active": 1
+        },
+        {
+          "iface": "nic2",
+          "type": "eth"
+        },
+        {
+          "iface": "vmbr2",
+          "type": "bridge",
+          "active": 1,
+          "autostart": 1,
+          "bridge_ports": "",
+          "bridge_vlan_aware": 1,
+          "bridge_vids": "160"
+        }
+      ]
+    },
+    {
+      "node": "forge-02",
+      "status": "online",
+      "maxcpu": 48,
+      "maxmem": 202697719808,
+      "version": {
+        "version": "9.2.21",
+        "release": "9.2"
+      },
+      "interfaces": [
+        {
+          "iface": "enp5s0f2",
+          "type": "eth",
+          "active": 1
+        },
+        {
+          "iface": "enp5s0f1",
+          "type": "eth",
+          "active": 1
+        },
+        {
+          "iface": "eno2",
+          "type": "eth",
+          "active": 1
+        },
+        {
+          "iface": "enp5s0f3",
+          "type": "eth",
+          "active": 1
+        },
+        {
+          "iface": "eno1",
+          "type": "eth",
+          "active": 1
+        },
+        {
+          "iface": "eno4",
+          "type": "eth",
+          "active": 1
+        },
+        {
+          "iface": "vmbr0.80",
+          "type": "vlan",
+          "active": 1,
+          "autostart": 1,
+          "mtu": "1500",
+          "vlan-id": "80",
+          "vlan-raw-device": "vmbr0"
+        },
+        {
+          "iface": "eno3",
+          "type": "eth",
+          "active": 1
+        },
+        {
+          "iface": "vmbr0",
+          "type": "bridge",
+          "active": 1,
+          "autostart": 1,
+          "bridge_ports": "bond0",
+          "bridge_vlan_aware": 1,
+          "bridge_vids": "10 20 30 40 50 60 70 80"
+        },
+        {
+          "iface": "vmbr2",
+          "type": "bridge",
+          "active": 1,
+          "autostart": 1,
+          "bridge_ports": "",
+          "bridge_vlan_aware": 1,
+          "bridge_vids": "160"
+        },
+        {
+          "iface": "bond0",
+          "type": "bond",
+          "active": 1,
+          "autostart": 1,
+          "bond_mode": "802.3ad",
+          "bond_xmit_hash_policy": "layer3+4",
+          "mtu": "1500",
+          "slaves": "eno1 eno2 eno3 eno4 enp5s0f0 enp5s0f1 enp5s0f2 enp5s0f3"
+        },
+        {
+          "iface": "enp5s0f0",
+          "type": "eth",
+          "active": 1
+        }
+      ]
+    }
+  ],
+  "guests": [
+    {
+      "vmid": 100,
+      "name": "ARGUS-01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "running",
+      "template": 0,
+      "maxcpu": 16,
+      "maxmem": 67209527296,
+      "maxdisk": 536870912000,
+      "configuration": {
+        "cores": 8,
+        "sockets": 2,
+        "memory": "64096",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0;ide2",
+        "onboot": 1,
+        "startup": "order=30,up=15,down=60",
+        "agent": "1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide2",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "500G",
+          "discard": "on",
+          "iothread": "1",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "80",
+          "firewall": "0"
+        },
+        {
+          "slot": "net1",
+          "model": "virtio",
+          "bridge": "vmbr1",
+          "firewall": "0"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "VERIFIED",
+        "method": "Established SSH; Proxmox guest-agent OS query unavailable",
+        "fields": {
+          "ID": "ol",
+          "VERSION_ID": "9.8",
+          "PRETTY_NAME": "Oracle Linux Server 9.8"
+        },
+        "kernel": "6.12.0-207.111.5.5.el9uek.x86_64",
+        "observed_at": 1792954991.921562
+      }
+    },
+    {
+      "vmid": 101,
+      "name": "DAEMON-PHX-CANARY-01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 1,
+      "maxmem": 268435456,
+      "maxdisk": 0,
+      "configuration": {
+        "cores": 1,
+        "sockets": 1,
+        "memory": "256",
+        "balloon": 0,
+        "ostype": "l26",
+        "boot": " ",
+        "onboot": 0
+      },
+      "disks": [],
+      "networks": [],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 103,
+      "name": "KALI",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 8,
+      "maxmem": 34359738368,
+      "maxdisk": 536870912000,
+      "configuration": {
+        "cores": 4,
+        "sockets": 2,
+        "memory": "32768",
+        "balloon": 0,
+        "cpu": "x86-64-v2-AES",
+        "bios": "ovmf",
+        "machine": "q35,viommu=intel",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=virtio0;net0;ide2",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide2",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "virtio0",
+          "storage": "local-lvm",
+          "size": "500G",
+          "iothread": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr2",
+          "tag": "160",
+          "firewall": "0"
+        },
+        {
+          "slot": "net1",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "60",
+          "firewall": "0"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 500,
+      "name": "DAEMON-CA-ROOT",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 1,
+      "maxmem": 1073741824,
+      "maxdisk": 17179869184,
+      "configuration": {
+        "cores": 1,
+        "sockets": 1,
+        "memory": "1024",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 0,
+        "agent": "0"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide2",
+          "storage": "ISO",
+          "size": "756M",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "VM",
+          "size": "16G",
+          "discard": "on",
+          "iothread": "1",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "80"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 501,
+      "name": "DAEMON-CA-ISSUING",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "running",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 34359738368,
+      "configuration": {
+        "cores": 2,
+        "sockets": 1,
+        "memory": "2048",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0;ide2",
+        "onboot": 1,
+        "startup": "order=5,up=10,down=60",
+        "agent": "0"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide2",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "32G",
+          "discard": "on",
+          "iothread": "1",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "80",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "VERIFIED",
+        "method": "Established SSH; Proxmox guest-agent OS query unavailable",
+        "fields": {
+          "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+          "VERSION_ID": "13",
+          "ID": "debian"
+        },
+        "kernel": "6.12.113+deb13-amd64",
+        "observed_at": 1792954992.7325795
+      }
+    },
+    {
+      "vmid": 521,
+      "name": "DAEMON-LOG-01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "running",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 34359738368,
+      "configuration": {
+        "cores": 2,
+        "sockets": 1,
+        "memory": "2048",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0;ide2",
+        "onboot": 1,
+        "startup": "order=15,up=10,down=60"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide2",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "32G",
+          "discard": "on",
+          "iothread": "1",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "80"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "VERIFIED",
+        "method": "Established SSH; Proxmox guest-agent OS query unavailable",
+        "fields": {
+          "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+          "VERSION_ID": "13",
+          "ID": "debian"
+        },
+        "kernel": "6.12.113+deb13-amd64",
+        "observed_at": 1792954993.5637648
+      }
+    },
+    {
+      "vmid": 522,
+      "name": "DAEMON-MON-1",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "running",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 4294967296,
+      "maxdisk": 34359738368,
+      "configuration": {
+        "cores": 2,
+        "memory": "4096",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0;ide2",
+        "onboot": 1,
+        "startup": "order=20,up=10,down=60",
+        "agent": "1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide2",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "32G",
+          "discard": "on",
+          "iothread": "1",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "80",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "VERIFIED",
+        "fields": {
+          "id": "debian",
+          "name": "Debian GNU/Linux",
+          "version": "13 (trixie)",
+          "version-id": "13",
+          "pretty-name": "Debian GNU/Linux 13 (trixie)",
+          "kernel-release": "6.12.113+deb13-amd64",
+          "kernel-version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15)",
+          "machine": "x86_64"
+        }
+      }
+    },
+    {
+      "vmid": 523,
+      "name": "DAEMON-CTRL-01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "running",
+      "template": 0,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 68719476736,
+      "configuration": {
+        "cores": 4,
+        "sockets": 1,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi1",
+        "onboot": 1,
+        "startup": "order=10,up=10,down=60",
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide2",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi1",
+          "storage": "local-lvm",
+          "size": "64G",
+          "discard": "on",
+          "iothread": "1",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "80",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "VERIFIED",
+        "fields": {
+          "id": "debian",
+          "name": "Debian GNU/Linux",
+          "version": "13 (trixie)",
+          "version-id": "13",
+          "pretty-name": "Debian GNU/Linux 13 (trixie)",
+          "kernel-release": "6.12.113+deb13-amd64",
+          "kernel-version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15)",
+          "machine": "x86_64"
+        }
+      }
+    },
+    {
+      "vmid": 525,
+      "name": "DAEMON-WAZUH-01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "running",
+      "template": 0,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 64424509440,
+      "configuration": {
+        "cores": 4,
+        "sockets": 1,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 1,
+        "startup": "order=25,up=10,down=60",
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "60G",
+          "discard": "on",
+          "iothread": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "80",
+          "firewall": "1",
+          "link_down": "0"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "VERIFIED",
+        "fields": {
+          "id": "rocky",
+          "name": "Rocky Linux",
+          "version": "9.8 (Blue Onyx)",
+          "version-id": "9.8",
+          "pretty-name": "Rocky Linux 9.8 (Blue Onyx)",
+          "kernel-release": "5.14.0-687.54.1.el9_8.x86_64",
+          "kernel-version": "#1 SMP PREEMPT_DYNAMIC Fri Oct 2 17:26:36 UTC 2026",
+          "machine": "x86_64"
+        }
+      }
+    },
+    {
+      "vmid": 526,
+      "name": "PLEX-R9-RECOVERY",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 8,
+      "maxmem": 17179869184,
+      "maxdisk": 85899345920,
+      "configuration": {
+        "cores": 8,
+        "sockets": 1,
+        "memory": "16384",
+        "balloon": 0,
+        "cpu": "host",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 0,
+        "startup": "order=60,up=30,down=60",
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "80G",
+          "discard": "on",
+          "iothread": "1"
+        },
+        {
+          "slot": "scsi1",
+          "storage": "local-lvm",
+          "size": "256G",
+          "discard": "on",
+          "iothread": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "20",
+          "firewall": "1",
+          "link_down": "0"
+        }
+      ],
+      "external_directory_mapping_count": 1,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 527,
+      "name": "MEDIA-OPS-R9-RECOVERY",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 85899345920,
+      "configuration": {
+        "cores": 4,
+        "sockets": 1,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 0,
+        "startup": "order=65,up=30,down=60",
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "80G",
+          "discard": "on",
+          "iothread": "1"
+        },
+        {
+          "slot": "scsi1",
+          "storage": "local-lvm",
+          "size": "128G",
+          "discard": "on",
+          "iothread": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "20",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 2,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 528,
+      "name": "MEDIA-DOWNLOAD-R9-RECOVERY",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 4294967296,
+      "maxdisk": 85899345920,
+      "configuration": {
+        "cores": 2,
+        "sockets": 1,
+        "memory": "4096",
+        "balloon": 0,
+        "cpu": "host",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 0,
+        "startup": "order=70,up=30,down=60",
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "80G",
+          "discard": "on",
+          "iothread": "1"
+        },
+        {
+          "slot": "scsi1",
+          "storage": "local-lvm",
+          "size": "128G",
+          "discard": "on",
+          "iothread": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "70",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 1,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 529,
+      "name": "PLEX-01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "running",
+      "template": 0,
+      "maxcpu": 16,
+      "maxmem": 17179869184,
+      "maxdisk": 85899345920,
+      "configuration": {
+        "cores": 16,
+        "sockets": 1,
+        "memory": "16384",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 1,
+        "startup": "order=50,up=60,down=60",
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "80G",
+          "discard": "on",
+          "iothread": "1"
+        },
+        {
+          "slot": "scsi1",
+          "storage": "local-lvm",
+          "size": "256G",
+          "discard": "on",
+          "iothread": "1"
+        },
+        {
+          "slot": "tpmstate0",
+          "storage": "local-lvm",
+          "size": "4M"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "20",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 1,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "VERIFIED",
+        "fields": {
+          "id": "rocky",
+          "name": "Rocky Linux",
+          "version": "10.2 (Red Quartz)",
+          "version-id": "10.2",
+          "pretty-name": "Rocky Linux 10.2 (Red Quartz)",
+          "kernel-release": "6.12.0-211.67.1.el10_2.x86_64",
+          "kernel-version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 20 15:00:54 UTC 2026",
+          "machine": "x86_64"
+        }
+      }
+    },
+    {
+      "vmid": 530,
+      "name": "RANGE-CTL-01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 68719476736,
+      "configuration": {
+        "cores": 4,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 0,
+        "startup": "order=40",
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide2",
+          "storage": "VM",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "VM",
+          "size": "64G",
+          "discard": "on",
+          "iothread": "1",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "80",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 531,
+      "name": "MEDIA-OPS-01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "running",
+      "template": 0,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 85899345920,
+      "configuration": {
+        "cores": 4,
+        "sockets": 1,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 1,
+        "startup": "order=55,up=45,down=45",
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "80G",
+          "discard": "on",
+          "iothread": "1"
+        },
+        {
+          "slot": "scsi1",
+          "storage": "local-lvm",
+          "size": "128G",
+          "discard": "on",
+          "iothread": "1"
+        },
+        {
+          "slot": "tpmstate0",
+          "storage": "local-lvm",
+          "size": "4M"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "20",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 2,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "VERIFIED",
+        "fields": {
+          "id": "rocky",
+          "name": "Rocky Linux",
+          "version": "10.2 (Red Quartz)",
+          "version-id": "10.2",
+          "pretty-name": "Rocky Linux 10.2 (Red Quartz)",
+          "kernel-release": "6.12.0-211.67.1.el10_2.x86_64",
+          "kernel-version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 20 15:00:54 UTC 2026",
+          "machine": "x86_64"
+        }
+      }
+    },
+    {
+      "vmid": 532,
+      "name": "MEDIA-DOWNLOAD-01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "running",
+      "template": 0,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 85899345920,
+      "configuration": {
+        "cores": 4,
+        "sockets": 1,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 1,
+        "startup": "order=56,up=45,down=45",
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "80G",
+          "discard": "on",
+          "iothread": "1"
+        },
+        {
+          "slot": "scsi1",
+          "storage": "local-lvm",
+          "size": "128G",
+          "discard": "on",
+          "iothread": "1"
+        },
+        {
+          "slot": "tpmstate0",
+          "storage": "local-lvm",
+          "size": "4M"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "70",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 1,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "VERIFIED",
+        "fields": {
+          "id": "rocky",
+          "name": "Rocky Linux",
+          "version": "10.2 (Red Quartz)",
+          "version-id": "10.2",
+          "pretty-name": "Rocky Linux 10.2 (Red Quartz)",
+          "kernel-release": "6.12.0-211.67.1.el10_2.x86_64",
+          "kernel-version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 20 15:00:54 UTC 2026",
+          "machine": "x86_64"
+        }
+      }
+    },
+    {
+      "vmid": 540,
+      "name": "daemon-ops-01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "running",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 4294967296,
+      "maxdisk": 34359738368,
+      "configuration": {
+        "cores": 2,
+        "memory": "4096",
+        "balloon": 0,
+        "cpu": "host",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-pci",
+        "boot": "order=scsi0",
+        "onboot": 1,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "ide2",
+          "storage": "local-lvm",
+          "size": "4M",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "32G"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "80"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "VERIFIED",
+        "fields": {
+          "id": "debian",
+          "name": "Debian GNU/Linux",
+          "version": "13 (trixie)",
+          "version-id": "13",
+          "pretty-name": "Debian GNU/Linux 13 (trixie)",
+          "kernel-release": "6.12.113+deb13-cloud-amd64",
+          "kernel-version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15)",
+          "machine": "x86_64"
+        }
+      }
+    },
+    {
+      "vmid": 541,
+      "name": "DAEMON-GIT-01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "running",
+      "template": 0,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 137438953472,
+      "configuration": {
+        "cores": 4,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 1,
+        "startup": "order=60,up=30,down=60",
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide2",
+          "storage": "local-lvm",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "128G",
+          "discard": "on",
+          "iothread": "1",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "80"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "VERIFIED",
+        "fields": {
+          "id": "debian",
+          "name": "Debian GNU/Linux",
+          "version": "13 (trixie)",
+          "version-id": "13",
+          "pretty-name": "Debian GNU/Linux 13 (trixie)",
+          "kernel-release": "6.12.113+deb13-cloud-amd64",
+          "kernel-version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15)",
+          "machine": "x86_64"
+        }
+      }
+    },
+    {
+      "vmid": 600,
+      "name": "RANGE-TPL-DEBIAN13",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 1,
+      "maxcpu": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184,
+      "configuration": {
+        "cores": 2,
+        "memory": "2048",
+        "balloon": 0,
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "VM",
+          "size": "528K"
+        },
+        {
+          "slot": "ide2",
+          "storage": "VM",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "VM",
+          "size": "16G",
+          "discard": "on",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "60"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 602,
+      "name": "RANGE-TPL-WINSERVER",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 1,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 85899345920,
+      "configuration": {
+        "cores": 4,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "win11",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=sata0",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide2",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "ide3",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "sata0",
+          "storage": "VM",
+          "size": "80G",
+          "discard": "on",
+          "ssd": "1"
+        },
+        {
+          "slot": "sata1",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "e1000",
+          "bridge": "vmbr0",
+          "tag": "60"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 604,
+      "name": "RANGE-TPL-WIN11",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 1,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 68719476736,
+      "configuration": {
+        "cores": 4,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "pc-q35-11.0+pve2",
+        "ostype": "win11",
+        "boot": "order=sata0;ide3;ide2",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide2",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "ide3",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "sata0",
+          "storage": "VM",
+          "size": "64G"
+        },
+        {
+          "slot": "sata1",
+          "storage": "ISO",
+          "size": "856810K",
+          "media": "cdrom"
+        },
+        {
+          "slot": "tpmstate0",
+          "storage": "local-lvm",
+          "size": "4M"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "e1000",
+          "bridge": "vmbr0",
+          "tag": "60",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 610,
+      "name": "RANGE-DC-01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 85899345920,
+      "configuration": {
+        "cores": 4,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "win11",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=sata0",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "VM",
+          "size": "528K"
+        },
+        {
+          "slot": "ide2",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "ide3",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "sata0",
+          "storage": "VM",
+          "size": "80G",
+          "discard": "on",
+          "ssd": "1"
+        },
+        {
+          "slot": "sata1",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "e1000",
+          "bridge": "vmbr0",
+          "tag": "60",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 611,
+      "name": "RANGE-DC-02",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 85899345920,
+      "configuration": {
+        "cores": 4,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "win11",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=sata0",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "VM",
+          "size": "528K"
+        },
+        {
+          "slot": "ide2",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "ide3",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "sata0",
+          "storage": "VM",
+          "size": "80G",
+          "discard": "on",
+          "ssd": "1"
+        },
+        {
+          "slot": "sata1",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "e1000",
+          "bridge": "vmbr0",
+          "tag": "60",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 620,
+      "name": "RANGE-SRV-APP01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184,
+      "configuration": {
+        "cores": 2,
+        "memory": "2048",
+        "balloon": 0,
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "VM",
+          "size": "528K"
+        },
+        {
+          "slot": "ide2",
+          "storage": "VM",
+          "size": "4M",
+          "media": "cdrom"
+        },
+        {
+          "slot": "ide3",
+          "storage": "local",
+          "size": "108512K",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "VM",
+          "size": "16G",
+          "discard": "on",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "60"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 621,
+      "name": "RANGE-SRV-DB01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 4294967296,
+      "maxdisk": 17179869184,
+      "configuration": {
+        "cores": 2,
+        "memory": "4096",
+        "balloon": 0,
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "VM",
+          "size": "528K"
+        },
+        {
+          "slot": "ide2",
+          "storage": "VM",
+          "size": "4M",
+          "media": "cdrom"
+        },
+        {
+          "slot": "ide3",
+          "storage": "local",
+          "size": "108512K",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "VM",
+          "size": "16G",
+          "discard": "on",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "60"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 622,
+      "name": "RANGE-SRV-FILE01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184,
+      "configuration": {
+        "cores": 2,
+        "memory": "2048",
+        "balloon": 0,
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "VM",
+          "size": "528K"
+        },
+        {
+          "slot": "ide2",
+          "storage": "VM",
+          "size": "4M",
+          "media": "cdrom"
+        },
+        {
+          "slot": "ide3",
+          "storage": "local",
+          "size": "108512K",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "VM",
+          "size": "16G",
+          "discard": "on",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "60"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 630,
+      "name": "RANGE-DMZ-WEB01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184,
+      "configuration": {
+        "cores": 2,
+        "memory": "2048",
+        "balloon": 0,
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "VM",
+          "size": "528K"
+        },
+        {
+          "slot": "ide2",
+          "storage": "VM",
+          "size": "4M",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "VM",
+          "size": "16G",
+          "discard": "on",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "70"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 640,
+      "name": "RANGE-WKS001",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 68719476736,
+      "configuration": {
+        "cores": 4,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "pc-q35-11.0+pve2",
+        "ostype": "win11",
+        "boot": "order=sata0;ide2;sata1;ide3",
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide2",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "ide3",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "sata0",
+          "storage": "VM",
+          "size": "64G"
+        },
+        {
+          "slot": "sata1",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "tpmstate0",
+          "storage": "local-lvm",
+          "size": "4M"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "e1000",
+          "bridge": "vmbr0",
+          "tag": "60",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 641,
+      "name": "RANGE-WKS002",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 68719476736,
+      "configuration": {
+        "cores": 4,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "pc-q35-11.0+pve2",
+        "ostype": "win11",
+        "boot": "order=sata0",
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide2",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "ide3",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "sata0",
+          "storage": "VM",
+          "size": "64G"
+        },
+        {
+          "slot": "sata1",
+          "storage": "NO_STORAGE_REFERENCE",
+          "media": "cdrom"
+        },
+        {
+          "slot": "tpmstate0",
+          "storage": "local-lvm",
+          "size": "4M"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "e1000",
+          "bridge": "vmbr0",
+          "tag": "60",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 642,
+      "name": "RANGE-LNX001",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184,
+      "configuration": {
+        "cores": 2,
+        "memory": "2048",
+        "balloon": 0,
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0;ide3",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "VM",
+          "size": "528K"
+        },
+        {
+          "slot": "ide2",
+          "storage": "VM",
+          "size": "4M",
+          "media": "cdrom"
+        },
+        {
+          "slot": "ide3",
+          "storage": "local",
+          "size": "35144K",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "VM",
+          "size": "16G",
+          "discard": "on",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "60"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 650,
+      "name": "RANGE-RED01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 4294967296,
+      "maxdisk": 17179869184,
+      "configuration": {
+        "cores": 2,
+        "memory": "4096",
+        "balloon": 0,
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "VM",
+          "size": "528K"
+        },
+        {
+          "slot": "ide2",
+          "storage": "VM",
+          "size": "4M",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "VM",
+          "size": "16G",
+          "discard": "on",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr2",
+          "tag": "160",
+          "firewall": "0"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 660,
+      "name": "RANGE-SENSOR01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 4294967296,
+      "maxdisk": 17179869184,
+      "configuration": {
+        "cores": 2,
+        "memory": "4096",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "VM",
+          "size": "528K"
+        },
+        {
+          "slot": "ide2",
+          "storage": "VM",
+          "size": "4M",
+          "media": "cdrom"
+        },
+        {
+          "slot": "ide3",
+          "storage": "local",
+          "size": "108512K",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "VM",
+          "size": "16G",
+          "discard": "on",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "60"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 670,
+      "name": "RANGE-LAB-WAZUH01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 0,
+      "configuration": {
+        "cores": 4,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "boot": "order=ide0",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "ide0",
+          "storage": "local-lvm"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr2",
+          "tag": "160",
+          "firewall": "0"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 680,
+      "name": "RANGE-SRV-SCAN01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 4,
+      "maxmem": 8589934592,
+      "maxdisk": 85899345920,
+      "configuration": {
+        "cores": 4,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "80G",
+          "discard": "on",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "60",
+          "firewall": "1"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 681,
+      "name": "RANGE-SRV-OPENBSD01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 21474836480,
+      "configuration": {
+        "cores": 2,
+        "memory": "2048",
+        "balloon": 0,
+        "ostype": "other",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0"
+      },
+      "disks": [
+        {
+          "slot": "ide2",
+          "storage": "ISO",
+          "size": "779908K",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "VM",
+          "size": "20G"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "60",
+          "firewall": "0"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 682,
+      "name": "RANGE-SRV-FREEBSD01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 4294967296,
+      "maxdisk": 21474836480,
+      "configuration": {
+        "cores": 2,
+        "memory": "4096",
+        "balloon": 0,
+        "ostype": "other",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0"
+      },
+      "disks": [
+        {
+          "slot": "ide2",
+          "storage": "ISO",
+          "size": "372K",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "VM",
+          "size": "20G",
+          "iothread": "1"
+        },
+        {
+          "slot": "scsi1",
+          "storage": "local-lvm",
+          "size": "32G",
+          "discard": "on",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr0",
+          "tag": "60",
+          "firewall": "0"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 700,
+      "name": "RANGE-SBX-LNX01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184,
+      "configuration": {
+        "cores": 2,
+        "memory": "2048",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0;ide3",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide3",
+          "storage": "local",
+          "size": "13286K",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "16G",
+          "discard": "on",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr2",
+          "tag": "160",
+          "firewall": "0"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 701,
+      "name": "RANGE-SBX-LNX02",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184,
+      "configuration": {
+        "cores": 2,
+        "memory": "2048",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0;ide3",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide3",
+          "storage": "local",
+          "size": "13286K",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "16G",
+          "discard": "on",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr2",
+          "tag": "160",
+          "firewall": "0"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 702,
+      "name": "RANGE-SBX-JUICE01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 2,
+      "maxmem": 2147483648,
+      "maxdisk": 17179869184,
+      "configuration": {
+        "cores": 2,
+        "memory": "2048",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0;ide3",
+        "onboot": 0,
+        "agent": "enabled=1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide3",
+          "storage": "local",
+          "size": "13286K",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "16G",
+          "discard": "on",
+          "ssd": "1"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "virtio",
+          "bridge": "vmbr2",
+          "tag": "160",
+          "firewall": "0"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 703,
+      "name": "RANGE-SBX-META01",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 1,
+      "maxmem": 1073741824,
+      "maxdisk": 8589934592,
+      "configuration": {
+        "cores": 1,
+        "memory": "1024",
+        "balloon": 0,
+        "ostype": "l26",
+        "boot": "order=ide0",
+        "onboot": 0,
+        "agent": "enabled=0"
+      },
+      "disks": [
+        {
+          "slot": "ide0",
+          "storage": "local-lvm",
+          "size": "8G"
+        }
+      ],
+      "networks": [
+        {
+          "slot": "net0",
+          "model": "e1000",
+          "bridge": "vmbr2",
+          "tag": "160",
+          "firewall": "0"
+        }
+      ],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    },
+    {
+      "vmid": 992,
+      "name": "SO3-REHEARSAL-ISOLATED",
+      "node": "forge-01",
+      "type": "qemu",
+      "status": "stopped",
+      "template": 0,
+      "maxcpu": 16,
+      "maxmem": 67209527296,
+      "maxdisk": 536870912000,
+      "configuration": {
+        "cores": 8,
+        "sockets": 2,
+        "memory": "64096",
+        "balloon": 0,
+        "cpu": "host",
+        "bios": "ovmf",
+        "machine": "q35",
+        "ostype": "l26",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0;ide2",
+        "onboot": 0,
+        "startup": "order=30,up=15,down=60",
+        "agent": "1"
+      },
+      "disks": [
+        {
+          "slot": "efidisk0",
+          "storage": "local-lvm",
+          "size": "4M"
+        },
+        {
+          "slot": "ide2",
+          "storage": "ISO",
+          "size": "13359M",
+          "media": "cdrom"
+        },
+        {
+          "slot": "scsi0",
+          "storage": "local-lvm",
+          "size": "500G",
+          "discard": "on",
+          "iothread": "1",
+          "ssd": "1"
+        }
+      ],
+      "networks": [],
+      "external_directory_mapping_count": 0,
+      "pci_passthrough_count": 0,
+      "os_evidence": {
+        "status": "MISSING",
+        "reason": "Guest stopped, template, or guest-agent query unavailable"
+      }
+    }
+  ],
+  "storage": [
+    {
+      "storage": "ISO",
+      "type": "nfs",
+      "content": "iso",
+      "nodes": "forge-01",
+      "shared": 1
+    },
+    {
+      "storage": "ISO-FORGE02",
+      "type": "nfs",
+      "content": "iso",
+      "nodes": "forge-02",
+      "shared": 1
+    },
+    {
+      "storage": "VM",
+      "type": "nfs",
+      "content": "images",
+      "nodes": "forge-01",
+      "shared": 1
+    },
+    {
+      "storage": "lab-baselines-caladan",
+      "type": "cifs",
+      "content": "backup",
+      "nodes": "forge-01",
+      "shared": 1
+    },
+    {
+      "storage": "local-lvm",
+      "type": "lvmthin",
+      "content": "images,rootdir"
+    },
+    {
+      "storage": "BACKUP-RECOVERY",
+      "type": "nfs",
+      "content": "backup",
+      "nodes": "forge-02",
+      "shared": 1
+    },
+    {
+      "storage": "BACKUP",
+      "type": "nfs",
+      "content": "backup",
+      "nodes": "forge-01",
+      "shared": 1
+    },
+    {
+      "storage": "local",
+      "type": "dir",
+      "content": "iso,backup,import,vztmpl"
+    },
+    {
+      "storage": "backup-caladan",
+      "type": "cifs",
+      "content": "backup",
+      "nodes": "forge-01",
+      "shared": 1
+    },
+    {
+      "storage": "daemon-seed",
+      "type": "dir",
+      "content": "snippets",
+      "nodes": "forge-01"
+    }
+  ],
+  "limits": [
+    "Addresses, notes, identities, volume paths and mount names intentionally excluded",
+    "Stopped guests are not powered on; configured ostype is not proof of installed OS",
+    "Native NAS witness VM and physical appliance OS inventory are separate evidence",
+    "External directory mapping contents require separately sanitized deployment templates",
+    "Inventory is not a successful clean rebuild or migration test"
+  ]
+}

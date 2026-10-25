@@ -1,0 +1,18 @@
+{
+  "observed_at": 1792954954.9249096,
+  "packages": [
+    "apparmor-utils",
+    "python3-apparmor",
+    "python3-libapparmor"
+  ],
+  "version": "4.1.0-1",
+  "services_active": true,
+  "boot_unchanged": true,
+  "profile_counts": {
+    "enforce": 8,
+    "complain": 23,
+    "unconfined": 76
+  },
+  "profile_policy_changed": false,
+  "plan_sha256": "65d952664bec73b53132555c21c4f652c4a91049a2f3e2e221ef4e4418f83880"
+}
