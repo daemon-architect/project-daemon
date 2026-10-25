@@ -1,0 +1,80 @@
+{
+  "prune": {
+    "observed_at": 1792956830.4399724,
+    "apply": true,
+    "groups": [
+      {
+        "vmid": 526,
+        "retained_successful": 5,
+        "candidates": 7,
+        "candidate_bytes": 16956032244
+      },
+      {
+        "vmid": 527,
+        "retained_successful": 5,
+        "candidates": 7,
+        "candidate_bytes": 73668209719
+      },
+      {
+        "vmid": 528,
+        "retained_successful": 5,
+        "candidates": 7,
+        "candidate_bytes": 11773908964
+      }
+    ],
+    "deleted": 21,
+    "logical_bytes_removed": 102398150927,
+    "automation_files_checked": 54,
+    "snapshot_fallback_verified": true,
+    "physical_reclamation_claimed": false
+  },
+  "fallback": {
+    "verified": true,
+    "observed_at": 1792956813.6967087,
+    "snapshot": "auto-2026-10-25_00-00",
+    "count": 21,
+    "manifest_sha256": "0520531d47367ab9f85cfd389c7374a91f11fff2784ba958d51f2201f14c7c4b",
+    "method": "Immutable common snapshot GUID plus archive identity and size; not full archive restore validation"
+  },
+  "collectors": {
+    "observed_at": 1792956748.1860776,
+    "collectors": [
+      {
+        "unit": "phoenix-arrakis.service",
+        "result": "success",
+        "fresh_output": true,
+        "flags_enabled": [
+          "ProtectKernelTunables",
+          "ProtectKernelModules",
+          "ProtectControlGroups",
+          "RestrictSUIDSGID",
+          "ProtectClock"
+        ]
+      },
+      {
+        "unit": "phoenix-inventory.service",
+        "result": "success",
+        "fresh_output": true,
+        "flags_enabled": [
+          "ProtectKernelTunables",
+          "ProtectKernelModules",
+          "ProtectControlGroups",
+          "RestrictSUIDSGID",
+          "ProtectClock"
+        ]
+      }
+    ],
+    "api_pid_unchanged": true,
+    "console_services_restarted": false
+  },
+  "recovery_after": {
+    "state": "RECOVERY_METADATA_VERIFIED",
+    "verification_mode": "rolling_source_guid_v2",
+    "scheduled_state": "PASS",
+    "datasets": 13,
+    "guid_mismatches": 0,
+    "retention_tasks": 8,
+    "all_same_as_source": true,
+    "observed_at": 1792956900.431139
+  }
+}
