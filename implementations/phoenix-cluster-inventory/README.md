@@ -46,3 +46,11 @@ For rollback of this exact deployment, restore `infrastructure_inventory.py` fro
 ## Remaining integration scope
 
 R68 closes the physical-machine and per-hypervisor storage gaps. Atlas/model, service catalog, Wazuh/Fleet coverage and encrypted configuration-backup observations were integrated earlier. Guarded hypervisor package automation, detailed operations/placement acceptance and the full across-workspace audit remain separate work; this release does not claim those are complete.
+
+## R68.1 Atlas correction
+
+The cross-workspace browser check found that Atlas used a fixed physical-service list. `patch-atlas.py` adds cluster-member services by matching the observed node name to the service host, preserving the existing physical appliances and service authorization. This prevents the new host from silently disappearing from the map.
+
+After the R68 installation above, run `sudo python3 patch-atlas.py` on the controller. It requires the R68 baseline, keeps that complete release for rollback, validates JavaScript, and switches only static files to R68.1. Revert its recorded symlink to R68 to undo this addition. No host, guest or service restart is involved.
+
+Deployed browser acceptance now verifies Forge-02 in Atlas, Machines, Storage and Services, plus its verified dependency/backup records. Zero JavaScript errors. This fixes display coverage; it does not claim guarded hypervisor updates, automatic HA, placement acceptance or independent clean rebuild are complete.
