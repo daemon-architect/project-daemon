@@ -32,3 +32,6 @@ sudo systemctl start phoenix-inventory.service
 ```
 
 Verify the inventory refresh succeeds. Checkpoint files remain local and must not be published: they contain the prior complete application module.
+
+
+Follow-up: [node-aware console routing and execution-owner guard](../phoenix-node-console/README.md) remove the console transport assumption while keeping guest actions bounded by accepted host dependencies.

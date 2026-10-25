@@ -1,0 +1,10 @@
+{
+  "strict_transport_both_hosts": true,
+  "existing_guest_mode_preserved": true,
+  "service_active": true,
+  "application_vms_restarted": false,
+  "forge02_console_acceptance": "routing tests only; no guest on host",
+  "observed_at": 1792944959.9790883,
+  "action_owner_guard": true,
+  "tests_passed": 6
+}
