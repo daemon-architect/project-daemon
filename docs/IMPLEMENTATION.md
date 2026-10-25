@@ -389,3 +389,8 @@ The following links are generated from repository files. Consult each component 
 ## Reporting isolation and template retention
 
 [Deployment, guarded pruning, variant preservation, tests and receipts](../implementations/storage/reporting-template-retention/README.md). Includes exact commands and rollback boundaries.
+
+
+## Automatic monitoring recovery
+
+[Deployed supervisor, dependency fixes, tests and operating instructions](../implementations/monitoring/evidence-recovery/README.md). Detect stale evidence and stranded timers independently of dashboard visits, with bounded recovery.

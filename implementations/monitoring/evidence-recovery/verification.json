@@ -1,0 +1,135 @@
+{
+  "acceptance": {
+    "observed_at": 1792958987.481407,
+    "supervisor_age_seconds": 46,
+    "supervisor_state": "healthy",
+    "checks": [
+      {
+        "name": "hypervisor_updates",
+        "state": "healthy",
+        "action": "none"
+      },
+      {
+        "name": "witness",
+        "state": "healthy",
+        "action": "none"
+      },
+      {
+        "name": "wazuh",
+        "state": "healthy",
+        "action": "none"
+      },
+      {
+        "name": "delivery",
+        "state": "healthy",
+        "action": "none"
+      },
+      {
+        "name": "network",
+        "state": "healthy",
+        "action": "none"
+      },
+      {
+        "name": "deep",
+        "state": "healthy",
+        "action": "none"
+      },
+      {
+        "name": "plex_usage",
+        "state": "healthy",
+        "action": "none"
+      },
+      {
+        "name": "plex_health",
+        "state": "healthy",
+        "action": "none"
+      },
+      {
+        "name": "media_health",
+        "state": "healthy",
+        "action": "none"
+      },
+      {
+        "name": "media_pipeline",
+        "state": "healthy",
+        "action": "none"
+      },
+      {
+        "name": "inventory",
+        "state": "healthy",
+        "action": "none"
+      },
+      {
+        "name": "network_paths",
+        "state": "healthy",
+        "action": "none"
+      },
+      {
+        "name": "storage",
+        "state": "healthy",
+        "action": "none"
+      },
+      {
+        "name": "scanner",
+        "state": "expected_offline",
+        "action": "Range scanner is stopped; no current scan coverage claimed and no power action permitted"
+      },
+      {
+        "name": "defense_checks",
+        "state": "healthy",
+        "action": "none"
+      }
+    ],
+    "inventory_errors": [],
+    "content_nodes": [
+      {
+        "storage": "ISO-FORGE02",
+        "node": "forge-02"
+      },
+      {
+        "storage": "BACKUP-RECOVERY",
+        "node": "forge-02"
+      }
+    ],
+    "plex_usage_available": true,
+    "plex_usage_age_seconds": 25,
+    "media_pipeline_state": "attention",
+    "certificate_checks": [
+      {
+        "name": "Plex HTTPS certificate",
+        "status": "healthy"
+      },
+      {
+        "name": "Seerr and media automation HTTPS certificate",
+        "status": "healthy"
+      },
+      {
+        "name": "SABnzbd HTTPS certificate",
+        "status": "healthy"
+      },
+      {
+        "name": "qBittorrent HTTPS certificate",
+        "status": "healthy"
+      }
+    ]
+  },
+  "dns_activation": {
+    "steps": [
+      {
+        "step": 0,
+        "exit": 0
+      },
+      {
+        "step": 1,
+        "exit": 0
+      },
+      {
+        "step": 2,
+        "exit": 0
+      }
+    ],
+    "answer_verified": true
+  },
+  "guard_tests_passed": 8,
+  "no_application_restarts": true
+}
