@@ -123,3 +123,8 @@ Guest configuration and address collection now resolve the actual owning host. A
 ## Console ownership and guarded execution
 
 Console configuration and serial/VNC transport now follow the verified guest owner; tickets are revalidated against that owner. Both Forge SSH transports passed strict host-key checks and the existing guest lookup preserved its mode. [Implementation, standalone installer, tests, limits and rollback](../../implementations/phoenix-node-console/README.md). The worker now rejects per-guest actions on hosts without execution acceptance. Forge-02 has no guests: its actual console, storage and guest-action acceptance remain pending.
+
+
+## Terminal ownership routing
+
+The terminal broker now routes guest-agent commands to the uniquely validated owning host. Both SSH transports passed strict checks; all 41 resource identities were preserved. [Implementation, standalone installer, tests, limits and rollback](../../implementations/phoenix-node-terminal/README.md). Forge-02 has no guests: its actual terminal, storage and guest-action acceptance remain pending. No guest commands or VM restarts were performed.

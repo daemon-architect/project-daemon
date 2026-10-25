@@ -1,0 +1,11 @@
+{
+  "both_strict_ssh_transports_verified": true,
+  "resource_identity_preserved": true,
+  "resources": 41,
+  "terminal_service_active": true,
+  "guest_commands_executed": false,
+  "vm_restart": false,
+  "forge02_guest_acceptance": "pending: no guest on host",
+  "observed_at": 1792948422.644223,
+  "tests_passed": 4
+}
