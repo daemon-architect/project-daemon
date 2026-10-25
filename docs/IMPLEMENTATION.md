@@ -369,3 +369,8 @@ The following links are generated from repository files. Consult each component 
 ## Recurring Enterprise delivery proof
 
 [Native guard/collector source, exact-fingerprint upgrade workers, tests, commands, rollback and dated delivery acceptance](../implementations/enterprise-delivery-proof/README.md). Sixteen-source one-time syslog proof, three media audit paths and ten-host native scheduled evidence are distinct scopes.
+
+
+## Backup retention and generated boot-file protection
+
+[Executable policy transition, kernel hooks, acceptance and rollback](../implementations/storage/retention-hardening/README.md). Backup snapshots now have a separate seven-day policy; general NAS history remains 30 days. This component has live verification, while a complete clean rebuild remains unfinished.
