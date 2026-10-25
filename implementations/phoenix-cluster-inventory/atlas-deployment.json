@@ -1,0 +1,5 @@
+{
+  "release": "R68.1",
+  "previous_release": "/opt/daemon/phoenix-next/releases/phoenix-R68",
+  "atlas_uses_cluster_host_inventory": true
+}

@@ -2,6 +2,38 @@
   "release_r68": true,
   "both_hosts_in_machines": true,
   "both_hosts_in_storage": true,
+  "forge02_atlas_text_present": true,
+  "forge02_model_nodes": [
+    {
+      "id": "host:forge02",
+      "status": "verified"
+    },
+    {
+      "id": "service:forge02",
+      "status": "reachable"
+    },
+    {
+      "id": "storage:forge02:BACKUP-RECOVERY",
+      "status": "available"
+    },
+    {
+      "id": "storage:forge02:local-lvm",
+      "status": "available"
+    },
+    {
+      "id": "storage:forge02:ISO-FORGE02",
+      "status": "available"
+    },
+    {
+      "id": "storage:forge02:local",
+      "status": "available"
+    },
+    {
+      "id": "service:forge02-config-backup",
+      "status": "verified"
+    }
+  ],
+  "forge02_services_text_present": true,
   "javascript_errors": 0,
   "error_categories": []
 }
