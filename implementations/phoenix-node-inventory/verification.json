@@ -1,0 +1,10 @@
+{
+  "guest_count": 41,
+  "host_count": 2,
+  "configuration_preserved": true,
+  "existing_addresses_preserved": true,
+  "addressed_guests": 8,
+  "observed_at": 1792934024.983907,
+  "forge02_guest_acceptance": "not tested: no guest on node",
+  "services_restarted": false
+}

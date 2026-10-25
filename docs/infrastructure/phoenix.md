@@ -113,3 +113,8 @@ Both Forge hosts now have explicit physical resource and storage observations in
 ## R69 guarded hypervisor updates
 
 [The actual implementation and rebuild runbook](../../implementations/proxmox/hypervisor-updates/README.md) provide serialized Forge-02/Forge-01 updates, fresh recovery gates, independently verified encrypted configuration copies, five-minute observations and bounded collector recovery. Updates shows the enabled schedule, dated installation results and installed/running kernels separately. The first cycle found no eligible package changes and preserved guest states. Forge-01 kernel activation remains planned; no automatic reboot or HA is implied.
+
+
+## Cluster guest inventory routing
+
+Guest configuration and address collection now resolve the actual owning host. All 41 existing guest configurations and prior address observations were preserved in live acceptance. [Implementation, installer, tests and rollback](../../implementations/phoenix-node-inventory/README.md). Forge-02 guest execution acceptance remains pending; this inventory change does not authorize migrations or imply automatic failover.

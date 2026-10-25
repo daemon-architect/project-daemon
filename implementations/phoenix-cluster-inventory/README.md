@@ -62,3 +62,6 @@ The placement audit found that Proxmox lists cluster storage definitions even wh
 The deployed browser shows eight enabled storage targets on Forge-01 and four on Forge-02, with zero JavaScript errors. Forge-02 remains visible in Atlas, Machines, Services and the dependency/backup model. Roll back the static symlink to the previous release recorded in `storage-scope-deployment.json` if needed.
 
 Read-only placement checks also found that Forge-02 has no physical capture bridge corresponding to Forge-01's vmbr1. Both hosts' VLAN 160 vmbr2 bridges are local-only; equal VLAN numbers do not create connectivity between these isolated bridges. Management/routed VLAN bridges have matching allowed VLANs, but this is configuration evidence, not a successful guest migration or end-to-end VLAN test. Keep existing guest operations on their observed host until placement acceptance exists. No guest was moved or network/storage access broadened during this correction.
+
+
+Guest placement preparation also requires the [node-aware guest inventory overlay](../phoenix-node-inventory/README.md), which removes Forge-01-only configuration and guest-agent routing.
