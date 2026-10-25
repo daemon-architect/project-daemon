@@ -105,3 +105,8 @@ The previously held backup candidates had ordinary notes matching only current/o
 ### October 25: reporting isolation and retired templates
 
 Two more Phoenix reporters now restrict kernel, cgroup, clock and SUID changes and passed fresh-output checks without API or console restarts. Two redundant retired CA-template archives were removed, leaving five verified successful copies. Kali archives remain intact because pruning would remove a distinct configuration. Recovery metadata verification passed for 13 datasets with zero GUID mismatches. Physical reclamation awaits snapshot expiry; full rebuild acceptance remains pending. [Source and evidence](../implementations/storage/reporting-template-retention/README.md).
+
+
+### October 25: monitoring recovery and dependency repairs
+
+Expanded scheduled supervision to 15 evidence sources. Fixed a stranded Plex usage timer, restored downloader DNS, selected the correct storage node for content queries, and distinguished healthy ZFS messages and an intentionally stopped Range scanner. Scheduled acceptance shows 14 active sources current, scanner explicitly expected offline, no inventory errors and all four media HTTPS checks healthy. Genuine media application warnings remain visible. [Source, limits and receipts](../implementations/monitoring/evidence-recovery/README.md).
