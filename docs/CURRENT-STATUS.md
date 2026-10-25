@@ -85,3 +85,8 @@ Existing scheduled owners had already installed the supported core-host fixes; e
 ### October 24: runtime, audit and restore acceptance
 
 Nine staged guest shutdown/start cycles and Forge management-service activation passed. No host reboot or force-stop was used. Protected sudo logging on Git/operations now passes two SCA controls and real events reached Wazuh manager and search index with TLS identity verification. Ten scheduled delivery checks and eleven passive package assessments passed. Added a source-grounded restore runbook and read-only isolation verifier; a fresh isolated restore with that wrapper remains pending. [Implementation, limitations and rollback](../implementations/enterprise-runtime-acceptance/README.md).
+
+
+### October 25: NAS retention and focused security remediation
+
+Arrakis backup snapshots now use seven days separately from the general 30-day policy. Existing five recent snapshots were preserved; no immediate space reclamation is claimed. Caladan rolling metadata verification passed with zero GUID mismatches and SOURCE retention on eight jobs. Git/Operations GRUB files are root-only with post-kernel-install/removal protection; services and boot identities were unchanged. [Sources, exact commands, evidence and remaining limits](../implementations/storage/retention-hardening/README.md). Next scheduled expiry acceptance and broader security/rebuild work remain pending.

@@ -1,0 +1,58 @@
+{
+  "retention": {
+    "observed_at": 1792951930.7831266,
+    "parent_id": 1,
+    "backup_task_id": 2,
+    "general_retention_days": 30,
+    "backup_retention_days": 7,
+    "schedule_preserved": true,
+    "naming_preserved": true,
+    "existing_snapshot_count": 5,
+    "snapshots_deleted": 0,
+    "next_scheduled_cycle_verified": false
+  },
+  "boot_permissions": {
+    "git": {
+      "observed_at": 1792951819.4954636,
+      "first": {
+        "changed": true,
+        "mode": "0600",
+        "content_metadata_unchanged": true
+      },
+      "idempotent": true,
+      "content_hash_unchanged": true,
+      "boot_unchanged": true,
+      "services_active": true,
+      "kernel_hooks_last": true
+    },
+    "ops": {
+      "observed_at": 1792951823.4609823,
+      "first": {
+        "changed": true,
+        "mode": "0600",
+        "content_metadata_unchanged": true
+      },
+      "idempotent": true,
+      "content_hash_unchanged": true,
+      "boot_unchanged": true,
+      "services_active": true,
+      "kernel_hooks_last": true
+    }
+  },
+  "recovery_acceptance": {
+    "state": "RECOVERY_METADATA_VERIFIED",
+    "verification_mode": "rolling_source_guid_v2",
+    "scheduled_state": "PASS",
+    "datasets": 13,
+    "guid_mismatches": 0,
+    "retention_tasks": 8,
+    "all_same_as_source": true,
+    "observed_at": 1792951956.3150473
+  },
+  "limitations": [
+    "Next scheduled snapshot/expiry cycle not yet observed",
+    "No full host rebuild or reboot tested",
+    "Fallback-kernel vulnerability findings remain visible",
+    "No immediate space reclamation claimed"
+  ]
+}
