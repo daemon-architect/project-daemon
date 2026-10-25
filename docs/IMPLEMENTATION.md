@@ -399,3 +399,8 @@ The following links are generated from repository files. Consult each component 
 ## Independent supervision and verified replica capacity
 
 [Metrics, MON alerts, synthetic failure tests, capacity repair and operating instructions](../implementations/monitoring/independent-supervision/README.md). Includes a rejected capture-buffer experiment and remaining measured packet loss.
+
+
+## Replica verification traffic control
+
+[Bounded reads, guarded installer, tests and operational acceptance](../implementations/monitoring/replica-pacing/README.md). Preserves full backup verification while controlling bulk verification traffic.
