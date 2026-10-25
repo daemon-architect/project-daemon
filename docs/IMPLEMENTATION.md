@@ -384,3 +384,8 @@ The following links are generated from repository files. Consult each component 
 ## Recovery-archive pruning and collector isolation
 
 [Actual coordinator, native pruning guards, NAS fallback verifier, tests and rollback/runbook](../implementations/storage/recovery-prune/README.md). Resolves VM-name-only recovery matches, retains five successful copies each and tightens two read-only Phoenix collectors.
+
+
+## Reporting isolation and template retention
+
+[Deployment, guarded pruning, variant preservation, tests and receipts](../implementations/storage/reporting-template-retention/README.md). Includes exact commands and rollback boundaries.
