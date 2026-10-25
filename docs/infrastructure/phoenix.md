@@ -118,3 +118,8 @@ Both Forge hosts now have explicit physical resource and storage observations in
 ## Cluster guest inventory routing
 
 Guest configuration and address collection now resolve the actual owning host. All 41 existing guest configurations and prior address observations were preserved in live acceptance. [Implementation, installer, tests and rollback](../../implementations/phoenix-node-inventory/README.md). Forge-02 guest execution acceptance remains pending; this inventory change does not authorize migrations or imply automatic failover.
+
+
+## Console ownership and guarded execution
+
+Console configuration and serial/VNC transport now follow the verified guest owner; tickets are revalidated against that owner. Both Forge SSH transports passed strict host-key checks and the existing guest lookup preserved its mode. [Implementation, standalone installer, tests, limits and rollback](../../implementations/phoenix-node-console/README.md). The worker now rejects per-guest actions on hosts without execution acceptance. Forge-02 has no guests: its actual console, storage and guest-action acceptance remain pending.
