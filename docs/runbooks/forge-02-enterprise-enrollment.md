@@ -68,9 +68,11 @@ Deployment order is: establish and pin management access; issue and validate cer
 
 ## Storage findings and limits
 
-The operator confirms the existing four-disk PERC virtual disk is RAID 5. This is user-confirmed, not independently read from the controller CLI. Current SMART reads pass on all four Toshiba HDDs. They have approximately 57,000 hours; reported reallocated sectors, offline uncorrectable sectors and interface CRC counters are zero. These observations are not stress tests or a prediction of remaining life.
+The four-disk PERC virtual disk is RAID 5, independently confirmed with the controller CLI on 2026-10-25. Current SMART reads pass on all four Toshiba HDDs. They have approximately 57,000 hours; reported reallocated sectors, offline uncorrectable sectors and interface CRC counters are zero. These observations are not stress tests or a prediction of remaining life.
 
-RAID 5 preserves capacity but is not the preferred choice for high random-write VM workloads. Four-disk RAID 10 would trade roughly 6 TB usable for roughly 4 TB and generally improve mixed VM write behavior. No array conversion, cache-policy change or reinstall was performed. Controller write-cache policy and cache-protection health remain unverified because a suitable controller diagnostic utility is not installed.
+RAID 5 preserves capacity but is not the preferred choice for high random-write VM workloads. Four-disk RAID 10 would trade roughly 6 TB usable for roughly 4 TB and generally improve mixed VM write behavior. No array conversion or reinstall was performed. The official Dell PERCCLI archive was SHA-256 verified and its extracted binary scanned clean with ClamAV before execution. Controller and battery report Optimal, with 100% battery charge and no replacement required. Physical-disk write caching was disabled; controller WriteBack remained configured and the virtual disk remained online. All core/security services and hostname-validated HTTPS 200 passed afterward. These checks are not a power-loss test.
+
+Read-only verification: `perccli64 /c0/v0 show all J` and `perccli64 /c0/bbu show all J`. The applied command was `perccli64 /c0/v0 set pdcache=Off`. Original policy is checkpointed locally; reverting with `pdcache=On` would reintroduce the unverified drive-cache power-loss risk.
 
 The filesystem/LVM layout remains 128 GiB root, 8 GiB swap, roughly 128 GiB unallocated VG reserve and roughly 5.2 TiB thin VM storage. The broken 10 Gb adapter remains disabled. Two 1 Gb LACP members are active; six configured ports have no carrier.
 
@@ -80,4 +82,6 @@ Arrakis exports use NFSv3/TCP, matching the existing host. An initial NFSv4.2 at
 
 Checkpoints retain original model/coverage code, service catalog and NAS export client lists. Reverse an enrollment in dependency order: stop its timer, detach its consumer, remove only its host/key/peer entry, validate the remaining configuration, then reload the affected service. Never restore an entire old firewall/NAS configuration over unrelated subsequent changes. Existing guests and protected management routing were not changed.
 
-Remaining work: controller cache diagnostics; guest placement and guest-VLAN commissioning; cluster/quorum design; writable shared VM-storage ownership; guest backup policies once guests exist; applying the guarded automatic-update policy to the new physical host; and a full isolated host-recovery exercise. No automatic reboot or claim of HA is included. A second host should not be treated as a resilient two-node cluster without a sound quorum and failure-domain design.
+Remaining work: guest placement and guest-VLAN commissioning; cluster/quorum design; writable shared VM-storage ownership; guest backup policies once guests exist; applying the guarded automatic-update policy to the new physical host; and a full isolated host-recovery exercise. No automatic reboot or claim of HA is included. A second host should not be treated as a resilient two-node cluster without a sound quorum and failure-domain design.
+
+Update-policy limit: the inspected scheduled installer selects trusted Debian-Security origins only. It does not cover Proxmox repository packages. Forge-02 is not yet enrolled for scheduled installation; package assessment is not evidence of automatic patch installation.
