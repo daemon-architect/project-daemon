@@ -37,8 +37,10 @@ if config:
  stores={x['storage']:x for x in json.loads(config)}
  for store in out.get('storage',[]):
   cfg=stores.get(store['storage'],{});store['provider_address']=cfg.get('server');store['read_only']='ro' in str(cfg.get('options','')).split(',')
+  scope=cfg.get('nodes',[]);scope=scope.split(',') if isinstance(scope,str) else scope;store['in_scope']=not scope or 'forge-02' in scope
+ out['storage']=[x for x in out.get('storage',[]) if x.get('in_scope') and x.get('enabled',True)]
 s=query('guests',['pvesh','get','/cluster/resources','--type','vm','--output-format','json'])
-if s:out['guests']=[{k:x[k] for k in ['vmid','name','node','type','status','maxcpu','maxmem'] if k in x} for x in json.loads(s)]
+if s:out['guests']=[{k:x[k] for k in ['vmid','name','node','type','status','maxcpu','maxmem'] if k in x} for x in json.loads(s) if x.get('node')=='forge-02']
 b=pathlib.Path('/proc/net/bonding/bond0').read_text();members=[]
 for chunk in b.split('Slave Interface: ')[1:]:
  name=chunk.splitlines()[0];m=re.search(r'MII Status: (\w+)',chunk);speed=re.search(r'Speed: ([^\n]+)',chunk)
@@ -47,4 +49,10 @@ out['bond']={'mode':'802.3ad' if '802.3ad' in b else 'unknown','members':members
 out['broken_10g_driver_loaded']=pathlib.Path('/sys/module/bnx2x').exists()
 out['core_services_active']=subprocess.run(['systemctl','is-active','--quiet','pveproxy','pvedaemon','pve-cluster']).returncode==0
 out['failed_units']=query('failed_units',['systemctl','--failed','--no-legend']).splitlines()
+cluster_status=query('cluster_status',['pvecm','status'])
+if cluster_status:
+ def number(label):
+  m=re.search(r'^'+re.escape(label)+r':\s+(\d+)',cluster_status,re.M);return int(m.group(1)) if m else None
+ m=re.search(r'^Name:\s+(\S+)',cluster_status,re.M)
+ out['cluster']={'name':m.group(1) if m else None,'nodes':number('Nodes'),'expected_votes':number('Expected votes'),'total_votes':number('Total votes'),'quorum':number('Quorum'),'quorate':bool(re.search(r'^Quorate:\s+Yes',cluster_status,re.M)),'qdevice_registered':'Qdevice' in cluster_status,'qdevice_live_members':len(re.findall(r'\bA,V,NMW\b',cluster_status))}
 print(json.dumps(out))

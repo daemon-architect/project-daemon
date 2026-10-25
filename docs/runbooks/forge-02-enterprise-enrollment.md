@@ -1,6 +1,6 @@
 # Forge-02 enterprise enrollment
 
-Verified 2026-10-25 UTC, following the [unattended installation](forge-02-proxmox-installation.md). This is a standalone second Proxmox host with enrolled enterprise services; it is not a joined cluster or HA node.
+Verified 2026-10-25 UTC, following the [unattended installation](forge-02-proxmox-installation.md). The original enrollment began as a standalone host. Forge-02 is now a member of the [DAEMON cluster](forge-cluster-quorum.md); automatic guest failover is not enabled.
 
 ## What is operational
 
@@ -17,7 +17,7 @@ Verified 2026-10-25 UTC, following the [unattended installation](forge-02-proxmo
 | Coverage recovery | Existing five-minute guard, jitter, cooldown and bounded retry policy | Initial configuration check healthy; no changes needed |
 | Passive vulnerability inventory | Added to enterprise package-assessment roster | Restricted package-metadata collection succeeded; not a claim of zero vulnerabilities |
 | Configuration recovery | Daily encrypted export to controller on the other physical host; five copies | First archive decrypted and checked without extracting files |
-| Recovery sources | Existing Arrakis ISO and backup shares mounted read-only | Both active; runtime mount options confirm read-only |
+| Recovery sources | Existing Arrakis ISO and backup shares mounted read-only | Both active; runtime mount options confirm read-only; after joining, Forge-02 uses ISO-FORGE02 and BACKUP-RECOVERY |
 
 The encrypted configuration backup is not a guest backup or a tested full-machine restore. No guests have been deployed here. It also is not an offline or geographically independent recovery copy.
 
@@ -44,7 +44,7 @@ systemctl status daemon-logging-cert-renew.timer
 systemctl status daemon-coverage-guard.timer
 systemctl is-active pveproxy pvedaemon pve-cluster wazuh-agent elastic-agent rsyslog
 pvesm status
-findmnt /mnt/pve/ISO
+findmnt /mnt/pve/ISO-FORGE02
 findmnt /mnt/pve/BACKUP-RECOVERY
 ```
 
@@ -82,6 +82,6 @@ Arrakis exports use NFSv3/TCP, matching the existing host. An initial NFSv4.2 at
 
 Checkpoints retain original model/coverage code, service catalog and NAS export client lists. Reverse an enrollment in dependency order: stop its timer, detach its consumer, remove only its host/key/peer entry, validate the remaining configuration, then reload the affected service. Never restore an entire old firewall/NAS configuration over unrelated subsequent changes. Existing guests and protected management routing were not changed.
 
-Remaining work: guest placement and guest-VLAN commissioning; cluster/quorum design; writable shared VM-storage ownership; guest backup policies once guests exist; applying the guarded automatic-update policy to the new physical host; and a full isolated host-recovery exercise. No automatic reboot or claim of HA is included. A second host should not be treated as a resilient two-node cluster without a sound quorum and failure-domain design.
+Remaining work: guest placement and guest-VLAN commissioning; witness security enrollment and independent backup; writable shared VM-storage ownership; guest backup policies once guests exist; applying the guarded automatic-update policy to the new physical host; and a full isolated host-recovery exercise. No automatic reboot or claim of HA is included. A second host should not be treated as a resilient two-node cluster without a sound quorum and failure-domain design.
 
 Update-policy limit: the inspected scheduled installer selects trusted Debian-Security origins only. It does not cover Proxmox repository packages. Forge-02 is not yet enrolled for scheduled installation; package assessment is not evidence of automatic patch installation.

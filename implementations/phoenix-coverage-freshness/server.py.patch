@@ -1,0 +1,8 @@
+--- a/phoenix/api/server.py
++++ b/phoenix/api/server.py
+@@ -1451,4 +1451,5 @@
+             name='cerberus-current.json' if operation_path.endswith('cerberus') else 'infrastructure-security-current.json'
+             data=read_json(PHOENIX_STATE / name, {'available':False})
++            if name=='infrastructure-security-current.json':data['freshness_watchdog']=read_json(PHOENIX_STATE / 'coverage-freshness-current.json', {'available':False})
+             data['stale']=not data.get('observed_at') or time.time()-data['observed_at']>180
+             self.send_json(alert_details.redact(data))

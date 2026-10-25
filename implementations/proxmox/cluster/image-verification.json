@@ -1,0 +1,9 @@
+{
+  "source": "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-generic-amd64.qcow2",
+  "sha512": "70ef6adc1c16155f8d575731b37d0f976d1c60b6144ac3f57914a3f4b30b202b69584d5d143aa39da0f0fe81df9e5b698909c0d94c7d91c6f6c4bb6581ead5f0",
+  "size": 438566912,
+  "checksum_verified": true,
+  "clamav_exit": 0,
+  "scan_scope": "qcow2 container file; not full mounted-filesystem attestation",
+  "verified_at": 1792904485.5979388
+}

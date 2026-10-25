@@ -1,0 +1,26 @@
+{
+  "watchdog_panel_present": true,
+  "watchdog_current_label": true,
+  "watchdog_state": "healthy",
+  "api_status": 200,
+  "api_available": true,
+  "api_stale": false,
+  "source_age_seconds": 11,
+  "current_evidence_label": true,
+  "stale_connection_count": 0,
+  "stale_automated_check_count": 0,
+  "js_error_count": 0,
+  "agent_count": 13,
+  "cluster_nodes": [
+    {
+      "id": "cluster:daemon",
+      "status": "verified"
+    },
+    {
+      "id": "service:quorum01",
+      "status": "verified"
+    }
+  ],
+  "cluster_graph_control_visible": true,
+  "witness_graph_control_visible": true
+}
