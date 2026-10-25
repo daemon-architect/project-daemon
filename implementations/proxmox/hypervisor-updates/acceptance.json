@@ -1,0 +1,97 @@
+{
+  "timer": {
+    "NextElapseUSecRealtime": "Sat 2026-10-31 05:31:58 EDT",
+    "ActiveState": "active",
+    "UnitFileState": "enabled"
+  },
+  "service_result": {
+    "Result": "success",
+    "ExecMainStatus": "0"
+  },
+  "cycle": {
+    "started_at": 1792931896.1821425,
+    "state": "healthy",
+    "hosts": {
+      "forge-02": {
+        "result": {
+          "host": "forge-02",
+          "started_at": 1792931898.5210276,
+          "phase": "healthy",
+          "reboot_performed": false,
+          "packages": [],
+          "completed_at": 1792931906.6331265,
+          "package_count": 0,
+          "guests_unchanged": true,
+          "running_kernel": "7.0.14-25-pve",
+          "newest_installed_kernel": "7.0.14-25-pve",
+          "kernel_activation_pending": false
+        },
+        "independent_replica_verified": true
+      },
+      "forge-01": {
+        "result": {
+          "host": "forge-01",
+          "started_at": 1792931968.7160678,
+          "phase": "healthy",
+          "reboot_performed": false,
+          "packages": [],
+          "completed_at": 1792931976.5530758,
+          "package_count": 0,
+          "guests_unchanged": true,
+          "running_kernel": "7.0.14-22-pve",
+          "newest_installed_kernel": "7.0.14-25-pve",
+          "kernel_activation_pending": true
+        },
+        "independent_replica_verified": true
+      }
+    },
+    "automatic_reboot": false,
+    "completed_at": 1792931976.5819664
+  },
+  "hosts": [
+    {
+      "name": "forge-02",
+      "observed_at": 1792932046.7322035,
+      "available": true,
+      "running_kernel": "7.0.14-25-pve",
+      "newest_installed_kernel": "7.0.14-25-pve",
+      "kernel_activation_pending": false,
+      "receipt": {
+        "host": "forge-02",
+        "phase": "healthy",
+        "started_at": 1792931898.5210276,
+        "completed_at": 1792931906.6331265,
+        "package_count": 0,
+        "guests_unchanged": true,
+        "running_kernel": "7.0.14-25-pve",
+        "newest_installed_kernel": "7.0.14-25-pve",
+        "kernel_activation_pending": false,
+        "reboot_performed": false
+      },
+      "maintenance_hold": false,
+      "platform_version": "9.2.21"
+    },
+    {
+      "name": "forge-01",
+      "observed_at": 1792932046.9786756,
+      "available": true,
+      "running_kernel": "7.0.14-22-pve",
+      "newest_installed_kernel": "7.0.14-25-pve",
+      "kernel_activation_pending": true,
+      "receipt": {
+        "host": "forge-01",
+        "phase": "healthy",
+        "started_at": 1792931968.7160678,
+        "completed_at": 1792931976.5530758,
+        "package_count": 0,
+        "guests_unchanged": true,
+        "running_kernel": "7.0.14-22-pve",
+        "newest_installed_kernel": "7.0.14-25-pve",
+        "kernel_activation_pending": true,
+        "reboot_performed": false
+      },
+      "maintenance_hold": false,
+      "platform_version": "9.2.21"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "release_r69": true,
+  "both_hosts_visible": true,
+  "timer_enabled": true,
+  "cycle_healthy": true,
+  "forge01_kernel_activation_visible": true,
+  "forge02_current_kernel_visible": true,
+  "observations_current": true,
+  "javascript_errors": 0,
+  "observed_at": 1792932195.4303842,
+  "mobile_panel_present": true
+}
