@@ -1,0 +1,23 @@
+{
+  "release": "R68",
+  "checkpoint": "/opt/daemon/phoenix/checkpoints/cluster-inventory-1792908945620234689",
+  "previous_release": "/opt/daemon/phoenix-next/releases/phoenix-R67",
+  "hosts": [
+    {
+      "name": "forge-02",
+      "status": "online",
+      "storage_count": 10,
+      "network_count": 12
+    },
+    {
+      "name": "forge-01",
+      "status": "online",
+      "storage_count": 10,
+      "network_count": 12
+    }
+  ],
+  "guest_count_preserved": 41,
+  "syntax_checked": true,
+  "observed_at": 1792908994.63435,
+  "service_restart_required": false
+}

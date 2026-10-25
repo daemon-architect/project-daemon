@@ -103,3 +103,8 @@ The [recovered scanner bundle](../../implementations/phoenix-scanner-recovery/RE
 ## R67 coverage freshness and cluster visibility
 
 [The deployed freshness watchdog](../../implementations/phoenix-coverage-freshness/README.md) checks evidence and schedules every minute, queues bounded collector recovery and exposes results in Security coverage. [The DAEMON cluster](../runbooks/forge-cluster-quorum.md) and its Arrakis-hosted witness are represented with current vote counts and dependency evidence; guest HA remains disabled. Significant environment changes now explicitly require updating and verifying affected Phoenix views before completion.
+
+
+## R68 cluster inventory
+
+Both Forge hosts now have explicit physical resource and storage observations in Machines and Storage. [Source, controller installer, tests, acceptance and rollback](../../implementations/phoenix-cluster-inventory/README.md) are included. Existing guest controls are preserved; this does not enable automatic guest failover or complete clean-install acceptance.
