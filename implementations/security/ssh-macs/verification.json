@@ -1,0 +1,43 @@
+{
+  "observed_at": 1792962760.261339,
+  "hosts": {
+    "mon": {
+      "effective_changes": [
+        "macs"
+      ],
+      "password_authentication_preserved": true,
+      "fresh_connection_verified": true,
+      "strong_accepted": true,
+      "legacy_accepted": false,
+      "legacy_rejected_at_negotiation": true
+    },
+    "log": {
+      "effective_changes": [
+        "macs"
+      ],
+      "password_authentication_preserved": true,
+      "fresh_connection_verified": true,
+      "strong_accepted": true,
+      "legacy_accepted": false,
+      "legacy_rejected_at_negotiation": true
+    },
+    "ca": {
+      "effective_changes": [
+        "macs"
+      ],
+      "password_authentication_preserved": true,
+      "fresh_connection_verified": true,
+      "strong_accepted": true,
+      "legacy_accepted": false,
+      "legacy_rejected_at_negotiation": true
+    }
+  },
+  "service_checks": {
+    "mon_prometheus_ready_http_200": true,
+    "mon_prometheus_active": true,
+    "log_rsyslog_active": true,
+    "issuing_ca_service_running": true
+  },
+  "application_restarts": false,
+  "sca_score_refresh_verified": false
+}

@@ -120,3 +120,8 @@ MON now independently checks controller endpoint availability and supervisor fre
 ### October 25: Caladan replica verified; readback pacing installed
 
 Seven critical VM copies passed destination checksums and representative native archive verification; local originals remain. The next-run worker now limits copying and verification input to 20 MiB/s. Four unit tests and deployed byte/decompression checks passed. Full next-run acceptance remains pending. Capture loss persisted after the prior copy completed; the sensor issue remains open and its alerts remain enabled. [Evidence, implementation and limits](../implementations/monitoring/replica-pacing/README.md).
+
+
+### October 25: SSH message-authentication hardening
+
+MON, LOG and the issuing CA now permit three strong encrypt-then-MAC algorithms. Fresh authorized connections passed and forced SHA-1 MAC negotiation was rejected on each host. Password authentication and all other effective SSH settings were preserved; application services remained operational. [Commands, implementation and evidence](../implementations/security/ssh-macs/README.md).
