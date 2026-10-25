@@ -1,0 +1,36 @@
+{
+  "current_services_and_allocation": {
+    "witness": {
+      "services": {
+        "corosync-qnetd": true,
+        "wazuh-agent": true,
+        "elastic-agent": true,
+        "rsyslog": true,
+        "qemu-guest-agent": true
+      },
+      "memory_mib": 2972,
+      "os_release": "Debian GNU/Linux 13 (trixie)",
+      "ssh_password_authentication": "no"
+    },
+    "nas_vm": {
+      "id": 1,
+      "name": "QUORUM01",
+      "memory": 3072,
+      "autostart": true
+    },
+    "forge02": {
+      "hardware_model": "PowerEdge R430"
+    }
+  },
+  "earlier_configuration_backup_receipt": {
+    "observed_at": 1792908189.6916764,
+    "success": true,
+    "encrypted": true,
+    "decryption_verified": true,
+    "archive_integrity_verified": true,
+    "system_restore_tested": false,
+    "bytes": 227244,
+    "sha256": "b063986b817a1e5559454b9a1438ac34c71dd0ad5fe4b8543e25126b2a72526d",
+    "retention_copies": 5
+  }
+}
