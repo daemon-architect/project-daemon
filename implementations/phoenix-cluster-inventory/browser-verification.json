@@ -1,7 +1,12 @@
 {
-  "release_r68": true,
+  "release_r691": true,
   "both_hosts_in_machines": true,
   "both_hosts_in_storage": true,
+  "enabled_storage_rows": {
+    "forge-01": 8,
+    "forge-02": 4
+  },
+  "unassigned_scope_explained": true,
   "forge02_atlas_text_present": true,
   "forge02_model_nodes": [
     {
@@ -13,7 +18,7 @@
       "status": "reachable"
     },
     {
-      "id": "storage:forge02:BACKUP-RECOVERY",
+      "id": "storage:forge02:local",
       "status": "available"
     },
     {
@@ -21,11 +26,11 @@
       "status": "available"
     },
     {
-      "id": "storage:forge02:ISO-FORGE02",
+      "id": "storage:forge02:BACKUP-RECOVERY",
       "status": "available"
     },
     {
-      "id": "storage:forge02:local",
+      "id": "storage:forge02:ISO-FORGE02",
       "status": "available"
     },
     {

@@ -1,0 +1,5 @@
+{
+  "release": "R69.1",
+  "previous_release": "/opt/daemon/phoenix-next/releases/phoenix-R69",
+  "node_disabled_storage_not_reported_failed": true
+}
