@@ -1,0 +1,15 @@
+--- /usr/local/sbin/daemon-coverage-receipts.before
++++ /usr/local/sbin/daemon-coverage-receipts
+@@ -2,5 +2,5 @@
+ """Fixed read-only collection of autonomous recovery receipts."""
+ import concurrent.futures,json,pathlib,subprocess,shlex,time,os,re,datetime
+-TARGETS=[('CTRL-01',None,None),('DAEMON-LOG-01','192.168.80.21',None),('DAEMON-MON-01','192.168.80.22',None),('DAEMON-CA-ISSUING','192.168.80.20',None),('FORGE-01','192.168.80.10',None),('PLEX-01','192.168.20.25',None),('MEDIA-OPS-01','192.168.20.26',None),('MEDIA-DOWNLOAD-01','192.168.70.26',None),('DAEMON-OPS-01','192.168.80.10',540),('DAEMON-GIT-01','192.168.80.10',541)]
++TARGETS=[('CTRL-01',None,None),('DAEMON-LOG-01','192.168.80.21',None),('DAEMON-MON-01','192.168.80.22',None),('DAEMON-CA-ISSUING','192.168.80.20',None),('FORGE-01','192.168.80.10',None),('FORGE-02','192.168.80.14',None),('PLEX-01','192.168.20.25',None),('MEDIA-OPS-01','192.168.20.26',None),('MEDIA-DOWNLOAD-01','192.168.70.26',None),('DAEMON-OPS-01','192.168.80.10',540),('DAEMON-GIT-01','192.168.80.10',541)]
+ READ="import pathlib;print(pathlib.Path('/var/lib/daemon/coverage-guard/current.json').read_text())"
+ def collect(target):
+@@ -8,4 +8,5 @@
+  if vmid:args=['qm','guest','exec',str(vmid),'--timeout','10','--',*args]
+  if address:args=['ssh','-F','/dev/null','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=4','root@'+address,shlex.join(args)]
++ if name=='FORGE-02':args=['ssh','-F','/dev/null','-o','BatchMode=yes','-o','IdentitiesOnly=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=5','-o','UserKnownHostsFile=/opt/daemon/secrets/forge02-observer/known_hosts','-i','/opt/daemon/secrets/forge02-observer/id_ed25519','root@192.168.80.14','coverage']
+  try:
+   r=subprocess.run(args,capture_output=True,text=True,timeout=18);assert r.returncode==0 and len(r.stdout)<65536;v=json.loads(r.stdout)

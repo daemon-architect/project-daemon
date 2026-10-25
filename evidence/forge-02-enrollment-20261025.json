@@ -1,0 +1,23 @@
+{
+  "verified_utc_date": "2026-10-25",
+  "enterprise_https_chain_and_hostname_verified": true,
+  "forced_certificate_renewal_passed": true,
+  "phoenix_host_and_storage_observation_verified": true,
+  "stale_observation_test_passed": true,
+  "wazuh_version": "4.14.9",
+  "wazuh_manager_status": "active",
+  "fleet_status": "online",
+  "fleet_policy": "DAEMON Enterprise",
+  "unique_test_log_found_at_receiver": true,
+  "unique_test_log_searchable_in_security_onion": true,
+  "encrypted_config_backup_roundtrip_verified": true,
+  "backup_retention_copies": 5,
+  "full_system_restore_tested": false,
+  "iso_and_backup_mounts_read_only": true,
+  "raid_level": 5,
+  "raid_evidence": "operator-confirmed",
+  "controller_cache_health_verified": false,
+  "physical_smart_disks_passed": 4,
+  "cluster_joined": false,
+  "ha_configured": false
+}
