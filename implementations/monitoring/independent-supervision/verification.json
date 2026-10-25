@@ -1,0 +1,263 @@
+{
+  "controller": {
+    "exporter_updated": true,
+    "checkpoint": "/var/backups/daemon/independent-monitoring-1792959534346502708",
+    "application_restarts": false
+  },
+  "mon": {
+    "rules_installed": true,
+    "rules_validated": true,
+    "synthetic_healthy_case_passed": true,
+    "reload_signal_sent": true,
+    "prometheus_restarted": false
+  },
+  "fault_tests": {
+    "synthetic_fault_scenarios": 3,
+    "passed": true,
+    "output": "  SUCCESS\n\n",
+    "error": ""
+  },
+  "schedule": {
+    "supervisor_completion_schedule": true,
+    "next_schedule": "TimersMonotonic={ OnUnitInactiveUSec=1min ; next_elapse=1d 8h 9min 30.560601s }\nSubState=waiting\n",
+    "applications_restarted": false
+  },
+  "independent_acceptance": {
+    "daemon_critical_replica_success": [
+      "1"
+    ],
+    "daemon_monitoring_supervisor_available{job=\"daemon_ctrl\"}": [
+      "1"
+    ],
+    "daemon_monitoring_supervisor_attention{job=\"daemon_ctrl\"}": [
+      "0"
+    ],
+    "rules": [
+      {
+        "name": "ArgusCaptureLoss",
+        "state": "firing",
+        "health": "ok"
+      },
+      {
+        "name": "ArgusCaptureLossCritical",
+        "state": "firing",
+        "health": "ok"
+      },
+      {
+        "name": "ForgeCriticalReplicaCopyFailed",
+        "state": "inactive",
+        "health": "ok"
+      },
+      {
+        "name": "ForgeCriticalReplicaStale",
+        "state": "inactive",
+        "health": "ok"
+      },
+      {
+        "name": "ForgeCriticalReplicaMetricsMissing",
+        "state": "inactive",
+        "health": "ok"
+      },
+      {
+        "name": "PhoenixMonitoringEndpointUnavailable",
+        "state": "inactive",
+        "health": "ok"
+      },
+      {
+        "name": "PhoenixMonitoringSupervisorStale",
+        "state": "inactive",
+        "health": "ok"
+      },
+      {
+        "name": "PhoenixMonitoringRecoveryNeedsAttention",
+        "state": "inactive",
+        "health": "ok"
+      }
+    ]
+  },
+  "replica_expansion": {
+    "expanded_gib": 256,
+    "previous_gib": 160,
+    "filesystem": "ext4",
+    "online": true,
+    "reserve_unchanged_gib": 20,
+    "retained_sets_unchanged": true,
+    "free_bytes": 165296648192,
+    "checkpoint": "/root/daemon-checkpoints/recovery-capacity-1792959596900484552"
+  },
+  "replica_acceptance": {
+    "observed_at": 1792960334.9129314,
+    "service_result": "success",
+    "completed_at": 1792960234,
+    "archive_bytes": 45290388705,
+    "verified": "source/destination SHA-256 and native VMA verification through zstd",
+    "vmids": [
+      500,
+      501,
+      521,
+      522,
+      523,
+      525,
+      540
+    ],
+    "retained_sets": 2,
+    "free_bytes": 161439719424,
+    "reserve_bytes": 21474836480,
+    "no_partial_sets": true
+  },
+  "capture_trial": {
+    "checkpoint": "/root/daemon-checkpoints/capture-buffers-1792959794626689994",
+    "ring_size_before": 32768,
+    "ring_size_after": 131072,
+    "max_pending_before": 16384,
+    "max_pending_after": 32768,
+    "workers_unchanged": 7,
+    "native_config_validation": true,
+    "sensor_running": true,
+    "observed_at": 1792959842.954212,
+    "activation_elapsed_seconds": 48,
+    "full_stack_restart": false
+  },
+  "capture_rollback": {
+    "restored_original_managed_settings": true,
+    "reason": "No measured improvement; tuning trial rejected",
+    "observed_at": 1792960074.4295192,
+    "native_validation_passed": true
+  },
+  "worker_utilization": {
+    "sample_seconds": 5.006930392002687,
+    "threads": [
+      {
+        "name": "Suricata-Main",
+        "cpu_percent": 0.2,
+        "wait": "0"
+      },
+      {
+        "name": "US",
+        "cpu_percent": 0.0,
+        "wait": "do_select"
+      },
+      {
+        "name": "W#01-bond0",
+        "cpu_percent": 10.6,
+        "wait": "do_poll.constprop.0"
+      },
+      {
+        "name": "W#02-bond0",
+        "cpu_percent": 5.6,
+        "wait": "do_poll.constprop.0"
+      },
+      {
+        "name": "W#03-bond0",
+        "cpu_percent": 0.2,
+        "wait": "do_poll.constprop.0"
+      },
+      {
+        "name": "W#04-bond0",
+        "cpu_percent": 99.3,
+        "wait": "0"
+      },
+      {
+        "name": "W#05-bond0",
+        "cpu_percent": 0.6,
+        "wait": "do_poll.constprop.0"
+      },
+      {
+        "name": "W#06-bond0",
+        "cpu_percent": 1.0,
+        "wait": "do_poll.constprop.0"
+      },
+      {
+        "name": "W#07-bond0",
+        "cpu_percent": 0.0,
+        "wait": "do_poll.constprop.0"
+      },
+      {
+        "name": "FM#01",
+        "cpu_percent": 0.2,
+        "wait": "futex_wait_queue"
+      },
+      {
+        "name": "FR#01",
+        "cpu_percent": 0.0,
+        "wait": "futex_wait_queue"
+      },
+      {
+        "name": "CW",
+        "cpu_percent": 0.0,
+        "wait": "futex_wait_queue"
+      },
+      {
+        "name": "CS",
+        "cpu_percent": 0.0,
+        "wait": "futex_wait_queue"
+      }
+    ]
+  },
+  "traffic_roles": {
+    "sample_seconds": 0.5,
+    "parsed_packet_headers": 9994,
+    "top_aggregate_paths": [
+      {
+        "source_role": "Forge-01",
+        "destination_role": "Caladan",
+        "protocol": "tcp",
+        "lower_port": 445,
+        "packets": 6442
+      },
+      {
+        "source_role": "Plex",
+        "destination_role": "other internal device",
+        "protocol": "tcp",
+        "lower_port": 32400,
+        "packets": 1179
+      },
+      {
+        "source_role": "Caladan",
+        "destination_role": "Forge-01",
+        "protocol": "tcp",
+        "lower_port": 445,
+        "packets": 1151
+      },
+      {
+        "source_role": "Arrakis",
+        "destination_role": "Forge-01",
+        "protocol": "tcp",
+        "lower_port": 445,
+        "packets": 244
+      },
+      {
+        "source_role": "Forge-01",
+        "destination_role": "Arrakis",
+        "protocol": "tcp",
+        "lower_port": 445,
+        "packets": 233
+      },
+      {
+        "source_role": "other internal device",
+        "destination_role": "Plex",
+        "protocol": "tcp",
+        "lower_port": 32400,
+        "packets": 228
+      },
+      {
+        "source_role": "external endpoint",
+        "destination_role": "other internal device",
+        "protocol": "tcp",
+        "lower_port": 443,
+        "packets": 97
+      },
+      {
+        "source_role": "Forge-01",
+        "destination_role": "Arrakis",
+        "protocol": "tcp",
+        "lower_port": 963,
+        "packets": 75
+      }
+    ],
+    "pcap_saved": false,
+    "addresses_exported": false
+  },
+  "python_tests_passed": 6,
+  "capture_problem_resolved": false
+}

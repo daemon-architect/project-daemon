@@ -1,0 +1,125 @@
+{
+  "rule_files": [
+    "daemon-monitoring-supervision.yml"
+  ],
+  "evaluation_interval": "1m",
+  "tests": [
+    {
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "up{job=\"daemon_ctrl\"}",
+          "values": "0+0x10"
+        },
+        {
+          "series": "daemon_monitoring_supervisor_timestamp_seconds{job=\"daemon_ctrl\"}",
+          "values": "0+60x10"
+        },
+        {
+          "series": "daemon_monitoring_supervisor_available{job=\"daemon_ctrl\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "daemon_monitoring_supervisor_attention{job=\"daemon_ctrl\"}",
+          "values": "0+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "8m",
+          "alertname": "PhoenixMonitoringEndpointUnavailable",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "job": "daemon_ctrl",
+                "severity": "critical"
+              },
+              "exp_annotations": {
+                "summary": "MON cannot scrape the controller monitoring endpoint",
+                "description": "Check controller power, network and exporter. No automatic VM reboot is authorized by this alert."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "up{job=\"daemon_ctrl\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "daemon_monitoring_supervisor_timestamp_seconds{job=\"daemon_ctrl\"}",
+          "values": "0+0x10"
+        },
+        {
+          "series": "daemon_monitoring_supervisor_available{job=\"daemon_ctrl\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "daemon_monitoring_supervisor_attention{job=\"daemon_ctrl\"}",
+          "values": "0+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "8m",
+          "alertname": "PhoenixMonitoringSupervisorStale",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "job": "daemon_ctrl",
+                "severity": "critical"
+              },
+              "exp_annotations": {
+                "summary": "Phoenix monitoring supervisor evidence is missing, invalid or stale",
+                "description": "Check the one-minute supervisor timer and its receipt; exporter reachability alone is insufficient."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "up{job=\"daemon_ctrl\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "daemon_monitoring_supervisor_timestamp_seconds{job=\"daemon_ctrl\"}",
+          "values": "0+60x10"
+        },
+        {
+          "series": "daemon_monitoring_supervisor_available{job=\"daemon_ctrl\"}",
+          "values": "1+0x10"
+        },
+        {
+          "series": "daemon_monitoring_supervisor_attention{job=\"daemon_ctrl\"}",
+          "values": "1+0x10"
+        }
+      ],
+      "alert_rule_test": [
+        {
+          "eval_time": "8m",
+          "alertname": "PhoenixMonitoringRecoveryNeedsAttention",
+          "exp_alerts": [
+            {
+              "exp_labels": {
+                "job": "daemon_ctrl",
+                "severity": "warning"
+              },
+              "exp_annotations": {
+                "summary": "Bounded monitoring recovery has not cleared an evidence problem",
+                "description": "Review per-source state, maintenance override and retry history. Expected offline Range systems do not count as healthy scan coverage."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

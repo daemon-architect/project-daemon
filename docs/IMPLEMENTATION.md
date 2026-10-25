@@ -394,3 +394,8 @@ The following links are generated from repository files. Consult each component 
 ## Automatic monitoring recovery
 
 [Deployed supervisor, dependency fixes, tests and operating instructions](../implementations/monitoring/evidence-recovery/README.md). Detect stale evidence and stranded timers independently of dashboard visits, with bounded recovery.
+
+
+## Independent supervision and verified replica capacity
+
+[Metrics, MON alerts, synthetic failure tests, capacity repair and operating instructions](../implementations/monitoring/independent-supervision/README.md). Includes a rejected capture-buffer experiment and remaining measured packet loss.

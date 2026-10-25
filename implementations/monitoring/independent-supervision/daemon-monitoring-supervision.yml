@@ -1,0 +1,27 @@
+groups:
+  - name: daemon-monitoring-supervision
+    rules:
+      - alert: PhoenixMonitoringEndpointUnavailable
+        expr: up{job="daemon_ctrl"} == 0 or absent(up{job="daemon_ctrl"})
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: MON cannot scrape the controller monitoring endpoint
+          description: Check controller power, network and exporter. No automatic VM reboot is authorized by this alert.
+      - alert: PhoenixMonitoringSupervisorStale
+        expr: (time() - daemon_monitoring_supervisor_timestamp_seconds{job="daemon_ctrl"} > 180) or (daemon_monitoring_supervisor_timestamp_seconds{job="daemon_ctrl"} > time() + 5) or (daemon_monitoring_supervisor_available{job="daemon_ctrl"} == 0) or absent(daemon_monitoring_supervisor_timestamp_seconds{job="daemon_ctrl"})
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: Phoenix monitoring supervisor evidence is missing, invalid or stale
+          description: Check the one-minute supervisor timer and its receipt; exporter reachability alone is insufficient.
+      - alert: PhoenixMonitoringRecoveryNeedsAttention
+        expr: daemon_monitoring_supervisor_attention{job="daemon_ctrl"} == 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Bounded monitoring recovery has not cleared an evidence problem
+          description: Review per-source state, maintenance override and retry history. Expected offline Range systems do not count as healthy scan coverage.

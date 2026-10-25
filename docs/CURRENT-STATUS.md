@@ -110,3 +110,8 @@ Two more Phoenix reporters now restrict kernel, cgroup, clock and SUID changes a
 ### October 25: monitoring recovery and dependency repairs
 
 Expanded scheduled supervision to 15 evidence sources. Fixed a stranded Plex usage timer, restored downloader DNS, selected the correct storage node for content queries, and distinguished healthy ZFS messages and an intentionally stopped Range scanner. Scheduled acceptance shows 14 active sources current, scanner explicitly expected offline, no inventory errors and all four media HTTPS checks healthy. Genuine media application warnings remain visible. [Source, limits and receipts](../implementations/monitoring/evidence-recovery/README.md).
+
+
+### October 25: independent monitoring and critical replica restored
+
+MON now independently checks controller endpoint availability and supervisor freshness. Six metric tests and healthy/three-failure Prometheus scenarios passed. Expanded the dedicated critical-replica filesystem from 160 to 256 GiB after checking physical thin-pool headroom; the guarded 45.3 GB seven-VM copy passed checksum/VMA validation, retained two sets and preserved its reserve. Capture loss remains real: a larger-buffer trial did not improve it and was reverted; one worker saturates during bulk traffic. No inspection bypass or rule removal was used. [Implementation and dated receipts](../implementations/monitoring/independent-supervision/README.md).
