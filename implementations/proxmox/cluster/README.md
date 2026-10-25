@@ -16,3 +16,5 @@ These are actual site-specific scripts executed from the operations workspace. T
 The witness image receipt is [included here](image-verification.json). The seeded appliance has no copied password hash or private host key. Its generated host identity was verified through the native guest agent before SSH. No secrets, generated seed, host-key files, raw configurations or encrypted backup artifacts are published.
 
 [Subsequent host reconciliation](integration-followup.md) covers current repositories, node notes, hosts-file corrections, obsolete transient-job cleanup and the reversible login reminder customization.
+
+[Optimization source review and security remediation](optimization-review.md) records reviewed GitHub candidates, measured existing settings, targeted changes and verified Wazuh detection delivery. The site remediation script references the shared Enterprise audit implementation; audit-privilege.py is included here for reproducibility.
