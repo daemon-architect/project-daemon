@@ -100,3 +100,8 @@ Published both hypervisors, 41 guest configurations, storage/bridge dependencies
 ### October 25: recovery-name exceptions resolved
 
 The previously held backup candidates had ordinary notes matching only current/original VM names, not separate protection instructions. Removed 21 redundant archives (102.4 GB logical) while retaining five successful copies for each recovery guest and verifying matching source/recovery snapshot fallback. No immediate physical reclamation is claimed. Two read-only Phoenix collectors gained kernel/module/cgroup/clock/SUID restrictions and passed fresh-output acceptance without restarting interactive services. [Source, tests and evidence](../implementations/storage/recovery-prune/README.md). Scheduled snapshot expiry and broader security/rebuild work remain pending.
+
+
+### October 25: reporting isolation and retired templates
+
+Two more Phoenix reporters now restrict kernel, cgroup, clock and SUID changes and passed fresh-output checks without API or console restarts. Two redundant retired CA-template archives were removed, leaving five verified successful copies. Kali archives remain intact because pruning would remove a distinct configuration. Recovery metadata verification passed for 13 datasets with zero GUID mismatches. Physical reclamation awaits snapshot expiry; full rebuild acceptance remains pending. [Source and evidence](../implementations/storage/reporting-template-retention/README.md).
