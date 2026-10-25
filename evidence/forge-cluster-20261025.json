@@ -1,0 +1,26 @@
+{
+  "cluster": "DAEMON",
+  "proxmox_version": "9.2.21",
+  "online_members": [
+    "forge-01",
+    "forge-02"
+  ],
+  "expected_votes": 3,
+  "total_votes": 3,
+  "quorum_threshold": 2,
+  "quorate": true,
+  "witness_host": "Arrakis",
+  "witness_vm": "QUORUM01",
+  "witness_bootstrap_errors": 0,
+  "witness_tls_active": true,
+  "witness_client_certificates_sent": true,
+  "existing_running_guests": 11,
+  "existing_running_guests_unchanged": true,
+  "both_https_chain_and_hostname_verified": true,
+  "post_join_encrypted_config_backup_verified": true,
+  "automatic_vm_failover_enabled": false,
+  "guest_migrations_performed": 0,
+  "power_loss_or_partition_test_performed": false,
+  "witness_wazuh_fleet_enrollment": "pending",
+  "witness_independent_config_backup": "pending"
+}

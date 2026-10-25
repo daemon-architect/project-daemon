@@ -18,12 +18,15 @@
   "raid_evidence": "PERC controller CLI verified",
   "controller_cache_health_verified": true,
   "physical_smart_disks_passed": 4,
-  "cluster_joined": false,
+  "cluster_joined": true,
   "ha_configured": false,
   "controller_battery_state": "Optimal",
   "physical_disk_cache": "Disabled",
   "controller_write_cache": "WriteBack",
   "post_change_https_status": 200,
   "post_change_core_services_healthy": true,
-  "full_power_loss_tested": false
+  "full_power_loss_tested": false,
+  "cluster_name": "DAEMON",
+  "quorum_votes": 3,
+  "witness": "QUORUM01 on Arrakis"
 }

@@ -98,3 +98,8 @@ The [recovered scanner bundle](../../implementations/phoenix-scanner-recovery/RE
 ## Scanner acquisition evidence
 
 [Engine provenance](../../implementations/phoenix-scanner-provenance/README.md) now records installed hashes and version receipts, the original acquisition source, and its limitations. This closes the identity evidence gap without claiming a production-ready pinned installer.
+
+
+## R67 coverage freshness and cluster visibility
+
+[The deployed freshness watchdog](../../implementations/phoenix-coverage-freshness/README.md) checks evidence and schedules every minute, queues bounded collector recovery and exposes results in Security coverage. [The DAEMON cluster](../runbooks/forge-cluster-quorum.md) and its Arrakis-hosted witness are represented with current vote counts and dependency evidence; guest HA remains disabled. Significant environment changes now explicitly require updating and verifying affected Phoenix views before completion.

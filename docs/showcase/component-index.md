@@ -127,3 +127,6 @@ This index began with tracked files on main at the start of the 24 October revie
 | Component | Source and runbook | Evidence |
 |---|---|---|
 | [Scanner acquisition provenance](../../implementations/phoenix-scanner-provenance/README.md) | Historical staging source and rebuild boundaries | Live binary hashes match recorded versions; no download or scan performed |
+
+
+Latest additions: [R67 autonomous coverage freshness](../../implementations/phoenix-coverage-freshness/README.md), including deployed code/tests and a real panel capture; [DAEMON cluster and independent witness](../runbooks/forge-cluster-quorum.md), including provisioning source, exact commands and bounded acceptance.

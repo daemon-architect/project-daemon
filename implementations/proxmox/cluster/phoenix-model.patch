@@ -1,0 +1,23 @@
+--- a/phoenix/daemon-phoenix-model
++++ b/phoenix/daemon-phoenix-model
+@@ -63,4 +63,5 @@
+   if g.get('node')=='forge-01':edge('host:forge',ident,'compute','Forge guest inventory')
+  for s in inv.get('storage',[])[:100]:
++  if not s.get('enabled',True):continue
+   ident=node('storage:'+s['storage'],s['storage'],'storage','enterprise',('available' if s.get('active') else 'failed') if valid['inventory'] else 'unknown','Forge storage availability; does not prove restore integrity.','inventory',times['inventory'])
+   server=s.get('config',{}).get('server');host=physical.get(server,('forge',))[0]
+@@ -102,4 +103,14 @@
+  else:
+   nodes['host:forge02'].update(status='unknown',detail='Forge-02 host observation is unavailable or older than three minutes.',source='forge02',observed_at=times['forge02'])
++ cluster=observed.get('cluster',{})
++ cluster_current=valid['forge02'] and bool(cluster.get('name'))
++ cluster_ok=cluster_current and cluster.get('quorate') and cluster.get('nodes')==2 and cluster.get('total_votes')==3
++ witness_ok=cluster_current and cluster.get('qdevice_registered') and cluster.get('qdevice_live_members')==2
++ node('cluster:daemon','DAEMON Proxmox cluster','service','enterprise','verified' if cluster_ok else 'degraded' if cluster_current else 'unknown',str(cluster.get('nodes','Unknown'))+' nodes; '+str(cluster.get('total_votes','Unknown'))+' votes; quorum requires '+str(cluster.get('quorum','Unknown'))+'. Cluster membership is operational; automatic guest failover is not enabled.','forge02',times['forge02'],cluster=cluster)
++ node('service:quorum01','QUORUM-01','machine','enterprise','verified' if witness_ok else 'failed' if cluster_current else 'unknown','Independent quorum witness on Arrakis. Debian VM: 1 vCPU, 1 GiB RAM, encrypted 8 GiB disk; native autostart enabled. Live quorum participation is observed through both Proxmox members. Wazuh/Fleet enrollment and independent witness backup remain pending.','forge02',times['forge02'],address='192.168.80.15')
++ edge('host:arrakis','service:quorum01','compute','Native TrueNAS VM on encrypted dataset; independent of both Forge hosts.')
++ edge('host:forge','cluster:daemon','cluster member','Verified Proxmox membership; no guest migration performed.')
++ edge('host:forge02','cluster:daemon','cluster member','Verified Proxmox membership; empty guest placement.')
++ edge('service:quorum01','cluster:daemon','quorum vote','Live qdevice evidence; third vote, not a VM failover service.')
+  backup=data.get('forge02_backup',{})
+  backup_ok=valid['forge02_backup'] and backup.get('success') and backup.get('decryption_verified') and backup.get('archive_integrity_verified')

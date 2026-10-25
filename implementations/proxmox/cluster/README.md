@@ -1,0 +1,18 @@
+# DAEMON cluster implementation
+
+See the [ordered cluster runbook](../../../docs/runbooks/forge-cluster-quorum.md) for deployed topology, prerequisites, exact join commands, acceptance and recovery limits.
+
+These are actual site-specific scripts executed from the operations workspace. They depend on its established `integrate`/`tls_logging` access helpers, protected SSH identities and host mappings; supply equivalents for another environment. Read and adapt each script before execution. Scripts with creation assertions deliberately stop on unexpected existing state instead of silently overwriting it.
+
+| File | Purpose |
+|---|---|
+| prepare-witness.py | Official-image digest verification, encrypted quota-limited witness dataset and raw disk |
+| witness-seed.py | Public-key-only bootstrap, management networking, restricted host firewall and Debian packages |
+| create-witness.py | Native TrueNAS VM/device creation and initial boot; accepted VM later enabled for autostart |
+| cluster-preparation.py | Protected host checkpoints and verified encrypted off-host configuration copies |
+| cluster-fixed-access.py | Source-restricted public join key and pinned witness SSH checks; existing forced commands unchanged |
+| phoenix-model.patch | Actual cluster/witness dependency-model changes and node-scope correction |
+
+The witness image receipt is [included here](image-verification.json). The seeded appliance has no copied password hash or private host key. Its generated host identity was verified through the native guest agent before SSH. No secrets, generated seed, host-key files, raw configurations or encrypted backup artifacts are published.
+
+[Subsequent host reconciliation](integration-followup.md) covers current repositories, node notes, hosts-file corrections, obsolete transient-job cleanup and the reversible login reminder customization.
