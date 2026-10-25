@@ -1,0 +1,24 @@
+rule_files:
+  - daemon-monitoring-supervision.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'up{job="daemon_ctrl"}'
+        values: '1+0x10'
+      - series: 'daemon_monitoring_supervisor_timestamp_seconds{job="daemon_ctrl"}'
+        values: '0+60x10'
+      - series: 'daemon_monitoring_supervisor_available{job="daemon_ctrl"}'
+        values: '1+0x10'
+      - series: 'daemon_monitoring_supervisor_attention{job="daemon_ctrl"}'
+        values: '0+0x10'
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: PhoenixMonitoringSupervisorStale
+        exp_alerts: []
+      - eval_time: 8m
+        alertname: PhoenixMonitoringEndpointUnavailable
+        exp_alerts: []
+      - eval_time: 8m
+        alertname: PhoenixMonitoringRecoveryNeedsAttention
+        exp_alerts: []
