@@ -404,3 +404,8 @@ The following links are generated from repository files. Consult each component 
 ## Replica verification traffic control
 
 [Bounded reads, guarded installer, tests and operational acceptance](../implementations/monitoring/replica-pacing/README.md). Preserves full backup verification while controlling bulk verification traffic.
+
+
+## Guarded SSH MAC hardening
+
+[Installer, fresh-session acceptance, rollback and verification](../implementations/security/ssh-macs/README.md) for MON, LOG and the issuing CA.
