@@ -1,0 +1,42 @@
+--- /usr/local/sbin/daemon-phoenix-model.before
++++ /usr/local/sbin/daemon-phoenix-model
+@@ -10,5 +10,5 @@
+ STATE=pathlib.Path('/opt/daemon/state/phoenix')
+ OUT=pathlib.Path('/var/lib/phoenix-model')
+-SOURCES={'defense':('defense-health-current.json',720),'policy':('cerberus-current.json',180),'firewall':('feed-coverage-current.json',300),'inventory':('inventory-current.json',180),'services':('services-current.json',600),'media':('media-pipeline-current.json',300),'proton':('proton-egress-current.json',45),'caladan':('caladan-network-current.json',180)}
++SOURCES={'defense':('defense-health-current.json',720),'policy':('cerberus-current.json',180),'firewall':('feed-coverage-current.json',300),'inventory':('inventory-current.json',180),'services':('services-current.json',600),'media':('media-pipeline-current.json',300),'proton':('proton-egress-current.json',45),'caladan':('caladan-network-current.json',180),'forge02':('forge02-current.json',180),'forge02_backup':('forge02-backup-current.json',108000)}
+ PROBES=[('forge','Forge management','192.168.80.10',8006),('cerberus','Cerberus management','192.168.80.1',443),('phoenix','Phoenix management','192.168.80.23',9400),('sab','SABnzbd management','192.168.70.26',8443)]
+ def epoch(value):
+@@ -52,8 +52,8 @@
+   d=data.get(name,{}) or {};at=epoch(d.get('observed_at'));times[name]=at
+   valid[name]=d.get('available') is not False and not d.get('error') and not d.get('errors') and not d.get('stale') and d.get('status') not in ['stale','unavailable'] and fresh(at,ttl,now)
+-  sources.append({'id':name,'name':{'defense':'Detection pipeline and switch health','policy':'Current Cerberus policy','firewall':'Indexed Cerberus evidence','inventory':'Forge inventory','services':'Service checks','media':'Media delivery checks','proton':'Proton verification','caladan':'Caladan link state'}[name],'observed_at':at,'max_age_seconds':ttl,'status':'current' if valid[name] else 'unknown'})
++  sources.append({'id':name,'name':{'defense':'Detection pipeline and switch health','policy':'Current Cerberus policy','firewall':'Indexed Cerberus evidence','inventory':'Forge inventory','services':'Service checks','media':'Media delivery checks','proton':'Proton verification','caladan':'Caladan link state','forge02':'Forge-02 host and LACP observation','forge02_backup':'Forge-02 encrypted configuration backup'}[name],'observed_at':at,'max_age_seconds':ttl,'status':'current' if valid[name] else 'unknown'})
+  inv=data.get('inventory',{});svc=data.get('services',{});media=data.get('media',{})
+  # Physical systems: listener health is never described as complete hardware health.
+- physical={'192.168.80.10':('forge','Forge-01'),'192.168.80.11':('arrakis','Arrakis'),'192.168.80.13':('caladan','Caladan'),'192.168.80.1':('cerberus','Cerberus'),'192.168.80.2':('relayx','RelayX')}
++ physical={'192.168.80.10':('forge','Forge-01'),'192.168.80.14':('forge02','Forge-02'),'192.168.80.11':('arrakis','Arrakis'),'192.168.80.13':('caladan','Caladan'),'192.168.80.1':('cerberus','Cerberus'),'192.168.80.2':('relayx','RelayX')}
+  for address,(ident,name) in physical.items():node('host:'+ident,name,'physical','enterprise','unknown','No current hardware health evidence in this model.','inventory',times['inventory'],address=address)
+  for g in inv.get('guests',[])[:500]:
+@@ -89,4 +89,21 @@
+   edge(host,ident,'hosts','Service catalog association')
+   if host.startswith('host:') and host in nodes and status=='reachable':nodes[host].update(status='reachable',detail='Management/service listener responds; hardware health is not established.',source='services',observed_at=times['services'])
++ observed=data.get('forge02',{})
++ if valid['forge02']:
++  bond=observed.get('bond',{});active=bond.get('active_links',0)
++  healthy=observed.get('core_services_active') and active>=1 and not observed.get('failed_units') and not observed.get('broken_10g_driver_loaded')
++  nodes['host:forge02'].update(status='verified' if healthy else 'degraded',detail='Proxmox host observed; '+str(active)+' active LACP members of '+str(len(bond.get('members',[])))+' configured. '+('Core services active.' if observed.get('core_services_active') else 'Core service check failed.'),source='forge02',observed_at=times['forge02'],host_status=observed.get('host_status',{}),bond=bond)
++  edge('host:relayx','host:forge02','management LACP','Verified eno1/eno2 to ether42/ether41 mapping; current host link state. Switch counter verification is separate.')
++  for store in observed.get('storage',[])[:30]:
++   ident=node('storage:forge02:'+store['storage'],store['storage']+' (Forge-02)','storage','enterprise','available' if store.get('active') else 'failed','Proxmox mount availability; '+('read-only access. ' if store.get('read_only') else '')+'Backup integrity is separate.','forge02',times['forge02'],capacity=store)
++   provider=physical.get(store.get('provider_address'),('forge02',))[0]
++   edge('host:'+provider,ident,'storage provider','Forge-02 native storage configuration and active mount')
++   if provider!='forge02':edge(ident,'host:forge02','storage access','Forge-02 active storage mount; read-only='+str(bool(store.get('read_only'))))
++ else:
++  nodes['host:forge02'].update(status='unknown',detail='Forge-02 host observation is unavailable or older than three minutes.',source='forge02',observed_at=times['forge02'])
++ backup=data.get('forge02_backup',{})
++ backup_ok=valid['forge02_backup'] and backup.get('success') and backup.get('decryption_verified') and backup.get('archive_integrity_verified')
++ node('service:forge02-config-backup','Forge-02 configuration backup','service','enterprise','verified' if backup_ok else 'failed' if fresh(times['forge02_backup'],108000,now) and backup.get('success') is False else 'unknown','Daily encrypted off-host configuration backup; five copies retained. Decryption and archive integrity checked; a system restore has not been tested.','forge02_backup',times['forge02_backup'])
++ edge('host:forge02','service:forge02-config-backup','configuration protection','Scheduled encrypted export to controller storage on Forge-01; separate backup decryption key.')
+  proton=data.get('proton',{})
+  node('network:proton','Proton egress','network','enterprise',('verified' if proton.get('proton_reachable') and proton.get('tunnel_probe_passed') else 'failed') if valid['proton'] else 'unknown',proton.get('message','No fresh tunnel verification.'),'proton',times['proton'])

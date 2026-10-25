@@ -1,0 +1,9 @@
+--- /opt/daemon/phoenix-soc/soc_worker.py.before
++++ /opt/daemon/phoenix-soc/soc_worker.py
+@@ -16,5 +16,5 @@
+ def inventory():
+  d=remote({'operation':'inventory'});v=read(pathlib.Path('/opt/daemon/state/phoenix/inventory-current.json'));d['inventory_observed_at']=v.get('observed_at');hosts=[]
+- for name,ip in [('Cerberus','192.168.80.1'),('RelayX','192.168.80.2'),('Forge-01','192.168.80.10'),('Arrakis','192.168.80.11'),('Caladan','192.168.80.13')]:hosts.append({'name':name,'addresses':[ip],'state':'Inventory member','type':'infrastructure'})
++ for name,ip in [('Cerberus','192.168.80.1'),('RelayX','192.168.80.2'),('Forge-01','192.168.80.10'),('Forge-02','192.168.80.14'),('Arrakis','192.168.80.11'),('Caladan','192.168.80.13')]:hosts.append({'name':name,'addresses':[ip],'state':'Inventory member','type':'infrastructure'})
+  known={100:'192.168.80.12',501:'192.168.80.20',521:'192.168.80.21',525:'192.168.80.24'}
+  for g in v.get('guests',[]):

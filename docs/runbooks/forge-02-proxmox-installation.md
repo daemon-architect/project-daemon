@@ -2,6 +2,8 @@
 
 Verified 2026-10-25 UTC. This supersedes the deployment proposal in [the original hardware assessment](truenas-management-port-preparation.md); that assessment remains historical evidence.
 
+Current integration status: [Enterprise enrollment, source and verification](forge-02-enterprise-enrollment.md). The installation-stage pending list below is historical; the linked enrollment record identifies completed work and remaining gates.
+
 ## Deployed hardware and operating system
 
 The new compute host is a Dell PowerEdge R430, despite its initial R640 description. It has two Xeon E5-2690 v3 CPUs (24 physical cores / 48 threads), 192 GB ECC memory, and a PERC H730P Mini presenting approximately 6 TB from four 2 TB HDDs. The RAID level has not been independently verified. Earlier SMART checks passed, but the disks have approximately 57,000 operating hours; they must not hold the only recovery copy.
