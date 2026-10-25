@@ -54,3 +54,11 @@ The cross-workspace browser check found that Atlas used a fixed physical-service
 After the R68 installation above, run `sudo python3 patch-atlas.py` on the controller. It requires the R68 baseline, keeps that complete release for rollback, validates JavaScript, and switches only static files to R68.1. Revert its recorded symlink to R68 to undo this addition. No host, guest or service restart is involved.
 
 Deployed browser acceptance now verifies Forge-02 in Atlas, Machines, Storage and Services, plus its verified dependency/backup records. Zero JavaScript errors. This fixes display coverage; it does not claim guarded hypervisor updates, automatic HA, placement acceptance or independent clean rebuild are complete.
+
+## R69.1 storage scope acceptance
+
+The placement audit found that Proxmox lists cluster storage definitions even when they are disabled or restricted on the queried node. These are not necessarily failed mounts. `patch-storage-scope.py`, run as root on the controller after R69, preserves the previous release and excludes disabled definitions from availability tables while showing their count explicitly. It changes only Phoenix static presentation, not mounts, NAS exports or Proxmox storage permissions.
+
+The deployed browser shows eight enabled storage targets on Forge-01 and four on Forge-02, with zero JavaScript errors. Forge-02 remains visible in Atlas, Machines, Services and the dependency/backup model. Roll back the static symlink to the previous release recorded in `storage-scope-deployment.json` if needed.
+
+Read-only placement checks also found that Forge-02 has no physical capture bridge corresponding to Forge-01's vmbr1. Both hosts' VLAN 160 vmbr2 bridges are local-only; equal VLAN numbers do not create connectivity between these isolated bridges. Management/routed VLAN bridges have matching allowed VLANs, but this is configuration evidence, not a successful guest migration or end-to-end VLAN test. Keep existing guest operations on their observed host until placement acceptance exists. No guest was moved or network/storage access broadened during this correction.
