@@ -115,3 +115,8 @@ Expanded scheduled supervision to 15 evidence sources. Fixed a stranded Plex usa
 ### October 25: independent monitoring and critical replica restored
 
 MON now independently checks controller endpoint availability and supervisor freshness. Six metric tests and healthy/three-failure Prometheus scenarios passed. Expanded the dedicated critical-replica filesystem from 160 to 256 GiB after checking physical thin-pool headroom; the guarded 45.3 GB seven-VM copy passed checksum/VMA validation, retained two sets and preserved its reserve. Capture loss remains real: a larger-buffer trial did not improve it and was reverted; one worker saturates during bulk traffic. No inspection bypass or rule removal was used. [Implementation and dated receipts](../implementations/monitoring/independent-supervision/README.md).
+
+
+### October 25: Caladan replica verified; readback pacing installed
+
+Seven critical VM copies passed destination checksums and representative native archive verification; local originals remain. The next-run worker now limits copying and verification input to 20 MiB/s. Four unit tests and deployed byte/decompression checks passed. Full next-run acceptance remains pending. Capture loss persisted after the prior copy completed; the sensor issue remains open and its alerts remain enabled. [Evidence, implementation and limits](../implementations/monitoring/replica-pacing/README.md).
