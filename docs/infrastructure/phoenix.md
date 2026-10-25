@@ -128,3 +128,8 @@ Console configuration and serial/VNC transport now follow the verified guest own
 ## Terminal ownership routing
 
 The terminal broker now routes guest-agent commands to the uniquely validated owning host. Both SSH transports passed strict checks; all 41 resource identities were preserved. [Implementation, standalone installer, tests, limits and rollback](../../implementations/phoenix-node-terminal/README.md). Forge-02 has no guests: its actual terminal, storage and guest-action acceptance remain pending. No guest commands or VM restarts were performed.
+
+
+## Forge-02 live console and terminal acceptance
+
+The earlier no-guest limitation is now superseded for serial console and bounded terminal execution by an authenticated temporary-guest test: both returned HTTP 200, the serial WebSocket opened, and terminal output/exit status matched. [Acceptance and cleanup evidence](../../implementations/proxmox/guest-acceptance/README.md). The guest was removed afterward. Graphical VNC and operational power/backup controls still require separate acceptance.

@@ -18,3 +18,8 @@ The witness image receipt is [included here](image-verification.json). The seede
 [Subsequent host reconciliation](integration-followup.md) covers current repositories, node notes, hosts-file corrections, obsolete transient-job cleanup and the reversible login reminder customization.
 
 [Optimization source review and security remediation](optimization-review.md) records reviewed GitHub candidates, measured existing settings, targeted changes and verified Wazuh detection delivery. The site remediation script references the shared Enterprise audit implementation; audit-privilege.py is included here for reproducibility.
+
+
+## Current acceptance and historical source boundary
+
+The initial witness bootstrap and model patch preserve their original 1 GiB allocation and pending enrollment wording. They are historical implementation evidence, not current runtime state. Current witness allocation is 3 GiB with monitoring services active and encrypted configuration backup verified. Guarded host updates are published separately. [Current guest acceptance source and receipts](../guest-acceptance/README.md) document serial console, terminal and local isolated restore verification, plus remaining scope limits. The complete witness follow-up deployment source is still pending publication; do not claim a clean rebuild from the initial scripts alone.

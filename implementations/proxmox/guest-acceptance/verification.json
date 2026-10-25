@@ -1,0 +1,46 @@
+{
+  "guest-verification.json": {
+    "hostname": "check-forge02",
+    "operator_exists": true,
+    "guest_agent_active": true,
+    "cloud_init_finished": true,
+    "gateway_reachable": true,
+    "phoenix_dns_correct": true,
+    "disk_roundtrip_verified": true,
+    "test_bytes": 67108864,
+    "disk_test_seconds": 0.6,
+    "agent_version": "1:10.0.13+ds-0+deb13u1"
+  },
+  "restore-verification.json": {
+    "backup_created": true,
+    "backup_bytes": 445022892,
+    "backup_sha256": "c0dd71a4b18b6b2087894caba9b5fe258dcfe6010ddc7dc96f9e2fb39a30024a",
+    "restored_guest_booted": true,
+    "restored_agent_active": true,
+    "marker_matches": true,
+    "restore_network_disconnected": true,
+    "production_states_preserved": true,
+    "backup_scope": "Forge-02 local storage only; not independent off-host recovery",
+    "observed_at": 1792950919.9937706
+  },
+  "phoenix-verification.json": {
+    "console_http": 200,
+    "console_mode": "serial",
+    "serial_websocket_opened": true,
+    "terminal_http": 200,
+    "terminal_completed": true,
+    "terminal_expected_output": true,
+    "terminal_exitcode": 0
+  },
+  "cleanup-verification.json": {
+    "temporary_guests_removed": 2,
+    "temporary_backups_removed": 1,
+    "seed_and_image_copy_removed": true,
+    "file_bytes_reclaimed": 883967620,
+    "temporary_vm_disks_removed": true,
+    "production_states_preserved": true,
+    "guest_count": 41,
+    "forge02_guest_count": 0,
+    "observed_at": 1792951114.6597886
+  }
+}

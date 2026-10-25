@@ -8,14 +8,14 @@ Verified 2026-10-25. Forge-01 and Forge-02 are joined in the **DAEMON** Proxmox 
 |---|---|---|
 | Forge-01 | Existing physical Proxmox host | Cluster member; existing workloads unchanged |
 | Forge-02 | Dell PowerEdge R430, PERC RAID5 | Second member; no guests yet; protected controller WriteBack and physical-disk caches disabled |
-| QUORUM-01 | Native TrueNAS VM `QUORUM01` on Arrakis | Independent third vote; 1 vCPU, 1 GiB RAM, 8 GiB disk, autostart enabled |
+| QUORUM-01 | Native TrueNAS VM `QUORUM01` on Arrakis | Independent third vote; 1 vCPU, 3 GiB RAM, 8 GiB disk, autostart enabled |
 | Witness disk | Arrakis encrypted `quorum-witness` dataset | Inherited encryption; 16 GiB dataset quota; no data disk passthrough |
 | Witness network | Existing Arrakis management VLAN attachment | No NAS interface reconfiguration; no NAS share access required from the VM |
 | Quorum transport | Both Forge hosts to witness TCP 5403 | TLS active, client certificates sent, both clients connected |
 
 The witness is independent of both Forge compute hosts, but still shares household power and network infrastructure. This is not geographically independent availability. Arrakis supplies storage as well as witness hosting; its outage affects those storage services independently of quorum. Running guests cannot be assumed to survive loss of their storage merely because the cluster retains quorum.
 
-The witness uses Debian 13's official generic cloud image. Its published SHA-512 matched; ClamAV scanned the downloaded qcow2 container file clean. That scan is not a mounted-filesystem or supply-chain attestation. Signed Debian repositories supplied the installed packages. Root uses key-only access; no existing password hash or private host key was copied into its seed. Its generated SSH host key was read through the trusted TrueNAS guest agent before SSH access. The host firewall allows quorum connections only from the two Forge addresses and restricts SSH to management sources. Password and keyboard-interactive SSH authentication are disabled. Wazuh/Fleet enrollment and independent witness configuration backup remain pending and are identified as such in Phoenix.
+The witness uses Debian 13's official generic cloud image. Its published SHA-512 matched; ClamAV scanned the downloaded qcow2 container file clean. That scan is not a mounted-filesystem or supply-chain attestation. Signed Debian repositories supplied the installed packages. Root uses key-only access; no existing password hash or private host key was copied into its seed. Its generated SSH host key was read through the trusted TrueNAS guest agent before SSH access. The host firewall allows quorum connections only from the two Forge addresses and restricts SSH to management sources. Password and keyboard-interactive SSH authentication are disabled. Current follow-up: qnetd, Wazuh, Elastic Agent, rsyslog and the guest agent are active; password SSH authentication remains disabled. The witness now has 3 GiB RAM and native autostart. Its encrypted configuration backup passed decryption/archive verification earlier on the same date; that is not a complete witness restore test.
 
 ## Preflight and ordered implementation
 
@@ -53,10 +53,15 @@ Actual site-specific provisioning scripts accompany this runbook in [the impleme
 
 Both management endpoints returned HTTPS 200 with certificate verification. Corosync, qdevice, Proxmox, Wazuh, Elastic Agent and logging services were active on both hosts. Quorum connections explicitly reported TLS active with client certificates. No host power-loss or partition test was performed. A controller-replacement sync failure dated 2026-10-21 was observed on Forge-01; it predates this cluster change and was not silently cleared or rerun.
 
-Remaining: witness Wazuh/Fleet enrollment and independent configuration backup; physical-host guarded update policy including explicit Proxmox package handling; guest VLAN commissioning and placement; writable shared-storage coordination; per-guest backup policies on Forge-02; isolated restore and failure-mode acceptance. Do not label this configuration as automatic VM HA.
+Current remaining work: broader guest VLAN/placement acceptance, writable shared-storage coordination, off-host per-guest backup policy on Forge-02, graphical VNC acceptance, node-aware power/snapshot/backup execution, clean unattended guest-build acceptance, and host-loss/failure-mode testing. Guarded host updates and witness monitoring/configuration backup are deployed. The local isolated guest restore described below passed; it does not close those broader recovery requirements. Do not label this configuration as automatic VM HA.
 
 ## Recovery and stop conditions
 
 Stop before joining if backups fail, the new node contains guests, time/transport checks fail, storage scope is ambiguous or the independent witness cannot be authenticated. Stop rollout if a running guest changes state, trusted management access fails or quorum fails to converge.
 
 Cluster rollback is not a blind copy of the pre-join database. Isolate a member before any node removal or configuration restoration; follow Proxmox's documented procedure with current backups and explicit maintenance planning. Never force expected votes to one as a permanent workaround. A missing witness with both hosts alive is distinct from losing one host and the witness simultaneously. Existing evidence and encrypted checkpoints remain available for diagnosis.
+
+
+## Live Forge-02 acceptance follow-up
+
+A temporary management-VLAN guest passed gateway/DNS, guest-agent and bounded disk-integrity checks. Authenticated Phoenix serial console and terminal execution passed. A local backup restored to a separate VM with its NIC removed before boot; the marker matched and all production guest states were preserved. Test guests and artifacts were then removed. [Actual check, restore and cleanup scripts, evidence and limitations](../../implementations/proxmox/guest-acceptance/README.md). The original provisioning scripts below remain historical initial-build evidence: their 1 GiB witness allocation and pending-enrollment text are superseded by this follow-up. Full publication of the witness follow-up installer remains pending.
