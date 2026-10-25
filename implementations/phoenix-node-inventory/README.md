@@ -35,3 +35,6 @@ Verify the inventory refresh succeeds. Checkpoint files remain local and must no
 
 
 Follow-up: [node-aware console routing and execution-owner guard](../phoenix-node-console/README.md) remove the console transport assumption while keeping guest actions bounded by accepted host dependencies.
+
+
+Follow-up: [node-aware terminal routing](../phoenix-node-terminal/README.md) removes the terminal transport assumption while preserving the existing command allowlist.
