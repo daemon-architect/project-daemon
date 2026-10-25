@@ -1,0 +1,10 @@
+{
+  "matching_alerts": [
+    {
+      "rule_id": "120561",
+      "timestamp": "2026-10-25T05:49:54.993+0000",
+      "agent_id": "012"
+    }
+  ],
+  "manager_delivery_verified": true
+}
