@@ -1,6 +1,16 @@
 # Full infrastructure reboot acceptance
 
-Prepared October 26, 2026. **Execution and post-boot acceptance are pending.** The one-time native timer is scheduled for 09:52 UTC. At preparation, RelayX's operations group lacks reboot permission. If that remains true at execution, preflight stops before any system is rebooted or any maintenance schedule is paused. This is not a completed reboot or an autonomy acceptance result.
+## Current outcome: runtime checks completed, reboot not performed
+
+On October 26, the scheduled 09:52 UTC run stopped at preflight because RelayX's operations account lacked reboot permission. No reboot or consumer quiescing occurred. The user subsequently directed continuation with runtime checks without performing the reboot. The one-time timer was disabled and its failed-unit status retired after preserving the failure evidence in a protected checkpoint. This does not constitute successful boot recovery.
+
+Current checks passed for Phoenix/API/console/terminal services, issuing CA, logging, Prometheus/Alertmanager/Grafana, media applications and downloader. Plex's identity endpoint returned HTTP 200. Argus reported 23 running containers and no unhealthy containers. Wazuh web and Git SSH checks established TCP listener availability only. Both NAS pools were ONLINE and unlocked; both Forge members and the witness supplied three votes. Cerberus had DNS, packet filtering and five WireGuard interfaces available; RelayX management was reachable. These checks do not establish playback, authenticated user workflows, external tunnel connectivity, ingestion completeness or storage restoration.
+
+Three integrity reviews and the Seerr update security gate remain unresolved. The separate autonomy observer continued returning all 13 registered hosts. DAEMON-LLM-01 is now running on Forge-02; this exercise's earlier empty-host assumption is no longer current. Its existing guard rejects that changed inventory. Do not rearm the historical coordinator without reviewing guest placement, dependency order and acceptance scope again.
+
+## Historical preparation
+
+The one-time native timer was scheduled for 09:52 UTC. Its complete-scope preflight deliberately stopped before any mutation when switch reboot permission was missing. The source below records that prepared exercise, not a reusable current inventory or completed reboot.
 
 ## Scope and ordering
 
