@@ -6,7 +6,7 @@ Deployed and checked October 26, 2026 UTC. This extends the existing Phoenix cov
 
 Fresh dashboard collectors concealed failed underlying scheduled jobs. The observer inspects registered Enterprise Linux timers, required services and failed service units independently of browser sessions. It preserves security findings instead of making the dashboard green by accepting new integrity baselines.
 
-The first live inventory contains 13 hosts, 238 enabled schedules and 26 required services. Twelve hosts returned inspection data; Wazuh's guest-execution transport is deliberately disabled. Wazuh remains unknown for this additional inspection, not declared offline or covered. Existing Wazuh service monitoring is separate.
+The first live inventory contains 13 hosts, 238 enabled schedules and 26 required services. Twelve hosts returned inspection data; Wazuh's guest-execution transport is deliberately disabled. At initial deployment Wazuh was unknown for this additional inspection. The restricted transport described below has since resolved that gap. Existing Wazuh service monitoring is separate.
 
 ## Source and dependencies
 
@@ -80,8 +80,49 @@ Twelve regression tests passed. Live inspection recovered controller scheduling 
 
 MON returned `daemon_monitoring_source_healthy{source="automation"}` equal to zero while findings remained. This is intentional. A fresh failing result must not be shown as healthy or repeatedly restarted as if stale. Phoenix presents host/unit/reason and the observation window. Continuous observation resets on faults, unknown hosts or gaps over 15 minutes. Seven healthy days are necessary but not sufficient: end-to-end application and restore acceptance remain distinct requirements.
 
-Remaining work: resolve the Wazuh inspection transport without weakening its policy; attribute integrity differences to verified packages or authorized changes; assess the rejected update candidate; validate recovery scenarios and complete the observation window. No claim of complete autonomy, full application recovery or a passed seven-day observation is made.
+Remaining work: attribute integrity differences to verified packages or authorized changes; assess the rejected update candidate; validate recovery scenarios and complete the observation window. No claim of complete autonomy, full application recovery or a passed seven-day observation is made.
 
 ## Rollback
 
 Disable the new observer timer first. Restore only checkpointed observer files, inventory, supervisor/exporter integrations and the affected UI asset; preserve unrelated subsequent changes. Restore the nine timer drop-ins individually if needed, then daemon-reload and rearm the affected timers. Verify downstream freshness and MON after rollback. Do not reset integrity baselines, clear security findings, reboot guests or replace whole historical configurations as part of rollback.
+
+
+## October 26 follow-up: all registered hosts inspectable
+
+The Wazuh gap is resolved with a dedicated controller-only SSH key. The key is restricted to one forced read-only command, `autonomy-probe`, with forwarding and interactive use disabled. The host public key was pinned through the previously authenticated console. A live arbitrary-command test returned 126, while the intended probe reported four schedules and three core services healthy. Password policy and disabled QEMU guest-exec were preserved. All 13 registered hosts now return data; after adding the daily attribution jobs, the registry contains 241 schedules.
+
+`restricted_probe.py` is the actual forced-command wrapper. Install it as `/usr/local/sbin/daemon-autonomy-read-only`, root-owned mode 0755, with the probe at `/usr/local/lib/daemon/automation_probe.py` and its fixed local inventory at `/etc/daemon/autonomy-probe.json` (root 0600). The wrapper rejects every original command except the literal `autonomy-probe`; it does not execute client-supplied arguments. It requires the same Python probe revision as the controller.
+
+Create the dedicated identity on the controller with `ssh-keygen -t ed25519`; keep its private key root-readable locally. Through existing authorized target access, append only its public key with this options prefix (replace the explicit placeholder):
+
+```text
+from="<CONTROLLER_ADDRESS>",restrict,command="/usr/local/sbin/daemon-autonomy-read-only" <PUBLIC_KEY>
+```
+
+Pin the target public host key obtained through the established trusted channel in a dedicated known-hosts file. Set `forced_probe: true`, `identity_file`, `known_hosts` and `address` in this target's private observer inventory; remove `guest_id`. A transport test must show intended-command success and arbitrary-command rejection before changing the active registry. Do not restart SSH or weaken existing authentication. Rollback restores the previous registry and removes only this dedicated public-key entry and wrapper. The deployment checkpoint contains the original authorized_keys; do not overwrite later unrelated key changes.
+
+## Automated integrity attribution
+
+`integrity_triage.py` reads the latest timestamped AIDE report and compares its listed regular files against installed RPM digest records. It checks parsed counts against report totals, refuses symlink traversal, checks for file replacement/modification during hashing, and accepts only SHA-256/384/512 for byte attribution. Generated RPM ghost files, directories, files without recorded hashes, removed/unowned paths and true digest differences remain distinct review categories. Matching package bytes do not prove metadata integrity or the authenticity of the RPM database.
+
+Install on each participating RPM-based Enterprise host:
+
+```sh
+sudo install -m 0700 integrity_triage.py /usr/local/sbin/daemon-integrity-triage
+sudo install -m 0644 daemon-integrity-triage.service daemon-integrity-triage.timer /etc/systemd/system/
+sudo systemd-analyze verify /etc/systemd/system/daemon-integrity-triage.service /etc/systemd/system/daemon-integrity-triage.timer
+sudo systemctl daemon-reload
+sudo systemctl start daemon-integrity-triage.service
+sudo systemctl show daemon-integrity-triage.service -p Result -p ExecMainStatus
+sudo systemctl enable --now daemon-integrity-triage.timer
+```
+
+Prerequisites are the existing AIDE report layout, Python RPM bindings, and a protected `/var/lib/daemon/integrity` directory. The timer runs daily at 06:20 UTC with up to five minutes of jitter and persistent catch-up. It is independent of Phoenix. The service has a 30-minute deadline, 256 MiB memory limit, 50% CPU quota, idle I/O priority and read-only system protection except its result directory. Add its timer to the required host inventory. Rollback disables only this timer and restores its checkpointed files; no baseline restoration is necessary because the process never modifies baselines.
+
+The summary and detailed attribution remain root-readable on the target. The observer exports aggregate counts only. Phoenix displays checked-file count, package-content matches, byte differences and receipt time beside the integrity finding. Reports older than 36 hours are explicitly stale. No raw file inventory or content is exported in this component.
+
+The first successful triage covered 1,377 entries on Plex, 7,185 on Media Ops and 3,861 on the downloader. Package-byte matches numbered 425, 3,278 and 2,710 respectively; remaining digest differences numbered 6, 14 and 10. Other entries require metadata/generated/local-file review. These are dated observations, not permanent totals. The inspected differing Media Ops package files included no non-configuration executable under `/usr/bin` or `/usr/sbin`; that limited check is not a malware-free certification.
+
+The failed Seerr updater now reports the specific security-gate outcome only when its structured blocked receipt is at least as recent as the failed execution. An old blocked receipt cannot relabel a newer unrelated failure. Attention remains asserted. The installed version was 3.5.0 and rejected candidate v3.5.1; [upstream release notes](https://github.com/seerr-team/seerr/releases/tag/v3.5.1) identify the candidate's Node.js certificate-trust security fix. This makes resolving the candidate audit important; it does not justify bypassing it.
+
+Twenty regression tests pass after the transport, parser and classification additions. Live checks still report three integrity reviews and the blocked updater. No inspection hosts are unknown. The observation window has not passed and application recovery acceptance remains outstanding.

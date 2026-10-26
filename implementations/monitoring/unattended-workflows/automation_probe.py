@@ -24,7 +24,8 @@ def evaluate(timers, services, failures):
     for row in failures:
         unit=row.get('Id','unknown');rc=row.get('ExecMainStatus')
         integrity=unit=='daemon-aide-check.service' and rc in ('1','2','3','4','5','6','7')
-        issues.append({'unit':unit,'kind':'security_finding' if integrity else 'workflow_failure','reason':'Integrity differences require review; baseline unchanged' if integrity else 'Scheduled service failed','exit_status':rc,'result':row.get('Result'),'last_exit':row.get('ExecMainExitTimestamp')})
+        gate=unit=='daemon-seerr-auto-update.service' and row.get('SecurityGateBlocked') is True
+        issues.append({'unit':unit,'kind':'security_finding' if integrity else ('security_gate' if gate else 'workflow_failure'),'reason':'Integrity differences require review; baseline unchanged' if integrity else ('Candidate rejected by dependency security audit; installed version unchanged' if gate else 'Scheduled service failed'),'exit_status':rc,'result':row.get('Result'),'last_exit':row.get('ExecMainExitTimestamp')})
     return issues
 
 def main():
@@ -47,10 +48,26 @@ def main():
     for row in timer_rows:
         if row.get('Id') in exceptions and row.get('UnitFileState')=='enabled':
             row.update(ActiveState='active',SubState='waiting')  # policy exemption, not an observed active state
+    for row in rows:
+        if row.get('Id')=='daemon-seerr-auto-update.service' and row.get('Id') in failed:
+            try:
+                receipt=pathlib.Path('/var/lib/daemon/seerr-auto-update/current.json')
+                outcome=json.loads(receipt.read_text())
+                ended=float(run(['date','--date='+row['ExecMainExitTimestamp'],'+%s']).strip())
+                if outcome.get('state')=='security_blocked' and ended<=receipt.stat().st_mtime<=time.time()+5:
+                    row['SecurityGateBlocked']=True
+            except (OSError,ValueError,KeyError,RuntimeError):pass
     issues=evaluate(timer_rows,rows,[x for x in rows if x.get('Id') in failed])
     for unit in required:
         row=next((x for x in rows if x.get('Id')==unit),{})
         if row.get('ActiveState')!='active':issues.append({'unit':unit,'kind':'service','reason':'Required service is not active'})
     if len([x for x in rows if x.get('Id') in timers])!=len(timers):issues.append({'unit':'registry','kind':'missing','reason':'Required schedule missing from inspection'})
-    print(json.dumps({'available':True,'observed_at':time.time(),'issues':issues,'expected_inactive':expected,'timer_count':len(timers),'service_count':len(required),'state':'attention' if issues else 'healthy'}))
+    evidence={}
+    p=pathlib.Path('/var/lib/daemon/integrity/triage-current.json')
+    if p.exists():
+        try:
+            v=json.loads(p.read_text());age=time.time()-v.get('observed_at',0)
+            evidence={'available':0<=age<=36*3600,'observed_at':v.get('observed_at'),'status':v.get('status'),'entries':v.get('entries'),'counts':v.get('counts'),'baseline_changed':v.get('baseline_changed')}
+        except (OSError,ValueError,TypeError):evidence={'available':False}
+    print(json.dumps({'integrity_attribution':evidence,'available':True,'observed_at':time.time(),'issues':issues,'expected_inactive':expected,'timer_count':len(timers),'service_count':len(required),'state':'attention' if issues else 'healthy'}))
 if __name__=='__main__':main()
