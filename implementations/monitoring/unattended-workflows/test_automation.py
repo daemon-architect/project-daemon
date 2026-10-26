@@ -1,7 +1,22 @@
 import unittest
 from automation_probe import evaluate
-from autonomy_observer import summarize
+from autonomy_observer import summarize, collect
+from unittest.mock import patch
+import json,time,subprocess
 class AutomationTests(unittest.TestCase):
+ def test_forced_probe_never_transmits_code(self):
+  target={'name':'test','address':'host.example','timers':[],'services':[],'forced_probe':True,'known_hosts':'/protected/hosts','identity_file':'/protected/key'}
+  with patch('autonomy_observer.subprocess.run',return_value=subprocess.CompletedProcess([],0,json.dumps({'available':True,'observed_at':time.time(),'issues':[],'state':'healthy'}),'')) as run:
+   self.assertTrue(collect(target,'secret-source-sentinel')['available']);args=run.call_args.args[0]
+   self.assertEqual(args[-1],'autonomy-probe');self.assertNotIn('secret-source-sentinel',' '.join(args));self.assertIn('StrictHostKeyChecking=yes',args)
+ def test_forced_probe_rejects_guest_exec(self):
+  target={'name':'test','address':'host.example','timers':[],'services':[],'forced_probe':True,'guest_id':1}
+  with patch('autonomy_observer.subprocess.run') as run:
+   self.assertFalse(collect(target,'')['available']);run.assert_not_called()
+ def test_security_gate_preserves_attention(self):
+  row={'Id':'daemon-seerr-auto-update.service','ExecMainStatus':'1','SecurityGateBlocked':True}
+  self.assertEqual(evaluate([],[],[row])[0]['kind'],'security_gate')
+  row.pop('SecurityGateBlocked');self.assertEqual(evaluate([],[],[row])[0]['kind'],'workflow_failure')
  def test_failed_integrity_is_finding(self):
   x=evaluate([],[],[{'Id':'daemon-aide-check.service','ExecMainStatus':'7'}]);self.assertEqual(x[0]['kind'],'security_finding')
  def test_integrity_execution_error(self):

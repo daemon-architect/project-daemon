@@ -12,7 +12,10 @@ def collect(target, source):
         code='import io,sys\nsys.stdin=io.StringIO('+repr(json.dumps({'timers':target['timers'],'services':target['services'],'timer_exceptions':target.get('timer_exceptions',[])}))+')\n'+source
         args=['python3','-c',code]
         if target.get('guest_id'):args=['qm','guest','exec',str(int(target['guest_id'])),'--timeout','40','--',*args]
-        if target.get('address'):args=['ssh','-F','/dev/null','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=5','root@'+target['address'],shlex.join(args)]
+        if target.get('forced_probe'):
+            if target.get('guest_id') or not target.get('address'):raise ValueError('Invalid fixed probe transport')
+            args=['ssh','-F','/dev/null','-o','BatchMode=yes','-o','IdentitiesOnly=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=5','-o','UserKnownHostsFile='+target['known_hosts'],'-i',target['identity_file'],'root@'+target['address'],'autonomy-probe']
+        elif target.get('address'):args=['ssh','-F','/dev/null','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=5','root@'+target['address'],shlex.join(args)]
         p=subprocess.run(args,capture_output=True,text=True,timeout=50)
         if p.returncode or len(p.stdout)>1000000:raise RuntimeError('Probe failed')
         v=json.loads(p.stdout)

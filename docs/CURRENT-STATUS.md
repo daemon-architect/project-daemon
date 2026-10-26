@@ -135,3 +135,8 @@ Extended the guarded MAC policy to Forge-01, Argus and Wazuh, preserving all oth
 ### October 26: unattended operation remains the primary acceptance objective
 
 Deployed a five-minute independent workflow observer for 13 Enterprise Linux hosts and repaired nine stranded recurring collector schedules. Twelve regression tests pass. Certificate renewal passed live served-certificate acceptance. Seerr update execution now reaches its security audit, which rejected the candidate; it was not installed. Three integrity reviews and the Wazuh inspection transport remain unresolved. MON and Phoenix expose these findings; seven-day observation and recovery acceptance are not complete. [Implementation, evidence and limits](../implementations/monitoring/unattended-workflows/README.md).
+
+
+### October 26 follow-up: Wazuh inspection gap resolved
+
+All 13 registered Enterprise hosts now return workflow inspection through authorized transports. A controller-only forced command closes the Wazuh gap and rejects arbitrary commands. Daily bounded integrity attribution runs independently on the three media hosts and exposes aggregate evidence in Phoenix. Twenty regression tests pass. Three integrity reviews and the security-blocked Seerr candidate remain; no baseline was accepted and seven-day autonomy is not yet verified. [Source and operating procedure](../implementations/monitoring/unattended-workflows/README.md#automated-integrity-attribution).
