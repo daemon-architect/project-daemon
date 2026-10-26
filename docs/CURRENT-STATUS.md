@@ -145,3 +145,8 @@ All 13 registered Enterprise hosts now return workflow inspection through author
 ### October 26: bounded failed-application recovery enabled
 
 Seven media services now have independent, rate-limited failed-service recovery. Healthy processes and effective dependencies were unchanged at deployment. The isolated native failure/manual-stop/budget tests and 28 regression tests pass. Recovery decisions are visible in Phoenix. This does not yet resolve integrity review, a security-rejected update or all application-level fault classes. Whole-repository accuracy reconciliation is queued after full autonomy acceptance. [Implementation and limits](../implementations/monitoring/unattended-workflows/README.md#bounded-application-recovery-deployed-october-26).
+
+
+### October 26: durable recovery receipts
+
+Automatic recovery now retains bounded attempt/outcome history instead of losing it on the next healthy poll. Phoenix shows recent actions, and the observer checks recovery-policy completeness. Thirty regression tests pass. All 13 hosts inspect, 244 schedules are registered, and recovery receipts from three hosts are current. Four security/integrity findings remain visible. [Audit implementation and limits](../implementations/monitoring/unattended-workflows/README.md#durable-recovery-history).

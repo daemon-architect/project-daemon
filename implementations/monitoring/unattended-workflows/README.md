@@ -174,3 +174,12 @@ Twenty-eight regression tests pass. The root-only standalone `native_recovery_ac
 The isolated native test passed all three checks. Production deployment then verified all seven application PIDs and effective dependency sets unchanged, with no recovery start attempted because the applications were healthy. An order-sensitive dependency-string comparison initially stopped deployment; the check was corrected to compare parsed sets before resuming. No storage/VPN dependency was removed. Recovery timers and aggregate receipts are integrated into the existing observer.
 
 This closes a failed-process recovery gap, not all fault classes. A process that is active but functionally hung, a failed NAS, authentication failure, hardware outage or rejected security update needs its respective guarded recovery path and acceptance evidence. Full autonomy remains in progress. Once that acceptance completes, the visible work queue requires a whole-repository audit against the live environment, including diagrams, versions, rebuild procedures and evidence. Routine sanitized Git updates continue during the work.
+
+
+### Durable recovery history
+
+Recovery now records an `attempt_reserved` event before requesting a start and an `attempt_result` afterward. An interrupted attempt can therefore remain explicitly unconfirmed instead of being inferred successful. Both the retry budget and audit files use atomic replacement with file and directory fsync. Audit records are kept for up to thirty days, capped at 2,000 events; corrupt audit history fails closed rather than being erased. No credentials, command lines, media titles or network addresses are stored in these events.
+
+Phoenix receives only the last ten allowlisted event summaries per host alongside current checks. A subsequent healthy poll does not delete recovery history. The probe also verifies that the receipt covers every entry in the host's recovery policy. Missing, malformed or stale evidence remains attention. The latest live verification reports all 13 hosts inspectable, 244 registered schedules and current recovery receipts from all three participating hosts, with the same four unresolved security/integrity findings. No recovery start was needed on healthy production applications.
+
+Thirty regression tests now pass, including durable audit retention and preservation of corrupt evidence. This follow-up did not repeat a disruptive production test or reset any baseline. The existing isolated native recovery acceptance remains identified separately from the new audit unit tests.
