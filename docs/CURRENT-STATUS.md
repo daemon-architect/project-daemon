@@ -160,3 +160,8 @@ The unattended observer now rejects stale underlying scans even when their attri
 ### October 26: full infrastructure reboot exercise prepared
 
 A one-time staged reboot has been prepared for both network appliances, both NAS systems and both Forge hosts with the running guests. Execution remains pending; RelayX reboot permission is a preflight blocker. The coordinator refuses a partial reboot when that permission is absent. [Implementation, dependency order, cancellation and verification limits](../assessments/full-infrastructure-restart/README.md).
+
+
+### October 26: runtime validation after deferred reboot
+
+The scheduled full reboot stopped before changes because switch reboot permission was absent. It was retired with failure evidence retained, and current runtime checks passed within their documented limits. This is not boot-recovery acceptance. Three integrity reviews and one blocked application update remain. A newly running guest on Forge-02 invalidates the historical empty-host assumption; future reboot planning must account for it. [Verified outcome and limits](../assessments/full-infrastructure-restart/README.md#current-outcome-runtime-checks-completed-reboot-not-performed).
