@@ -23,6 +23,20 @@ def effective():
     return dict(line.split(' ', 1) for line in run('/usr/sbin/sshd', '-T').splitlines())
 
 
+def wait_active(unit, show=run, sleep=time.sleep):
+    states = []
+    for attempt in range(50):
+        state = show('systemctl', 'show', unit, '-p', 'ActiveState', '--value')
+        states.append(state)
+        if state == 'active':
+            return states
+        if state in ('failed', 'inactive'):
+            raise RuntimeError('SSH service failed to remain active')
+        if attempt < 49:
+            sleep(0.2)
+    raise TimeoutError('SSH service did not settle after reload')
+
+
 def main():
     assert not PATH.exists(), 'Existing policy needs review, not overwrite'
     before = effective()
@@ -57,12 +71,12 @@ def main():
         (checkpoint / 'diagnostic.json').write_text(json.dumps({'changed_keys': changes}))
         assert changes == ['macs'], 'An unrelated effective SSH setting changed'
         run('systemctl', 'reload', unit)
-        assert run('systemctl', 'is-active', unit) == 'active'
+        reload_states = wait_active(unit)
     except Exception:
         run('/usr/bin/python3', str(rollback))
         raise
     print(json.dumps({'staged': True, 'checkpoint': str(checkpoint), 'rollback_unit': rescue,
-        'policy_sha256': hashlib.sha256(PATH.read_bytes()).hexdigest(), 'effective_changes': changes,
+        'policy_sha256': hashlib.sha256(PATH.read_bytes()).hexdigest(), 'effective_changes': changes, 'reload_states': reload_states,
         'authentication_policy_unchanged': True, 'fresh_connection_acceptance_required': True}))
 
 

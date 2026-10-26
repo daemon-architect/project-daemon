@@ -53,3 +53,18 @@ MON's Prometheus readiness endpoint returned HTTP 200 and its service was active
 ## Manual rollback after acceptance
 
 Confirm the policy file still matches this implementation and no subsequent change depends on it. Remove the checkpoint's `accepted` marker, then execute that checkpoint's `rollback.py` as root. Verify SSH syntax, open a fresh authorized connection and confirm application health. Do not copy checkpoint contents to Git or an export without a new sanitization review.
+
+
+## Extension: Forge-01, Argus and Wazuh
+
+The same guarded policy is deployed on Forge-01, Argus and Wazuh. Fresh sessions through established authorized access succeeded. Strong-MAC login tests passed for Forge and Argus; Wazuh completed strong-MAC negotiation but rejected the separate direct-controller public-key identity, while its established authorized management path passed. No identity or authorization was added to make that test pass. Forced SHA-1 MAC negotiation was rejected on all three hosts.
+
+Both Proxmox peer paths passed preflight. After activation, peer access, quorum, pvedaemon and pveproxy were healthy. Suricata and Zeek containers remained running; Wazuh manager, indexer and dashboard services were active. Argus password authentication was preserved, as were all other effective non-MAC settings.
+
+A reload-state race was corrected in the installer: successful SSH reloads can briefly report `reloading`, which must not be mistaken for service failure. The guard now waits at most 9.8 seconds across 50 observations, rejects failed/inactive states immediately, and keeps rollback protection. Three regression tests cover transition, real failure and bounded timeout:
+
+```sh
+python3 -B -m unittest discover -s . -p test_reload.py
+```
+
+[Extension verification](extension-verification.json). This does not claim a refreshed Wazuh benchmark score or complete enterprise hardening.

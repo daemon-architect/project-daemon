@@ -409,3 +409,8 @@ The following links are generated from repository files. Consult each component 
 ## Guarded SSH MAC hardening
 
 [Installer, fresh-session acceptance, rollback and verification](../implementations/security/ssh-macs/README.md) for MON, LOG and the issuing CA.
+
+
+## Issuing CA core-file limits
+
+[Live and persistent enforcement, prerequisites, acceptance and rollback](../implementations/security/ca-core-limit/README.md).

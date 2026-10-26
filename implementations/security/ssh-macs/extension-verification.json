@@ -1,0 +1,54 @@
+{
+  "observed_at": 1792974843.0433147,
+  "hosts": {
+    "forge": {
+      "effective_changes": [
+        "macs"
+      ],
+      "authentication_policy_unchanged": true,
+      "fresh_authorized_session_accepted": true,
+      "strong_mac_login_passed": true,
+      "strong_transport_reached_authentication": true,
+      "legacy_rejected_at_negotiation": true
+    },
+    "argus": {
+      "effective_changes": [
+        "macs"
+      ],
+      "authentication_policy_unchanged": true,
+      "fresh_authorized_session_accepted": true,
+      "strong_mac_login_passed": true,
+      "strong_transport_reached_authentication": true,
+      "legacy_rejected_at_negotiation": true
+    },
+    "wazuh": {
+      "effective_changes": [
+        "macs"
+      ],
+      "authentication_policy_unchanged": true,
+      "fresh_authorized_session_accepted": true,
+      "strong_mac_login_passed": false,
+      "strong_transport_reached_authentication": true,
+      "legacy_rejected_at_negotiation": true
+    }
+  },
+  "service_checks": {
+    "forge": {
+      "quorate": true,
+      "peer_strong_mac_login_passed": true,
+      "pvedaemon_active": true,
+      "pveproxy_active": true
+    },
+    "argus": {
+      "so-suricata": true,
+      "so-zeek": true
+    },
+    "wazuh": {
+      "wazuh-manager": "active",
+      "wazuh-indexer": "active",
+      "wazuh-dashboard": "active"
+    }
+  },
+  "reload_regression_tests_passed": 3,
+  "sca_score_refresh_verified": false
+}
