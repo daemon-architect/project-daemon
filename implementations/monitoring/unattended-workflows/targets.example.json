@@ -1,0 +1,19 @@
+[
+  {
+    "name": "CONTROLLER",
+    "timers": [
+      "daemon-autonomy-observer.timer"
+    ],
+    "services": []
+  },
+  {
+    "name": "ENTERPRISE-HOST",
+    "address": "<AUTHORIZED_HOST_DNS>",
+    "timers": [
+      "<REQUIRED_JOB>.timer"
+    ],
+    "services": [
+      "<REQUIRED_SERVICE>.service"
+    ]
+  }
+]

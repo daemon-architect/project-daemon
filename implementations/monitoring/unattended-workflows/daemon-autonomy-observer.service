@@ -1,0 +1,17 @@
+[Unit]
+Description=Read-only Enterprise scheduled-workflow acceptance
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-autonomy-observer
+TimeoutStartSec=240
+UMask=0027
+Nice=10
+CPUQuota=50%
+MemoryMax=256M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/daemon/state/phoenix /var/lib/daemon/autonomy

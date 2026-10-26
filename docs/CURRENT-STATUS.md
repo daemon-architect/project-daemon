@@ -130,3 +130,8 @@ MON, LOG and the issuing CA now permit three strong encrypt-then-MAC algorithms.
 ### October 25: SSH hardening extended; CA dump limits locked down
 
 Extended the guarded MAC policy to Forge-01, Argus and Wazuh, preserving all other effective SSH settings. Fresh authorized management access, cluster peer access/quorum and monitored services passed. Fixed a reload-state race with three regression tests. The issuing CA now has zero live and persistent soft/hard core-file limits, verified HTTPS health and unchanged PID; its soft limit was already zero before this change. [SSH evidence](../implementations/security/ssh-macs/README.md) and [CA implementation](../implementations/security/ca-core-limit/README.md).
+
+
+### October 26: unattended operation remains the primary acceptance objective
+
+Deployed a five-minute independent workflow observer for 13 Enterprise Linux hosts and repaired nine stranded recurring collector schedules. Twelve regression tests pass. Certificate renewal passed live served-certificate acceptance. Seerr update execution now reaches its security audit, which rejected the candidate; it was not installed. Three integrity reviews and the Wazuh inspection transport remain unresolved. MON and Phoenix expose these findings; seven-day observation and recovery acceptance are not complete. [Implementation, evidence and limits](../implementations/monitoring/unattended-workflows/README.md).

@@ -414,3 +414,8 @@ The following links are generated from repository files. Consult each component 
 ## Issuing CA core-file limits
 
 [Live and persistent enforcement, prerequisites, acceptance and rollback](../implementations/security/ca-core-limit/README.md).
+
+
+## Unattended workflow inspection
+
+[Observer source, systemd units, regression tests, integration patches and operating runbook](../implementations/monitoring/unattended-workflows/README.md). Checks registered schedules separately from collector freshness; preserves integrity findings and unknown coverage.
