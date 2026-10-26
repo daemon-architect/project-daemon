@@ -76,7 +76,13 @@ def main():
             age=time.time()-v['observed_at'];checks=v['checks']
             assert -5<=age<=900 and isinstance(checks,list) and checks
             assert all(x['unit'] in required and isinstance(x.get('action'),str) for x in checks)
-            recovery={'available':True,'observed_at':v['observed_at'],'checks':[{k:x[k] for k in ['unit','action','observed_state','after_state'] if k in x} for x in checks]}
+            policy=json.loads(pathlib.Path('/etc/daemon/application-recovery.json').read_text())
+            assert {x['unit'] for x in checks}=={x['unit'] for x in policy}
+            audit=pathlib.Path('/var/lib/daemon/application-recovery/events.json')
+            events=json.loads(audit.read_text()) if audit.exists() else []
+            assert isinstance(events,list) and len(events)<=2000
+            recent=[{k:e[k] for k in ['at','unit','event','state','error','start_returncode'] if k in e} for e in events[-10:] if e.get('unit') in required]
+            recovery={'available':True,'observed_at':v['observed_at'],'checks':[{k:x[k] for k in ['unit','action','observed_state','after_state'] if k in x} for x in checks],'recent_events':recent}
         except (OSError,ValueError,KeyError,TypeError,AssertionError):
             recovery={'available':False};issues.append({'unit':'daemon-application-recovery.service','kind':'recovery_evidence','reason':'Application recovery receipt missing, invalid or stale'})
     print(json.dumps({'application_recovery':recovery,'integrity_attribution':evidence,'available':True,'observed_at':time.time(),'issues':issues,'expected_inactive':expected,'timer_count':len(timers),'service_count':len(required),'state':'attention' if issues else 'healthy'}))

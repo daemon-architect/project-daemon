@@ -45,6 +45,13 @@ def write(path, value):
     try:os.fsync(fd)
     finally:os.close(fd)
 
+def record_event(path, event):
+    events=json.loads(path.read_text()) if path.exists() else []
+    if not isinstance(events,list):raise RuntimeError('Invalid recovery audit history')
+    now=event['at']
+    events=[x for x in events if 0<=now-x['at']<=30*86400][-1999:]
+    events.append(event);write(path,events)
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--config',default='/etc/daemon/application-recovery.json');parser.add_argument('--state',default='/var/lib/daemon/application-recovery');args=parser.parse_args()
     config=pathlib.Path(args.config);st=config.stat()
@@ -75,16 +82,19 @@ def main():
                 ready=dependencies_ready(row)
             changed=int(row.get('StateChangeTimestampMonotonic') or 0)
             failed_seconds=time.monotonic()-changed/1000000 if changed else None
+            now=time.time() # Account for time spent checking this service and its dependencies.
             action=decision(row,attempts.get(name,[]),now,paused=pathlib.Path('/etc/daemon/application-recovery.pause').exists(),updating=updating,dependencies_ready=ready,capacity_ready=capacity,failed_seconds=failed_seconds)
             result={'unit':name,'observed_state':row.get('ActiveState'),'action':action}
             if action=='start_failed_service':
                 # Reserve the attempt durably BEFORE any mutation; crash cannot erase this attempt.
                 attempts[name]=[x for x in attempts.get(name,[]) if now-x<86400]+[now];write(history,attempts)
+                record_event(root/'events.json',{'at':time.time(),'unit':name,'event':'attempt_reserved','failure':row.get('Result')})
                 try:
                     p=command(['systemctl','reset-failed',name]);assert p.returncode==0
                     p=command(['systemctl','start',name],timeout=90)
                     after=inspect(name);result.update(start_returncode=p.returncode,after_state=after.get('ActiveState'),application_acceptance='Separate endpoint and workflow evidence required')
                 except (subprocess.TimeoutExpired,RuntimeError,AssertionError):result['error']='Recovery attempt failed or timed out; budget retained'
+                record_event(root/'events.json',{'at':time.time(),'unit':name,'event':'attempt_result','state':result.get('after_state','unknown'),'start_returncode':result.get('start_returncode'),'error':bool(result.get('error'))})
             rows.append(result)
         out={'observed_at':time.time(),'checks':rows,'policy':{'max_attempts_per_day':3,'cooldown_seconds':900,'reboots':False,'starts_only_failed_services':True},'limit':'Service-state recovery only; does not certify application functionality or recover intentionally stopped services.'}
         write(root/'current.json',out)
