@@ -1,0 +1,43 @@
+# Full infrastructure reboot acceptance
+
+Prepared October 26, 2026. **Execution and post-boot acceptance are pending.** The one-time native timer is scheduled for 09:52 UTC. At preparation, RelayX's operations group lacks reboot permission. If that remains true at execution, preflight stops before any system is rebooted or any maintenance schedule is paused. This is not a completed reboot or an autonomy acceptance result.
+
+## Scope and ordering
+
+This extends the earlier [staged enterprise boot procedure](../environment-restart/README.md) for two Forge hosts and the Arrakis-hosted quorum witness. It preserves currently powered-off guests. The managed scope is Cerberus, RelayX, Arrakis, Caladan, Forge-02 and Forge-01 with its eleven running guests. It does not reboot unmanaged client devices, televisions or ISP equipment.
+
+1. Verify switch reboot permission, both cluster members and all three votes, no active host tasks, the exact running-guest set, local boot disks, enabled guest autoboot, no VM locks, unlocked ONLINE pools, no active NAS jobs, and firewall/DNS/WireGuard availability.
+2. Stop relevant enabled backup/update/archive timers only after checking their workers are inactive; check again for races. Do not kill active workers. Native boot restores enabled schedules.
+3. Pause archive copying, gracefully stop media guests, and detach NAS mounts on both hosts without forced/lazy unmounts. Keep persistent mount checkpoints local.
+4. Restart Cerberus through its installed native action. Require a changed boot identity, DNS and packet-filter service, and the original count of WireGuard interfaces. This does not prove an external client handshake or tunnel exit IP.
+5. Restart RelayX using the authorized account. Require low post-reboot uptime and restored cluster votes. No permission escalation or policy bypass is attempted.
+6. Restart each NAS separately. Verify changed boot identity, pool health/unlock and quorum restoration before proceeding. The Arrakis witness must return before a compute host is restarted.
+7. Restore original mount sources and consumers. Restart the empty Forge-02 and verify changed boot identity and quorum.
+8. Hand off Forge-01 to its existing tested native shutdown worker. It gracefully shuts down guests, including the controller and operations machine, and reboots the host. Existing enabled host and application verifiers continue after this coordinator loses its own VM.
+
+Network access, Internet, WireGuard, Phoenix and media availability are interrupted during this exercise. A successful reboot check is not a power-loss, corruption, restore, playback or complete security-detection test.
+
+## Source, dependencies and safeguards
+
+`coordinator.py` is the site-specific coordinator; `test_coordinator.py` contains seven parser, preflight and ordering tests. Workflow tests compile function definitions into fake transports and cannot connect to the lab.
+
+The coordinator depends on established local `tls_logging`, `remote_controller`, RelayX access and Caladan native API helpers, and the local October 20 NAS consumer pause/resume implementation. Credentials remain in their existing protected stores. These helpers are not embedded credentials or a standalone unauthenticated installation path. Review their deployed versions before reuse. The expected guest set and local management addressing are site-specific acceptance inputs.
+
+The scheduled service runs as the existing operations user, once, with a three-hour deadline and no automatic restart. Its native timer is nonpersistent: a missed historical deadline must not unexpectedly reboot the environment on a later boot. Failed preflight records `PREFLIGHT_STOP`; no `started` marker or disruptive action occurs. A started run cannot be repeated automatically. On a later failure, paused consumers are restored only if both NAS systems and all quorum votes can be verified; otherwise the receipt explicitly retains a stop/review state. No forced guest shutdown, forced unmount, vote reduction or key regeneration is used.
+
+Runtime evidence stays local under `/home/operator/daemon-ops/environment-restart-20261026/` and `/var/lib/daemon/environment-restart-20261026/` on affected hosts. The current bounded stage is also written to Phoenix's existing restart receipt. Original Forge boot-plan/status evidence is checkpointed before updating the one-shot plan. Final completion requires the persistent boot and application receipts plus subsequent independent observation; a `FINAL_HOST_REBOOT_SCHEDULED` stage is not success.
+
+## Validation and cancellation
+
+```sh
+python3 -B -m unittest discover -s assessments/full-infrastructure-restart -p 'test_*.py'
+# On the operations VM, inspect the installed one-time schedule:
+systemctl status daemon-full-reboot-20261026.timer
+systemctl show daemon-full-reboot-20261026.timer -p NextElapseUSecRealtime
+# Before execution, cancel the scheduled run if required:
+sudo systemctl disable --now daemon-full-reboot-20261026.timer
+```
+
+Do not stop the coordinator blindly once consumers are paused. Inspect its current stage and protected checkpoints first. Restoration must validate the original storage sources, NAS readiness and quorum. If hardware does not return, independent console access may be required.
+
+Preflight observations: both NAS pools ONLINE/unlocked with no running jobs; both Forge hosts and the witness supplied three votes; eleven running guests had local boot disks and autoboot enabled; Forge-02 had no running guests; Cerberus reported five WireGuard interfaces. Seven new isolated tests and seven existing restart/application tests pass. No live reboot success is claimed here.
