@@ -1,5 +1,5 @@
 """Read-only scheduled-workflow inspection. Does not expose command lines or logs."""
-import json,pathlib,re,subprocess,sys,time
+import datetime,json,math,pathlib,re,subprocess,sys,time
 
 def run(args):
     p=subprocess.run(args,capture_output=True,text=True,timeout=20)
@@ -27,6 +27,23 @@ def evaluate(timers, services, failures):
         gate=unit=='daemon-seerr-auto-update.service' and row.get('SecurityGateBlocked') is True
         issues.append({'unit':unit,'kind':'security_finding' if integrity else ('security_gate' if gate else 'workflow_failure'),'reason':'Integrity differences require review; baseline unchanged' if integrity else ('Candidate rejected by dependency security audit; installed version unchanged' if gate else 'Scheduled service failed'),'exit_status':rc,'result':row.get('Result'),'last_exit':row.get('ExecMainExitTimestamp')})
     return issues
+
+def integrity_evidence(value, now):
+    """Fresh attribution requires both a recent worker and a recent underlying scan."""
+    try:
+        observed=float(value['observed_at'])
+        source=datetime.datetime.strptime(value['report_date'],'%Y%m%dT%H%M%SZ').replace(tzinfo=datetime.timezone.utc).timestamp()
+        age=now-observed;source_age=now-source
+        valid=(math.isfinite(observed) and 0<=age<=36*3600 and
+               0<=source_age<=36*3600 and source<=observed and
+               value['status'] in ('review_required','no_differences') and
+               value.get('baseline_changed') is False)
+        return {'available':valid,'observed_at':observed if math.isfinite(observed) else None,
+                'report_date':value['report_date'],'source_age_seconds':round(source_age),
+                'status':value['status'],'entries':value.get('entries'),'counts':value.get('counts'),
+                'baseline_changed':value.get('baseline_changed')}
+    except (KeyError,TypeError,ValueError,OverflowError):
+        return {'available':False}
 
 def main():
     config=json.load(sys.stdin);timers=config['timers'];required=config.get('services',[])
@@ -66,9 +83,10 @@ def main():
     p=pathlib.Path('/var/lib/daemon/integrity/triage-current.json')
     if p.exists():
         try:
-            v=json.loads(p.read_text());age=time.time()-v.get('observed_at',0)
-            evidence={'available':0<=age<=36*3600,'observed_at':v.get('observed_at'),'status':v.get('status'),'entries':v.get('entries'),'counts':v.get('counts'),'baseline_changed':v.get('baseline_changed')}
+            evidence=integrity_evidence(json.loads(p.read_text()),time.time())
         except (OSError,ValueError,TypeError):evidence={'available':False}
+    if 'daemon-integrity-triage.timer' in timers and not evidence.get('available'):
+        issues.append({'unit':'daemon-integrity-triage.service','kind':'integrity_evidence','reason':'Integrity scan or attribution receipt missing, invalid or stale; baseline unchanged'})
     recovery={}
     if 'daemon-application-recovery.timer' in timers:
         try:

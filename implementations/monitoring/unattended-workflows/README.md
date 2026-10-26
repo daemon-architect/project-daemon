@@ -2,6 +2,14 @@
 
 Deployed and checked October 26, 2026 UTC. This extends the existing Phoenix coverage view and MON metrics; it is not an autonomous repair engine or proof that the lab can already operate unattended for seven days.
 
+## Current checkpoint: October 26 source-freshness validation
+
+All 13 registered hosts remain inspectable across 244 schedules. The seven supervised applications are active, and their recovery receipts are current. The overnight AIDE and attribution schedules ran independently. Three integrity reviews and the Seerr candidate security gate remain unresolved; unattended acceptance is not complete.
+
+The observer now validates the underlying AIDE report timestamp as well as the attribution worker timestamp. A newly generated summary cannot make an old scan fresh. Missing, malformed, future-dated or older-than-36-hour scan/attribution evidence produces an integrity-evidence finding for hosts with the required triage schedule. Failed triage status and nonfinite timestamps fail closed. The report date and computed source age accompany the aggregate evidence; raw file paths and contents remain local.
+
+Thirty-three regression tests pass. Both deployed probe copies were updated with rollback checkpoints; a live collection returned all 13 hosts and the same four genuine findings. No production application was restarted. Rollback restores the checkpointed probe on the controller and restricted Wazuh endpoint, then verifies the next observer receipt. The earlier milestones below are historical measurements, not conflicting current totals.
+
 ## Why this exists
 
 Fresh dashboard collectors concealed failed underlying scheduled jobs. The observer inspects registered Enterprise Linux timers, required services and failed service units independently of browser sessions. It preserves security findings instead of making the dashboard green by accepting new integrity baselines.
