@@ -150,3 +150,8 @@ Seven media services now have independent, rate-limited failed-service recovery.
 ### October 26: durable recovery receipts
 
 Automatic recovery now retains bounded attempt/outcome history instead of losing it on the next healthy poll. Phoenix shows recent actions, and the observer checks recovery-policy completeness. Thirty regression tests pass. All 13 hosts inspect, 244 schedules are registered, and recovery receipts from three hosts are current. Four security/integrity findings remain visible. [Audit implementation and limits](../implementations/monitoring/unattended-workflows/README.md#durable-recovery-history).
+
+
+### October 26: verify the age of underlying integrity scans
+
+The unattended observer now rejects stale underlying scans even when their attribution summary was generated recently. Required missing/invalid attribution is actionable attention. Thirty-three regression tests pass; the deployed read-only check returns all 13 hosts, with three integrity reviews and one blocked application update still visible. No application restart or baseline acceptance occurred. [Current checkpoint and rebuild inputs](../implementations/monitoring/unattended-workflows/README.md#current-checkpoint-october-26-source-freshness-validation).

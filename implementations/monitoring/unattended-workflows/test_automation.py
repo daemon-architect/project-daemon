@@ -1,9 +1,26 @@
 import unittest
-from automation_probe import evaluate
+from automation_probe import evaluate, integrity_evidence
 from autonomy_observer import summarize, collect
 from unittest.mock import patch
 import json,time,subprocess
 class AutomationTests(unittest.TestCase):
+ def test_integrity_source_age_not_worker_age(self):
+  v={'observed_at':1767225600,'report_date':'20251229T000000Z','status':'review_required','baseline_changed':False}
+  self.assertFalse(integrity_evidence(v,1767225600)['available'])
+  v['report_date']='20260101T000000Z'
+  self.assertTrue(integrity_evidence(v,1767225600)['available'])
+  self.assertFalse(integrity_evidence(v,1767225600+36*3600+1)['available'])
+ def test_integrity_invalid_missing_or_future_source(self):
+  for date in [None,'invalid','20260102T000000Z']:
+   v={'observed_at':1767225600,'report_date':date,'status':'review_required','baseline_changed':False}
+   self.assertFalse(integrity_evidence(v,1767225600)['available'])
+  self.assertFalse(integrity_evidence({},1767225600)['available'])
+ def test_integrity_failed_worker_or_nonfinite_timestamp(self):
+  v={'observed_at':1767225600,'report_date':'20260101T000000Z','status':'source_stale','baseline_changed':False}
+  self.assertFalse(integrity_evidence(v,1767225600)['available'])
+  v.update(status='review_required',observed_at=float('nan'))
+  self.assertFalse(integrity_evidence(v,1767225600)['available'])
+
  def test_forced_probe_never_transmits_code(self):
   target={'name':'test','address':'host.example','timers':[],'services':[],'forced_probe':True,'known_hosts':'/protected/hosts','identity_file':'/protected/key'}
   with patch('autonomy_observer.subprocess.run',return_value=subprocess.CompletedProcess([],0,json.dumps({'available':True,'observed_at':time.time(),'issues':[],'state':'healthy'}),'')) as run:
