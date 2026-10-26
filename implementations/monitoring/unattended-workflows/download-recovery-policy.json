@@ -1,0 +1,12 @@
+[
+  {
+    "unit": "daemon-sabnzbd.service",
+    "blocked_by": [
+      "daemon-enterprise-security-update.service"
+    ],
+    "space_paths": [
+      "/",
+      "/srv/downloads"
+    ]
+  }
+]

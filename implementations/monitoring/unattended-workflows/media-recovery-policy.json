@@ -1,0 +1,57 @@
+[
+  {
+    "unit": "seerr.service",
+    "blocked_by": [
+      "daemon-enterprise-security-update.service",
+      "daemon-seerr-auto-update.service"
+    ],
+    "space_paths": [
+      "/",
+      "/var/lib/media-automation"
+    ]
+  },
+  {
+    "unit": "radarr.service",
+    "blocked_by": [
+      "daemon-enterprise-security-update.service",
+      "daemon-seerr-auto-update.service"
+    ],
+    "space_paths": [
+      "/",
+      "/var/lib/media-automation"
+    ]
+  },
+  {
+    "unit": "sonarr.service",
+    "blocked_by": [
+      "daemon-enterprise-security-update.service",
+      "daemon-seerr-auto-update.service"
+    ],
+    "space_paths": [
+      "/",
+      "/var/lib/media-automation"
+    ]
+  },
+  {
+    "unit": "prowlarr.service",
+    "blocked_by": [
+      "daemon-enterprise-security-update.service",
+      "daemon-seerr-auto-update.service"
+    ],
+    "space_paths": [
+      "/",
+      "/var/lib/media-automation"
+    ]
+  },
+  {
+    "unit": "nginx.service",
+    "blocked_by": [
+      "daemon-enterprise-security-update.service",
+      "daemon-seerr-auto-update.service"
+    ],
+    "space_paths": [
+      "/",
+      "/var/lib/media-automation"
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "unit": "plexmediaserver.service",
+    "blocked_by": [
+      "daemon-enterprise-security-update.service",
+      "daemon-plex-stable-update.service"
+    ],
+    "space_paths": [
+      "/",
+      "/var/lib/plexmediaserver"
+    ]
+  }
+]

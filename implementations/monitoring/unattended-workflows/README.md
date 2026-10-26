@@ -126,3 +126,51 @@ The first successful triage covered 1,377 entries on Plex, 7,185 on Media Ops an
 The failed Seerr updater now reports the specific security-gate outcome only when its structured blocked receipt is at least as recent as the failed execution. An old blocked receipt cannot relabel a newer unrelated failure. Attention remains asserted. The installed version was 3.5.0 and rejected candidate v3.5.1; [upstream release notes](https://github.com/seerr-team/seerr/releases/tag/v3.5.1) identify the candidate's Node.js certificate-trust security fix. This makes resolving the candidate audit important; it does not justify bypassing it.
 
 Twenty regression tests pass after the transport, parser and classification additions. Live checks still report three integrity reviews and the blocked updater. No inspection hosts are unknown. The observation window has not passed and application recovery acceptance remains outstanding.
+
+
+## Bounded application recovery: deployed October 26
+
+The existing native restart settings could retry indefinitely on several media applications because restart delay and rate-limit window were both ten seconds. A separate allowlisted recovery worker now supervises seven services on three hosts: Plex; Seerr, Radarr, Sonarr, Prowlarr and their HTTPS proxy; and SABnzbd. It does not restart healthy applications, reboot machines, run commands from dashboard input or start manually stopped services.
+
+`application_recovery.py` accepts only registered **failed** systemd services with recognized failure results. It waits at least two minutes after failure, checks update/maintenance state, requires active native storage/VPN dependencies (or successful completed oneshot prerequisites), and requires 512 MiB available memory plus 5 GiB free on the configured local filesystems. A missing dependency, uncertain failure age, disabled service, future-dated retry history, corrupt history, or active updater blocks action. This is deliberately narrower than attempting to repair arbitrary faults.
+
+Each application has a fifteen-minute recovery cooldown and at most three supervisory starts per rolling day. The attempt is written and fsynced before resetting the unit's failed state and requesting a start. Restart failure, timeout or worker crash cannot erase the attempt. The existing unit's ExecStartPre checks and dependencies still execute. A successful systemd start remains separate from application/API and playback acceptance.
+
+The timer runs three minutes after boot, then five minutes after each completion with up to thirty seconds of jitter. It needs no Phoenix browser or assistant session. The service has a ten-minute deadline, 128 MiB memory limit and 20% CPU quota. The worker skips expensive dependency/capacity checks when an application is healthy. The three daily retries are in addition to the native unit's bounded immediate restart attempts, not a claim that only three process starts total can occur.
+
+### Deployment and operation
+
+Use the provided host-specific policy only on its matching host. Inspect the native service names, updater units, local storage paths and current health before enabling recovery. Keep policy root-owned and non-writable by other users. Checkpoint existing destinations; never overwrite unrelated existing recovery controls.
+
+```sh
+python3 -B -m unittest discover -s . -p 'test_*.py'
+sudo install -d -m 0700 /var/lib/daemon/application-recovery
+sudo install -m 0700 application_recovery.py /usr/local/sbin/daemon-application-recovery
+sudo install -m 0644 daemon-application-recovery.service daemon-application-recovery.timer /etc/systemd/system/
+# Example for the media application host only:
+sudo install -m 0600 media-recovery-policy.json /etc/daemon/application-recovery.json
+sudo systemd-analyze verify /etc/systemd/system/daemon-application-recovery.service /etc/systemd/system/daemon-application-recovery.timer
+sudo systemctl daemon-reload
+sudo systemctl start daemon-application-recovery.service
+sudo systemctl enable --now daemon-application-recovery.timer
+```
+
+Use `plex-recovery-policy.json` or `download-recovery-policy.json` on those respective hosts instead. Apply `85-bounded-restarts.conf` as a drop-in to the media host's five listed services and the downloader service. Plex already had three native attempts per minute and was left unchanged. The media HTTPS proxy previously had no native automatic restart; it now receives the same on-failure bounded policy. Reload systemd; do not restart healthy applications to apply rate-limit configuration.
+
+Add `daemon-application-recovery.timer` to each matching observer registry and `nginx.service` to the media host's required services. Update both copies of `automation_probe.py` (controller and restricted Wazuh probe), update the Phoenix panel function and asset cache version, then verify the actual observer output. The probe reports missing, malformed or older-than-fifteen-minute recovery receipts as attention. Phoenix displays each application's last recovery decision at its existing security coverage panel.
+
+To pause supervisory recovery without stopping applications:
+
+```sh
+sudo touch /etc/daemon/application-recovery.pause
+```
+
+Remove that specific pause file to resume. Native systemd restart policies remain separate. Read `/var/lib/daemon/application-recovery/current.json` and `attempts.json` locally for receipts and retry budgets. Do not delete the attempt history merely to clear a warning. For rollback, disable the new timer, restore checkpointed scripts/configuration and remove only the added restart-policy drop-ins; daemon-reload and verify service state and consumer freshness. Do not stop the applications or restore an entire older host configuration.
+
+### Actual acceptance
+
+Twenty-eight regression tests pass. The root-only standalone `native_recovery_acceptance.py` deliberately fails a temporary isolated systemd unit, observes the two-minute settling window, verifies recovery, verifies a manual stop stays stopped, and verifies an exhausted daily budget prevents another start. It takes approximately four minutes and cleans up only its own test unit and files. It must not be substituted with a real application failure merely to obtain evidence.
+
+The isolated native test passed all three checks. Production deployment then verified all seven application PIDs and effective dependency sets unchanged, with no recovery start attempted because the applications were healthy. An order-sensitive dependency-string comparison initially stopped deployment; the check was corrected to compare parsed sets before resuming. No storage/VPN dependency was removed. Recovery timers and aggregate receipts are integrated into the existing observer.
+
+This closes a failed-process recovery gap, not all fault classes. A process that is active but functionally hung, a failed NAS, authentication failure, hardware outage or rejected security update needs its respective guarded recovery path and acceptance evidence. Full autonomy remains in progress. Once that acceptance completes, the visible work queue requires a whole-repository audit against the live environment, including diagrams, versions, rebuild procedures and evidence. Routine sanitized Git updates continue during the work.
