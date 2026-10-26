@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-26",
+  "scope": "isolated candidate only",
+  "candidate": "Seerr v3.5.1",
+  "production_deployed": false,
+  "production_audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+  },
+  "package_sha256": "09da3eb17ce3ab86c96defa40589a7b5db9f127b868d3bffc8e43da510ca303c",
+  "lockfile_sha256": "177475c80277a6beb6194ad30e3c39ad3a522a2b52351f61c128069d109aa2ec",
+  "compatibility_acceptance": "pending",
+  "audit_suppressions": false
+}

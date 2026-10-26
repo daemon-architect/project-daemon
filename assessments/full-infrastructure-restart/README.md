@@ -51,3 +51,8 @@ sudo systemctl disable --now daemon-full-reboot-20261026.timer
 Do not stop the coordinator blindly once consumers are paused. Inspect its current stage and protected checkpoints first. Restoration must validate the original storage sources, NAS readiness and quorum. If hardware does not return, independent console access may be required.
 
 Preflight observations: both NAS pools ONLINE/unlocked with no running jobs; both Forge hosts and the witness supplied three votes; eleven running guests had local boot disks and autoboot enabled; Forge-02 had no running guests; Cerberus reported five WireGuard interfaces. Seven new isolated tests and seven existing restart/application tests pass. No live reboot success is claimed here.
+
+
+### Later October 26 retention update
+
+At the operator's request, redundant artifacts from the aborted reboot were subsequently removed. The earlier retention statement describes the previous checkpoint. A brief skipped-reboot record and runtime-validation evidence remain; the reboot was not performed.
