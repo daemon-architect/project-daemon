@@ -140,3 +140,8 @@ Deployed a five-minute independent workflow observer for 13 Enterprise Linux hos
 ### October 26 follow-up: Wazuh inspection gap resolved
 
 All 13 registered Enterprise hosts now return workflow inspection through authorized transports. A controller-only forced command closes the Wazuh gap and rejects arbitrary commands. Daily bounded integrity attribution runs independently on the three media hosts and exposes aggregate evidence in Phoenix. Twenty regression tests pass. Three integrity reviews and the security-blocked Seerr candidate remain; no baseline was accepted and seven-day autonomy is not yet verified. [Source and operating procedure](../implementations/monitoring/unattended-workflows/README.md#automated-integrity-attribution).
+
+
+### October 26: bounded failed-application recovery enabled
+
+Seven media services now have independent, rate-limited failed-service recovery. Healthy processes and effective dependencies were unchanged at deployment. The isolated native failure/manual-stop/budget tests and 28 regression tests pass. Recovery decisions are visible in Phoenix. This does not yet resolve integrity review, a security-rejected update or all application-level fault classes. Whole-repository accuracy reconciliation is queued after full autonomy acceptance. [Implementation and limits](../implementations/monitoring/unattended-workflows/README.md#bounded-application-recovery-deployed-october-26).

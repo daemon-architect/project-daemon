@@ -424,3 +424,8 @@ The following links are generated from repository files. Consult each component 
 ## Restricted host probes and integrity attribution
 
 [Fixed-command SSH wrapper, daily package attribution and tests](../implementations/monitoring/unattended-workflows/README.md#october-26-follow-up-all-registered-hosts-inspectable). No password policy changes or automatic baseline acceptance.
+
+
+## Bounded application failure recovery
+
+[Worker, host policies, timer, native acceptance fixture and rollback](../implementations/monitoring/unattended-workflows/README.md#bounded-application-recovery-deployed-october-26). Durable retry budgets preserve intentional stops and native storage/VPN guards.

@@ -1,0 +1,8 @@
+[Unit]
+Description=Check failed applications independently of Phoenix
+[Timer]
+OnBootSec=180
+OnUnitInactiveSec=300
+RandomizedDelaySec=30
+[Install]
+WantedBy=timers.target

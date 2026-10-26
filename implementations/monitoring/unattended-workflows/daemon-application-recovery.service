@@ -1,0 +1,16 @@
+[Unit]
+Description=Bounded recovery for explicitly registered failed applications
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-application-recovery
+TimeoutStartSec=600
+UMask=0077
+Nice=10
+CPUQuota=20%
+MemoryMax=128M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/daemon/application-recovery
