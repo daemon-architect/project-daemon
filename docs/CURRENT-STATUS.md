@@ -155,3 +155,8 @@ Automatic recovery now retains bounded attempt/outcome history instead of losing
 ### October 26: verify the age of underlying integrity scans
 
 The unattended observer now rejects stale underlying scans even when their attribution summary was generated recently. Required missing/invalid attribution is actionable attention. Thirty-three regression tests pass; the deployed read-only check returns all 13 hosts, with three integrity reviews and one blocked application update still visible. No application restart or baseline acceptance occurred. [Current checkpoint and rebuild inputs](../implementations/monitoring/unattended-workflows/README.md#current-checkpoint-october-26-source-freshness-validation).
+
+
+### October 26: full infrastructure reboot exercise prepared
+
+A one-time staged reboot has been prepared for both network appliances, both NAS systems and both Forge hosts with the running guests. Execution remains pending; RelayX reboot permission is a preflight blocker. The coordinator refuses a partial reboot when that permission is absent. [Implementation, dependency order, cancellation and verification limits](../assessments/full-infrastructure-restart/README.md).
