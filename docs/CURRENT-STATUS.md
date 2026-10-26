@@ -125,3 +125,8 @@ Seven critical VM copies passed destination checksums and representative native 
 ### October 25: SSH message-authentication hardening
 
 MON, LOG and the issuing CA now permit three strong encrypt-then-MAC algorithms. Fresh authorized connections passed and forced SHA-1 MAC negotiation was rejected on each host. Password authentication and all other effective SSH settings were preserved; application services remained operational. [Commands, implementation and evidence](../implementations/security/ssh-macs/README.md).
+
+
+### October 25: SSH hardening extended; CA dump limits locked down
+
+Extended the guarded MAC policy to Forge-01, Argus and Wazuh, preserving all other effective SSH settings. Fresh authorized management access, cluster peer access/quorum and monitored services passed. Fixed a reload-state race with three regression tests. The issuing CA now has zero live and persistent soft/hard core-file limits, verified HTTPS health and unchanged PID; its soft limit was already zero before this change. [SSH evidence](../implementations/security/ssh-macs/README.md) and [CA implementation](../implementations/security/ca-core-limit/README.md).

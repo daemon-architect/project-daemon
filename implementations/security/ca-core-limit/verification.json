@@ -1,0 +1,10 @@
+{
+  "installed": true,
+  "persistent_soft_and_hard_limits_zero": true,
+  "running_process_limits_zero": true,
+  "ca_tls_health_passed": true,
+  "service_pid_unchanged": true,
+  "service_restarted": false,
+  "baseline_soft_limit_already_zero": true,
+  "core_handler": "file"
+}
