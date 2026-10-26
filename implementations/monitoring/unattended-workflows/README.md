@@ -191,3 +191,8 @@ Recovery now records an `attempt_reserved` event before requesting a start and a
 Phoenix receives only the last ten allowlisted event summaries per host alongside current checks. A subsequent healthy poll does not delete recovery history. The probe also verifies that the receipt covers every entry in the host's recovery policy. Missing, malformed or stale evidence remains attention. The latest live verification reports all 13 hosts inspectable, 244 registered schedules and current recovery receipts from all three participating hosts, with the same four unresolved security/integrity findings. No recovery start was needed on healthy production applications.
 
 Thirty regression tests now pass, including durable audit retention and preservation of corrupt evidence. This follow-up did not repeat a disruptive production test or reset any baseline. The existing isolated native recovery acceptance remains identified separately from the new audit unit tests.
+
+
+### October 26: isolated dependency remediation
+
+The rejected Seerr candidate has been reproduced and a proposed production dependency graph re-audited with zero findings. Build and runtime acceptance remain pending; this is not a deployed application update. [Reproduction commands, evidence and acceptance boundaries](DEPENDENCY-REMEDIATION.md).

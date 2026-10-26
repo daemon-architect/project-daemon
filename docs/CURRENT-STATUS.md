@@ -165,3 +165,10 @@ A one-time staged reboot has been prepared for both network appliances, both NAS
 ### October 26: runtime validation after deferred reboot
 
 The scheduled full reboot stopped before changes because switch reboot permission was absent. It was retired with failure evidence retained, and current runtime checks passed within their documented limits. This is not boot-recovery acceptance. Three integrity reviews and one blocked application update remain. A newly running guest on Forge-02 invalidates the historical empty-host assumption; future reboot planning must account for it. [Verified outcome and limits](../assessments/full-infrastructure-restart/README.md#current-outcome-runtime-checks-completed-reboot-not-performed).
+
+
+### October 26: autonomy security-remediation staging
+
+The observer still reports three integrity reviews and the application update security gate. A separately staged Seerr dependency graph now reports zero production audit findings without suppressions; full build/native-runtime checks and deployment acceptance are not yet complete. Production remains unchanged. [Commands and evidence](../implementations/monitoring/unattended-workflows/DEPENDENCY-REMEDIATION.md).
+
+Retention correction: after the earlier reboot checkpoint, the operator requested removal of redundant failed-run artifacts. Those artifacts were removed; a brief skipped-reboot record and runtime-validation evidence remain. No reboot or boot-recovery acceptance is claimed.
