@@ -1,0 +1,56 @@
+"""Read-only scheduled-workflow inspection. Does not expose command lines or logs."""
+import json,pathlib,re,subprocess,sys,time
+
+def run(args):
+    p=subprocess.run(args,capture_output=True,text=True,timeout=20)
+    if p.returncode:raise RuntimeError('Inspection unavailable')
+    return p.stdout
+
+def fields(text):
+    return [dict(line.split('=',1) for line in block.splitlines() if '=' in line) for block in text.strip().split('\n\n') if block.strip()]
+
+def evaluate(timers, services, failures):
+    issues=[]
+    for row in timers:
+        unit=row.get('Id','unknown')
+        if row.get('ActiveState')!='active' or row.get('UnitFileState') not in ('enabled','enabled-runtime','static'):
+            issues.append({'unit':unit,'kind':'schedule','reason':'Required schedule is inactive or disabled'})
+        elif row.get('SubState')=='elapsed':
+            service=next((x for x in services if x.get('Id')==unit.removesuffix('.timer')+'.service'),{})
+            boot_only='OnBootUSec=' in row.get('TimersMonotonic','') and not any(v in row.get('TimersMonotonic','') for v in ('OnUnitActiveUSec=','OnUnitInactiveUSec=')) and not row.get('TimersCalendar')
+            boot_passed=boot_only and service.get('Result')=='success' and service.get('ExecMainStatus')=='0' and bool(service.get('ExecMainExitTimestamp'))
+            if not boot_passed and service.get('ActiveState') not in ('active','activating','reloading'):
+                issues.append({'unit':unit,'kind':'schedule','reason':'Elapsed schedule has no running worker'})
+    for row in failures:
+        unit=row.get('Id','unknown');rc=row.get('ExecMainStatus')
+        integrity=unit=='daemon-aide-check.service' and rc in ('1','2','3','4','5','6','7')
+        issues.append({'unit':unit,'kind':'security_finding' if integrity else 'workflow_failure','reason':'Integrity differences require review; baseline unchanged' if integrity else 'Scheduled service failed','exit_status':rc,'result':row.get('Result'),'last_exit':row.get('ExecMainExitTimestamp')})
+    return issues
+
+def main():
+    config=json.load(sys.stdin);timers=config['timers'];required=config.get('services',[])
+    assert all(re.fullmatch(r'[a-zA-Z0-9_.@:-]+\.(timer|service)',x) for x in timers+required)
+    expected=[]
+    uptime=float(pathlib.Path('/proc/uptime').read_text().split()[0])
+    md_active=bool(re.search(r'^md\S*\s*:',pathlib.Path('/proc/mdstat').read_text(),re.M)) if pathlib.Path('/proc/mdstat').exists() else False
+    for policy in config.get('timer_exceptions',[]):
+        unit=policy['unit']
+        allowed=(policy.get('kind')=='boot_window' and uptime>policy['seconds']) or (policy.get('kind')=='linux_md_absent' and not md_active)
+        if unit in timers and allowed:
+            expected.append({'unit':unit,'reason':policy['reason']})
+    failed=[l.split()[0] for l in run(['systemctl','--failed','--plain','--no-legend','--type=service']).splitlines() if l.strip()]
+    units=sorted(set(timers+required+failed+[x.removesuffix('.timer')+'.service' for x in timers]))
+    props=['Id','ActiveState','SubState','UnitFileState','Result','ExecMainStatus','ExecMainExitTimestamp','TimersMonotonic','TimersCalendar']
+    rows=fields(run(['systemctl','show',*units,*[f'--property={x}' for x in props]])) if units else []
+    exceptions={x['unit'] for x in expected}
+    timer_rows=[dict(x) for x in rows if x.get('Id') in timers]
+    for row in timer_rows:
+        if row.get('Id') in exceptions and row.get('UnitFileState')=='enabled':
+            row.update(ActiveState='active',SubState='waiting')  # policy exemption, not an observed active state
+    issues=evaluate(timer_rows,rows,[x for x in rows if x.get('Id') in failed])
+    for unit in required:
+        row=next((x for x in rows if x.get('Id')==unit),{})
+        if row.get('ActiveState')!='active':issues.append({'unit':unit,'kind':'service','reason':'Required service is not active'})
+    if len([x for x in rows if x.get('Id') in timers])!=len(timers):issues.append({'unit':'registry','kind':'missing','reason':'Required schedule missing from inspection'})
+    print(json.dumps({'available':True,'observed_at':time.time(),'issues':issues,'expected_inactive':expected,'timer_count':len(timers),'service_count':len(required),'state':'attention' if issues else 'healthy'}))
+if __name__=='__main__':main()

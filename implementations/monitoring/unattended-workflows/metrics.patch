@@ -1,0 +1,9 @@
+--- /opt/daemon/scripts/monitoring_metrics.py
++++ /opt/daemon/scripts/monitoring_metrics.py
+@@ -1,5 +1,5 @@
+ """Aggregate monitoring health for independent Prometheus evaluation; no secrets or media data."""
+ import math
+-NAMES={'hypervisor_updates','witness','wazuh','delivery','network','deep','plex_usage','plex_health','media_health','media_pipeline','inventory','network_paths','storage','scanner','defense_checks'}
++NAMES={'scanner', 'deep', 'defense_checks', 'automation', 'plex_health', 'delivery', 'media_pipeline', 'inventory', 'plex_usage', 'media_health', 'network_paths', 'storage', 'network', 'witness', 'wazuh', 'hypervisor_updates'}
+ def metrics(data):
+     try:

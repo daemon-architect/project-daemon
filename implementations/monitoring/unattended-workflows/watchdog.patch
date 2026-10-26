@@ -1,0 +1,31 @@
+--- /usr/local/sbin/daemon-coverage-freshness
++++ /usr/local/sbin/daemon-coverage-freshness
+@@ -6,5 +6,5 @@
+ OUTPUT=STATE/'coverage-freshness-current.json'
+ PAUSE=pathlib.Path('/etc/daemon/coverage-freshness.pause')
+-TARGETS=[('hypervisor_updates', 'hypervisor-updates-current.json', 'daemon-hypervisor-update-observer', 900, []), ('witness', 'quorum01-current.json', 'daemon-quorum01-observer', 180, [('coverage_guard', 720)]), ('wazuh', 'infrastructure-security-current.json', 'phoenix-cerberus-observer', 180, [('endpoint_coverage', 180), ('coverage_health', 180), ('index_coverage', 600)]), ('delivery', 'coverage-remediation-current.json', 'daemon-coverage-receipts', 1200, []), ('network', 'feed-coverage-current.json', 'phoenix-feed-coverage', 720, []), ('deep', 'argus-deep-current.json', 'phoenix-argus-deep', 180, []), ('plex_usage', 'plex-usage-current.json', 'daemon-plex-usage', 180, []), ('plex_health', 'plex-current.json', 'daemon-plex-health', 420, []), ('media_health', 'media-automation-current.json', 'daemon-media-health', 420, []), ('media_pipeline', 'media-pipeline-current.json', 'daemon-media-pipeline-health', 420, []), ('inventory', 'inventory-current.json', 'phoenix-inventory', 240, []), ('network_paths', 'cerberus-current.json', 'phoenix-cerberus-observer', 180, []), ('storage', 'arrakis-current.json', 'phoenix-arrakis', 300, []), ('scanner', 'scanner-current.json', 'phoenix-scanner', 300, []), ('defense_checks', 'defense-health-current.json', 'daemon-defense-health', 900, [])]
++TARGETS=[('hypervisor_updates', 'hypervisor-updates-current.json', 'daemon-hypervisor-update-observer', 900, []), ('witness', 'quorum01-current.json', 'daemon-quorum01-observer', 180, [('coverage_guard', 720)]), ('wazuh', 'infrastructure-security-current.json', 'phoenix-cerberus-observer', 180, [('endpoint_coverage', 180), ('coverage_health', 180), ('index_coverage', 600)]), ('delivery', 'coverage-remediation-current.json', 'daemon-coverage-receipts', 1200, []), ('network', 'feed-coverage-current.json', 'phoenix-feed-coverage', 720, []), ('deep', 'argus-deep-current.json', 'phoenix-argus-deep', 180, []), ('plex_usage', 'plex-usage-current.json', 'daemon-plex-usage', 180, []), ('plex_health', 'plex-current.json', 'daemon-plex-health', 420, []), ('media_health', 'media-automation-current.json', 'daemon-media-health', 420, []), ('media_pipeline', 'media-pipeline-current.json', 'daemon-media-pipeline-health', 420, []), ('inventory', 'inventory-current.json', 'phoenix-inventory', 240, []), ('network_paths', 'cerberus-current.json', 'phoenix-cerberus-observer', 180, []), ('storage', 'arrakis-current.json', 'phoenix-arrakis', 300, []), ('scanner', 'scanner-current.json', 'phoenix-scanner', 300, []), ('defense_checks', 'defense-health-current.json', 'daemon-defense-health', 900, []), ('automation', 'automation-current.json', 'daemon-autonomy-observer', 600, [])]
+ def read(p):
+  try:return json.loads(p.read_text())
+@@ -64,4 +64,6 @@
+     rows.append({'name':name,'unit':unit,'observed_at':epoch(d.get('observed_at')),'max_age_seconds':ttl,'issues':[],'state':'expected_offline','action':'Range scanner is stopped; no current scan coverage claimed and no power action permitted'});continue
+    issues=problems(d,ttl,nested,now)
++   workflow_attention=name=='automation' and not issues and d.get('state')!='healthy'
++   if workflow_attention:issues.append({'source':'workflows','reason':str(d.get('issue_count',0))+' recorded workflow or integrity findings; '+str(d.get('unavailable_hosts',0))+' hosts unavailable'})
+    _,active=command(['systemctl','is-active',unit+'.timer'])
+    _,enabled=command(['systemctl','is-enabled',unit+'.timer'])
+@@ -73,5 +75,7 @@
+    row={'name':name,'unit':unit,'observed_at':epoch(d.get('observed_at')),'max_age_seconds':ttl,'issues':issues,'state':'healthy' if not issues else 'attention','action':'none'}
+    attempts=history.get(name,[]);attempts=[t for t in attempts if 0<=now-t<86400];history[name]=attempts
+-   if issues and not paused and permitted(attempts,now):
++   if workflow_attention and not any(x['source']!='workflows' for x in issues):
++    row['action']='Fresh inspection reports findings; no service restart or baseline acceptance attempted'
++   elif issues and not paused and permitted(attempts,now):
+     _,running=command(['systemctl','is-active',unit+'.service'])
+     if running in ['active','activating','reloading']:row['action']='collector already running; no restart'
+@@ -86,4 +90,5 @@
+   healthy=all(x['state'] in ['healthy','expected_offline'] for x in rows)
+   result={'available':True,'observed_at':time.time(),'state':'healthy' if healthy else 'attention','maintenance_override':paused,'checks':rows,'policy':{'interval_seconds':60,'cooldown_seconds':900,'max_attempts_per_24h':3,'reboots_allowed':False,'agent_restarts_allowed':False},'limit':'Checks security, media, network and storage evidence and schedules; recovery only refreshes collectors. Application faults remain visible; no host or application restarts.'}
++  result['automation']=read(STATE/'automation-current.json')
+   old=read(OUTPUT);write(PRIVATE/'attempts.json',history);write(OUTPUT,result)
+   if old.get('state')!=result['state']:
