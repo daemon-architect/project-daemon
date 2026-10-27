@@ -1,0 +1,10 @@
+[Unit]
+Description=Verify services after the October 27 managed infrastructure reboot
+After=network-online.target
+ConditionPathExists=/var/lib/daemon/environment-restart-20261027/config.json
+ConditionPathExists=!/var/lib/daemon/environment-restart-20261027/application-verified
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /var/lib/daemon/environment-restart-20261027/application_acceptance.py /var/lib/daemon/environment-restart-20261027/config.json
+TimeoutStartSec=1800
+UMask=0077

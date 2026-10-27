@@ -1,0 +1,8 @@
+import subprocess,shlex,sys,json
+sys.path.insert(0,'/home/operator/daemon-ops')
+from remote_controller import authentication_environment
+def run(code,timeout=45,address="{{CALADAN_ADDRESS}}"):
+ p=subprocess.run(['ssh','-F','/dev/null','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile=/home/operator/daemon-ops/caladan-migration/known_hosts','-o','IdentitiesOnly=yes','-o','ConnectTimeout=8','-i','/home/operator/.ssh/daemon_ops_ed25519','-o','HostKeyAlias={{CALADAN_HOSTKEY_ALIAS}}','truenas_admin@'+address,'python3 -c '+shlex.quote(code)],capture_output=True,text=True,timeout=timeout,env=authentication_environment())
+ if p.returncode:raise RuntimeError('Remote operation failed: '+p.stderr[:300])
+ return json.loads(p.stdout)
+PRE='''import subprocess,json\ndef call(name,*args):\n p=subprocess.run(['midclt','call',name]+[json.dumps(a) for a in args],capture_output=True,text=True,timeout=40)\n if p.returncode:raise RuntimeError(p.stderr[:500])\n try:return json.loads(p.stdout)\n except ValueError:return {'True':True,'False':False,'None':None}.get(p.stdout.strip(),p.stdout.strip())\n'''

@@ -1,0 +1,20 @@
+{
+  "coordinator.py": "environment-restart-20261027/coordinator.py",
+  "forge_restart.py": "environment-restart-20261027/forge_restart.py",
+  "application_acceptance.py": "environment-restart-20261027/application_acceptance.py",
+  "test_coordinator.py": "environment-restart-20261027/test_coordinator.py",
+  "test_forge_restart.py": "environment-restart-20261027/test_forge_restart.py",
+  "test_scheduled_acceptance.py": "environment-restart-20261027/test_scheduled_acceptance.py",
+  "units/daemon-full-reboot-20261027.service.in": "environment-restart-20261027/scheduler.service",
+  "units/daemon-full-reboot-20261027.timer": "environment-restart-20261027/scheduler.timer",
+  "units/daemon-full-reboot-final-preflight-20261027.service.in": "environment-restart-20261027/preflight.service",
+  "units/daemon-full-environment-boot-verify-20261027.service": "environment-restart-20261027/forge-boot.service",
+  "units/daemon-full-environment-service-verify-20261027.service": "environment-restart-20261027/daemon-full-environment-service-verify-20261027.service",
+  "units/daemon-full-environment-service-verify-20261027.timer": "environment-restart-20261027/daemon-full-environment-service-verify-20261027.timer",
+  "bootstrap/remote_controller.py.in": "remote_controller.py (imported subset where documented)",
+  "bootstrap/tls_logging.py.in": "tls_logging.py (imported subset where documented)",
+  "bootstrap/relayx-onion/switch.py.in": "relayx-onion/switch.py (imported subset where documented)",
+  "bootstrap/caladan-migration/access.py.in": "caladan-migration/access.py (imported subset where documented)",
+  "bootstrap/environment-restart-20261020/restart_nas.py.in": "environment-restart-20261020/restart_nas.py (imported subset where documented)",
+  "application-config.json.in": "controller protected acceptance config (address/DNS placeholders only)"
+}

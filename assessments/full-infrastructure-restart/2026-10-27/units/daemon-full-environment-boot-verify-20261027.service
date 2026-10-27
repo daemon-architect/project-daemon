@@ -1,0 +1,12 @@
+[Unit]
+Description=Verify October 27 full environment host boot
+After=pve-guests.service network-online.target
+ConditionPathExists=/var/lib/daemon/environment-restart-20261027/host-plan.json
+ConditionPathExists=!/var/lib/daemon/environment-restart-20261027/boot-verified
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /var/lib/daemon/environment-restart-20261027/forge_restart.py verify
+TimeoutStartSec=1000
+UMask=0077
+[Install]
+WantedBy=multi-user.target

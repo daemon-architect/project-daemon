@@ -1,0 +1,28 @@
+"""Guarded TLS logging migration. Credentials and private keys never leave host storage in reports."""
+import json,sys,subprocess,shlex,time,base64,re
+from pathlib import Path
+from remote_controller import run,authentication_environment
+HOSTS={'log':'{{LOG_ADDRESS}}','forge':'{{FORGE01_ADDRESS}}','argus':'{{ARGUS_ADDRESS}}','ca':'{{ISSUING_CA_ADDRESS}}','mon':'{{MON_ADDRESS}}','ctrl':'{{CTRL_ADDRESS}}','arrakis':'{{ARRAKIS_ADDRESS}}','wazuh':'{{WAZUH_ADDRESS}}'}
+NAMES={'log':'daemon-log-01.daemon.home.arpa','forge':'forge-01.daemon.home.arpa','argus':'argus-01.daemon.home.arpa','ca':'{{ISSUING_CA_DNS}}','mon':'daemon-mon-01.daemon.home.arpa','ctrl':'ctrl-01.daemon.home.arpa','cerberus':'cerberus.daemon.home.arpa','arrakis':'arrakis.daemon.home.arpa','wazuh':'daemon-wazuh-01.daemon.home.arpa'}
+ROOT=Path('/home/operator/daemon-ops/tls-logging');ROOT.mkdir(exist_ok=True)
+def host(name,code,data=None,timeout=60):
+    if name=='wazuh':raise RuntimeError('This reboot transport subset does not provide a Wazuh shell; use the existing restricted observer.')
+
+    wrapper=r'''import json,sys,subprocess,shlex
+v=json.load(sys.stdin)
+command=['python3','-c',v['code']] if v['host']=='ctrl' else ['ssh','-o','BatchMode=yes','-o','ConnectTimeout=8','root@'+v['address'],'python3 -c '+shlex.quote(v['code'])]
+p=subprocess.run(command,input=json.dumps(v.get('data') or {}),capture_output=True,text=True,timeout=v['timeout'])
+if p.returncode:
+ print(json.dumps({'operation_failed':True,'exit':p.returncode,'error_categories':[s for s in ['Permission denied','Connection refused','Traceback','AssertionError','TimeoutExpired'] if s in p.stderr]}))
+else:print(p.stdout)
+'''
+    result=json.loads(run(wrapper,{'host':name,'address':HOSTS[name],'code':code,'data':data,'timeout':timeout},timeout=timeout+20))
+    if result.get('operation_failed'):raise RuntimeError('Host operation failed: '+name+' '+json.dumps(result))
+    return result
+def cerberus(php,data=None):
+    base=['ssh','-F','/dev/null','-o','BatchMode=yes','-o','IdentitiesOnly=yes','-o','ConnectTimeout=8','-i','/home/operator/.ssh/daemon_ops_ed25519','root@{{CERBERUS_ADDRESS}}']
+    p=subprocess.run(base+['php'],input=php,capture_output=True,text=True,timeout=65,env=authentication_environment())
+    if p.returncode:
+        categories=[v for v in ['Permission denied','Connection refused','Could not resolve','Parse error','Fatal error','Native action registration failed','Native renewal schedule invalid','Cron template generation failed','Cron reload failed','Logging renewal test failed'] if v.lower() in p.stderr.lower()]
+        raise RuntimeError('Cerberus operation failed: '+json.dumps({'exit':p.returncode,'categories':categories}))
+    return json.loads(p.stdout)

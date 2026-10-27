@@ -1,0 +1,107 @@
+{
+  "forge": "{{FORGE01_ADDRESS}}",
+  "receipt": "/opt/daemon/state/phoenix/environment-restart-current.json",
+  "phoenix_summary": "/opt/daemon/state/phoenix/security-improvements-current.json",
+  "targets": {
+    "phoenix": {
+      "units": [
+        "phoenix-api.service",
+        "phoenix-console.service",
+        "phoenix-terminal.service"
+      ]
+    },
+    "ca": {
+      "address": "{{ISSUING_CA_ADDRESS}}",
+      "units": [
+        "step-ca.service"
+      ]
+    },
+    "log": {
+      "address": "{{LOG_ADDRESS}}",
+      "units": [
+        "rsyslog.service"
+      ]
+    },
+    "mon": {
+      "address": "{{MON_ADDRESS}}",
+      "units": [
+        "prometheus.service",
+        "alertmanager.service",
+        "grafana-server.service"
+      ]
+    },
+    "argus": {
+      "address": "{{ARGUS_ADDRESS}}",
+      "units": [
+        "docker.service"
+      ],
+      "docker": true
+    },
+    "plex": {
+      "address": "{{PLEX_ADDRESS}}",
+      "units": [
+        "plexmediaserver.service"
+      ],
+      "plex": true
+    },
+    "media": {
+      "address": "{{MEDIA_ADDRESS}}",
+      "units": [
+        "nginx.service",
+        "prowlarr.service",
+        "radarr.service",
+        "seerr.service",
+        "sonarr.service"
+      ]
+    },
+    "download": {
+      "address": "{{DOWNLOAD_ADDRESS}}",
+      "units": [
+        "daemon-sabnzbd.service"
+      ]
+    },
+    "wazuh_web": {
+      "address": "{{WAZUH_ADDRESS}}",
+      "tcp": 443
+    },
+    "git_ssh": {
+      "address": "{{GIT_ADDRESS}}",
+      "tcp": 22
+    },
+    "wazuh_services": {
+      "forced_probe": true,
+      "units": [
+        "wazuh-manager.service",
+        "wazuh-indexer.service",
+        "wazuh-dashboard.service"
+      ]
+    },
+    "git_services": {
+      "vmid": 541,
+      "units": [
+        "ssh.service"
+      ]
+    }
+  },
+  "proof": "/var/lib/daemon/environment-restart-20261027/coordinator-proof.json",
+  "result": "/var/lib/daemon/environment-restart-20261027/application-result.json",
+  "completed": "/var/lib/daemon/environment-restart-20261027/application-verified",
+  "task_title": "08:15 full infrastructure restart and post-boot verification \u2014 October 27",
+  "expected_kernels": {
+    "plex": "6.12.0-211.68.1.el10_2.x86_64",
+    "download": "6.12.0-211.68.1.el10_2.x86_64",
+    "media": "6.12.0-211.68.1.el10_2.x86_64"
+  },
+  "freshness_files": [
+    "automation-current.json",
+    "coverage-freshness-current.json",
+    "coverage-remediation-current.json",
+    "infrastructure-security-current.json",
+    "feed-coverage-current.json"
+  ],
+  "https_checks": {
+    "phoenix": "https://{{PHOENIX_DNS}}:9400/",
+    "issuing_ca": "https://{{ISSUING_CA_DNS}}:9000/health"
+  },
+  "cluster_probe": "import subprocess,json,pathlib\np=subprocess.run(['pvecm','status'],capture_output=True,text=True,timeout=20);s=p.stdout\nrows=json.loads(subprocess.check_output(['pvesh','get','/cluster/resources','--type','node','--output-format','json'],text=True,timeout=20));online=sum(x.get('status')=='online' for x in rows)\nprint(json.dumps({'ok':p.returncode==0 and 'Quorate:          Yes' in s and 'Total votes:      3' in s and online==2,'online_compute_nodes':online,'three_votes':'Total votes:      3' in s}))"
+}

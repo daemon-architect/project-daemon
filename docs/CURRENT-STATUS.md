@@ -44,3 +44,8 @@ The workflow observer covers 13 registered Enterprise hosts and discovers newly 
 Update this summary and the affected system guide when an outcome changes. Keep earlier measurements in [Delivery history](delivery-history.md) with their original dates. Do not append a newer result below a contradictory current headline.
 
 [Project tracking](PROJECT-TRACKING.md) · [Verification index](showcase/evidence-map.md) · [Documentation maintenance](MAINTAINING.md)
+
+
+### October 27: 08:15 Eastern network restart scheduled
+
+A new one-time full-infrastructure restart is armed for 08:15 America/New_York (12:15 UTC). The exact native timer and scheduler-account preflight are verified; execution and post-boot acceptance remain pending. This is separate from the aborted October 26 attempt. Both NAS unlock-record checks and twelve application baseline probes passed. Twenty-eight isolated workflow tests, three template tests, a native self-retirement fixture and live Phoenix desktop/mobile task checks passed. Existing media integrity reviews and Argus capture loss remain separate. [Workers, sanitized transport templates, unit files, exact commands, acceptance and failure boundaries](../assessments/full-infrastructure-restart/2026-10-27/README.md).

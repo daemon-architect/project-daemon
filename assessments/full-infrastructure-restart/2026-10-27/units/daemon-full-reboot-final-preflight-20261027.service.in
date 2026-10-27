@@ -1,0 +1,22 @@
+[Unit]
+Description=Authorized staged full network reboot on October 27 at 08:15 Eastern
+Wants=network-online.target
+After=network-online.target
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=operator
+Group=operator
+WorkingDirectory=/home/operator/daemon-ops
+Environment=SSH_AUTH_SOCK=/run/user/1000/openssh_agent
+Environment=DAEMON_FORGE02_MANAGEMENT_ADDRESS={{FORGE02_ADDRESS}}
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStartPre=+/usr/bin/systemctl --no-block disable --now daemon-full-reboot-20261027.timer
+ExecStart=/usr/bin/python3 /home/operator/daemon-ops/environment-restart-20261027/coordinator.py --preflight
+TimeoutStartSec=300
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+Restart=no
+StandardOutput=append:/home/operator/daemon-ops/environment-restart-20261027/scheduler.log
+StandardError=append:/home/operator/daemon-ops/environment-restart-20261027/scheduler.log
