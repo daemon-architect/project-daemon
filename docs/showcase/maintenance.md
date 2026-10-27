@@ -1,6 +1,6 @@
 # Keeping the showcase trustworthy
 
-[Project home](../../README.md)
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 ## Publication acceptance
 
@@ -47,3 +47,5 @@ A system or capability page must put its purpose, provided services, implementat
 ## Status reconciliation is part of publication
 
 Update [current delivery status](../CURRENT-STATUS.md), affected landing pages, issue checklists and Project statuses before closing significant work. Link later acceptance from older phase records. Preserve original measurements and receipts; label them historical rather than letting an old pending statement look current. Verify issue and board state through the GitHub API, and run the existing documentation checks before publication.
+
+Related: [Project home](../../README.md)

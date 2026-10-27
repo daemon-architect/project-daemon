@@ -1,22 +1,37 @@
-# Implementation and rebuild entry point
+# Build & operate
+
+[Home](../README.md) · [Network](showcase/network-map.md) · [Systems](infrastructure/README.md) · [Services](showcase/network-capabilities.md) · [Status](CURRENT-STATUS.md)
+
+## Build order
+
+| Step | Inputs and procedures | Acceptance |
+|---|---|---|
+| 1. Inventory and access | [Platform inventory](inventory/README.md), [network connections](showcase/network-map-reference.md) | Confirm hardware, interfaces and protected management access before changes. |
+| 2. Compute and storage | [Forge](infrastructure/forge.md), [Forge-02 installation](runbooks/forge-02-proxmox-installation.md), [cluster](runbooks/forge-cluster-quorum.md), [storage](infrastructure/storage.md) | Follow per-component preconditions; cluster membership does not enable HA. |
+| 3. Trust and monitoring | [Certificates and security services](infrastructure/security.md), [log delivery](../implementations/enterprise-delivery-proof/README.md) | Verify identities and actual delivery, not just running processes. |
+| 4. Phoenix | [Implementation](infrastructure/phoenix.md), [startup reconstruction](../implementations/phoenix-startup-recovery/README.md) | Clean bootstrap/configuration separation remains incomplete. |
+| 5. Workloads | [Range](showcase/range.md), [services](showcase/network-capabilities.md) | Use workload-specific deployment and reset checks. |
+| 6. Operations and recovery | [Runbooks](runbooks/README.md), [unattended workflows](../implementations/monitoring/unattended-workflows/README.md) | Test bounded failures and isolated restores before claiming unattended recovery. |
+
+This is a reading and dependency order, not a whole-lab installer. [Source catalogue](showcase/component-index.md) · [Verification index](showcase/evidence-map.md) · [Rebuild requirements](REBUILD-CONTRACT.md)
 
 [All in-scope source components](showcase/component-index.md) · [Capability-to-result map](showcase/evidence-map.md) · [Actual architecture](showcase/architecture.md). These direct indexes distinguish inspectable source from deployment/acceptance and from missing rebuild inputs.
 
+## Dated implementation references
+
+The sections below retain their original component scope. Later acceptance is summarized in [Status](CURRENT-STATUS.md); an older pending statement is not the current task queue.
 
 ## Runtime activation and recovery inputs — October 24
 
 [Enterprise runtime acceptance](../implementations/enterprise-runtime-acceptance/README.md) provides the actual staged worker, command logging and audit-rule implementation, receipt collector, isolation verifier, 24 tests, command-level deployment/rollback and dated acceptance. It distinguishes the pending operations restart and full clean rebuild from completed component work.
 
-
 ## Current library remediation and activation evidence — October 24
 
 [Enterprise library activation](../implementations/enterprise-library-activation/README.md) contains exact-package guards, the deployed eleven-target observer extension, an idempotent guarded installer, nineteen tests, dated receipts, real Phoenix screenshots, and command-level operations/recovery. Manager-collected versions are accepted; runtime activation remains explicitly unfinished. Full clean environment rebuild acceptance remains open.
 
-
 ## Current security-assurance inputs — October 23
 
 Use [current delivery guard/query/collector source and deployment inputs](../implementations/enterprise-delivery-proof/README.md) and [current package cleanup, controller trust and refresh-before-assessment workers](../implementations/enterprise-package-hardening/README.md). The earlier Enterprise assurance directory remains a dated checkpoint; the links here identify its accepted successors directly. Full clean environment rebuild acceptance remains unfinished.
-
 
 **[Current delivery and acceptance status](CURRENT-STATUS.md)** — distinguish checked-in source, deployed acceptance and unfinished rebuild work.
 
@@ -141,7 +156,6 @@ The following links are generated from repository files. Consult each component 
 
 [collector.py](../automation/storage-network/collector.py), [observe.py](../automation/storage-network/observe.py), [panel.js](../automation/storage-network/panel.js), [shared-panel.js](../automation/storage-network/shared-panel.js)
 
-
 ### phoenix-browser-compatibility
 
 [Deployment and validation guide](../automation/phoenix-browser-compatibility/README.md) · [Complete API client](../automation/phoenix-browser-compatibility/api.js) · [Request implementation](../automation/phoenix-browser-compatibility/request.js).
@@ -210,221 +224,177 @@ The following links are generated from repository files. Consult each component 
 
 [Native daily replication, implementation, acceptance and rollback](../assessments/arrakis-encryption-migration/PRODUCTION-RECOVERY.md).
 
-
 ## Phoenix R57: bandwidth activity
 
 [Implementation, deployment and rollback](../implementations/phoenix-bandwidth-activity/README.md): read-only WAN spike correlation, verified media workflow timelines, bounded retention, explicit attribution limits and authenticated browser acceptance. Sanitized source and tests; no runtime media records or screenshots.
-
 
 ## Workload-specific backup retention
 
 [Guarded pruning source and operations runbook](../implementations/workload-backup-retention/README.md): explicit Enterprise, Range and Sandbox schedules, protected archive exceptions, recovery checks and migration-retirement limitations.
 
-
 ## Verified original-filesystem retirement
 
 [Guarded pruning source and operations runbook](../implementations/verified-original-retirement/README.md): recovery acceptance, dependency checks, guarded hold release, source-only retirement and irreversible recovery limits.
-
 
 ## Verified retirement: snapshot cleanup and acceptance
 
 [Guarded pruning source and operations runbook](../implementations/verified-original-retirement/README.md): recovery acceptance, dependency checks, guarded hold release, source-only retirement and irreversible recovery limits.
 
-
 ## Phoenix R58: storage retention
 
 [Implementation, deployment and rollback](../implementations/phoenix-storage-retention/README.md): read-only storage accounting, measured encryption and retirement state, source retention and stale-evidence handling. Sanitized source and tests; no runtime media records or screenshots.
-
 
 ## Rolling recovery retention and current GUID acceptance
 
 [Implementation, deployment and rollback](../implementations/rolling-recovery-retention/README.md): current source/destination GUID verification, native source-aligned snapshot retention and explicit historical-data limits. Sanitized source and tests; no runtime media records or screenshots.
 
-
 ## Enterprise audit collection remediation
 
 [Implementation, deployment and rollback](../implementations/enterprise-audit-collection/README.md): bounded persistent audit watches, validated Wazuh audit-log collection, rollback and explicit verification limits. Sanitized source and tests; no runtime media records or screenshots.
-
 
 ## Enterprise inventory and audit pipeline repair
 
 [Implementation, deployment and rollback](../implementations/enterprise-security-pipeline/README.md): validated indexer credential repair, inventory convergence evidence and tested local audit-change detection. Sanitized source and tests; no runtime media records or screenshots.
 
-
 ## Wazuh manager self-coverage and vulnerability acceptance
 
 [Implementation, deployment and rollback](../implementations/manager-security-coverage/README.md): persistent manager self-scanning, initial vulnerability aggregates, guarded audit-file permissions and explicit remaining verification limits. Sanitized source and tests; no runtime media records or screenshots.
-
 
 ## Update recovery chain capacity and policy
 
 [Implementation, deployment and rollback](../implementations/update-recovery-chain/README.md): guarded recovery workspace expansion, cadence-aware source freshness, five-copy destination retention and success-triggered replication. Sanitized source and tests; no runtime media records or screenshots.
 
-
 ## Verified media recovery and migration hold release
 
 [Implementation, deployment and rollback](../implementations/media-update-recovery/README.md): completed core recovery acceptance, preserved per-system update gates, daily verified media backup replication and rollback. Sanitized source and tests; no runtime media records or screenshots.
-
 
 ## Phoenix R59: patch evidence
 
 [Implementation, deployment and rollback](../implementations/phoenix-patch-evidence/README.md): current reboot checks, dated outcomes, dynamic recovery holds and inventory synchronization freshness. Sanitized source and tests; no runtime media records or screenshots.
 
-
 ## Controller update headroom recovery
 
 [Implementation, deployment and rollback](../implementations/controller-update-headroom/README.md): guarded legacy scanner-cache cleanup with current database and forensic logs preserved; existing updater safety gates remain intact. Sanitized source and tests; no runtime media records or screenshots.
-
 
 ## Expandable controller replacement
 
 [Implementation, deployment and rollback](../implementations/controller-lvm-replacement/README.md): offline recovery staging, LVM conversion, guarded production cutover, native ACL preservation, authentication checks and rollback; see the dated acceptance receipt for verified status. Sanitized source and tests; no runtime media records or screenshots.
 
-
 ## Phoenix R60: mobile navigation
 
 [Implementation, deployment and rollback](../implementations/phoenix-mobile-sidebar/README.md): visible portrait labels, readable tap targets and preserved desktop collapse. Sanitized source and tests; no runtime media records; navigation-only screenshot reviewed.
-
 
 ## Enterprise metadata audit delivery
 
 [Implementation, deployment and rollback](../implementations/enterprise-audit-delivery/README.md): persistent metadata watches and verified Wazuh delivery on six enterprise infrastructure hosts. Sanitized source and tests; no runtime media records or screenshots.
 
-
 ## Kernel applicability and bounded retention
 
 [Implementation, deployment and rollback](../implementations/kernel-applicability/README.md): running-versus-retained kernel evidence, bounded retention, guarded cleanup and post-patch verification. Sanitized source and tests; no runtime media records or screenshots.
-
 
 ## Per-host core activation evidence
 
 [Implementation, deployment and rollback](../implementations/core-activation-evidence/README.md): Read-only current kernel and reboot-marker evidence for each core rollout member, with explicit limitations, tests and rollback.
 
-
 ## Network configuration change detection
 
 [Implementation, deployment and rollback](../implementations/network-metadata-audit/README.md): Bounded network configuration metadata audit watches, end-to-end Wazuh acceptance and rollback.
-
 
 ## Media update acceptance and engineering-host audit coverage
 
 [Implementation, deployment and rollback](../implementations/media-audit-acceptance/README.md): Guarded media security update acceptance and verified audit collection on Git and operations guests, with deployment and rollback inputs.
 
-
 ## Phoenix R61: update-result wrapping
 
 [Implementation, deployment and rollback](../implementations/phoenix-update-results/README.md): stable table columns, normal result wrapping and preserved mobile navigation. Sanitized source and browser evidence.
-
 
 ## Phoenix R62: Priorities evidence access
 
 [Implementation, deployment and rollback](../implementations/phoenix-priority-review/README.md): least-privilege index read access, persistent publisher permissions and explicit empty states. Sanitized implementation and real-browser verification.
 
-
 ## Enterprise identity audit and DNS-library remediation
 
 [Implementation, deployment and rollback](../implementations/identity-hardening/README.md): Seven-host identity audit acceptance and targeted DNS-library updates, with honest configuration-score limits.
-
 
 ## Enterprise user-action audit and login notices
 
 [Implementation, deployment and rollback](../implementations/user-action-hardening/README.md): Seven-host end-to-end human-action audit acceptance, login notices and 48 additional passed controls.
 
-
 ## Coordinated media activation and current Phoenix evidence
 
 [Implementation, deployment and rollback](../implementations/media-activation/README.md): Sequential downloader and media operations activation, real service and mount acceptance, and refreshed Phoenix indicators.
-
 
 ## SSH pre-authentication limits and native update acceptance
 
 [Source, runbook, verification and rollback](../implementations/ssh-preauth-limits/README.md). Seven-host bounded SSH hardening with authentication preserved; dated native update-cycle evidence and remaining limits.
 
-
 ## Phoenix R63: package inventory consistency
 
 [Implementation, deployment and rollback](../implementations/inventory-consistency/README.md): Manager package resynchronization, recurring collected/indexed comparison, explicit warnings and real-browser verification.
-
 
 ## Seerr navigation recovery
 
 [Repair source, regression tests, persistence and rollback](../implementations/seerr-navigation-recovery/README.md). A rejected navigation preload now falls back to normal fetch; internal CA traversal is repaired. Phone end-to-end acceptance remains unconfirmed.
 
-
 ## Privilege and module audit coverage
 
 [Executable source, deployment, rollback and verified delivery](../implementations/privilege-module-audit/README.md). Seven-host local-to-index event acceptance; vendor score limitations remain explicit. Includes current fifteen-system OS/hardware inventory.
-
 
 ## Enterprise SSH connection health and guest resources
 
 [Native deployment, independent verification, rollback, sixteen-guest resource snapshot and scheduled-update acceptance](../implementations/ssh-session-guard/README.md). Seventeen additional passing configuration controls; authentication and protected access preserved.
 
-
 ## Current media kernel activation and unused-client remediation
 
 [Native collectors, schedule quiescing with restoration watchdog, guarded APT removal, tests, operating commands, rollback and measured acceptance](../implementations/media-kernel-remediation/README.md). Includes October 23 OS/kernel deltas, real internal HTTPS and Phoenix checks; no blanket security-clearance claim.
-
 
 ## Recurring Enterprise delivery proof
 
 [Native guard/collector source, exact-fingerprint upgrade workers, tests, commands, rollback and dated delivery acceptance](../implementations/enterprise-delivery-proof/README.md). Sixteen-source one-time syslog proof, three media audit paths and ten-host native scheduled evidence are distinct scopes.
 
-
 ## Backup retention and generated boot-file protection
 
 [Executable policy transition, kernel hooks, acceptance and rollback](../implementations/storage/retention-hardening/README.md). Backup snapshots now have a separate seven-day policy; general NAS history remains 30 days. This component has live verification, while a complete clean rebuild remains unfinished.
-
 
 ## Current cluster rebuild inputs
 
 [Read-only collector, all 41 guest resources, eleven verified running OS versions, bridge/storage dependencies and ordered rebuild checks](../implementations/proxmox/rebuild-inventory/README.md). Includes live LACP evidence distinguishing eight configured members from two links with carrier, and exact-plan AppArmor diagnostic tooling acceptance.
 
-
 ## Recovery-archive pruning and collector isolation
 
 [Actual coordinator, native pruning guards, NAS fallback verifier, tests and rollback/runbook](../implementations/storage/recovery-prune/README.md). Resolves VM-name-only recovery matches, retains five successful copies each and tightens two read-only Phoenix collectors.
-
 
 ## Reporting isolation and template retention
 
 [Deployment, guarded pruning, variant preservation, tests and receipts](../implementations/storage/reporting-template-retention/README.md). Includes exact commands and rollback boundaries.
 
-
 ## Automatic monitoring recovery
 
 [Deployed supervisor, dependency fixes, tests and operating instructions](../implementations/monitoring/evidence-recovery/README.md). Detect stale evidence and stranded timers independently of dashboard visits, with bounded recovery.
-
 
 ## Independent supervision and verified replica capacity
 
 [Metrics, MON alerts, synthetic failure tests, capacity repair and operating instructions](../implementations/monitoring/independent-supervision/README.md). Includes a rejected capture-buffer experiment and remaining measured packet loss.
 
-
 ## Replica verification traffic control
 
 [Bounded reads, guarded installer, tests and operational acceptance](../implementations/monitoring/replica-pacing/README.md). Preserves full backup verification while controlling bulk verification traffic.
-
 
 ## Guarded SSH MAC hardening
 
 [Installer, fresh-session acceptance, rollback and verification](../implementations/security/ssh-macs/README.md) for MON, LOG and the issuing CA.
 
-
 ## Issuing CA core-file limits
 
 [Live and persistent enforcement, prerequisites, acceptance and rollback](../implementations/security/ca-core-limit/README.md).
-
 
 ## Unattended workflow inspection
 
 [Observer source, systemd units, regression tests, integration patches and operating runbook](../implementations/monitoring/unattended-workflows/README.md). Checks registered schedules separately from collector freshness; preserves integrity findings and unknown coverage.
 
-
 ## Restricted host probes and integrity attribution
 
 [Fixed-command SSH wrapper, daily package attribution and tests](../implementations/monitoring/unattended-workflows/README.md#october-26-follow-up-all-registered-hosts-inspectable). No password policy changes or automatic baseline acceptance.
-
 
 ## Bounded application failure recovery
 

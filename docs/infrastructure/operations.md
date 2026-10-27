@@ -1,6 +1,6 @@
 # Scheduled operations, maintenance and bounded recovery
 
-[Infrastructure index](README.md) · [Security services](security.md) · [Storage](storage.md)
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 The environment is intended to run its routine checks without an interactive assistant. Native services, timers, schedulers and bounded workers perform the work. A documented schedule is a dated deployment record; an operator should still inspect the timer and its latest result before relying on it.
 
@@ -69,3 +69,5 @@ A NAS shutdown can affect guest data even if guest boot disks are local. A host 
 ## Current storage and update collectors
 
 [Storage network observations](../../automation/storage-network/README.md) refresh each minute and lose current status after three minutes. [Update readiness](../../automation/internet-update-readiness/README.md) refreshes every fifteen minutes and issues expiring host-bound permits. These jobs report failures and maintenance holds rather than turning missing evidence green.
+
+Related: [Infrastructure index](README.md) · [Security services](security.md) · [Storage](storage.md)

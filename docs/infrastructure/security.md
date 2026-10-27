@@ -1,8 +1,8 @@
 # Security services — collection, analysis and assurance
 
-> **Status reconciled 22 October 2026:** Later inventory repair and end-to-end audit delivery are accepted; broader configuration remediation remains in progress. See [identity hardening](../../implementations/identity-hardening/README.md) and [manager coverage](../../implementations/manager-security-coverage/README.md). Early fresh-event gaps below are superseded for the verified audit tests, not every security workflow. [Current delivery status](../CURRENT-STATUS.md).
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
-[Infrastructure index](README.md) · [Phoenix workflows](phoenix.md) · [Schedules and gates](operations.md)
+> **Status reconciled 22 October 2026:** Later inventory repair and end-to-end audit delivery are accepted; broader configuration remediation remains in progress. See [identity hardening](../../implementations/identity-hardening/README.md) and [manager coverage](../../implementations/manager-security-coverage/README.md). Early fresh-event gaps below are superseded for the verified audit tests, not every security workflow. [Current delivery status](../CURRENT-STATUS.md).
 
 ## Argus / Security Onion
 
@@ -53,3 +53,5 @@ The IOC workflow uses deterministic collectors and correlation rules. It gathers
 The coverage guard has a narrow repair scope, retry cooldowns, daily limits and maintenance holds. The vulnerability monitor requires fresh scanner data and a non-empty package inventory. Failed transport or scanning never becomes a clean report. Package fixes are separate from reboot activation; an installed kernel is not necessarily the running kernel.
 
 Current work includes exposure triage, vendor-specific appliance assessment, broader recovery checks and capture-capacity attribution. The documentation demonstrates how issues are surfaced and handled, not that the network is breach-proof. Dashboard/local alert delivery is implemented; email notification remains deferred.
+
+Related: [Infrastructure index](README.md) · [Phoenix workflows](phoenix.md) · [Schedules and gates](operations.md)

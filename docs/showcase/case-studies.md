@@ -1,6 +1,6 @@
 # Engineering case studies
 
-[Project home](../../README.md) · [Capabilities](capabilities.md)
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 ## From alert counts to evidence-backed investigation
 
@@ -62,3 +62,5 @@
 | Uncertainty | Separate observation, interpretation and unverified hypotheses. |
 
 This work demonstrates applied security analytics and data engineering. No trained predictive model, causal experiment, statistical accuracy benchmark or machine-learning deployment is claimed.
+
+Related: [Project home](../../README.md) · [Capabilities](capabilities.md)

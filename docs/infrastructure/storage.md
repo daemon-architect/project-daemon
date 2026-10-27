@@ -1,8 +1,8 @@
 # Arrakis and Caladan — storage, integrity and recovery
 
-> **Status reconciled 22 October 2026:** Production migration and original retirement are complete; hardware descriptions and measurements below retain their recorded dates. [Current delivery status](../CURRENT-STATUS.md).
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
-[Infrastructure index](README.md) · [Forge dependencies](forge.md) · [Evidence register](evidence.md)
+> **Status reconciled 22 October 2026:** Production migration and original retirement are complete; hardware descriptions and measurements below retain their recorded dates. [Current delivery status](../CURRENT-STATUS.md).
 
 ## Arrakis
 
@@ -85,3 +85,5 @@ The pool's single boot device, shared physical location, lack of installed UPS p
 ## Shared live connection view
 
 Phoenix now shows RelayX, Arrakis and Caladan in one graphical pane, with expandable interface evidence. [Implementation, current paths, source and screenshot](../../automation/storage-network/README.md). Dated switch mappings and live NAS link observations remain distinct.
+
+Related: [Infrastructure index](README.md) · [Forge dependencies](forge.md) · [Evidence register](evidence.md)

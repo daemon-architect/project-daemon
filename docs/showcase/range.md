@@ -1,6 +1,6 @@
 # The Range — applications, identity, attack simulation and recovery
 
-[Project home](../../README.md) · [Architecture and evidence](architecture.md) · [Evidence map](evidence-map.md)
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 The Range is a collection of purpose-built workloads and learning workflows, not a BSD-only experiment. It combines Windows identity and workstation roles, Linux applications and databases, intentionally vulnerable Sandbox targets, Kali, BSD service foundations, lab Wazuh, traffic simulation and guarded Phoenix tooling. The 24 October hypervisor inventory confirms the guests and network attachments listed below. They were stopped at collection; no guest was started to make this guide look active.
 
@@ -104,3 +104,5 @@ Bounded network-facing Kali exercise access, actual segmentation tests, pinned J
 ## Recovered simulator controller
 
 [Actual deployed API/controller, profiles, schedules and failure behavior](../../implementations/traffic-simulator-recovered/README.md) are now published with provenance. Guest provisioning and new isolated ground-truth acceptance remain separate. The monitor enforces policy and must not be executed as a read-only probe.
+
+Related: [Project home](../../README.md) · [Architecture and evidence](architecture.md) · [Evidence map](evidence-map.md)

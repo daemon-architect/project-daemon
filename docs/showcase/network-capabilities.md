@@ -1,6 +1,6 @@
 # Project DAEMON — Services & Tools
 
-[Network overview](network-map.md) · [Connections](network-map-reference.md) · [Implementation index](../IMPLEMENTATION.md)
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 ## Phoenix
 
@@ -37,3 +37,5 @@ Arrakis and Caladan supply shared storage and recovery destinations. Backup rete
 Scheduled checks, guarded updates and bounded recovery reduce routine manual work. Automation must check prerequisites, limit retries and record failures. Full unattended-operation acceptance is still in progress; the lab is not presented as maintenance-free.
 
 [System updates](../infrastructure/system-updates.md) · [Unattended workflows](../../implementations/monitoring/unattended-workflows/README.md)
+
+Related: [Network overview](network-map.md) · [Connections](network-map-reference.md) · [Implementation index](../IMPLEMENTATION.md)

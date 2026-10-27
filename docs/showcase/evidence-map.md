@@ -1,6 +1,6 @@
 # Evidence map — follow a capability to its implementation and result
 
-[Project home](../../README.md) · [Architecture](architecture.md) · [Range](range.md) · [Complete component index](component-index.md)
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 The project should be reviewable without knowing an internal record number. Each row below links to the implementation and the acceptance record or its evidence-bearing guide. A published worker is not automatically a complete installer; a test receipt proves only its stated scope and date. Older screenshots remain historical.
 
@@ -67,3 +67,5 @@ This rewrite exposes existing engineering depth; it does not create evidence by 
 - Sustained capture-capacity acceptance, broader appliance event types, learner isolation and maintained scan origins.
 
 The [component index](component-index.md) lists the checked-in source rather than implying missing code exists. [Current status](../CURRENT-STATUS.md) distinguishes open work from dated completion. [Rebuild tracking](../PROJECT-TRACKING.md) remains the delivery authority for reproducibility.
+
+Related: [Project home](../../README.md) · [Architecture](architecture.md) · [Range](range.md) · [Complete component index](component-index.md)

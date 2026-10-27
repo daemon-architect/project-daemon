@@ -1,8 +1,10 @@
-# Project DAEMON — system architecture and implementation map
+# Architecture reference
 
-[Project home](../../README.md) · [Claim-to-evidence register](evidence-map.md) · [Range](range.md) · [Implementation entry point](../IMPLEMENTATION.md)
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 This guide follows physical connectivity, runtime placement, data movement and operational authority. The 24 October review refreshed Forge guest metadata and its storage path. Hardware/OS observations from 19–23 October retain their own dates. Diagrams show documented relationships; they are not live firewall acceptance or throughput measurements.
+
+> The tables below preserve the 24 October inventory. The [network map](network-map.md) and [current status](../CURRENT-STATUS.md) include the later Forge-02 integration. See the [cluster runbook](../runbooks/forge-cluster-quorum.md) for both members and the Arrakis-hosted witness. Older counts are not a current cluster total.
 
 ## 1. The physical foundation
 
@@ -119,7 +121,7 @@ sequenceDiagram
 
 Collectors are separated from page loads. Privileged execution is separated from the web identity. Workspaces include overview/bandwidth attribution, observed Atlas and design views, systems/services, coverage, Security Onion investigations, packet export/local CyberChef, scans, protected paths/VPN profiles, operations/recovery, media, Range exercises and records/work queue. [Workspace-to-source map](../infrastructure/phoenix.md) and [evidence map](evidence-map.md) give direct implementation links.
 
-R63 is the latest **recorded deployed frontend release** in the accepted repository record. Later backend/maintenance work does not automatically imply a new frontend version. Full clean Phoenix bootstrap and complete source/configuration separation remain unfinished under the rebuild issue.
+R63 belongs to this dated inventory. Later R65, R66 and R67 work is recorded in the [Phoenix guide](../infrastructure/phoenix.md) and [current status](../CURRENT-STATUS.md). Backend maintenance does not automatically imply a new frontend version. Full clean Phoenix bootstrap and complete source/configuration separation remain unfinished under the rebuild issue.
 
 ## 7. Media is a dependency pipeline, not one VM
 
@@ -160,4 +162,6 @@ Arrakis encrypted migration, production cutover and retirement of the old plaint
 
 Updates have native scheduled owners and prerequisites: vendor-origin/package checks, valid recovery evidence, maintenance/idle conditions, serialized execution and post-change acceptance. Package installation, running-kernel activation and replaced shared-library activation are independent observations. Cerberus and RelayX firmware remain manual. [Update register](../infrastructure/system-updates.md) · [actual latest staged activation worker](../../implementations/enterprise-runtime-acceptance/README.md).
 
-The lab has one primary compute host, no installed UPS and no accepted independent offline recovery destination. Copies in the same physical environment do not establish site resilience. A clean full-environment rebuild from Git remains an objective, not a completed capability.
+The lab has two joined Forge compute hosts and an Arrakis-hosted quorum witness, with automatic guest failover disabled. No installed UPS or accepted independent offline recovery destination is recorded. Copies in the same physical environment do not establish site resilience. A clean full-environment rebuild from Git remains an objective, not a completed capability.
+
+Related: [Project home](../../README.md) · [Claim-to-evidence register](evidence-map.md) · [Range](range.md) · [Implementation entry point](../IMPLEMENTATION.md)

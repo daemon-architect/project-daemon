@@ -1,6 +1,6 @@
 # Engineering decisions and tradeoffs
 
-[Project home](../../README.md) · [Capabilities](capabilities.md) · [Delivery record](../archive/delivery-record.md)
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 ## A command center built around evidence
 
@@ -77,3 +77,5 @@ Phoenix uses standard-library Python collectors and browser modules where practi
 ## AI-assisted work versus runtime AI
 
 AI tools assisted implementation, troubleshooting and documentation. The described IOC worker performs deterministic queries and rule-based assessments. There is no claim here that a language model independently hunts, proves compromise or safely contains attackers at runtime.
+
+Related: [Project home](../../README.md) · [Capabilities](capabilities.md) · [Delivery record](../archive/delivery-record.md)

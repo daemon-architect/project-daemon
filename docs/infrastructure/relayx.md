@@ -1,6 +1,6 @@
 # RelayX — switching, storage transport and observation
 
-[Infrastructure index](README.md) · [Cerberus routing](cerberus.md) · [Storage connections](storage.md#network-paths)
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 ## Purpose
 
@@ -63,3 +63,5 @@ The recommended response is to trace mirror sources, physical paths, receive que
 ## Recovery and safe change order
 
 Inspect both ends of a storage bond before changing either. Save the native configuration privately, preserve the management path, arm a bounded rollback and verify fresh access after applying. A switch-only rollback against a NAS still configured for LACP can break access. Prefer coordinated rollback of NAS mode and switch membership; do not restore an old full switch export over newer unrelated changes.
+
+Related: [Infrastructure index](README.md) · [Cerberus routing](cerberus.md) · [Storage connections](storage.md#network-paths)
