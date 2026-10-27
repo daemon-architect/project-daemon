@@ -1,0 +1,179 @@
+{
+  "verified_at": "2026-10-27T02:57:49.057856+00:00",
+  "platforms": {
+    "routeros_version": "7.24.2 (stable)",
+    "controller": {
+      "os": {
+        "VERSION_ID": "13",
+        "ID": "debian"
+      },
+      "python": "3.13.5"
+    }
+  },
+  "native": {
+    "source_matches": true,
+    "source_sha256": "a83e8ebfd9e78819a1e624246125675fbe52089dc2c7fa59724f55365812e70b",
+    "enabled": true,
+    "interval": "00:05:00",
+    "run_count": 3743,
+    "count_after_apply": 3738,
+    "automatic_run_after_apply": true,
+    "policy": "read;write;test"
+  },
+  "discovered_ports": [
+    "ether1",
+    "ether2",
+    "ether3",
+    "ether35",
+    "ether36",
+    "ether39",
+    "ether40",
+    "ether41",
+    "ether42",
+    "ether46",
+    "sfp-sfpplus1",
+    "sfp-sfpplus2",
+    "sfp-sfpplus3",
+    "sfp-sfpplus4"
+  ],
+  "newly_covered_ports": [
+    "ether35",
+    "ether39",
+    "ether40",
+    "ether41",
+    "ether42"
+  ],
+  "invariants": {
+    "interval_unchanged": true,
+    "other_schedulers_unchanged": true,
+    "forwarding_and_management_unchanged": true
+  },
+  "indexed_acceptance": [
+    {
+      "indexed_at": "2026-10-27T02:53:01.730Z",
+      "state": "passed",
+      "ports": 14,
+      "bonds": [
+        {
+          "name": "Caladan",
+          "reported": 4,
+          "expected": 4,
+          "carrier_up": 4
+        },
+        {
+          "name": "Forge-02",
+          "reported": 2,
+          "expected": 2,
+          "carrier_up": 2
+        }
+      ]
+    },
+    {
+      "indexed_at": "2026-10-27T02:48:01.902Z",
+      "state": "passed",
+      "ports": 14,
+      "bonds": [
+        {
+          "name": "Caladan",
+          "reported": 4,
+          "expected": 4,
+          "carrier_up": 4
+        },
+        {
+          "name": "Forge-02",
+          "reported": 2,
+          "expected": 2,
+          "carrier_up": 2
+        }
+      ]
+    }
+  ],
+  "consumer": {
+    "collector_sha256": "b813b6d5d1660a1be1b13287af11894e98433efd62d9a119f906618bd3d242b5",
+    "helper_sha256": "c95d4d17b587d86690c61a74e5527950329a0e6e63151fc7db9f0f74a2be02a3",
+    "service_or_timer_restarted": false
+  },
+  "phoenix": {
+    "observed_at": 1793069810.0285974,
+    "state": "passed",
+    "port_count": 14,
+    "bonds": [
+      {
+        "name": "Caladan",
+        "reported": 4,
+        "expected": 4,
+        "carrier_up": 4
+      },
+      {
+        "name": "Forge-02",
+        "reported": 2,
+        "expected": 2,
+        "carrier_up": 2
+      }
+    ]
+  },
+  "other_checks": [
+    {
+      "id": "capture",
+      "status": "degraded"
+    },
+    {
+      "id": "relay",
+      "status": "passed"
+    },
+    {
+      "id": "canary",
+      "status": "passed"
+    }
+  ],
+  "visual": {
+    "captured_at": 1793069747.3211682,
+    "route": "/#operate",
+    "view": "Traffic paths / Detection and switch health / RelayX health logging",
+    "displayed": "RelayX health logging\nVerified\n\nNative health indexed 218s ago; observer v2 reports 14 ports. Caladan 4/4 members reported, 4 carrier up; Forge-02 2/2 members reported, 2 carrier up. Ethernet carrier is separate from LACP distributing state.\n\n10/26/2026, 10:51:40 PM",
+    "desktop": {
+      "width": 1600,
+      "no_page_overflow": true
+    },
+    "mobile": {
+      "width": 390,
+      "no_page_overflow": true,
+      "details_open": true
+    },
+    "javascript_error_count": 0,
+    "visual_limit": "Headless authenticated Chromium; internal certificate trust was not tested by this browser context. Screenshot includes only the expanded RelayX detail."
+  },
+  "tests": {
+    "offline_parser_tests": 13,
+    "result": "PASS"
+  },
+  "standalone_tool": {
+    "state": "ALREADY_CURRENT",
+    "source_sha256": "a83e8ebfd9e78819a1e624246125675fbe52089dc2c7fa59724f55365812e70b",
+    "candidate_sha256": "a83e8ebfd9e78819a1e624246125675fbe52089dc2c7fa59724f55365812e70b",
+    "native_parse": "PASS",
+    "changed": false
+  },
+  "template": {
+    "deployed_sha256": "b813b6d5d1660a1be1b13287af11894e98433efd62d9a119f906618bd3d242b5",
+    "template_sha256": "d7d9eb53dab9f845ec3e9e990ff4ad8a844281427a16588d7f88daf12a908434",
+    "private_render_matches_deployed": true,
+    "source_ast_valid": true
+  },
+  "private_render": {
+    "rendered": true,
+    "sha256": "b813b6d5d1660a1be1b13287af11894e98433efd62d9a119f906618bd3d242b5",
+    "installed_or_executed": false
+  },
+  "fresh_bootstrap": {
+    "native_parse": "PASS",
+    "executed": false,
+    "creates_disabled_only": true
+  },
+  "limits": [
+    "No new scheduler execution was manually initiated.",
+    "Fresh scheduler/controller bootstrap and full rebuild were not executed.",
+    "Carrier is not LACP distributing or throughput proof.",
+    "Argus capture-loss warning remains separate."
+  ]
+}

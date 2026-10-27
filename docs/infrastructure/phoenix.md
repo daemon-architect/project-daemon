@@ -131,3 +131,7 @@ The terminal broker now routes guest-agent commands to the uniquely validated ow
 The earlier no-guest limitation is now superseded for serial console and bounded terminal execution by an authenticated temporary-guest test: both returned HTTP 200, the serial WebSocket opened, and terminal output/exit status matched. [Acceptance and cleanup evidence](../../implementations/proxmox/guest-acceptance/README.md). The guest was removed afterward. Graphical VNC and operational power/backup controls still require separate acceptance.
 
 Related: [Infrastructure index](README.md) · [Full capability map](../showcase/capabilities.md) · [Real screenshot gallery](../screenshots/README.md)
+
+## Dynamic RelayX health evidence
+
+Operate → Traffic paths → Detection and switch health now displays native observer version, reported ports and Caladan/Forge-02 member/carrier counts in the existing expandable RelayX detail. [Actual collector template, native units, parser, tests, screenshot and source-to-index acceptance](../../implementations/relayx-health/README.md). Stale, legacy or inconsistent membership cannot pass. No frontend version was invented for this collector-only change; existing capture-loss/canary results remain independent.

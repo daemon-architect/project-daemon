@@ -1,0 +1,7 @@
+{
+  "target": "<AUTHORIZED_USER>@<RELAYX_MANAGEMENT_HOST>",
+  "identity_file": "<ABSOLUTE_PATH_TO_EXISTING_AUTHORIZED_SSH_KEY>",
+  "known_hosts_file": "<ABSOLUTE_PATH_TO_VERIFIED_KNOWN_HOSTS>",
+  "expected_source_sha256": "<REVIEWED_CURRENT_ON_EVENT_SHA256>",
+  "checkpoint_directory": "<ABSOLUTE_PROTECTED_CHECKPOINT_DIRECTORY>"
+}

@@ -25,6 +25,7 @@ The workflow observer covers 13 registered Enterprise hosts. Bounded failed-serv
 | Range | OWASP pilot and synthetic exercise lifecycles delivered. Broader learner integration and delegated access remain incomplete. | [Exercise scope](../automation/range-exercises/README.md) |
 | Reboot exercise | Full-environment reboot was not performed. Runtime checks passed within their documented scope. | [Outcome](../assessments/full-infrastructure-restart/README.md) |
 | Rebuild | Component sources and procedures published; isolated whole-environment rebuild has not passed. | [Build coverage](IMPLEMENTATION.md) |
+| Switch health | Native dynamic bond-member coverage, source-to-index interpretation and actual Phoenix desktop/mobile acceptance completed; forwarding/management/schedules unchanged. | [Source, deployment, rollback and receipts](../implementations/relayx-health/README.md) |
 | Network documentation | Landscape overview, detailed connections, service guide and dated topology evidence published. | [Map](showcase/network-map.md), [sources and limits](showcase/network-map-reference.md) |
 
 ## Next work that is genuinely open
@@ -35,7 +36,7 @@ The workflow observer covers 13 registered Enterprise hosts. Bounded failed-serv
 4. Verify remaining retention expiry, physical reclamation and recovery dependencies.
 5. Complete cluster guest-placement, shared-storage and host-loss acceptance without implying automatic HA.
 6. Complete broader Range learner access and remaining exercise workflows.
-7. Reconcile remaining VLAN roles and Wi-Fi links, extend RelayX native health coverage to its newer Caladan/Forge-02 members, and add tested collection-to-map drift detection. [Recovered scheduler source and coverage gap](../implementations/relayx-health/README.md).
+7. Reconcile remaining VLAN roles and Wi-Fi links, add tested collection-to-map drift detection. [Observer v2 and remaining clean-bootstrap limits](../implementations/relayx-health/README.md).
 
 ## Keep status consistent
 
