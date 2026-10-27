@@ -63,6 +63,36 @@ The generated SVG is the source of the PNG rendition. Review all text and final 
 
 Remaining public-write-up gaps are stated rather than filled with invented numbers: current firewall reachability acceptance, all VLAN role assignments, precise per-service listeners, end-to-end throughput, power draw/cost/noise, failure-domain testing, and independent recovery evidence. Current backups are not proof of a completed disaster-recovery test. Full unattended-operation acceptance remains in progress.
 
-## Requested Reddit comparison: pending verification
+## What peer feedback changed
 
-The requested title was “Rebuilt my media server from scratch,” described as an r/homelab post. Searches covered that title, variants, r/homelab and r/selfhosted. An indexed aggregator snippet mentioned the exact title but did not yield a verified post permalink or its comments; direct Reddit search returned HTTP 403. No comment has been attributed to that author or thread. The checklist above is this project's engineering review, not a fabricated summary of Reddit feedback. Thread-specific comparison remains pending.
+We reviewed accessible discussions of Claude/ChatGPT-assisted homelab maps rather than substituting invented comments for the unavailable original thread. These are reader observations, not independent security audits or proof that a suggested product is appropriate here.
+
+| Actual reader concern | Project DAEMON response | Status |
+|---|---|---|
+| VLAN labels disappeared during sanitization, creating the impression of a flat network; readers also found the layout too busy. [ChatGPT-assisted map discussion](https://www.reddit.com/r/homelab/comments/1un134s/looking_for_feedback_on_my_homelabnetwork_diagram/) | Keep VLAN IDs and roles, strip addresses/secrets, separate physical transport from membership and service dependencies. | Addressed in the redraw. |
+| Missing UPS/backup targets and DNS dependency on a failed host drew questions in the same discussion. | Show shared failure domains and the recorded absence of a UPS; document local recovery versus off-site protection and the DNS dependency below. | Disclosure improved; missing resilience is not represented as implemented. |
+| Readers asked how a Claude-built interactive diagram is updated, and the author clarified that some depicted redundancy was still planned. [Interactive diagram](https://www.reddit.com/r/homelab/comments/1x28wt5/interactive_diagram/) | Explicitly label this map a dated snapshot. Separate configured attachments, observed links, historical receipts and untested capability. | Addressed; no live status or simulated-failover claim. |
+| An automated Claude-assisted map prompted requests for source, questions about AP cabling, and questions about workload isolation. [Automated homelab map](https://www.reddit.com/r/selfhosted/comments/1wq3tkj/got_tired_of_manually_updating_my_homelab_map_so/) | Publish the deterministic SVG generator; explain physical versus virtual paths, guest roles, VLAN boundaries and unverified AP/uplink detail. | Source provided; complete AP port tracing and unattended public-map refresh remain unverified. |
+| Readers favored separating physical and logical information instead of cramming everything into one canvas. [Homelab diagrams discussion](https://www.reddit.com/r/homelab/comments/1x15dox/homelab_diagrams/) | Numbered transport, membership, protocol and evidence sections; deeper implementation is linked rather than embedded as tiny text. | Addressed in layout. |
+
+### DNS, recovery and dependency answers
+
+Cerberus supplies the documented internal DNS role. Client name resolution depends on that service and on the DNS settings of the actual Wi-Fi or WireGuard path; a working IP connection does not prove DNS or certificate trust. The map does not claim a tested independent secondary resolver. Range AD DNS is a separate exercise dependency, not the production resolver. Exact client DNS assignment and fallback acceptance require a fresh client-path check.
+
+Arrakis supplies production shared-storage roles; Caladan supplies recovery/baseline and data roles. Backup data and working VM disks are different dependencies. Local copies do not protect against loss of the entire site. Two compute nodes and LACP do not establish automatic workload failover, redundant routing, redundant switching or independent power. The recorded environment has no UPS; that is an acknowledged limitation, not a missing icon for an installed device. See [storage implementation](../infrastructure/storage.md) and [workload backup policy](../../implementations/workload-backup-retention/README.md) for dated evidence.
+
+### How this map stays accurate
+
+This figure was produced with AI-assisted engineering: code generated an SVG, allowlisted native observations supported its labels, and the rendered pixels were inspected. The public graphic does not run model inference, discover devices, monitor availability or simulate failures. The generator is deterministic but its reviewed labels are still manually maintained; rerunning it alone does not refresh the inventory.
+
+For each significant network change: collect both ends of the affected connection; reconcile ports, VLANs, bonds, guest placement and downstream consumers; update evidence dates and labels together; regenerate SVG/PNG; inspect layout and sanitization; run documentation and reproduction checks; review the exact Git diff; publish through the established PR workflow. Preserve unknown state when collection fails. Automated collection-to-map drift detection is a remaining improvement, not a deployed claim. Automated publication must retain the outbound sanitization boundary.
+
+### Remaining gaps worth addressing before a detailed showcase
+
+- Physical Wi-Fi AP identities, cable endpoints and negotiated rates have not been freshly traced end-to-end.
+- A directional firewall reachability matrix, including management, exercise access and acquisition fallback, needs fresh rule/alias/state and client-path acceptance evidence.
+- Roles for configured VLANs 10/30/40/50 and VLAN 88 need reconciliation rather than guessed labels.
+- Single-switch/router/site dependencies remain; power protection, measured power/noise/cost and recovery time objectives are not established by the drawing.
+- Complete workload placement and listeners should be refreshed from inventory for the detailed implementation view. Configured vNICs do not prove services are running.
+
+No production changes were made to answer these comments. Correcting a diagram cannot close an operational gap; this review makes the distinction visible.
