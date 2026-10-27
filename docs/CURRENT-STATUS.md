@@ -1,14 +1,14 @@
 # Status
 
-Documentation reconciled **26 October 2026** against published results. This page summarizes acceptance; it is not a live service monitor.
+Documentation reconciled **27 October 2026 UTC** against published results. This page summarizes acceptance; it is not a live service monitor.
 
 [Home](../README.md) · [Network](showcase/network-map.md) · [Systems](infrastructure/README.md) · [Services](showcase/network-capabilities.md) · [Build & operate](IMPLEMENTATION.md)
 
 ## Main priority: unattended operation
 
-The workflow observer covers 13 registered Enterprise hosts. Bounded failed-service recovery and persistent result history are deployed. Three media integrity reviews and a security-blocked application update remain unresolved. A staged Seerr dependency graph passed its production audit; build/runtime and deployment acceptance remain incomplete. No integrity baseline was accepted merely to clear a warning.
+The workflow observer covers 13 registered Enterprise hosts and discovers newly enabled system timers automatically (245 checked in the latest native cycle). Bounded failed-service recovery and persistent result history are deployed. Three media integrity reviews and a security-blocked application update remain unresolved. A staged Seerr dependency graph passed its production audit; build/runtime and deployment acceptance remain incomplete. No integrity baseline was accepted merely to clear a warning.
 
-[Automation source and acceptance](../implementations/monitoring/unattended-workflows/README.md) · [Dependency staging](../implementations/monitoring/unattended-workflows/DEPENDENCY-REMEDIATION.md)
+[Current installed platforms and scope](inventory/enterprise-20261027.md) · [Automatic schedule discovery](../implementations/monitoring/unattended-workflows/SCHEDULE-DISCOVERY.md) · [Automation source and acceptance](../implementations/monitoring/unattended-workflows/README.md) · [Dependency staging](../implementations/monitoring/unattended-workflows/DEPENDENCY-REMEDIATION.md)
 
 ## Accepted work and remaining limits
 
