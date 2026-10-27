@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1740" viewBox="0 0 1800 1740" role="img" aria-labelledby="title desc">
+<title id="title">Project DAEMON: physical network, VLANs and communication paths</title>
+<desc id="desc">Dated evidence map. Physical links are distinct from VLAN membership and logical service dependencies. Link rates are not throughput benchmarks. No public addresses or secrets.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#e5edf5}.muted{fill:#aabed0}.small{font-size:17px}.body{font-size:19px}.title{font-size:25px;font-weight:700}.section{font-size:21px;font-weight:700;fill:#8adbd5}</style>
+<rect width="1800" height="1740" fill="#0b1522"/>
+<text x="35" y="45" class="section">PROJECT DAEMON</text>
+<text x="35" y="86" class="title">How the lab connects — and what crosses each boundary</text>
+<text x="35" y="117" class="small">Public evidence map • 26 October 2026 • physical topology + VLAN membership + service dependencies</text>
+<text x="35" y="160" class="section">01  /  EDGE AND ACCESS</text>
+<rect x="35" y="185" width="330" height="135" rx="12" fill="#132536" stroke="#b7a4ff" stroke-width="1.5"/>
+<text x="53" y="216" class="section" style="fill:#b7a4ff">Clients / Internet</text>
+<text x="53" y="246" class="small">Wi-Fi: separate bridge</text>
+<text x="53" y="271" class="small">Operator: WG1 management</text>
+<text x="53" y="296" class="small">Home clients: WG0</text>
+<rect x="505" y="185" width="640" height="135" rx="12" fill="#132536" stroke="#56bdf4" stroke-width="1.5"/>
+<text x="523" y="216" class="title" style="fill:#56bdf4">CERBERUS · OPNsense</text>
+<text x="523" y="246" class="small">igb0: WAN  •  igb1: 802.1Q trunk</text>
+<text x="523" y="271" class="small">Routing / firewall / DNS / DHCP / WireGuard</text>
+<text x="523" y="296" class="small">Provider egress: wg4  •  management: wg1</text>
+<rect x="1285" y="185" width="480" height="135" rx="12" fill="#132536" stroke="#b7a4ff" stroke-width="1.5"/>
+<text x="1303" y="216" class="title" style="fill:#b7a4ff">Proton provider VPN</text>
+<text x="1303" y="246" class="small">WireGuard outbound tunnel</text>
+<text x="1303" y="271" class="small">Ordinary Internet: fallback policy</text>
+<text x="1303" y="296" class="small">Acquisition: held on tunnel failure</text>
+<polyline points="365,250 505,250" fill="none" stroke="#b7a4ff" stroke-width="3" stroke-dasharray="8 7"/>
+<text x="379" y="238" class="small">Access</text>
+<polyline points="1145,250 1285,250" fill="none" stroke="#b7a4ff" stroke-width="3" stroke-dasharray="8 7"/>
+<text x="1166" y="238" class="small">wg4</text>
+<polyline points="825,320 825,385" fill="none" stroke="#56bdf4" stroke-width="3"/>
+<text x="844" y="345" class="small">Tagged VLANs 10 / 20 / 30 / 40 / 50 / 60 / 70 / 80</text>
+<text x="844" y="371" class="small">igb1 ↔ ether1 • physical port mapping from project records</text>
+<rect x="35" y="385" width="1730" height="100" rx="12" fill="#132536" stroke="#56bdf4" stroke-width="1.5"/>
+<text x="53" y="416" class="title" style="fill:#56bdf4">RELAYX · MikroTik CRS354</text>
+<text x="53" y="446" class="small">VLAN-BRIDGE: production switching  |  WIFI-BRIDGE: ether2 / ether3  |  TAP-BRIDGE: ether46 input  |  mirror: SFP+1 → Forge capture</text>
+<polyline points="240,485 240,555" fill="none" stroke="#56bdf4" stroke-width="3"/>
+<polyline points="680,485 680,555" fill="none" stroke="#56bdf4" stroke-width="3"/>
+<polyline points="1120,485 1120,555" fill="none" stroke="#56bdf4" stroke-width="3"/>
+<polyline points="1560,485 1560,555" fill="none" stroke="#56bdf4" stroke-width="3"/>
+<rect x="40" y="493" width="400" height="53" fill="#0b1522"/>
+<rect x="480" y="493" width="400" height="53" fill="#0b1522"/>
+<rect x="920" y="493" width="400" height="53" fill="#0b1522"/>
+<rect x="1360" y="493" width="400" height="53" fill="#0b1522"/>
+<text x="45" y="518" class="small">SFP+4 · 10 Gb · tagged</text>
+<text x="485" y="518" class="small">ether41/42 · 2 × 1 Gb LACP</text>
+<text x="925" y="518" class="small">SFP+3 · 10 Gb · tagged</text>
+<text x="1365" y="518" class="small">ether35/36/39/40 · LACP</text>
+<text x="45" y="543" class="small">VLANs 10–80 in switch table</text>
+<text x="485" y="543" class="small">VLAN 80 tagged</text>
+<text x="925" y="543" class="small">VLAN 80 storage attachment</text>
+<text x="1365" y="543" class="small">4 × 1 Gb · VLAN 80 tagged</text>
+<rect x="35" y="555" width="410" height="155" rx="12" fill="#132536" stroke="#56bdf4" stroke-width="1.5"/>
+<text x="53" y="586" class="title" style="fill:#56bdf4">FORGE-01 · Dell R630</text>
+<text x="53" y="616" class="small">Proxmox VE / guest compute</text>
+<text x="53" y="641" class="small">nic5 → vmbr0 → vmbr0.80</text>
+<text x="53" y="666" class="small">nic1 → vmbr1: capture only</text>
+<text x="53" y="691" class="small">vmbr2: virtual Sandbox segment</text>
+<rect x="475" y="555" width="410" height="155" rx="12" fill="#132536" stroke="#56bdf4" stroke-width="1.5"/>
+<text x="493" y="586" class="title" style="fill:#56bdf4">FORGE-02 · Dell R430</text>
+<text x="493" y="616" class="small">Proxmox VE / second compute node</text>
+<text x="493" y="641" class="small">eno1 + eno2 → bond0 → vmbr0</text>
+<text x="493" y="666" class="small">vmbr0.80: management</text>
+<text x="493" y="691" class="small">Two active 1 Gb members observed</text>
+<rect x="915" y="555" width="410" height="155" rx="12" fill="#132536" stroke="#7cdba2" stroke-width="1.5"/>
+<text x="933" y="586" class="title" style="fill:#7cdba2">ARRAKIS · Dell R730xd</text>
+<text x="933" y="616" class="small">TrueNAS / shared storage</text>
+<text x="933" y="641" class="small">eno1 → vlan80</text>
+<text x="933" y="666" class="small">NFS: VM / ISO / backup roles</text>
+<text x="933" y="691" class="small">SMB: selected media shares</text>
+<rect x="1355" y="555" width="410" height="155" rx="12" fill="#132536" stroke="#7cdba2" stroke-width="1.5"/>
+<text x="1373" y="586" class="title" style="fill:#7cdba2">CALADAN · TrueNAS</text>
+<text x="1373" y="616" class="small">eno1/2/3/4 → bond0 → VLAN 80</text>
+<text x="1373" y="641" class="small">802.3ad aggregation / link resilience</text>
+<text x="1373" y="666" class="small">Recovery, baselines and data shares</text>
+<text x="1373" y="691" class="small">LACP ≠ 4 Gb per single transfer</text>
+<text x="35" y="740" class="small">Solid blue = physical transport. LACP rates are aggregate capacity; speeds do not establish application throughput. NAS endpoint evidence: 24 Oct.</text>
+<text x="35" y="785" class="section">02  /  LOGICAL NETWORKS — MEMBERSHIP IS NOT AN ALLOW-ALL RULE</text>
+<rect x="35" y="810" width="335" height="220" rx="12" fill="#132536" stroke="#56bdf4" stroke-width="1.5"/>
+<text x="53" y="841" class="section" style="fill:#56bdf4">VLAN 80 · Management</text>
+<text x="53" y="871" class="small">CTRL / Phoenix • MON • LOG</text>
+<text x="53" y="896" class="small">Issuing CA • ops • Git</text>
+<text x="53" y="921" class="small">Argus management • Wazuh</text>
+<text x="53" y="946" class="small">Forge hosts • NAS services</text>
+<text x="53" y="971" class="small">Range controller attachment</text>
+<text x="53" y="996" class="small">Enterprise is a role, not a VLAN</text>
+<rect x="385" y="810" width="335" height="220" rx="12" fill="#132536" stroke="#56bdf4" stroke-width="1.5"/>
+<text x="403" y="841" class="section" style="fill:#56bdf4">VLAN 20 · Services</text>
+<text x="403" y="871" class="small">PLEX-01: playback / indexing</text>
+<text x="403" y="896" class="small">MEDIA-OPS-01:</text>
+<text x="403" y="921" class="small">Seerr • Radarr • Sonarr</text>
+<text x="403" y="946" class="small">Prowlarr • request workflows</text>
+<text x="403" y="971" class="small">Cross-zone calls: routed</text>
+<text x="403" y="996" class="small">Local same-VLAN: switched</text>
+<rect x="735" y="810" width="335" height="220" rx="12" fill="#132536" stroke="#ffc783" stroke-width="1.5"/>
+<text x="753" y="841" class="section" style="fill:#ffc783">VLAN 70 · DMZ</text>
+<text x="753" y="871" class="small">MEDIA-DOWNLOAD-01</text>
+<text x="753" y="896" class="small">SABnzbd / acquisition</text>
+<text x="753" y="921" class="small">RANGE-DMZ-WEB01</text>
+<text x="753" y="946" class="small">Scoped service access</text>
+<text x="753" y="971" class="small">Separate acquisition egress</text>
+<text x="753" y="996" class="small">VM attachment ≠ running state</text>
+<rect x="1085" y="810" width="335" height="220" rx="12" fill="#132536" stroke="#ffc783" stroke-width="1.5"/>
+<text x="1103" y="841" class="section" style="fill:#ffc783">VLAN 60 · Range</text>
+<text x="1103" y="871" class="small">AD DCs • Windows workstations</text>
+<text x="1103" y="896" class="small">App / DB / file / Linux systems</text>
+<text x="1103" y="921" class="small">Scanner • sensor • BSD guests</text>
+<text x="1103" y="946" class="small">Kali exercise interface</text>
+<text x="1103" y="971" class="small">On-demand exercise workloads</text>
+<text x="1103" y="996" class="small">Lab Wazuh is a separate role</text>
+<rect x="1435" y="810" width="330" height="220" rx="12" fill="#132536" stroke="#ffc783" stroke-width="1.5"/>
+<text x="1453" y="841" class="section" style="fill:#ffc783">VLAN 160 · Sandbox</text>
+<text x="1453" y="871" class="small">Forge virtual bridge vmbr2</text>
+<text x="1453" y="896" class="small">Juice Shop • Metasploitable</text>
+<text x="1453" y="921" class="small">Linux targets • red-team guest</text>
+<text x="1453" y="946" class="small">Lab Wazuh • Kali interface</text>
+<text x="1453" y="971" class="small">No VLAN 160 in RelayX table</text>
+<text x="1453" y="996" class="small">Dual-homing needs separate review</text>
+<text x="35" y="1060" class="small">Also configured: VLANs 10 / 30 / 40 / 50 (roles not revalidated here); VLAN 88 on ether48. Unused ports and templates are not active services.</text>
+<text x="35" y="1105" class="section">03  /  COMMUNICATION IDENTITY — LOGICAL FLOWS, NOT EXTRA CABLES</text>
+<rect x="35" y="1130" width="1730" height="51" rx="6" fill="#132536"/>
+<text x="48" y="1152" class="small" style="fill:#7cdba2">Storage</text>
+<text x="220" y="1152" class="body">Forge hosts ↔ Arrakis / Caladan</text>
+<text x="220" y="1174" class="small">NFS or SMB/CIFS over VLAN 80; same subnet paths switch locally, without a router hop.</text>
+<rect x="35" y="1186" width="1730" height="51" rx="6" fill="#102030"/>
+<text x="48" y="1208" class="small" style="fill:#b7a4ff">Operator</text>
+<text x="220" y="1208" class="body">Client → WireGuard / permitted HTTPS → Phoenix</text>
+<text x="220" y="1230" class="small">Phoenix collects evidence and queues guarded operations; SSH/API workers act on named targets.</text>
+<rect x="35" y="1242" width="1730" height="51" rx="6" fill="#132536"/>
+<text x="48" y="1264" class="small" style="fill:#ffc783">Media control</text>
+<text x="220" y="1264" class="body">Seerr → Radarr / Sonarr ↔ Prowlarr → SABnzbd</text>
+<text x="220" y="1286" class="small">Application APIs; VLAN 20 ↔ VLAN 70 crosses the routed policy boundary.</text>
+<rect x="35" y="1298" width="1730" height="51" rx="6" fill="#102030"/>
+<text x="48" y="1320" class="small" style="fill:#ffc783">Media data</text>
+<text x="220" y="1320" class="body">Download staging → inspection → import → Plex</text>
+<text x="220" y="1342" class="small">Host filesystem / virtiofs and NAS mounts are distinct from application API calls.</text>
+<rect x="35" y="1354" width="1730" height="51" rx="6" fill="#132536"/>
+<text x="48" y="1376" class="small" style="fill:#ff9db4">Logs</text>
+<text x="220" y="1376" class="body">Appliances / hosts → LOG → Security Onion</text>
+<text x="220" y="1398" class="small">Authenticated syslog/TLS where enrolled; appliance logs do not imply Fleet agent enrollment.</text>
+<rect x="35" y="1410" width="1730" height="51" rx="6" fill="#102030"/>
+<text x="48" y="1432" class="small" style="fill:#ff9db4">Endpoint</text>
+<text x="220" y="1432" class="body">Enterprise agents → Wazuh / Elastic Fleet</text>
+<text x="220" y="1454" class="small">Host events and inventory; separate from passive network capture and its coverage limits.</text>
+<rect x="35" y="1466" width="1730" height="51" rx="6" fill="#132536"/>
+<text x="48" y="1488" class="small" style="fill:#ff9db4">Capture</text>
+<text x="220" y="1488" class="body">TAP / mirror → RelayX SFP+1 → Forge vmbr1 → Argus</text>
+<text x="220" y="1510" class="small">Packet observation path; does not route production traffic or guarantee every packet is captured.</text>
+<rect x="35" y="1522" width="1730" height="51" rx="6" fill="#102030"/>
+<text x="48" y="1544" class="small" style="fill:#8adbd5">Metrics / trust</text>
+<text x="220" y="1544" class="body">MON / collectors → Phoenix; services ↔ issuing CA</text>
+<text x="220" y="1566" class="small">Metrics/API observation and certificate renewal; trust is scoped, not blanket network encryption.</text>
+<text x="35" y="1610" class="section">04  /  EVIDENCE AND LIMITS</text>
+<text x="35" y="1640" class="small">Live switch / hypervisor / router metadata checked 26 Oct. NAS mapping and storage routes retain their 24 Oct evidence dates.</text>
+<text x="35" y="1668" class="small">No new failover, firewall acceptance or throughput test. Shared VLAN 80 storage and dual-homed Kali remain explicit boundaries to assess.</text>
+<text x="35" y="1696" class="small">Addresses and secrets omitted. Companion guide provides sources, protocol distinctions, unresolved questions and reproducible SVG source.</text>
+</svg>
