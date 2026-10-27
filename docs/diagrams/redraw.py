@@ -3,7 +3,7 @@ from pathlib import Path
 from html import escape
 r=Path(__file__).parent
 out=r
-s=['<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1740" viewBox="0 0 1800 1740" role="img" aria-labelledby="title desc">', '<title id="title">Project DAEMON: physical network, VLANs and communication paths</title>', '<desc id="desc">Dated evidence map. Physical links are distinct from VLAN membership and logical service dependencies. Link rates are not throughput benchmarks. No public addresses or secrets.</desc>', '<style>text{font-family:Arial,sans-serif;fill:#e5edf5}.muted{fill:#aabed0}.small{font-size:17px}.body{font-size:19px}.title{font-size:25px;font-weight:700}.section{font-size:21px;font-weight:700;fill:#8adbd5}</style>', '<rect width="1800" height="1740" fill="#0b1522"/>']
+s=['<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1940" viewBox="0 0 1800 1940" role="img" aria-labelledby="title desc">', '<title id="title">Project DAEMON: physical network, VLANs and communication paths</title>', '<desc id="desc">Dated evidence map. Physical links are distinct from VLAN membership and logical service dependencies. Link rates are not throughput benchmarks. No public addresses or secrets.</desc>', '<style>text{font-family:Arial,sans-serif;fill:#e5edf5}.muted{fill:#aabed0}.small{font-size:17px}.body{font-size:19px}.title{font-size:25px;font-weight:700}.section{font-size:21px;font-weight:700;fill:#8adbd5}</style>', '<rect width="1800" height="1940" fill="#0b1522"/>']
 def text(x,y,t,cls='body',color=None):s.append(f'<text x="{x}" y="{y}" class="{cls}"'+(f' style="fill:{color}"' if color else '')+'>'+escape(t)+'</text>')
 def line(points,color='#56bdf4',dash=False):s.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="3"'+(' stroke-dasharray="8 7"' if dash else '')+'/>')
 def box(x,y,w,h,title,lines,color='#56bdf4'):
@@ -54,4 +54,15 @@ section(1610,'04','EVIDENCE AND LIMITS')
 text(35,1640,'Live switch / hypervisor / router metadata checked 26 Oct. NAS mapping and storage routes retain their 24 Oct evidence dates.','small')
 text(35,1668,'No new failover, firewall acceptance or throughput test. Shared VLAN 80 storage and dual-homed Kali remain explicit boundaries to assess.','small')
 text(35,1696,'Addresses and secrets omitted. Companion guide provides sources, protocol distinctions, unresolved questions and reproducible SVG source.','small')
+section(1740,'05','FAILURE DOMAINS AND PUBLICATION STATUS')
+box(35,1765,850,140,'Shared dependencies remain',[
+ 'One Cerberus and one RelayX: routing / switching failure domains.',
+ 'LACP protects member links, not loss of the switch. No UPS recorded.',
+ 'NAS recovery copies remain in the same site; off-site recovery is not accepted.'
+], '#ffc783')
+box(915,1765,850,140,'Reviewed snapshot — not live status',[
+ 'AI-assisted diagram code; labels checked against collected system evidence.',
+ 'Regeneration is scripted; discovery and publication are not scheduled here.',
+ 'Service, security and recovery acceptance must be checked separately.'
+], '#8adbd5')
 s.append('</svg>');(out/'daemon-network-architecture.svg').write_text('\n'.join(s)+'\n')

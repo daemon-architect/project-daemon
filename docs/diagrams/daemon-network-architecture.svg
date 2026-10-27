@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1740" viewBox="0 0 1800 1740" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1940" viewBox="0 0 1800 1940" role="img" aria-labelledby="title desc">
 <title id="title">Project DAEMON: physical network, VLANs and communication paths</title>
 <desc id="desc">Dated evidence map. Physical links are distinct from VLAN membership and logical service dependencies. Link rates are not throughput benchmarks. No public addresses or secrets.</desc>
 <style>text{font-family:Arial,sans-serif;fill:#e5edf5}.muted{fill:#aabed0}.small{font-size:17px}.body{font-size:19px}.title{font-size:25px;font-weight:700}.section{font-size:21px;font-weight:700;fill:#8adbd5}</style>
-<rect width="1800" height="1740" fill="#0b1522"/>
+<rect width="1800" height="1940" fill="#0b1522"/>
 <text x="35" y="45" class="section">PROJECT DAEMON</text>
 <text x="35" y="86" class="title">How the lab connects — and what crosses each boundary</text>
 <text x="35" y="117" class="small">Public evidence map • 26 October 2026 • physical topology + VLAN membership + service dependencies</text>
@@ -152,4 +152,15 @@
 <text x="35" y="1640" class="small">Live switch / hypervisor / router metadata checked 26 Oct. NAS mapping and storage routes retain their 24 Oct evidence dates.</text>
 <text x="35" y="1668" class="small">No new failover, firewall acceptance or throughput test. Shared VLAN 80 storage and dual-homed Kali remain explicit boundaries to assess.</text>
 <text x="35" y="1696" class="small">Addresses and secrets omitted. Companion guide provides sources, protocol distinctions, unresolved questions and reproducible SVG source.</text>
+<text x="35" y="1740" class="section">05  /  FAILURE DOMAINS AND PUBLICATION STATUS</text>
+<rect x="35" y="1765" width="850" height="140" rx="12" fill="#132536" stroke="#ffc783" stroke-width="1.5"/>
+<text x="53" y="1796" class="title" style="fill:#ffc783">Shared dependencies remain</text>
+<text x="53" y="1826" class="small">One Cerberus and one RelayX: routing / switching failure domains.</text>
+<text x="53" y="1851" class="small">LACP protects member links, not loss of the switch. No UPS recorded.</text>
+<text x="53" y="1876" class="small">NAS recovery copies remain in the same site; off-site recovery is not accepted.</text>
+<rect x="915" y="1765" width="850" height="140" rx="12" fill="#132536" stroke="#8adbd5" stroke-width="1.5"/>
+<text x="933" y="1796" class="title" style="fill:#8adbd5">Reviewed snapshot — not live status</text>
+<text x="933" y="1826" class="small">AI-assisted diagram code; labels checked against collected system evidence.</text>
+<text x="933" y="1851" class="small">Regeneration is scripted; discovery and publication are not scheduled here.</text>
+<text x="933" y="1876" class="small">Service, security and recovery acceptance must be checked separately.</text>
 </svg>
