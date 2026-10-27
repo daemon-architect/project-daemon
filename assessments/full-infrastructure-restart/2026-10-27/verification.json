@@ -46,7 +46,7 @@
       "Arrakis": "2026-10-27T12:25:25.514647+00:00",
       "Caladan": "2026-10-27T12:33:24.717319+00:00"
     },
-    "forge02": "Restart requested; management did not return within twenty minutes. Local console shows Proxmox login; no authenticated local session available. Root cause unverified.",
+    "forge02": "Restart requested; management did not return within twenty minutes. Operator is away without physical access. Current console and boot stage are unverified; root cause remains unknown.",
     "forge01": "Not rebooted; original remaining guests still running",
     "cluster": "One compute node plus witness, quorate with two of three votes; quorum configuration unchanged",
     "nas": "Both pools ONLINE and unlocked",
@@ -143,6 +143,16 @@
       "desktop_and_mobile_verified": true,
       "javascript_errors": 0,
       "scope": "Actual partial outcome and recovery tasks, using a browser certificate exception; no current client-trust or full boot acceptance claimed."
+    },
+    "remote_access_evidence": {
+      "checked_at_utc": "2026-10-27T15:20:58.333527+00:00",
+      "current_and_previous_management_addresses_reachable": false,
+      "recorded_physical_nics_checked_for_link_local_ssh": 8,
+      "link_local_ssh_listeners": 0,
+      "historical_independent_management_address_reachable": false,
+      "protected_independent_management_profile_found": false,
+      "current_console_observation_available": false,
+      "limit": "Bounded existing-path checks; no broad scan or proof that every possible management endpoint is absent."
     }
   }
 }
