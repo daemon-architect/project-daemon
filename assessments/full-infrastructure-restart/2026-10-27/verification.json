@@ -52,7 +52,55 @@
     "nas": "Both pools ONLINE and unlocked",
     "full_reboot_accepted": false
   },
-  "current_service_check": {
+  "recovery": {
+    "restored_original_schedules": 10,
+    "held_schedules": 5,
+    "new_recovery_tests_passed": 10,
+    "timer_interval_seconds": 120,
+    "further_reboots": false,
+    "full_readiness_before_installation_timers_resume": true,
+    "evidence_limit": "Console recovery and full boot acceptance remain incomplete.",
+    "deployed_phoenix_record": {
+      "desktop_and_mobile_verified": true,
+      "javascript_errors": 0,
+      "scope": "Actual partial outcome and recovery tasks, using a browser certificate exception; no current client-trust or full boot acceptance claimed.",
+      "lacp_diagnosis_verified_desktop_and_mobile": true
+    },
+    "remote_access_evidence": {
+      "checked_at_utc": "2026-10-27T15:20:58.333527+00:00",
+      "current_and_previous_management_addresses_reachable": false,
+      "recorded_physical_nics_checked_for_link_local_ssh": 8,
+      "link_local_ssh_listeners": 0,
+      "historical_independent_management_address_reachable": false,
+      "protected_independent_management_profile_found": false,
+      "current_console_observation_available": false,
+      "limit": "Bounded existing-path checks; no broad scan or proof that every possible management endpoint is absent.",
+      "historical_endpoint_attribution": "Confirmed as Caladan IPMI interface; not an identified Forge-02 independent endpoint."
+    },
+    "temporary_port_tests_passed": 11,
+    "combined_component_tests_passed": 52,
+    "lacp_diagnosis": {
+      "recorded_at_utc": "2026-10-27T16:27:24.970576+00:00",
+      "physical_links": "Both 1 Gbps/full duplex; no recorded receive FCS/error events",
+      "member_monitor": "Defaulted partner, no collecting/distributing, no received partner ID",
+      "bridge_filter_count": 0,
+      "hardware_switch_acl_count": 0,
+      "untagged_management_trial_recovered_host": false,
+      "tagged_management_trial_recovered_host": false,
+      "tagged_trial_forwarding_verified": true,
+      "wake_packets_recovered_host": false,
+      "one_at_a_time_phy_renegotiation_recovered_host": false,
+      "link_local_responders": 11,
+      "trusted_forge02_link_local_peer_found": false,
+      "management_discovery_responses": 0,
+      "driver_config_review": "Expected static management and automatic bond/VLAN; connected Gigabit drivers not blacklisted; external interface includes not archived",
+      "temporary_configuration_restored": true,
+      "independent_native_rollback_retired": true,
+      "host_recovered": false,
+      "exact_root_cause": "UNVERIFIED: host boot/NIC/bond initialization remains the fault-domain hypothesis; no authenticated host or independent console."
+    }
+  },
+  "earlier_partial_service_check": {
     "observed_at_utc": "2026-10-27T14:46:15.443400+00:00",
     "checks": {
       "phoenix": {
@@ -131,28 +179,13 @@
     "all_twelve_configured_checks_passed": true,
     "full_reboot_accepted": false
   },
-  "recovery": {
-    "restored_original_schedules": 10,
-    "held_schedules": 5,
-    "new_recovery_tests_passed": 9,
-    "timer_interval_seconds": 120,
-    "further_reboots": false,
-    "full_readiness_before_installation_timers_resume": true,
-    "evidence_limit": "Console recovery and full boot acceptance remain incomplete.",
-    "deployed_phoenix_record": {
-      "desktop_and_mobile_verified": true,
-      "javascript_errors": 0,
-      "scope": "Actual partial outcome and recovery tasks, using a browser certificate exception; no current client-trust or full boot acceptance claimed."
-    },
-    "remote_access_evidence": {
-      "checked_at_utc": "2026-10-27T15:20:58.333527+00:00",
-      "current_and_previous_management_addresses_reachable": false,
-      "recorded_physical_nics_checked_for_link_local_ssh": 8,
-      "link_local_ssh_listeners": 0,
-      "historical_independent_management_address_reachable": false,
-      "protected_independent_management_profile_found": false,
-      "current_console_observation_available": false,
-      "limit": "Bounded existing-path checks; no broad scan or proof that every possible management endpoint is absent."
-    }
+  "current_service_check": {
+    "observed_at_utc": "2026-10-27T16:30:09.610864+00:00",
+    "configured_checks": 12,
+    "passed": 12,
+    "failed_roles": [],
+    "all_twelve_configured_checks_passed": true,
+    "full_reboot_accepted": false,
+    "scope": "Required services, selected listeners, restricted Wazuh probe, container status and Plex identity HTTP; no playback/authenticated use/ingestion acceptance."
   }
 }

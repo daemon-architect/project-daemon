@@ -35,6 +35,7 @@ for unit in v['units']:
 print(json.dumps({'units':out}))'''
 
 def main():
+ if (B/'temporary-switch-recovery-active').exists():return
  if (B/'automation-recovery-complete').exists():return
  checkpoint=B/'current.json'
  if not checkpoint.is_file():return

@@ -136,7 +136,7 @@ To retire this exercise before execution, disable its timer and new verifiers, t
 
 Cerberus returned at 08:18 Eastern, RelayX at 08:19, Arrakis at 08:25 and Caladan at 08:33. Their changed-boot/readiness checks passed. Forge-02's restart was requested at 08:33; its management path and the third vote did not return before the twenty-minute deadline. The final Forge-01 handoff was never reached. No quorum requirement was lowered, guest forced off or repeat network reboot initiated.
 
-The operator has clarified that they are away without physical access. Earlier console-prompt information does not establish the current boot stage, which remains unverified. SSH and the web interface are unavailable from three authorized management origins, with failed neighbor resolution. Both physical links are up; the switch reports one active LACP member. Its saved management address, automatic VLAN interface and bond declarations are present in the encrypted configuration backup. These observations narrow the failure to the host management path; they do not establish a specific driver, credential or interface-startup cause. No authenticated console session is available yet.
+The operator has clarified that they are away without physical access. Earlier console-prompt information does not establish the current boot stage, which remains unverified. SSH and the web interface are unavailable from three authorized management origins, with failed neighbor resolution. Both physical links are up; the switch selects one fallback member despite a defaulted LACP partner. Its saved management address, automatic VLAN interface and bond declarations are present in the encrypted configuration backup. These observations narrow the failure to the host management path; they do not establish a specific driver, credential or interface-startup cause. No authenticated console session is available yet.
 
 Forge-01 and the Arrakis witness retain quorum with two votes. Both NAS systems are ONLINE/unlocked. Twelve current configured application checks pass. The three media guests, which restarted after NAS reconnection, run their already installed newer kernels. This is availability evidence within the documented probes, not full reboot, playback or security acceptance.
 
@@ -150,7 +150,7 @@ The original error cleanup incorrectly required all three votes even to restore 
 - Both compute nodes, three votes, strict existing SSH trust, Forge-02 core PVE services, a clean package audit and valid SSH configuration are required before the remaining original schedules resume. The native update workers retain their own stricter checks.
 - A system timer retries every two minutes, writes durable per-host before/result receipts and publishes a bounded Phoenix recovery record. It never reboots, changes credentials, rewrites network policy, reduces quorum or starts a guest. On completion it retires its trigger. A changed inventory or unavailable dependency holds the action.
 
-Nine [recovery tests](test_resume_automation.py) pass, in addition to the original 31 workflow/template tests. The first live recovery restored ten timers; the native periodic invocation independently returned the same ten-restored/five-held state. The full-readiness release/return-record path has not been exercised against production while Forge-02 is unavailable; its policy gates are covered by isolated tests. Original STOP/started/boot receipts remain unchanged. Phoenix now records a partial restart and a specific Forge-02 recovery task rather than stale scheduled-only text.
+Ten [recovery tests](test_resume_automation.py) pass, in addition to the original 31 workflow/template tests. The first live recovery restored ten timers; the native periodic invocation independently returned the same ten-restored/five-held state. The full-readiness release/return-record path has not been exercised against production while Forge-02 is unavailable; its policy gates are covered by isolated tests. Original STOP/started/boot receipts remain unchanged. Phoenix now records a partial restart and a specific Forge-02 recovery task rather than stale scheduled-only text.
 
 Install the recovery worker in the existing operations directory; render the additional [service template](units/daemon-reboot-schedule-recovery-20261027.service.in) through the same private site input. As root on daemon-ops:
 
@@ -165,4 +165,76 @@ systemctl show daemon-reboot-schedule-recovery-20261027.service -p Result -p Exe
 
 Private runtime receipt: `automation-recovery.json` beside the operations worker. Phoenix receives `environment-restart-recovery-current.json`; the existing Work Queue, enterprise record and Security Improvements state the actual partial outcome. To retire only this optional recovery watcher, disable its timer; this does not undo schedules already restored or reset failed reboot evidence. Do not remove a hold or mark full acceptance merely to raise a dashboard score.
 
-Remote fallback checks found no SSH/web response at the current or previous management address, no SSH listener at link-local addresses derived from eight recorded physical NICs, and no response from the historical independent-management address. No protected independent-management credential profile was found. These bounded checks do not establish that no other management endpoint exists. No switch-policy, credential or additional reboot change was made.
+Remote fallback checks found no SSH/web response at the current or previous management address, no SSH listener at link-local addresses derived from eight recorded physical NICs, and no response from the historical independent-management address. The historical endpoint was subsequently identified as Caladan's controller, not Forge-02's. No protected Forge-02 independent-management credential profile was found. These bounded checks do not establish that no other management endpoint exists. No switch-policy, credential or additional reboot change was made.
+
+
+## Missing LACP negotiation: bounded remote diagnosis
+
+Both Forge-02 links negotiated 1 Gbps full duplex. The member monitor reported a defaulted partner (`F`) and no collecting/distributing flags (`C`/`D`); no partner system ID was received. A selected member and physical carrier therefore do not establish a working LACP bundle. RelayX had no bridge filters or hardware switch ACLs, and management VLAN membership was present.
+
+Two isolated alternatives were tried on one host port: untagged management access, then standalone tagged management access outside the failed bond. The tagged port was verified forwarding and learning. Neither restored a learned host identity, a DHCP lease or known-address SSH/web access. Targeted wake packets and one-at-a-time physical-link renegotiation also failed to restore management. Link-local multicast discovery produced other responders, but none matched Forge-02's existing trusted SSH identity. Four standard management-controller discovery queries produced no response; no credential guesses or authentication bypass were attempted.
+
+The DHCP client previously treated as a possible independent-management endpoint was positively matched to Caladan's local IPMI interface through its read-only API. It is not evidence of a Forge-02 address change. Selective review of the encrypted preboot archive found the expected static management declaration, automatic bond/bridge/VLAN declarations, and only the failed 10 Gb driver disabled among the network drivers reviewed. External interface includes were declared but their files were not in that archive; the review is therefore incomplete. The live host boot stage, loaded drivers and exact cause remain unverified.
+
+All temporary bridge/VLAN/bond edits were restored, both original ports are enabled, the completion hold is removed, and the independent native rollback timer completed successfully and disabled itself. Forge-01 and its witness retain quorum; NAS readiness and original mount identities still pass. **Forge-02 was not recovered.** The evidence points toward host boot/NIC/bond initialization, but does not prove a particular kernel, driver or hardware fault.
+
+### Actual diagnostic implementation and safeguards
+
+[forge02_port_recovery.py](forge02_port_recovery.py) is the latest, site-dependent tagged-port and link-renegotiation helper. It retains the original bond, selected VLAN members and administrative states, rejects unexpected scope or concurrent edits, admits only management traffic on the temporary path, and preserves unrelated VLAN additions during rollback. [Eleven tests](test_forge02_port_recovery.py) exercise foreign-edit rejection, unavailable/expired rollback gates, delayed hardware membership, failed restoration and idempotent native retries. Together with ten schedule-recovery tests and the original 31 tests, **52 isolated tests pass**. They do not establish live boot recovery.
+
+The original untagged trial encountered an early membership assertion; a subsequent independent read showed the intended management-only scope, and its native deadline restored the configuration. The latest helper polls for hardware membership instead of treating immediate programming latency as a result. Later checkpoint/mutation-order hardening is covered by isolated tests; a fresh deployment of the latest helper has not been exercised end to end.
+
+The additional hold in `resume_automation.py` prevents automatic schedule release or a completed recovery record while a temporary switch path is in use. Original STOP evidence and full-reboot acceptance remain unchanged.
+
+### Install and run only with current authorization
+
+This helper is fixed to the documented offline host, ports and management VLAN. It requires the established protected switch transport, verified SSH identities, the original private operation directory, and an independently authorized root deployment path. Review the current physical mapping and dependencies before use. It is not a general-purpose network installer. Stop if the host has active workloads, the checkpoint differs, the deadline is too close, or rollback cannot be verified.
+
+Install the helper at its existing operations path with owner/group `operator` and mode `0600`. Install the [exact system rollback service](units/daemon-forge02-port-recovery-20261027.service) as root:
+
+```sh
+install -o operator -g operator -m 0600 forge02_port_recovery.py /home/operator/daemon-ops/environment-restart-20261027/forge02_port_recovery.py
+install -m 0644 units/daemon-forge02-port-recovery-20261027.service /etc/systemd/system/
+runuser -u operator -- python3 /home/operator/daemon-ops/environment-restart-20261027/forge02_port_recovery.py prepare
+```
+
+After `prepare` has saved the original state and established the completion hold, generate a fresh private deadline and persistent system timer as root. Do not reuse an expired calendar or overlap trials:
+
+```sh
+python3 - <<'PYROOT'
+import pathlib,pwd,datetime,json,os,subprocess
+base=pathlib.Path('/home/operator/daemon-ops/environment-restart-20261027')
+assert (base/'temporary-switch-recovery-active').exists()
+assert subprocess.run(['systemctl','is-active','--quiet','daemon-forge02-port-recovery-20261027.timer']).returncode!=0
+account=pwd.getpwnam('operator')
+due=datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(seconds=180)
+p=base/'temporary-port-rollback-deadline.json'
+p.write_text(json.dumps({'restore_at_utc':due.isoformat(),'system_scheduler':True}))
+os.chown(p,account.pw_uid,account.pw_gid);p.chmod(0o600)
+p=pathlib.Path('/etc/systemd/system/daemon-forge02-port-recovery-20261027.timer')
+p.write_text('[Unit]\nDescription=Bounded Forge-02 diagnostic rollback\n[Timer]\nOnCalendar='+due.strftime('%Y-%m-%d %H:%M:%S UTC')+'\nPersistent=true\nAccuracySec=1s\n[Install]\nWantedBy=timers.target\n')
+p.chmod(0o644)
+subprocess.run(['systemd-analyze','verify',str(p),'/etc/systemd/system/daemon-forge02-port-recovery-20261027.service'],check=True)
+subprocess.run(['systemctl','daemon-reload'],check=True)
+subprocess.run(['systemctl','enable','--now',p.name],check=True)
+PYROOT
+```
+
+Choose one operation as `operator` within that fresh deadline:
+
+```sh
+# Tagged management-only bypass on the selected port:
+python3 /home/operator/daemon-ops/environment-restart-20261027/forge02_port_recovery.py apply
+# Or one-at-a-time link renegotiation, under separate reviewed preparation:
+python3 /home/operator/daemon-ops/environment-restart-20261027/forge02_port_recovery.py bounce
+```
+
+Observe the actual path and use existing pinned identities for any newly reachable host. The native job restores the original state independently of the interactive process. An early manual rollback is also available:
+
+```sh
+python3 /home/operator/daemon-ops/environment-restart-20261027/forge02_port_recovery.py rollback
+systemctl show daemon-forge02-port-recovery-20261027.service -p Result -p ExecMainStatus
+systemctl show daemon-forge02-port-recovery-20261027.timer -p ActiveState -p UnitFileState
+```
+
+Require original bond/VLAN membership and enabled-state verification, an absent temporary port and completion hold, `Result=success` and `ExecMainStatus=0`. After its deadline the timer must be inactive/disabled. A failed check retains the hold and checkpoint; do not manufacture a completed result or reset the checkpoint. Runtime artifacts remain private. No installer, firewall change, VPN change, expected-vote reduction, host power-cycle or forced guest shutdown is part of this helper.

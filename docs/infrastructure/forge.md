@@ -1,6 +1,8 @@
 # Forge — compute and recovery
 
-> **October 27 operating checkpoint:** Forge-02 management has not returned after the scheduled restart. Its current boot stage cannot be verified remotely, and the operator is away without physical access. Both links are physically up, with one active LACP member; the cause remains unverified. Forge-01 was not rebooted and remains quorate with the Arrakis witness. Further installation work is held. [Observed outcome and guarded schedule recovery](../../assessments/full-infrastructure-restart/2026-10-27/README.md#actual-outcome-and-recovery--october-27).
+> **October 27 operating checkpoint:** Forge-02 management has not returned after the scheduled restart. Its current boot stage cannot be verified remotely, and the operator is away without physical access. Both links are physically up, with one switch-selected fallback member and a defaulted LACP partner; the cause remains unverified. Forge-01 was not rebooted and remains quorate with the Arrakis witness. Further installation work is held. [Observed outcome and guarded schedule recovery](../../assessments/full-infrastructure-restart/2026-10-27/README.md#actual-outcome-and-recovery--october-27).
+
+The current link failure is more specific than physical carrier: the LACP peer is defaulted and neither alternative management path recovered the host. [Remote diagnosis, original-state restoration and exact remaining limits](../../assessments/full-infrastructure-restart/2026-10-27/README.md#missing-lacp-negotiation-bounded-remote-diagnosis).
 
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
