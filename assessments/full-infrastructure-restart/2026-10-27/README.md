@@ -1,5 +1,7 @@
 # Staged network reboot — October 27
 
+> **Current recovery correction:** The original morning sequence stopped; later kernel boot evidence shows Forge-01 and the controller restarted that afternoon. Enabled timers then reactivated despite the old receipt calling them held. [Persistent hold enforcement, exact source, commands, tests and bounded acceptance](PERSISTENT-HOLDS.md) supersedes that enforcement claim. Full reboot acceptance remains incomplete.
+
 The **October 27, 2026, 08:15 America/New_York (12:15 UTC)** restart started, verified four physical-system boots, and stopped when Forge-02's management path did not return. Forge-01 and its remaining guests were not rebooted. Full acceptance is incomplete. The preparation receipt below remains a dated historical snapshot, not a claim that the whole reboot passed.
 
 The scope is Cerberus, RelayX, Arrakis, Caladan, Forge-02, Forge-01 and the eleven guests already running on Forge-01. Forge-02 is empty. Powered-off guests remain off. User devices and ISP equipment are outside this operation. Wi-Fi Internet and WireGuard temporarily disconnect when the network appliances reboot. Their configuration is preserved.

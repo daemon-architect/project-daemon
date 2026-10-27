@@ -1,0 +1,61 @@
+{
+  "observed_at_utc": "2026-10-27T21:37:23.328629+00:00",
+  "holds": [
+    {
+      "unit": "daemon-internet-update-control.timer",
+      "active_state": "inactive",
+      "enable_policy": "enabled",
+      "persistent_override_loaded": true,
+      "marker_root_owned": true,
+      "override_root_owned": true,
+      "no_future_deadline": true
+    },
+    {
+      "unit": "daemon-enterprise-update-cycle.timer",
+      "active_state": "inactive",
+      "enable_policy": "enabled",
+      "persistent_override_loaded": true,
+      "marker_root_owned": true,
+      "override_root_owned": true,
+      "no_future_deadline": true
+    },
+    {
+      "unit": "daemon-threadfin-update.timer",
+      "active_state": "inactive",
+      "enable_policy": "enabled",
+      "persistent_override_loaded": true,
+      "marker_root_owned": true,
+      "override_root_owned": true,
+      "no_future_deadline": true
+    },
+    {
+      "unit": "daemon-hypervisor-updates.timer",
+      "active_state": "inactive",
+      "enable_policy": "enabled",
+      "persistent_override_loaded": true,
+      "marker_root_owned": true,
+      "override_root_owned": true,
+      "no_future_deadline": true
+    },
+    {
+      "unit": "daemon-forge02-config-backup.timer",
+      "active_state": "inactive",
+      "enable_policy": "enabled",
+      "persistent_override_loaded": true,
+      "marker_root_owned": true,
+      "override_root_owned": true,
+      "no_future_deadline": true
+    }
+  ],
+  "verification_method": "read-only installed file, loaded DropInPaths, marker ownership and inactive timer inspection",
+  "live_timer_start_tested": false,
+  "application_services_stopped": false,
+  "cold_boot_retested": false,
+  "component_tests_passed": 20,
+  "observed_boots_utc": {
+    "forge01": "2026-10-27T18:41:39+00:00",
+    "controller": "2026-10-27T18:44:29+00:00"
+  },
+  "cause_of_later_boots": "not established",
+  "full_reboot_accepted": false
+}
