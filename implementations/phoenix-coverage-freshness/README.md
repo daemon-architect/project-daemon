@@ -1,5 +1,7 @@
 # Phoenix R67: autonomous coverage freshness
 
+> **Deployed cadence update — October 27:** The base timer and earlier completion-relative override are superseded by a later calendar override after an elapsed-state stall. [Current scheduling source, all affected observers, acceptance and rollback](../monitoring/observer-calendar-recovery/README.md). Collector and recovery policy are unchanged.
+
 System context: [phoenix](../../docs/infrastructure/phoenix.md) · [wazuh](../../docs/infrastructure/wazuh.md) · [Automation explanation](../../docs/reference/automation.md) · [Engineering decisions](../../docs/decisions/README.md)
 
 Deployed 2026-10-25. Existing collection timers did not independently prove that their output remained fresh. The new controller watchdog checks top-level and nested timestamps every minute, verifies the expected schedules, and refreshes only allowlisted read-only collectors when evidence is missing, unavailable or expired.

@@ -1,0 +1,199 @@
+{
+  "status": "PASS_SCHEDULING_ACCEPTANCE_ONLY",
+  "runtime": {
+    "python": "3.13.5",
+    "systemd": "systemd 257 (257.13-1~deb13u1)",
+    "os": "Debian GNU/Linux 13 (trixie)"
+  },
+  "verification": {
+    "observed_at_utc": "2026-10-27T21:01:07.794671+00:00",
+    "timers": [
+      {
+        "name": "daemon-argus-correlator",
+        "cadence_seconds": 60,
+        "TimersCalendar": "{ OnCalendar=*-*-* *:*:00 ; next_elapse=Tue 2026-10-27 17:02:00 EDT }",
+        "NextElapseUSecRealtime": "Tue 2026-10-27 17:02:00 EDT",
+        "LastTriggerUSec": "Tue 2026-10-27 17:01:00 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "completed_runs_since_repair": 9,
+        "recent_completion_times_utc": [
+          "2026-10-27T20:59:00.903265+00:00",
+          "2026-10-27T21:00:00.926619+00:00",
+          "2026-10-27T21:01:00.418889+00:00"
+        ],
+        "native_failure_entries": 0
+      },
+      {
+        "name": "daemon-argus-detection-bridge",
+        "cadence_seconds": 30,
+        "TimersCalendar": "{ OnCalendar=*-*-* *:*:00,30 ; next_elapse=Tue 2026-10-27 17:01:30 EDT }",
+        "NextElapseUSecRealtime": "Tue 2026-10-27 17:01:30 EDT",
+        "LastTriggerUSec": "Tue 2026-10-27 17:01:00 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "completed_runs_since_repair": 17,
+        "recent_completion_times_utc": [
+          "2026-10-27T21:00:01.342568+00:00",
+          "2026-10-27T21:00:31.094261+00:00",
+          "2026-10-27T21:01:00.652907+00:00"
+        ],
+        "native_failure_entries": 0
+      },
+      {
+        "name": "daemon-coverage-freshness",
+        "cadence_seconds": 60,
+        "TimersCalendar": "{ OnCalendar=*-*-* *:*:00 ; next_elapse=Tue 2026-10-27 17:01:00 EDT }",
+        "NextElapseUSecRealtime": "Tue 2026-10-27 17:01:09 EDT",
+        "LastTriggerUSec": "Tue 2026-10-27 17:00:07 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "completed_runs_since_repair": 8,
+        "recent_completion_times_utc": [
+          "2026-10-27T20:58:01.528281+00:00",
+          "2026-10-27T20:59:04.736385+00:00",
+          "2026-10-27T21:00:08.234204+00:00"
+        ],
+        "native_failure_entries": 0
+      },
+      {
+        "name": "daemon-plex-usage",
+        "cadence_seconds": 30,
+        "TimersCalendar": "{ OnCalendar=*-*-* *:*:00,30 ; next_elapse=Tue 2026-10-27 17:01:30 EDT }",
+        "NextElapseUSecRealtime": "Tue 2026-10-27 17:01:30 EDT",
+        "LastTriggerUSec": "Tue 2026-10-27 17:01:00 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "completed_runs_since_repair": 17,
+        "recent_completion_times_utc": [
+          "2026-10-27T21:00:01.814793+00:00",
+          "2026-10-27T21:00:31.879416+00:00",
+          "2026-10-27T21:01:01.146095+00:00"
+        ],
+        "native_failure_entries": 0
+      },
+      {
+        "name": "daemon-security-attention",
+        "cadence_seconds": 60,
+        "TimersCalendar": "{ OnCalendar=*-*-* *:*:00 ; next_elapse=Tue 2026-10-27 17:02:00 EDT }",
+        "NextElapseUSecRealtime": "Tue 2026-10-27 17:02:00 EDT",
+        "LastTriggerUSec": "Tue 2026-10-27 17:01:00 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "completed_runs_since_repair": 9,
+        "recent_completion_times_utc": [
+          "2026-10-27T20:59:00.962974+00:00",
+          "2026-10-27T21:00:00.951649+00:00",
+          "2026-10-27T21:01:00.410792+00:00"
+        ],
+        "native_failure_entries": 0
+      },
+      {
+        "name": "daemon-security-confidence",
+        "cadence_seconds": 60,
+        "TimersCalendar": "{ OnCalendar=*-*-* *:*:00 ; next_elapse=Tue 2026-10-27 17:02:00 EDT }",
+        "NextElapseUSecRealtime": "Tue 2026-10-27 17:02:00 EDT",
+        "LastTriggerUSec": "Tue 2026-10-27 17:01:00 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "completed_runs_since_repair": 9,
+        "recent_completion_times_utc": [
+          "2026-10-27T20:59:00.923899+00:00",
+          "2026-10-27T21:00:00.951771+00:00",
+          "2026-10-27T21:01:00.377304+00:00"
+        ],
+        "native_failure_entries": 0
+      },
+      {
+        "name": "daemon-security-corroboration",
+        "cadence_seconds": 60,
+        "TimersCalendar": "{ OnCalendar=*-*-* *:*:00 ; next_elapse=Tue 2026-10-27 17:02:00 EDT }",
+        "NextElapseUSecRealtime": "Tue 2026-10-27 17:02:00 EDT",
+        "LastTriggerUSec": "Tue 2026-10-27 17:01:00 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "completed_runs_since_repair": 9,
+        "recent_completion_times_utc": [
+          "2026-10-27T20:59:00.953704+00:00",
+          "2026-10-27T21:00:00.959722+00:00",
+          "2026-10-27T21:01:00.417533+00:00"
+        ],
+        "native_failure_entries": 0
+      },
+      {
+        "name": "daemon-security-response-proposals",
+        "cadence_seconds": 30,
+        "TimersCalendar": "{ OnCalendar=*-*-* *:*:00,30 ; next_elapse=Tue 2026-10-27 17:01:30 EDT }",
+        "NextElapseUSecRealtime": "Tue 2026-10-27 17:01:30 EDT",
+        "LastTriggerUSec": "Tue 2026-10-27 17:01:00 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "completed_runs_since_repair": 17,
+        "recent_completion_times_utc": [
+          "2026-10-27T21:00:00.971994+00:00",
+          "2026-10-27T21:00:30.851856+00:00",
+          "2026-10-27T21:01:00.429207+00:00"
+        ],
+        "native_failure_entries": 0
+      },
+      {
+        "name": "daemon-service-directory",
+        "cadence_seconds": 180,
+        "TimersCalendar": "{ OnCalendar=*-*-* *:00/3:00 ; next_elapse=Tue 2026-10-27 17:03:00 EDT }",
+        "NextElapseUSecRealtime": "Tue 2026-10-27 17:03:00 EDT",
+        "LastTriggerUSec": "Tue 2026-10-27 17:00:00 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "completed_runs_since_repair": 4,
+        "recent_completion_times_utc": [
+          "2026-10-27T20:54:02.583906+00:00",
+          "2026-10-27T20:57:02.597032+00:00",
+          "2026-10-27T21:00:02.652738+00:00"
+        ],
+        "native_failure_entries": 0
+      },
+      {
+        "name": "phoenix-transaction-observer",
+        "cadence_seconds": 60,
+        "TimersCalendar": "{ OnCalendar=*-*-* *:*:00 ; next_elapse=Tue 2026-10-27 17:02:00 EDT }",
+        "NextElapseUSecRealtime": "Tue 2026-10-27 17:02:00 EDT",
+        "LastTriggerUSec": "Tue 2026-10-27 17:01:00 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "completed_runs_since_repair": 9,
+        "recent_completion_times_utc": [
+          "2026-10-27T20:59:01.005468+00:00",
+          "2026-10-27T21:00:01.007138+00:00",
+          "2026-10-27T21:01:00.475545+00:00"
+        ],
+        "native_failure_entries": 0
+      },
+      {
+        "name": "phoenix-watchdog",
+        "cadence_seconds": 60,
+        "TimersCalendar": "{ OnCalendar=*-*-* *:*:00 ; next_elapse=Tue 2026-10-27 17:02:00 EDT }",
+        "NextElapseUSecRealtime": "Tue 2026-10-27 17:02:00 EDT",
+        "LastTriggerUSec": "Tue 2026-10-27 17:01:00 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "completed_runs_since_repair": 9,
+        "recent_completion_times_utc": [
+          "2026-10-27T20:59:00.909494+00:00",
+          "2026-10-27T21:00:00.914432+00:00",
+          "2026-10-27T21:01:00.383384+00:00"
+        ],
+        "native_failure_entries": 0
+      }
+    ],
+    "at_least_two_automatic_completions_each": true,
+    "coverage_receipt_age_seconds": 60,
+    "coverage_report_state": "attention",
+    "api_start_unchanged": true,
+    "remaining_recurring_elapsed_timers": [],
+    "acceptance_passed": true,
+    "cold_boot_retested": false,
+    "limit": "Scheduling recovery and native executions only; genuine coverage findings remain visible. No full reboot, authenticated UI, playback or end-to-end detection acceptance.",
+    "rollback_exercised": false,
+    "rollback_checkpoint_provenance_validated_read_only": true
+  }
+}

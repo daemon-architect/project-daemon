@@ -135,3 +135,6 @@ Related: [Infrastructure index](README.md) · [Full capability map](../showcase/
 ## Dynamic RelayX health evidence
 
 Operate → Traffic paths → Detection and switch health now displays native observer version, reported ports and Caladan/Forge-02 member/carrier counts in the existing expandable RelayX detail. [Actual collector template, native units, parser, tests, screenshot and source-to-index acceptance](../../implementations/relayx-health/README.md). Stale, legacy or inconsistent membership cannot pass. No frontend version was invented for this collector-only change; existing capture-loss/canary results remain independent.
+
+
+**Observer scheduling:** Eleven reporting jobs retain their original 30/60/180-second cadences through persistent calendar overrides after enabled timers were found elapsed with no next run. Require a future deadline, advancing receipts and actual native completions; enabled state alone is insufficient. The current source, dependency scope, deployment, rollback and bounded evidence are [documented together](../../implementations/monitoring/observer-calendar-recovery/README.md). Full reboot and long-term unattended acceptance remain separate.

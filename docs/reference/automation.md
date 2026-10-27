@@ -155,3 +155,6 @@ The read-only Linux probe now includes newly enabled system timers on every run 
 ## Prepared inference VM — base OS only
 
 [Build and bootstrap recovery inputs](../../implementations/local-inference-base/README.md) explain the corrected disk boot order, lowercase MAC match, primary-group collision, false-ready prevention and systemd-ordering repair. The actual base worker, guest unit, private-input schema, commands and acceptance are published. DAEMON-LLM-01 was shut down after base checks and remains manual-start. No inference application/model, continuous security enrollment, backup/restore acceptance or runtime AI capability is claimed.
+
+
+**Observer scheduling:** Eleven reporting jobs retain their original 30/60/180-second cadences through persistent calendar overrides after enabled timers were found elapsed with no next run. Require a future deadline, advancing receipts and actual native completions; enabled state alone is insufficient. The current source, dependency scope, deployment, rollback and bounded evidence are [documented together](../../implementations/monitoring/observer-calendar-recovery/README.md). Full reboot and long-term unattended acceptance remain separate.
