@@ -1,0 +1,132 @@
+# Staged network reboot — October 27
+
+At the operator's request, a one-time restart is armed for **October 27, 2026, 08:15 America/New_York (12:15 UTC)**. This checkpoint records preparation and live preflight, **not a completed reboot**. The earlier October 26 exercise was aborted; it remains historical evidence.
+
+The scope is Cerberus, RelayX, Arrakis, Caladan, Forge-02, Forge-01 and the eleven guests already running on Forge-01. Forge-02 is empty. Powered-off guests remain off. User devices and ISP equipment are outside this operation. Wi-Fi Internet and WireGuard temporarily disconnect when the network appliances reboot. Their configuration is preserved.
+
+## What runs and why
+
+1. The system timer starts the coordinator as the operations user, using its existing unlocked SSH agent. A five-minute execution window and durable one-attempt marker prevent an unexpected late or repeated reboot. The timer disables itself before execution; it is not persistent across a missed deadline.
+2. Read-only preflight requires RelayX reboot permission, two available compute nodes with three quorum votes, no active Proxmox task, the exact running inventory, local boot/EFI disks, enabled guest autoboot, healthy/unlocked NAS pools, stored native unlock records and no NAS jobs. It also checks firewall DNS, packet filtering, WireGuard interfaces and absence of a firmware update.
+3. Scheduled backup/update work and storage consumers are paused. The three media guests stop gracefully before their host filesystem shares are unmounted. VM disks and virtiofs shares are classified separately. Unexpected filesystem consumers or shared VM disks stop the plan. LOG retains local ingestion while its NAS archive mount is disconnected.
+4. Cerberus and RelayX reboot in turn. Each must return before the next stage. NAS systems then reboot individually. Changed boot evidence, ONLINE pools, unlocked datasets and restored quorum are required before storage consumers resume.
+5. Empty Forge-02 reboots first. The final Forge-01 worker gracefully stops the eleven guests, keeping the controller and operations VM until last, then reboots the host. It never force-stops a guest. A failed shutdown attempts guest/schedule restoration and records failures.
+6. Native boot and controller service verifiers survive the operations VM shutting down. They check the original guest set, required mounts, quorum, trusted Phoenix/CA HTTPS and DNS, required application units, Plex identity HTTP, Security Onion running-container health, activation of already installed media kernels, and fresh available telemetry. Wazuh uses its existing fixed read-only SSH probe; general guest execution remains disabled. Git adds a native guest-agent service check to its listener check.
+
+Running guests alone cannot produce application success. Known integrity differences and packet-capture loss remain separate findings. These checks do not establish TV playback, an external client's WireGuard path, authenticated application use, complete detection ingestion or backup-restore recovery.
+
+## Source and prerequisites
+
+| File | Role |
+| --- | --- |
+| [coordinator.py](coordinator.py) | Permission, inventory, storage and quorum gates; ordered reboot; checkpoints; final handoff supervision |
+| [forge_restart.py](forge_restart.py) | No-force guest shutdown, host reboot, abort restoration and persistent host acceptance |
+| [application_acceptance.py](application_acceptance.py) | Bounded post-boot checks, Phoenix task/result updates and successful timer retirement |
+| [units](units/) | Exact deployed unit structure; address-bearing units are explicit templates |
+| [application-config.json.in](application-config.json.in) | Actual non-secret configuration structure with address/DNS placeholders |
+| [bootstrap](bootstrap/) | Sanitized transport and native NAS-helper implementation used by this operation |
+| [SOURCE-INDEX.json](SOURCE-INDEX.json) | Mapping to operations-source locations |
+| [verification.json](verification.json) | Reviewed preparation receipt; execution remains pending |
+
+The verified platform is Debian 13/Python 3.13 on controller/operations hosts, Proxmox VE 9.2 on both Forge hosts, TrueNAS 25.10.7, RouterOS 7.24.2 and OPNsense 26.7.6_3. No CPU/RAM allocation or firmware change is included. Reuse the running infrastructure and its documented storage mounts, protected identities and independently verified SSH host pins. No identity, private key, unlock key, token or password is supplied by this package.
+
+The coordinator imports the established operations transports, `relayx-onion/switch.py` and `environment-restart-20261020/restart_nas.py`. The dated helper path is a dependency, not evidence that a migration is still running. Bootstrap files retain the code used by this workflow. The logging transport is an imported-function subset; its unused unrestricted Wazuh-shell branch is deliberately unavailable. Switch/NAS helpers omit their unrelated standalone execution entry points. These subsets are not replacements for the full operational tools.
+
+## Build inputs and deployment order
+
+This is a **dated, site-dependent operation**, not an unattended installer for a new lab. The workers and units were deployed and inspected. A fresh machine rebuild or consolidated bootstrap from these templates has not been executed. Protected authentication/bootstrap, existing Phoenix APIs, current mounts, the Arrakis quorum witness, and native guest startup policies are prerequisites.
+
+1. Copy `site.json.example` to a private file, mode `0600`, and fill its explicit address/DNS placeholders inside the lab. Render templates without performing any operation:
+
+   ```sh
+   chmod 600 /protected/site.json
+   python3 render.py /protected/site.json /protected/reboot-rendered
+   python3 -B -m unittest discover -s . -p 'test_*.py' -v
+   ```
+
+2. Place rendered transport files at their indexed paths under `/home/operator/daemon-ops`, preserving the existing protected authentication and known-hosts files. Place this operation's three workers under `environment-restart-20261027/`. Do not overwrite established full transport modules with the publication subsets. On a new environment, review the import subset against the existing source before installing it.
+3. On **Forge-01**, as root, prepare `/var/lib/daemon/environment-restart-20261027` mode `0700`; install `forge_restart.py` mode `0600`. Create `host-plan.json` containing the current `/proc/sys/kernel/random/boot_id`, the explicit `EXPECTED` guest list and the protected controller address as `controller`. Create `host-status.json` with `{"state":"SCHEDULED_NOT_EXECUTED"}`. Install the supplied host-verifier unit:
+
+   ```sh
+   install -d -m 0700 /var/lib/daemon/environment-restart-20261027
+   install -m 0600 forge_restart.py /var/lib/daemon/environment-restart-20261027/forge_restart.py
+   install -m 0644 units/daemon-full-environment-boot-verify-20261027.service /etc/systemd/system/
+   systemd-analyze verify /etc/systemd/system/daemon-full-environment-boot-verify-20261027.service
+   systemctl disable daemon-environment-boot-verify.service
+   systemctl daemon-reload
+   systemctl enable daemon-full-environment-boot-verify-20261027.service
+   ```
+
+   Create the host plan before enabling the verifier, using the private rendered site input:
+
+   ```sh
+   python3 - /protected/site.json <<'PY'
+   import ast,json,pathlib,sys
+   b=pathlib.Path('/var/lib/daemon/environment-restart-20261027')
+   tree=ast.parse((b/'forge_restart.py').read_text())
+   expected=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(x,ast.Name) and x.id=='EXPECTED' for x in n.targets))
+   site=json.loads(pathlib.Path(sys.argv[1]).read_text())
+   values={'host-plan.json':{'boot_id':pathlib.Path('/proc/sys/kernel/random/boot_id').read_text().strip(),'expected':sorted(expected),'controller':site['CTRL_ADDRESS']},'host-status.json':{'state':'SCHEDULED_NOT_EXECUTED'}}
+   for name,value in values.items():
+       p=b/name
+       with p.open('x') as stream:stream.write(json.dumps(value))
+       p.chmod(0o600)
+   PY
+   ```
+
+   Record previous unit enablement before retiring the older exercise verifier. The coordinator refreshes this new host plan immediately before the final handoff. Preserve any existing checkpoint; never erase an attempted run to make it reusable.
+4. On **CTRL-01**, as root, install `application_acceptance.py` and rendered `config.json` under the same private state directory, mode `0600`. Install both supplied service-verification units. Its `task_title` must identify the existing Phoenix work-queue item for this operation. Retire the older exercise timer and enable the new guarded one:
+
+   ```sh
+   install -d -m 0700 /var/lib/daemon/environment-restart-20261027
+   install -m 0600 application_acceptance.py /var/lib/daemon/environment-restart-20261027/
+   install -m 0600 /protected/reboot-rendered/application-config.json /var/lib/daemon/environment-restart-20261027/config.json
+   install -m 0644 units/daemon-full-environment-service-verify-20261027.service units/daemon-full-environment-service-verify-20261027.timer /etc/systemd/system/
+   systemd-analyze verify /etc/systemd/system/daemon-full-environment-service-verify-20261027.service /etc/systemd/system/daemon-full-environment-service-verify-20261027.timer
+   systemctl disable --now daemon-environment-service-verify.timer
+   systemctl daemon-reload
+   systemctl enable --now daemon-full-environment-service-verify-20261027.timer
+   ```
+
+   The timer performs no acceptance publication until the coordinator has written final-handoff evidence. Interrupted checks retry. Successful acceptance updates the task, enterprise record and Security Improvements, then disables this exercise-specific timer.
+5. On **daemon-ops**, as root, install the rendered scheduler service, its one-time calendar timer, and the retained preflight unit under `/etc/systemd/system`. Keep the operations directory private and the existing agent unlocked. Validate without executing the restart:
+
+   ```sh
+   install -m 0644 /protected/reboot-rendered/units/daemon-full-reboot-20261027.service /protected/reboot-rendered/units/daemon-full-reboot-final-preflight-20261027.service units/daemon-full-reboot-20261027.timer /etc/systemd/system/
+   systemd-analyze verify /etc/systemd/system/daemon-full-reboot-20261027.service /etc/systemd/system/daemon-full-reboot-20261027.timer /etc/systemd/system/daemon-full-reboot-final-preflight-20261027.service
+   systemctl daemon-reload
+   systemctl start daemon-full-reboot-final-preflight-20261027.service
+   systemctl show daemon-full-reboot-final-preflight-20261027.service -p Result -p ExecMainStatus -p SubState
+   systemd-analyze calendar '2026-10-27 12:15:00 UTC'
+   ```
+
+   Required result: `Result=success`, `ExecMainStatus=0`, `SubState=exited`, and the exact requested next time. A missing permission, unlocked-agent failure, changed inventory, busy storage or failed safety gate is a stop condition. No force action or permission bypass is an alternative.
+6. Only after those checks and explicit reboot authorization, arm:
+
+   ```sh
+   systemctl enable --now daemon-full-reboot-20261027.timer
+   systemctl show daemon-full-reboot-20261027.timer -p ActiveState -p NextElapseUSecRealtime
+   ```
+
+The coordinator's `START_AT`, timer calendar, namespaces and explicit inventory belong to this date. After it passes, do not reuse this job by starting it manually. A future exercise needs a newly reviewed date/namespace, current inventory and preflight.
+
+## Acceptance and failure handling
+
+The native retirement fixture executed as the operations user and successfully left its own timer disabled/inactive. Twenty-eight isolated tests cover parser formats, permission-list handling, early/late rejection, shutdown/restoration, virtiofs versus disk dependencies, missing boot evidence, stale proof, cluster/kernel/HTTPS/freshness failures and restricted-probe rejection. Three additional template-rendering tests validate configuration keys, input rejection and syntax without reaching the lab.
+
+After execution, inspect:
+
+```sh
+# Forge-01
+systemctl status daemon-full-environment-boot-verify-20261027.service
+# Controller
+systemctl status daemon-full-environment-service-verify-20261027.service
+# Operations host
+systemctl status daemon-full-reboot-20261027.timer
+```
+
+Private receipts are `host-status.json` on Forge and `application-result.json` on CTRL under `/var/lib/daemon/environment-restart-20261027/`. Phoenix displays the task and Security Improvements; the current receipt remains `/opt/daemon/state/phoenix/environment-restart-current.json`. `PASS_BOUNDED_SERVICE_ACCEPTANCE` is meaningful only within its stated scope. A deadline failure remains visible and is not converted to success by editing status files.
+
+Before execution, cancel with `systemctl disable --now daemon-full-reboot-20261027.timer`. **Do not stop a coordinator already quiescing storage.** Let its guarded restoration run. If NAS unlock or quorum fails, consumers remain held instead of forcing unmounts, reducing quorum requirements or substituting old data. Physical boot failure requires console/independent management access. Existing datasets, credentials, backups and network policy are not rewritten by this operation.
+
+To retire this exercise before execution, disable its timer and new verifiers, then restore older verifier enablement only if the protected previous-unit-state checkpoints say they were enabled. Retain attempted-run checkpoints. Removing these optional verifiers does not undo storage encryption or a completed reboot.

@@ -1,0 +1,9 @@
+[Unit]
+Description=One-time full network restart at 08:15 Eastern on October 27
+[Timer]
+OnCalendar=2026-10-27 12:15:00 UTC
+AccuracySec=1s
+RandomizedDelaySec=0
+Persistent=false
+[Install]
+WantedBy=timers.target

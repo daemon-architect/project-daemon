@@ -1,0 +1,92 @@
+"""Staged NAS restart; no forced guest stop, no forced unmount, no secret output."""
+import sys,json,time,pathlib,importlib.util
+sys.path.insert(0,'/home/operator/daemon-ops')
+import tls_logging as t
+B=pathlib.Path(__file__).parent
+spec=importlib.util.spec_from_file_location('a','/home/operator/daemon-ops/caladan-migration/access.py');a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a)
+def receipt(name,d):
+ p=B/(name+'.json');p.write_text(json.dumps(d,indent=2));p.chmod(0o600)
+ print(json.dumps({'stage':name,**d}),flush=True)
+BASE='''import subprocess,json,pathlib,time,sys,os
+os.umask(0o077)
+B=pathlib.Path('/var/lib/daemon/environment-restart-20261020');B.mkdir(parents=True,exist_ok=True)
+def run(args,timeout=60):
+ p=subprocess.run(args,capture_output=True,text=True,timeout=timeout)
+ if p.returncode:raise RuntimeError('Command failed: '+args[0])
+ return p.stdout.strip()
+def active(n):return run(['systemctl','show',n,'-p','ActiveState','--value'])=='active'
+'''
+FORGE_PREP=BASE+'''
+assert not (B/'forge.json').exists(),'Checkpoint already exists'
+assert json.loads(run(['pvesh','get','/nodes/forge-01/tasks','--source','active','--output-format','json']))==[]
+rows=json.loads(run(['pvesh','get','/cluster/resources','--type','vm','--output-format','json']))
+d={'guests':[x['vmid'] for x in rows if x.get('status')=='running' and x['vmid'] in (529,531,532)],'units':{n:active(n) for n in ['pvestatd','pvescheduler','daemon-media-boot-recovery.timer']},'mounts':[]}
+for x in rows:
+ if x.get('status')!='running':continue
+ c=json.loads(run(['pvesh','get','/nodes/forge-01/qemu/'+str(x['vmid'])+'/config','--output-format','json']))
+ assert all(not str(v).startswith(('VM:','ISO:','BACKUP:','backup-caladan:','lab-baselines-caladan:')) for k,v in c.items() if k.startswith(('scsi','virtio','sata','ide','efidisk')) and k[-1:].isdigit())
+for line in pathlib.Path('/proc/mounts').read_text().splitlines():
+ f=line.split()
+ if f[2] in ('cifs','nfs','nfs4') and any(ip in f[0] for ip in ['{{ARRAKIS_ADDRESS}}','{{CALADAN_ADDRESS}}']):d['mounts'].append({'source':f[0],'target':f[1],'type':f[2]})
+(B/'forge.json').write_text(json.dumps(d))
+for n,v in d['units'].items():
+ if v:run(['systemctl','stop',n])
+for vm in d['guests']:
+ run(['qm','shutdown',str(vm),'--timeout','180'],200)
+ assert run(['qm','status',str(vm)])=='status: stopped'
+for m in sorted(d['mounts'],key=lambda x:len(x['target']),reverse=True):
+ for i in range(20):
+  p=subprocess.run(['umount',m['target']],capture_output=True,text=True,timeout=30)
+  if p.returncode==0:break
+  assert 'busy' in p.stderr.lower(),'Unmount failed'
+  time.sleep(3)
+ else:raise RuntimeError('Mount remains busy')
+print(json.dumps({'paused':True,'guests':d['guests'],'mounts':len(d['mounts'])}))
+'''
+LOG_PREP=BASE+'''
+assert not (B/'log.json').exists()
+d={'timer':active('daemon-log-sync.timer'),'automount':active('archive.automount')}
+(B/'log.json').write_text(json.dumps(d))
+script=pathlib.Path('/usr/local/sbin/daemon-log-sync').read_text()
+assert 'rsync -a ' in script and '--delete' not in script and '--remove-source-files' not in script
+run(['systemctl','stop','daemon-log-sync.timer','daemon-log-sync.service'],90)
+run(['systemctl','stop','archive.automount','archive.mount'],90)
+print(json.dumps({'archive_paused':True,'local_logging_unchanged':True}))
+'''
+FORGE_RESUME=BASE+'''
+d=json.loads((B/'forge.json').read_text())
+for m in sorted(d['mounts'],key=lambda x:len(x['target'])):
+ if subprocess.run(['mountpoint','-q',m['target']]).returncode:
+  if m['target'].startswith('/mnt/pve/'):
+   run(['perl','-MPVE::Storage','-e','PVE::Storage::activate_storage(PVE::Storage::config(),$ARGV[0]);',m['target'].split('/')[-1]],90)
+  else:run(['mount',m['target']],90)
+ p=run(['findmnt','-rn','-M',m['target'],'-t','cifs,nfs,nfs4','-o','SOURCE'])
+ assert p==m['source'],'Mount source differs'
+for n,v in d['units'].items():
+ if v:run(['systemctl','start',n])
+for vm in d['guests']:
+ if run(['qm','status',str(vm)])=='status: stopped':run(['qm','start',str(vm)],150)
+print(json.dumps({'restored':True,'mounts_verified':len(d['mounts']),'guests':d['guests']}))
+'''
+LOG_RESUME=BASE+'''
+d=json.loads((B/'log.json').read_text())
+if d['automount']:run(['systemctl','start','archive.automount'])
+run(['systemctl','start','archive.mount'],90)
+assert run(['findmnt','-rn','-M','/archive','-t','nfs,nfs4','-o','SOURCE'])=='{{ARRAKIS_ADDRESS}}:/mnt/Datastore00/encrypted/daemon-logs'
+if d['timer']:run(['systemctl','start','daemon-log-sync.timer'])
+print(json.dumps({'archive_restored':True}))
+'''
+def nas(name,code,timeout=60):
+ if name=='arrakis':return t.host(name,code,timeout=timeout)
+ return a.run(code,timeout=timeout)
+HEALTH='''import json,pathlib
+from truenas_api_client import Client
+with Client(log_py_exceptions=False) as c:
+ pools=c.call('pool.query')
+ ds=c.call('pool.dataset.query')
+ jobs=c.call('core.get_jobs',[['state','in',['RUNNING','WAITING']]])
+ print(json.dumps({'boot_id':pathlib.Path('/proc/sys/kernel/random/boot_id').read_text().strip(),'pools_online':all(x['status']=='ONLINE' for x in pools),'locked_count':sum(bool(x.get('locked')) for x in ds),'jobs':[x['method'] for x in jobs]}))
+'''
+# Caladan admin can use native middleware through its authenticated midclt access.
+CAL_HEALTH=a.PRE+'''import pathlib
+print(json.dumps({'boot_id':pathlib.Path('/proc/sys/kernel/random/boot_id').read_text().strip(),'pools_online':all(x['status']=='ONLINE' for x in call('pool.query')),'locked_count':sum(bool(x.get('locked')) for x in call('pool.dataset.query')),'jobs':[x['method'] for x in call('core.get_jobs',[['state','in',['RUNNING','WAITING']]])]}))'''

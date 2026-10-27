@@ -1,0 +1,39 @@
+{
+  "status": "SCHEDULED_NOT_EXECUTED",
+  "scheduled_at_utc": "2026-10-27T12:15:00+00:00",
+  "timezone": "America/New_York",
+  "scheduled_local": "2026-10-27 08:15 EDT",
+  "scope": [
+    "Cerberus",
+    "RelayX",
+    "Arrakis",
+    "Caladan",
+    "Forge-02",
+    "Forge-01",
+    "original eleven running guests"
+  ],
+  "powered_off_guests_remain_off": true,
+  "isolated_tests_passed": 28,
+  "scheduler_native_preflight_passed": true,
+  "preboot_application_probes_passed": 12,
+  "nas_unlock_metadata_checks_passed": 2,
+  "private_key_values_requested": false,
+  "native_retirement_fixture": {
+    "service_completed": true,
+    "executed_as_operations_user": true,
+    "timer_disabled_and_inactive": true
+  },
+  "boot_acceptance": "PENDING execution; no reboot success claimed",
+  "limitations": [
+    "Known media integrity differences and Argus capture loss remain separate.",
+    "No client playback, external-client WireGuard, full detection ingestion or isolated rebuild acceptance.",
+    "Protected SSH identities and independently verified host pins must be supplied outside Git."
+  ],
+  "template_renderer_tests_passed": 3,
+  "deployed_phoenix_record": {
+    "desktop_verified": true,
+    "mobile_verified": true,
+    "api_status_and_scheduled_notes_verified": true,
+    "javascript_errors": 0
+  }
+}

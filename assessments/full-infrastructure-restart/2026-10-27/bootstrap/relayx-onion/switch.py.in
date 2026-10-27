@@ -1,0 +1,9 @@
+import sys,subprocess,json
+sys.path.insert(0,'/home/operator/daemon-ops')
+from remote_controller import authentication_environment
+BASE=['ssh','-F','/dev/null','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','IdentitiesOnly=yes','-i','/home/operator/.ssh/daemon_ops_ed25519','daemon-ops@{{RELAYX_ADDRESS}}']
+def call(command):
+ r=subprocess.run(BASE+[command],capture_output=True,text=True,timeout=35,env=authentication_environment())
+ if r.returncode:raise RuntimeError(r.stderr[-600:])
+ return r.stdout.strip()
+def rows(path):return json.loads(call(':put [:serialize to=json ['+path+' print as-value]]'))

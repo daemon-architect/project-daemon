@@ -56,3 +56,8 @@ Preflight observations: both NAS pools ONLINE/unlocked with no running jobs; bot
 ### Later October 26 retention update
 
 At the operator's request, redundant artifacts from the aborted reboot were subsequently removed. The earlier retention statement describes the previous checkpoint. A brief skipped-reboot record and runtime-validation evidence remain; the reboot was not performed.
+
+
+## New exercise scheduled for October 27
+
+The older stopped attempt above remains historical. A newly namespaced one-time reboot is now armed for October 27 at 08:15 Eastern. Current switch permissions and all preflight gates passed; no reboot success is claimed before execution. Native post-boot service checks update Phoenix independently of the operations session. [Current workers, deployment templates, commands and scheduled-state evidence](2026-10-27/README.md).

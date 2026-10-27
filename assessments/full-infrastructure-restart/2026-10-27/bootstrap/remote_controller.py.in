@@ -1,0 +1,46 @@
+"""Pinned source-restricted management SSH transport; never print secret contents."""
+import json,shlex,subprocess,os,stat
+from pathlib import Path
+
+def authentication_environment():
+    env = os.environ.copy()
+    if not env.get('SSH_AUTH_SOCK'):
+        candidate = Path('/run/user') / str(os.getuid()) / 'openssh_agent'
+        try:
+            metadata = candidate.stat()
+            if stat.S_ISSOCK(metadata.st_mode) and metadata.st_uid == os.getuid():
+                env['SSH_AUTH_SOCK'] = str(candidate)
+        except OSError:
+            pass
+    return env
+
+def run(code, payload=None, timeout=120):
+    auth_env = authentication_environment()
+    key = '/home/operator/.ssh/daemon_ops_ed25519'
+    disk_key = subprocess.run(['ssh-keygen', '-y', '-P', '', '-f', key], capture_output=True, text=True, timeout=5)
+    if disk_key.returncode:
+        if not auth_env.get('SSH_AUTH_SOCK'):
+            raise RuntimeError('Operations SSH key requires an unlocked authentication agent.')
+        agent = subprocess.run(['ssh-add', '-l'], capture_output=True, text=True, env=auth_env, timeout=5)
+        if agent.returncode:
+            raise RuntimeError('Operations SSH key is locked; unlock it in the managed agent.')
+    bridge = r"""import json,sys,pathlib,subprocess,shlex
+v=json.load(sys.stdin);key=pathlib.Path('/var/lib/daemon/ctrl-management/id_ed25519');assert key.exists() and key.stat().st_uid==0 and key.stat().st_mode&0o777==0o600,'Pinned controller transport unavailable'
+args=['ssh','-F','/dev/null','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','IdentitiesOnly=yes','-o','ConnectTimeout=20','-i',str(key),'root@{{CTRL_ADDRESS}}','python3 -c '+shlex.quote(v['code'])]
+r=subprocess.run(args,input=json.dumps(v['payload']) if v.get('has_payload') else None,capture_output=True,text=True,timeout=v['timeout'])
+if r.returncode==255 and any(t in r.stderr for t in ['Connection timed out during banner exchange','Permission denied (publickey)','Connection refused']):
+ command=['qm','guest','exec','523','--timeout',str(min(90,max(10,v['timeout']-5)))]+(['--pass-stdin','1'] if v.get('has_payload') else [])+['--','python3','-c',v['code']]
+ q=subprocess.run(command,input=json.dumps(v['payload']) if v.get('has_payload') else None,capture_output=True,text=True,timeout=v['timeout'])
+ if q.returncode==0:print(q.stdout);sys.exit(0)
+ raise RuntimeError('Both pre-authentication SSH and native guest-agent paths unavailable')
+print(json.dumps({'exitcode':r.returncode,'exited':True,'out-data':r.stdout,'err-data':json.dumps({'ssh_exit':r.returncode,'categories':[x for x in ['Permission denied','Connection refused','Connection timed out','Traceback','SyntaxError','NameError','FileNotFoundError','KeyError','AssertionError'] if x in r.stderr]}) if r.returncode else ''}))
+"""
+    command='python3 -c '+shlex.quote(bridge)
+    envelope={'code':code,'payload':payload,'has_payload':payload is not None,'timeout':max(10,timeout-5)}
+    p=subprocess.run(['ssh','-F','/dev/null','-o','ConnectTimeout=8','-o','BatchMode=yes','-o','IdentitiesOnly=yes','-i','/home/operator/.ssh/daemon_ops_ed25519','root@{{FORGE01_ADDRESS}}',command],input=json.dumps(envelope),capture_output=True,text=True,timeout=timeout,env=auth_env)
+    if p.returncode:
+        raise RuntimeError("Forge transport unavailable: " + p.stderr[-1000:])
+    value=json.loads(p.stdout)
+    if value.get('exitcode') or not value.get('exited') or value.get('out-truncated'):
+        raise RuntimeError('Controller operation failed: '+value.get('err-data','')[:1000])
+    return value.get('out-data','')
