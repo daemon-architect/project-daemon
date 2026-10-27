@@ -25,14 +25,7 @@ b=pathlib.Path('/var/lib/daemon/environment-restart-20261027');p=b/'forge.json';
 for m in mounts:
  r=subprocess.run(['findmnt','-rn','-M',m['target'],'-o','SOURCE'],capture_output=True,text=True,timeout=10);ready=ready and r.returncode==0 and r.stdout.strip()==m['source']
 print(json.dumps({'quorate':bool(re.search(r'^Quorate:\s+Yes$',s,re.M)),'three_votes':bool(re.search(r'^Total votes:\s+3$',s,re.M)),'both_nodes_online':len(rows)==2 and all(x.get('status')=='online' for x in rows),'mounts_match_checkpoint':bool(mounts) and ready,'running_guests':sorted(x['vmid'] for x in guests if x.get('status')=='running')}))'''
-START=r'''import json,sys,subprocess
-v=json.load(sys.stdin);out=[]
-for unit in v['units']:
- fields=subprocess.check_output(['systemctl','show',unit,'-p','ActiveState','-p','UnitFileState'],text=True);d=dict(x.split('=',1) for x in fields.splitlines() if '=' in x)
- if d.get('UnitFileState')!='enabled':out.append({'unit':unit,'state':'policy_hold_disabled'});continue
- if d.get('ActiveState')!='active':subprocess.run(['systemctl','start',unit],capture_output=True,check=True,timeout=30)
- state=subprocess.check_output(['systemctl','is-active',unit],text=True).strip();out.append({'unit':unit,'state':'active' if state=='active' else 'not_active'})
-print(json.dumps({'units':out}))'''
+START=(B/'persistent_timer_holds.py').read_text()
 
 def main():
  if (B/'temporary-switch-recovery-active').exists():return
@@ -70,8 +63,8 @@ def main():
   data=t.host(host,INSPECT,timeout=30);assert data['checkpoint_exists'],'Original schedule checkpoint missing'
   resume,held=choose(host,data['units'],quorate=cluster['quorate'],pools_ready=all(pools.values()),mounts_ready=cluster['mounts_match_checkpoint'],full_health=full)
   result['hosts'][host]={'planned_resume':resume,'held':held,'stage':'before_schedule_start'};persist()
-  restored=t.host(host,START,{'units':resume},timeout=120)['units'] if resume else []
-  result['hosts'][host]={'resumed':restored,'held':held,'stage':'verified'};persist()
+  applied=t.host(host,START,{'units':resume,'held':held},timeout=180)
+  result['hosts'][host]={'resumed':applied['units'],'held':held,'held_verified':applied['held_verified'],'stage':'verified'};persist()
  good=full and all(not x.get('held') and all(u['state']=='active' for u in x.get('resumed',[])) for x in result['hosts'].values())
  if good:result['state']='original_schedules_restored_reboot_acceptance_still_incomplete'
  persist()
@@ -79,7 +72,7 @@ def main():
 v=json.load(sys.stdin);p=pathlib.Path('/opt/daemon/state/phoenix/environment-restart-recovery-current.json');q=p.with_suffix('.tmp');q.write_text(json.dumps(v));q.chmod(0o644);q.replace(p);print(json.dumps({'recorded':True}))''',result,timeout=30)
  if good:
   t.host('ctrl',r'''import pathlib,json,subprocess,datetime
-now=datetime.datetime.now(datetime.timezone.utc).isoformat();note='Forge-02 management, core PVE readiness and all three quorum votes have returned. Original schedules restored. No additional reboot was performed. Forge-01 and its remaining guests still require the original controlled restart and independent acceptance. The cause of the management interruption and persistence through another boot have not been established.'
+now=datetime.datetime.now(datetime.timezone.utc).isoformat();note='Forge-02 management, core PVE readiness and all three quorum votes have returned. Original schedules restored. No additional reboot was performed. Any boots after the original stop require separate live acceptance; schedule restoration alone does not prove full reboot acceptance. The cause of the management interruption and persistence through another boot have not been established.'
 worker="""import sys,json
 sys.path.insert(0,'/opt/daemon/phoenix/api');import reminders
 v=json.load(sys.stdin)
@@ -89,7 +82,7 @@ for old in reminders.read()['items']:
  reminders.submit({'action':'update','id':old['id'],'title':old['title'],'notes':v['note'],'status':status,'priority':old.get('priority','high'),'due_at':old.get('due_at') or '', 'expected_updated_at':old['updated_at']})
 """
 r=subprocess.run(['runuser','-u','phoenix-web','--','python3','-c',worker],input=json.dumps({'note':note}),capture_output=True,text=True,timeout=40);assert r.returncode==0,'Return record update failed'
-p=pathlib.Path('/opt/daemon/state/phoenix/environment-restart-current.json');q=p.with_suffix('.tmp');q.write_text(json.dumps({'state':'PARTIAL_RESTART_FORGE01_ACCEPTANCE_PENDING','observed_at':now,'scope':note,'full_reboot_accepted':False,'completion':False}));q.chmod(0o644);q.replace(p)
+p=pathlib.Path('/opt/daemon/state/phoenix/environment-restart-current.json');q=p.with_suffix('.tmp');q.write_text(json.dumps({'state':'PARTIAL_RESTART_ACCEPTANCE_PENDING','observed_at':now,'scope':note,'full_reboot_accepted':False,'completion':False}));q.chmod(0o644);q.replace(p)
 project=pathlib.Path('/opt/daemon/docs/project-daemon/PROJECT-DAEMON-ENTERPRISE-RECORD.md');marker='### E-FORGE02-MANAGEMENT-RETURN-20261027'
 if marker not in project.read_text():
  with project.open('a') as stream:stream.write('\n\n'+marker+'\n\n'+now+' '+note+'\n')
@@ -98,6 +91,9 @@ print(json.dumps({'return_record_updated':True,'full_reboot_accepted':False}))''
   # PID 1 stops only the trigger; do not stop this running recovery worker.
  print(json.dumps({'state':result['state'],'resumed_schedules':sum(len(x.get('resumed',[])) for x in result['hosts'].values()),'held_schedules':sum(len(x.get('held',[])) for x in result['hosts'].values()),'reboot_performed':False}))
 if __name__=='__main__':
- try:main()
+ try:
+  import fcntl
+  with (B/'automation-recovery.lock').open('a') as lock:
+   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);main()
  except Exception as error:
   print(json.dumps({'state':'dependency_or_restore_check_failed','error_type':type(error).__name__,'scope':'Recovery held; inspect the last durable per-host receipt. No reboot, credential or quorum-policy change.'}));raise SystemExit(1)

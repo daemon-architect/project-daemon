@@ -1,0 +1,12 @@
+{
+  "observed_at_utc": "2026-10-27T21:37:58.231370+00:00",
+  "probe_count": 12,
+  "passed": 12,
+  "failed_roles": [],
+  "media_kernels": {
+    "plex": "6.12.0-211.68.1.el10_2.x86_64",
+    "media": "6.12.0-211.68.1.el10_2.x86_64",
+    "download": "6.12.0-211.68.1.el10_2.x86_64"
+  },
+  "scope": "Current required-service, Plex identity, container-health and selected listener probes; not playback, full ingestion or reboot acceptance"
+}
