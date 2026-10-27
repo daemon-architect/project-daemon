@@ -22,6 +22,10 @@ Each row links the two ends of a documented relationship. **Physical** identifie
 | [Range / Sandbox](../showcase/range.md) → local virtual bridges | Range VLAN 60; host-local Sandbox VLAN 160; Kali has both attachments | Exercises, baselines and lab monitoring | [Full Range](../showcase/range.md); equal bridge names on two hosts do not connect their Sandbox segments |
 | [Media services](media.md) → [Cerberus provider policy](cerberus.md) → Internet | Acquisition requires a permitted Proton path; general fallback is a separate decision | Downloader privacy and safe profile switching | [VPN transaction](../reference/automation.md#proton-profile-switching) |
 
+## Native switch evidence follows the member paths
+
+[RelayX observer v2](../../implementations/relayx-health/README.md) discovers configured Ethernet bond members and reports version/count/membership through the existing LOG → Argus → CTRL → Phoenix path. Accepted current scope is fourteen ports with Caladan 4/4 and Forge-02 2/2 reported. This is source-attributed Ethernet evidence, not a claim of end-to-end storage or LACP distributing acceptance.
+
 ## Follow an incident through the connections
 
 If Caladan is unreachable, first distinguish management loss, bond degradation, pool/key availability and a failed share. Check the [Caladan procedure](caladan.md#operating-and-troubleshooting) and the [RelayX member paths](relayx.md#port-and-consumer-index); then inspect the exact Forge storage consumer. A healthy switch carrier does not prove an unlocked dataset or a writable share. A successful host management request does not prove application recovery.

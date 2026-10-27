@@ -73,3 +73,7 @@ Do not change one side of the LACP bundle and assume the other follows. Retain p
 ## Acceptance and limits
 
 Management and Forge storage access passed after the four-member transition. [Shared UI receipt](../../evidence/2026-10-18-shared-storage-browser.json) verifies the combined view and stale behavior; [rolling recovery](../../implementations/rolling-recovery-retention/README.md) verifies a later metadata checkpoint. Scheduled future expiry, sustained failover, full application restore and whole-site resilience are separate requirements. Shares, keys and replica tasks must be reconstructed from protected native configuration as well as these sanitized inputs.
+
+## Native switch-health coverage
+
+The [RelayX observer v2](../../implementations/relayx-health/README.md) now includes the Caladan four-member Ethernet bond in its native five-minute health messages. Dynamic membership, indexed receipts and Phoenix show the current reported/carrier count. This does not replace LACP distributing state, storage or application acceptance. The transition changed observation only; no bond, VLAN, mount, firewall or firmware setting changed.

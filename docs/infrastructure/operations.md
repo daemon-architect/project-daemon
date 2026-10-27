@@ -13,7 +13,7 @@ For OS and application patching, see the [system-update register](system-updates
 
 | Owner | Job / purpose | Recorded cadence | Gates, outcome and scope |
 |---|---|---|---|
-| RelayX | `daemon-relayx-health` | Every five minutes | Link/counter/resource observations; in-memory baseline resets on boot; 26 October source audit confirms missing newer Caladan/Forge-02 members; [actual inline body](../../implementations/relayx-health/README.md) |
+| RelayX | `daemon-relayx-health` | Every five minutes | Link/counter/resource observations; in-memory baseline resets on boot; Observer v2 discovers configured Ethernet bond members; fourteen ports and all six Caladan/Forge-02 members accepted through indexing and Phoenix; [source, units and runbook](../../implementations/relayx-health/README.md) |
 | CTRL | `daemon-defense-health.timer` | Every five minutes; canary once per hour | Indexed canary correlation, switch receipt freshness and sensor capture-drop deltas |
 | Enterprise Linux endpoints | `daemon-coverage-guard.timer` | Five minutes, up to sixty seconds jitter | Identity-bound Wazuh checks; limited repairs; thirty-minute cooldown; maximum three daily attempts; maintenance holds |
 | CTRL | `daemon-enterprise-vulnerability-monitor.timer` | Daily 05:15, up to fifteen minutes jitter | Fresh scanner database, valid package enumeration, bounded sequential assessment and thirty-day results retention |

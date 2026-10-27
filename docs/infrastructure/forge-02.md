@@ -49,3 +49,7 @@ If only one bond member remains, distinguish degraded capacity from complete los
 ## Acceptance and rollback
 
 Installation accepted either-member failure and final reboot, later enrollment accepted trusted HTTPS and logging, and a temporary isolated guest passed local restore checks. These are different tests. Cluster host loss, broader guest networking and automatic recovery remain unaccepted. [Accepted guest procedure](../../implementations/proxmox/guest-acceptance/README.md), [cluster stop/rollback conditions](../runbooks/forge-cluster-quorum.md#recovery-and-stop-conditions). Reverting one side of LACP or restoring an old cluster database can break unrelated active state; use coordinated current checkpoints.
+
+## Native switch-health coverage
+
+The [RelayX observer v2](../../implementations/relayx-health/README.md) now includes the Forge-02 two-active-member Ethernet bond in its native five-minute health messages. Dynamic membership, indexed receipts and Phoenix show the current reported/carrier count. This does not replace LACP distributing state, storage or application acceptance. The transition changed observation only; no bond, VLAN, mount, firewall or firmware setting changed.

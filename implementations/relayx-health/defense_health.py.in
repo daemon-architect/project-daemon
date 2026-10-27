@@ -1,0 +1,82 @@
+#!/usr/bin/python3
+"""Bounded switch-to-sensor health and hourly harmless detection canary."""
+import datetime,json,pathlib,shlex,socket,subprocess,time,uuid
+import sys
+sys.path.insert(0,'/usr/local/lib/daemon')
+from relayx_health_evidence import assess as assess_relayx_health
+TARGET=pathlib.Path('/opt/daemon/state/phoenix/defense-health-current.json')
+PROBE=r'''import json,sys,subprocess,pathlib,time,re,shutil,datetime
+v=json.load(sys.stdin);filters=[{'range':{'@timestamp':{'gte':v['since']}}},{'term':{'event.dataset':'suricata.alert'}},{'term':{'rule.uuid':'9900113'}},{'term':{'source.ip':'<CTRL_MANAGEMENT_ADDRESS>'}},{'term':{'source.port':v['port']}},{'term':{'destination.ip':'<CERBERUS_MANAGEMENT_ADDRESS>'}},{'term':{'destination.port':65530}}]
+q={'size':1,'sort':[{'@timestamp':'desc'}],'_source':['@timestamp','rule.uuid','source.ip','source.port','destination.ip','destination.port'],'query':{'bool':{'filter':filters}}}
+def query(q):
+ r=subprocess.run(['/usr/sbin/so-elasticsearch-query','logs-*/_search','-X','POST','-d',json.dumps(q)],capture_output=True,text=True,timeout=20);assert r.returncode==0;d=json.loads(r.stdout);assert not d.get('error');return d.get('hits',{}).get('hits',[])
+hits=query(q)
+q={'size':10,'sort':[{'@timestamp':'desc'}],'_source':['@timestamp','message','event.original'],'query':{'bool':{'filter':[{'range':{'@timestamp':{'gte':'now-20m'}}},{'match_phrase':{'message':'DAEMON-RELAYX-HEALTH'}},{'term':{'log.syslog.hostname':'RelayX'}}]}}}
+relay=[]
+for h in query(q):
+ s=h.get('_source',{});msg=str(s.get('message') or s.get('event',{}).get('original') or '').replace(chr(92)+'=', '=')
+ if 'DAEMON-RELAYX-HEALTH ether1=' in msg:relay.append({'at':s.get('@timestamp'),'message':msg[msg.index('DAEMON-RELAYX-HEALTH'):][:1800]})
+p=pathlib.Path('/opt/so/log/suricata/stats.log');s=subprocess.run(['tail','-n','1400',str(p)],capture_output=True,text=True).stdout
+metrics={}
+for k in ['capture.kernel_packets','capture.kernel_drops']:
+ matches=re.findall(re.escape(k)+r'\s*\|\s*Total\s*\|\s*(\d+)',s)
+ if matches:metrics[k]=int(matches[-1])
+with p.open('rb') as f:
+ f.seek(max(0,p.stat().st_size-16*1024*1024));history=f.read().decode(errors='replace')
+samples=[]
+for block in history.split('Date:')[1:]:
+ try:
+  at=time.mktime(time.strptime(block.split(' (uptime:')[0].strip(),'%m/%d/%Y -- %H:%M:%S'))
+  values={k:int(re.search(re.escape(k)+r'\s*\|\s*Total\s*\|\s*(\d+)',block).group(1)) for k in ['capture.kernel_packets','capture.kernel_drops']}
+  if time.time()-3700<=at<=time.time()+5:samples.append((at,values))
+ except (ValueError,AttributeError):pass
+window={'seconds':0,'packets':0,'drops':0,'worst_interval_percent':0,'samples':len(samples)}
+for (a,x),(b,y) in zip(samples,samples[1:]):
+ dp=y['capture.kernel_packets']-x['capture.kernel_packets'];dd=y['capture.kernel_drops']-x['capture.kernel_drops']
+ if not (0<b-a<=90 and 0<=dd<=dp):continue
+ window['seconds']+=b-a;window['packets']+=dp;window['drops']+=dd
+ if dp:window['worst_interval_percent']=max(window['worst_interval_percent'],round(100*dd/dp,2))
+window['drop_percent']=round(100*window['drops']/window['packets'],3) if window['packets'] else None
+print(json.dumps({'observed_at':time.time(),'canary_receipt':hits[0].get('_source') if hits else None,'relay_receipt':relay[0] if relay else None,'capture':metrics,'capture_window':window,'stats_modified':p.stat().st_mtime,'disk_free_bytes':shutil.disk_usage('/nsm').free}))'''
+def load():
+ try:return json.loads(TARGET.read_text())
+ except (OSError,ValueError):return {}
+def remote(payload):
+ r=subprocess.run(['ssh','-F','/dev/null','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=5','root@<ARGUS_MANAGEMENT_ADDRESS>','python3 -c '+shlex.quote(PROBE)],input=json.dumps(payload),capture_output=True,text=True,timeout=55)
+ if r.returncode:raise RuntimeError('Argus health query failed')
+ return json.loads(r.stdout)
+def main():
+ now=time.time();old=load();canary=old.get('canary',{});emit=not canary.get('sent_at') or now-canary['sent_at']>=3600 or (not canary.get('passed') and now-canary['sent_at']>=300)
+ if emit:
+  with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as s:
+   s.bind(('<CTRL_MANAGEMENT_ADDRESS>',0));port=s.getsockname()[1];ident=uuid.uuid4().hex;s.sendto(('DAEMON-CANARY-v1:'+ident).encode(),('<CERBERUS_MANAGEMENT_ADDRESS>',65530))
+  canary={'id':ident,'sent_at':now,'port':port,'passed':False,'source':'<CTRL_MANAGEMENT_ADDRESS>','destination':'<CERBERUS_MANAGEMENT_ADDRESS>:65530','rule_id':9900113}
+ out={'available':True,'observed_at':now,'canary':canary,'checks':[]}
+ try:
+  payload={'port':canary['port'],'since':datetime.datetime.fromtimestamp(canary['sent_at']-2,datetime.timezone.utc).isoformat()}
+  for attempt in range(4 if emit else 1):
+   evidence=remote(payload)
+   if evidence.get('canary_receipt') or not emit:break
+   if attempt<3:time.sleep(10)
+  receipt=evidence.get('canary_receipt')
+  if receipt:canary.update(passed=True,indexed_at=receipt['@timestamp'])
+  out['capture']=evidence['capture'];out['stats_modified']=evidence['stats_modified'];out['relay_receipt']=evidence.get('relay_receipt');out['disk_free_bytes']=evidence['disk_free_bytes']
+  current=evidence['capture'];previous=old.get('capture',{});dp=current.get('capture.kernel_packets',0)-previous.get('capture.kernel_packets',0);dd=current.get('capture.kernel_drops',0)-previous.get('capture.kernel_drops',0)
+  interval=evidence['observed_at']-old.get('observed_at',evidence['observed_at']);valid=bool(previous) and dp>=0 and dd>=0 and 10<=interval<=1200
+  out['interval']={'seconds':round(interval,1),'packets':dp if valid else None,'drops':dd if valid else None,'drop_percent':round(100*dd/dp,3) if valid and dp else None}
+  capstate='failed' if time.time()-evidence['stats_modified']>120 else 'degraded' if valid and dd else 'unknown' if not valid or not dp else 'passed'
+  out['checks'].append({'id':'capture','name':'Argus packet capture','status':capstate,'detail':'Capture counters stale' if capstate=='failed' else (f'{dd:,} drops across {dp:,} kernel packets in {interval:.0f}s' if valid else 'Waiting for the next comparable counter sample; no zero-loss claim')})
+  window=evidence.get('capture_window',{});out['capture_window']=window
+  if window.get('drops',0)>0 and capstate!='failed':
+   out['checks'][-1].update(status='degraded',detail=out['checks'][-1]['detail']+f". Recent {window['seconds']/60:.0f}-minute evidence: {window['drops']:,} drops ({window['drop_percent']}%); worst interval {window['worst_interval_percent']}%. Quiet intervals do not clear recent burst loss.")
+  r=evidence.get('relay_receipt');age=time.time()-datetime.datetime.fromisoformat(r['at'].replace('Z','+00:00')).timestamp() if r else 1e9
+  health=assess_relayx_health(r.get('message','') if r else '',age)
+  out['relay_health']=health
+  out['checks'].append({'id':'relay','name':'RelayX health logging','status':health['state'],'detail':health['detail']})
+ except Exception as e:
+  out['available']=False;out['error']=type(e).__name__;out['checks'].append({'id':'collection','name':'Defense evidence collection','status':'failed','detail':'Unable to verify Argus evidence; previous success is not current proof'})
+ passed=canary.get('passed') and 0<=time.time()-canary.get('sent_at',0)<4200
+ out['checks'].append({'id':'canary','name':'Detection pipeline canary','status':'passed' if passed else 'failed','detail':'Harmless UDP test matched SID 9900113 and appeared in Security Onion' if passed else 'No matching indexed alert verified within the test deadline'})
+ out['observed_at']=time.time();out['status']='attention' if any(c['status'] in ['failed','degraded'] for c in out['checks']) else 'unknown' if any(c['status']=='unknown' for c in out['checks']) else 'healthy';tmp=TARGET.with_suffix('.tmp');tmp.write_text(json.dumps(out));tmp.chmod(0o644);tmp.replace(TARGET)
+ print(json.dumps({'status':out['status'],'checks':out['checks']}))
+if __name__=='__main__':main()

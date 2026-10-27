@@ -30,7 +30,7 @@ This index began with tracked files on main at the start of the 24 October revie
 
 ## Network and storage
 
-[RelayX native health source](../../implementations/relayx-health/README.md) now includes the actual inline RouterOS body, extraction digest and verified newer-port coverage gap. [Script explanation](../reference/automation.md#relayx-native-health-and-hardening).
+[RelayX native health source](../../implementations/relayx-health/README.md) now includes the current dynamic observer, pinned-SSH deployment/rollback tool, complete collector template, native units, parser/tests, indexed evidence and deployed screenshot. The earlier extraction preserves the historical port gap. [Script explanation](../reference/automation.md#relayx-native-health-and-hardening).
 
 | Component and runbook | Representative source | Test files |
 |---|---|---|

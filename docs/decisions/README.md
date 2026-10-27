@@ -24,6 +24,8 @@ These records explain the rationale supported by published implementation and ac
 
 [RelayX](../infrastructure/relayx.md) · [Connections](../infrastructure/connections.md) · [Forge-02 accepted member-failure tests](../runbooks/forge-02-proxmox-installation.md)
 
+The [native observer v2](../../implementations/relayx-health/README.md) replaces a fixed server-member list with critical-port plus configured Ethernet bond discovery. Version, count and membership travel in the same indexed receipt; controller parsing rejects incomplete/stale evidence. This closes the five-member monitoring gap without changing forwarding or adding another polling service.
+
 ## Storage and recovery
 
 **Requirement:** encrypt Arrakis production without discarding recoverability, reclaim redundant originals only after acceptance, and bound backup history without deleting needed recovery references.

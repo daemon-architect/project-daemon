@@ -1,0 +1,9 @@
+[Unit]
+Description=Verify detection canary, capture counters and RelayX logging
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-defense-health
+TimeoutStartSec=290
+Nice=10
+UMask=0027
