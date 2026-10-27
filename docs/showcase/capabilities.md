@@ -1,6 +1,6 @@
 # What Project DAEMON can do
 
-[Project home](../../README.md) · [Engineering](engineering.md) · [Delivery record](../archive/delivery-record.md)
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 This guide describes operator workflows and the systems behind them. “Recorded deployed” refers to the dated internal implementation record; it does not imply that every capability was re-tested during this documentation update.
 
@@ -111,3 +111,5 @@ Private PKI supports service HTTPS and verified logging identities. The recorded
 [Forge compute](../infrastructure/forge.md) · [Arrakis and Caladan storage](../infrastructure/storage.md) · [RelayX switching](../infrastructure/relayx.md) · [Cerberus routing](../infrastructure/cerberus.md) · [Security services](../infrastructure/security.md) · [Phoenix workflows](../infrastructure/phoenix.md) · [Scheduled operations](../infrastructure/operations.md)
 
 These pages bring purpose, implementation references, analysis tools, decisions, evidence and recovery limits together. Historical acceptance is labeled. Encryption migration is complete; current coverage and full-rebuild limitations remain explicit. [Claim-to-source-and-result map](evidence-map.md).
+
+Related: [Project home](../../README.md) · [Engineering](engineering.md) · [Delivery record](../archive/delivery-record.md)

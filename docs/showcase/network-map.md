@@ -2,6 +2,8 @@
 
 Network & Infrastructure
 
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
+
 [![Project DAEMON — Network & Infrastructure](../diagrams/daemon-network-architecture.svg)](../diagrams/daemon-network-architecture.svg)
 
 **[Download PNG](../diagrams/daemon-network-architecture.png) · [Connection diagram](../diagrams/daemon-network-detail.svg) · [What runs here](network-capabilities.md)**

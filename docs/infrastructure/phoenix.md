@@ -1,8 +1,8 @@
 # Phoenix / CTRL — the operator's entry point
 
-> **Status reconciled 24 October 2026:** Latest recorded deployed frontend release is R63, including collected/indexed inventory consistency in addition to the mobile and evidence fixes. Backend maintenance is recorded separately. [Architecture/workflow map](../showcase/architecture.md#6-phoenix-is-the-integration-layer) · [Current delivery status](../CURRENT-STATUS.md).
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
-[Infrastructure index](README.md) · [Full capability map](../showcase/capabilities.md) · [Real screenshot gallery](../screenshots/README.md)
+> **Documentation reconciled 26 October 2026:** The repository records later R65, R66 and R67 changes below. R63 is an earlier release, not the current release summary. See [current status](../CURRENT-STATUS.md) for dated deployment evidence and remaining work. This documentation review is not a fresh deployment check.
 
 Phoenix joins observations from independent infrastructure systems and exposes guarded workflows. CTRL hosts its API, collectors and coordination components. The interface is designed to explain what a number means, where evidence came from, how fresh it is, and what action is actually permitted.
 
@@ -99,37 +99,32 @@ The [recovered scanner bundle](../../implementations/phoenix-scanner-recovery/RE
 
 [Engine provenance](../../implementations/phoenix-scanner-provenance/README.md) now records installed hashes and version receipts, the original acquisition source, and its limitations. This closes the identity evidence gap without claiming a production-ready pinned installer.
 
-
 ## R67 coverage freshness and cluster visibility
 
 [The deployed freshness watchdog](../../implementations/phoenix-coverage-freshness/README.md) checks evidence and schedules every minute, queues bounded collector recovery and exposes results in Security coverage. [The DAEMON cluster](../runbooks/forge-cluster-quorum.md) and its Arrakis-hosted witness are represented with current vote counts and dependency evidence; guest HA remains disabled. Significant environment changes now explicitly require updating and verifying affected Phoenix views before completion.
-
 
 ## R68 cluster inventory
 
 Both Forge hosts now have explicit physical resource and storage observations in Machines and Storage. [Source, controller installer, tests, acceptance and rollback](../../implementations/phoenix-cluster-inventory/README.md) are included. Existing guest controls are preserved; this does not enable automatic guest failover or complete clean-install acceptance.
 
-
 ## R69 guarded hypervisor updates
 
 [The actual implementation and rebuild runbook](../../implementations/proxmox/hypervisor-updates/README.md) provide serialized Forge-02/Forge-01 updates, fresh recovery gates, independently verified encrypted configuration copies, five-minute observations and bounded collector recovery. Updates shows the enabled schedule, dated installation results and installed/running kernels separately. The first cycle found no eligible package changes and preserved guest states. Forge-01 kernel activation remains planned; no automatic reboot or HA is implied.
-
 
 ## Cluster guest inventory routing
 
 Guest configuration and address collection now resolve the actual owning host. All 41 existing guest configurations and prior address observations were preserved in live acceptance. [Implementation, installer, tests and rollback](../../implementations/phoenix-node-inventory/README.md). Forge-02 guest execution acceptance remains pending; this inventory change does not authorize migrations or imply automatic failover.
 
-
 ## Console ownership and guarded execution
 
 Console configuration and serial/VNC transport now follow the verified guest owner; tickets are revalidated against that owner. Both Forge SSH transports passed strict host-key checks and the existing guest lookup preserved its mode. [Implementation, standalone installer, tests, limits and rollback](../../implementations/phoenix-node-console/README.md). The worker now rejects per-guest actions on hosts without execution acceptance. Forge-02 has no guests: its actual console, storage and guest-action acceptance remain pending.
-
 
 ## Terminal ownership routing
 
 The terminal broker now routes guest-agent commands to the uniquely validated owning host. Both SSH transports passed strict checks; all 41 resource identities were preserved. [Implementation, standalone installer, tests, limits and rollback](../../implementations/phoenix-node-terminal/README.md). Forge-02 has no guests: its actual terminal, storage and guest-action acceptance remain pending. No guest commands or VM restarts were performed.
 
-
 ## Forge-02 live console and terminal acceptance
 
 The earlier no-guest limitation is now superseded for serial console and bounded terminal execution by an authenticated temporary-guest test: both returned HTTP 200, the serial WebSocket opened, and terminal output/exit status matched. [Acceptance and cleanup evidence](../../implementations/proxmox/guest-acceptance/README.md). The guest was removed afterward. Graphical VNC and operational power/backup controls still require separate acceptance.
+
+Related: [Infrastructure index](README.md) · [Full capability map](../showcase/capabilities.md) · [Real screenshot gallery](../screenshots/README.md)

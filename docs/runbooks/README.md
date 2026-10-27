@@ -1,4 +1,4 @@
-# Deployment, operations and recovery runbooks
+# Runbooks
 
 [Start here](../README.md) · [Implementation inputs](../IMPLEMENTATION.md) · [Source catalogue](../showcase/component-index.md)
 
@@ -24,3 +24,7 @@ These are direct entry points into checked-in component procedures. Follow each 
 Before applying a procedure, inspect its actual source and dated evidence via the [evidence map](../showcase/evidence-map.md). Do not substitute a historical screenshot for current health checks.
 
 [Phoenix startup reconstruction](../../implementations/phoenix-startup-recovery/README.md) now provides actual entry points, dependency/permission requirements, safe inspection commands, offline tests and explicit installation stop conditions.
+
+## Cluster and unattended operation
+
+[Forge-02 installation](forge-02-proxmox-installation.md) · [Cluster and witness](forge-cluster-quorum.md) · [Unattended workflow checks](../../implementations/monitoring/unattended-workflows/README.md) · [Current status](../CURRENT-STATUS.md)

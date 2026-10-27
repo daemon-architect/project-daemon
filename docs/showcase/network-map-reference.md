@@ -1,5 +1,7 @@
 # Project DAEMON — Connection reference
 
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
+
 [![Network architecture with VLAN and connection identities](../diagrams/daemon-network-detail.svg)](../diagrams/daemon-network-detail.svg)
 
 [Full-resolution PNG](../diagrams/daemon-network-detail.png) · [Editable SVG](../diagrams/daemon-network-detail.svg) · [Generator](../diagrams/technical.py) · [Current collection](../../evidence/network-map-20261026.json)

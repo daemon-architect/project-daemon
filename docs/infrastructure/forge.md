@@ -1,12 +1,12 @@
-# Forge-01 — compute and recovery execution
+# Forge — compute and recovery
 
-[Infrastructure index](README.md) · [Storage dependencies](storage.md) · [Operating schedule](operations.md)
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 ## Purpose and services
 
-Forge is the Proxmox compute host for the enterprise control plane and the exercise workloads. It provides virtual CPU, memory, disks and network interfaces; guest lifecycle operations; backup creation; and temporary isolated restores. Phoenix exposes selected observations and guarded operations, while Proxmox remains the execution authority.
+Forge-01 and Forge-02 are the Proxmox members of the DAEMON cluster. Forge-01 hosts the established enterprise and exercise workloads; guest placement must be read per node. It provides virtual CPU, memory, disks and network interfaces; guest lifecycle operations; backup creation; and temporary isolated restores. Phoenix exposes selected observations and guarded operations, while Proxmox remains the execution authority.
 
-The recorded hardware inventory identifies **two Intel Xeon E5-2690 v4 CPUs: 28 physical cores and 56 threads total**. That is an inventory observation, not a current free-capacity measurement. A newly acquired GTX 1660 SUPER is a proposed Plex accelerator; installation and passthrough have not been verified. Memory, available slots, GPU power and riser compatibility must be checked before a hardware change.
+For Forge-01, the recorded hardware inventory identifies **two Intel Xeon E5-2690 v4 CPUs: 28 physical cores and 56 threads total**. That is an inventory observation, not a current free-capacity measurement. A newly acquired GTX 1660 SUPER is a proposed Plex accelerator; installation and passthrough have not been verified. Memory, available slots, GPU power and riser compatibility must be checked before a hardware change.
 
 | Workload group | Functional purpose | Important dependency |
 |---|---|---|
@@ -52,4 +52,8 @@ The recurring MON eligibility scheduler checks daily; a restore becomes due afte
 
 Before a NAS outage, identify active guest disks, external mounts, backup tasks and application writers. Before a Forge shutdown, stop dependent guests while storage and logging remain available. Do not assume a retained old disk is a current rollback target after the new disk has accepted writes.
 
-The architecture still has a single primary compute host. An isolated restore on Forge proves recoverability under the test conditions; it does not provide another machine on which to run the environment if Forge itself fails. A second host and independent backup destination remain separate resilience decisions.
+Forge-02 is a Dell R430 and is already joined to Forge-01. QUORUM-01 runs on Arrakis and provides the third vote. Automatic guest failover is not enabled. The witness shares site power and network dependencies, and quorum does not replace shared-storage availability. [Cluster configuration, commands and acceptance](../runbooks/forge-cluster-quorum.md).
+
+The initial cluster receipt described an empty Forge-02. A later running guest is recorded in the [runtime-check outcome](../../assessments/full-infrastructure-restart/README.md); do not use the empty-host assumption for maintenance. The [26 October connection reference](../showcase/network-map-reference.md) identifies Forge-02's two active 1 Gb LACP members.
+
+Related: [Infrastructure index](README.md) · [Storage dependencies](storage.md) · [Operating schedule](operations.md)

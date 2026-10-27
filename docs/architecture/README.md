@@ -1,13 +1,9 @@
 # Architecture
 
-[Project home](../../README.md)
+[Network overview](../showcase/network-map.md) · [Connection reference](../showcase/network-map-reference.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md)
 
-Project DAEMON separates Enterprise infrastructure, Range exercises, Sandbox workloads and DMZ services. Forge provides virtual compute; Arrakis and Caladan provide storage; Cerberus routes and filters traffic; RelayX provides switching. Phoenix joins observations and guarded operations without replacing those platforms.
+Start with the network overview, then use the connection reference for ports, VLANs and protocols. The [architecture reference](../showcase/architecture.md) retains deeper placement and workflow explanations with their evidence dates.
 
-- [System-by-system infrastructure and implementation](../infrastructure/README.md)
-- [Engineering decisions and trust boundaries](../showcase/engineering.md)
-- [Capability map and operator workflows](../showcase/capabilities.md)
-- [Observed Atlas and storage connections](../screenshots/README.md)
-- [BSD Range architecture](range-bsd.md)
+The [Range guide](../showcase/range.md) covers Windows, AD, Linux, application roles, vulnerable targets and exercise tools. [BSD architecture](range-bsd.md) describes one part of that environment.
 
-The diagram on the project front page is a logical integration map. It is not a firewall policy specification. Internal addressing, administrative secrets and raw appliance configuration are intentionally absent from this showcase.
+[Engineering decisions](../showcase/engineering.md) · [Screenshots](../screenshots/README.md) · [Status](../CURRENT-STATUS.md)

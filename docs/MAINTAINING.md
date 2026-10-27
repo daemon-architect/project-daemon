@@ -35,3 +35,9 @@ Move superseded narratives into `docs/archive/`; retain provenance and point to 
 The `documentation-baseline-2026-10-24` tag preserves the state before this navigation renewal. Use it for comparison; do not force-reset shared history. If rollback is necessary, revert the renewal merge through a normal reviewed change. Repository history and existing releases remain intact.
 
 [Historical archive](archive/README.md) · [Current delivery status](CURRENT-STATUS.md).
+
+## Reader navigation
+
+Keep the same primary reading path: Network → Systems → Services → Build & operate → Status. The homepage introduces these routes; component indexes are references, not the first page a visitor must decipher. Use concrete system and service names. Put dates beside measurements; avoid undated counts and release headlines.
+
+Current summaries belong in CURRENT-STATUS.md. Dated delivery checkpoints belong in delivery-history.md. Update the affected system guide when recording a new outcome; preserve historical procedures with a clear date and a link to the current summary. Keep old source paths and anchors working when reorganizing documentation.

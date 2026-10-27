@@ -1,5 +1,7 @@
 # System and application updates
 
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
+
 > **Later activation acceptance:** Both remaining media guests passed coordinated reboot, service, mount and API checks. Phoenix shows zero confirmed pending reboots. Earlier pending-activation and torrent-check statements below are historical; future unattended execution remains separate. [Acceptance and limits](../../implementations/media-activation/README.md).
 
 > **Status reconciled 22 October 2026:** Five core-host and three media-host guarded security executions completed. [Core outcome](../../implementations/controller-update-headroom/README.md), [media acceptance](../../implementations/media-audit-acceptance/README.md). Older rows are dated deployment evidence; they do not indicate an ongoing migration hold. All three media activations cleared; unattended-window acceptance remains open. [Current delivery status](../CURRENT-STATUS.md).
@@ -61,7 +63,6 @@ Its local result is stored at `/var/lib/daemon/seerr-auto-update/current.json`. 
 ## Evidence gaps
 
 The media OS worker and its permit/recovery dependencies are now published in the linked implementations. Complete unit/configuration coverage, a clean deployment and isolated whole-environment rebuild still require acceptance. Seerr and other application-specific publication gaps remain separate from the verified OS transactions. Current per-host eligibility requires fresh observation. Platform upgrade acceptance and reboot-dependent fixes remain distinct from documented package installation. No update, restart or production configuration change was executed to create this page.
-
 
 ## Plex runtime security-version check — 18 October 2026
 

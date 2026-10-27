@@ -1,8 +1,8 @@
 # Evidence register and documentation boundaries
 
-> **Status reconciled 22 October 2026:** Evidence now includes completed migration/retirement, controller promotion, update acceptance, audit delivery and Phoenix R62. Follow the current index rather than treating the original evidence dates below as the latest review. [Current delivery status](../CURRENT-STATUS.md).
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
-[Infrastructure index](README.md) · [Machine-readable review](../../evidence/infrastructure-review-2026-10-18.json)
+> **Status reconciled 22 October 2026:** Evidence now includes completed migration/retirement, controller promotion, update acceptance, audit delivery and Phoenix R62. Follow the current index rather than treating the original evidence dates below as the latest review. [Current delivery status](../CURRENT-STATUS.md).
 
 This guide reconciles implementation records with targeted receipts and existing reviewed source. It does not republish raw project notes or certify present health from old screenshots.
 
@@ -38,3 +38,5 @@ Fresh Forge and Arrakis hardware reads did not complete during this documentatio
 **Recorded deployment:** an implementation record describes the change. **Historical acceptance:** a dated test established a bounded result. **Published source:** readers can inspect the implementation reference in this repository. **Active work:** an operation or acceptance gate is unfinished. **Proposed:** a design or acquired component has not been verified in service.
 
 The original private records remain inside the lab. Public-facing evidence omits WAN/VPN addresses, credentials, keys, serials, raw traffic and personal media. Existing screenshots are reused with their original capture dates; no new screenshot or benchmark is fabricated for this edition.
+
+Related: [Infrastructure index](README.md) · [Machine-readable review](../../evidence/infrastructure-review-2026-10-18.json)

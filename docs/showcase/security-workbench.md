@@ -1,6 +1,6 @@
 # Security visibility and packet evidence
 
-[Project home](../../README.md) · [Case studies](case-studies.md)
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 ![Enterprise Security Onion visibility](../screenshots/phoenix-soc-coverage.png)
 
@@ -53,3 +53,5 @@ A prior acceptance test exported a retained two-second conversation and verified
 - The separate IOC worker automates bounded historical evidence gathering; historical Wazuh queries are still pending.
 - Shared addresses, stored-content signatures and duplicate forwarding require careful interpretation.
 - No active scan, PCAP export, console session, reset or VM power action was executed to capture this gallery.
+
+Related: [Project home](../../README.md) · [Case studies](case-studies.md)

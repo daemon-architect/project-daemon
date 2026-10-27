@@ -1,6 +1,6 @@
 # Cerberus — routing, protected access and provider VPN policy
 
-[Infrastructure index](README.md) · [Switching boundaries](relayx.md) · [Logging and PKI](security.md)
+[Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 ## What it provides
 
@@ -52,7 +52,6 @@ Use native OPNsense configuration and service mechanisms; retain protected check
 
 The project records firmware/crash investigation and repairs, but does not claim an appliance can never crash. Timed rollback and reboot recovery need their own acceptance evidence. Cerberus OS updates are deliberately not unattended. Public documentation contains no provider endpoint, WAN/VPN address, key or raw firewall export.
 
-
 ## 18 October 2026 — Custom dashboard removed
 
 Owner requested removal. Removed os-daemon-dashboard 2.0.0 and the selector widgets from two user layouts, retaining standard OPNsense dashboard content. No custom landing pages remained. Native package checksum and PF syntax checks passed; fresh SSH access and a recent WG1 handshake were observed. The standard dashboard route returned HTTP 200 with authentication required; this is a route/authentication-boundary check, not a logged-in visual acceptance test.
@@ -61,7 +60,8 @@ Archived the exact 980-byte PHP report locally with protected permissions before
 
 No firewall reload, route change, service restart or reboot. Historical source/packages remain recovery artifacts, not an active deployment or authorization to reinstall the removed dashboard.
 
-
 ## Native Monit ordering — 18 October 2026
 
 Reordered existing native service definitions: Forge, Arrakis, Caladan, RelayX and Cerberus SSH; then Phoenix; then Argus, MON and LOG; then DNS, Issuing CA and remaining program/resource checks. This groups existing system-level checks without inventing new coverage or removing resource checks. The native status XML consumed by the standard widget confirmed this order after a Monit reload. The dashboard JavaScript was not patched. A protected configuration checkpoint was retained, and the PHP error report remained empty.
+
+Related: [Infrastructure index](README.md) · [Switching boundaries](relayx.md) · [Logging and PKI](security.md)
