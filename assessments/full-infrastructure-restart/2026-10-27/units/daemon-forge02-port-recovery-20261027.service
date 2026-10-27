@@ -1,0 +1,23 @@
+[Unit]
+Description=Restore only Forge-02 temporary diagnostic switch port
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=6
+[Service]
+Type=oneshot
+User=operator
+Group=operator
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=SSH_AUTH_SOCK=/run/user/1000/openssh_agent
+WorkingDirectory=/home/operator/daemon-ops
+ExecStart=/usr/bin/python3 /home/operator/daemon-ops/environment-restart-20261027/forge02_port_recovery.py rollback
+ExecStopPost=+/usr/bin/python3 -c "import pathlib,json,subprocess; p=pathlib.Path('/home/operator/daemon-ops/environment-restart-20261027/temporary-port-rollback.json'); subprocess.run(['/usr/bin/systemctl','--no-block','disable','--now','daemon-forge02-port-recovery-20261027.timer'],check=True) if p.exists() and json.loads(p.read_text()).get('original_bond_restored') else None"
+TimeoutStartSec=60
+Restart=on-failure
+RestartSec=10s
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+StandardOutput=append:/home/operator/daemon-ops/environment-restart-20261027/temporary-port-rollback-native.log
+StandardError=append:/home/operator/daemon-ops/environment-restart-20261027/temporary-port-rollback-native.log

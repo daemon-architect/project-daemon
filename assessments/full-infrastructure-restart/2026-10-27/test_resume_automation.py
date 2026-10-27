@@ -24,3 +24,9 @@ class InactiveCheckpoint(unittest.TestCase):
   with tempfile.TemporaryDirectory() as d:
    b=pathlib.Path(d);(b/'automation-recovery-complete').touch()
    with patch.object(r,'B',b):r.main()
+
+class TemporarySwitchRecovery(unittest.TestCase):
+ def test_temporary_path_holds_schedule_release_before_transport_import(self):
+  with tempfile.TemporaryDirectory() as d:
+   b=pathlib.Path(d);(b/'temporary-switch-recovery-active').touch()
+   with patch.object(r,'B',b):r.main()
