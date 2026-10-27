@@ -1,39 +1,148 @@
 {
-  "status": "SCHEDULED_NOT_EXECUTED",
-  "scheduled_at_utc": "2026-10-27T12:15:00+00:00",
-  "timezone": "America/New_York",
-  "scheduled_local": "2026-10-27 08:15 EDT",
-  "scope": [
-    "Cerberus",
-    "RelayX",
-    "Arrakis",
-    "Caladan",
-    "Forge-02",
-    "Forge-01",
-    "original eleven running guests"
-  ],
-  "powered_off_guests_remain_off": true,
-  "isolated_tests_passed": 28,
-  "scheduler_native_preflight_passed": true,
-  "preboot_application_probes_passed": 12,
-  "nas_unlock_metadata_checks_passed": 2,
-  "private_key_values_requested": false,
-  "native_retirement_fixture": {
-    "service_completed": true,
-    "executed_as_operations_user": true,
-    "timer_disabled_and_inactive": true
+  "status": "PARTIAL_RESTART_FORGE02_MANAGEMENT_UNAVAILABLE",
+  "preparation": {
+    "status": "HISTORICAL_PREPARATION_SNAPSHOT",
+    "scheduled_at_utc": "2026-10-27T12:15:00+00:00",
+    "timezone": "America/New_York",
+    "scheduled_local": "2026-10-27 08:15 EDT",
+    "scope": [
+      "Cerberus",
+      "RelayX",
+      "Arrakis",
+      "Caladan",
+      "Forge-02",
+      "Forge-01",
+      "original eleven running guests"
+    ],
+    "powered_off_guests_remain_off": true,
+    "isolated_tests_passed": 28,
+    "scheduler_native_preflight_passed": true,
+    "preboot_application_probes_passed": 12,
+    "nas_unlock_metadata_checks_passed": 2,
+    "private_key_values_requested": false,
+    "native_retirement_fixture": {
+      "service_completed": true,
+      "executed_as_operations_user": true,
+      "timer_disabled_and_inactive": true
+    },
+    "boot_acceptance": "Not claimed at preparation time",
+    "limitations": [
+      "Known media integrity differences and Argus capture loss remain separate.",
+      "No client playback, external-client WireGuard, full detection ingestion or isolated rebuild acceptance.",
+      "Protected SSH identities and independently verified host pins must be supplied outside Git."
+    ],
+    "template_renderer_tests_passed": 3,
+    "deployed_phoenix_record": {
+      "desktop_verified": true,
+      "mobile_verified": true,
+      "api_status_and_scheduled_notes_verified": true,
+      "javascript_errors": 0
+    }
   },
-  "boot_acceptance": "PENDING execution; no reboot success claimed",
-  "limitations": [
-    "Known media integrity differences and Argus capture loss remain separate.",
-    "No client playback, external-client WireGuard, full detection ingestion or isolated rebuild acceptance.",
-    "Protected SSH identities and independently verified host pins must be supplied outside Git."
-  ],
-  "template_renderer_tests_passed": 3,
-  "deployed_phoenix_record": {
-    "desktop_verified": true,
-    "mobile_verified": true,
-    "api_status_and_scheduled_notes_verified": true,
-    "javascript_errors": 0
+  "execution": {
+    "verified_boots": {
+      "Cerberus": "2026-10-27T12:18:42.516689+00:00",
+      "RelayX": "2026-10-27T12:19:54.492543+00:00",
+      "Arrakis": "2026-10-27T12:25:25.514647+00:00",
+      "Caladan": "2026-10-27T12:33:24.717319+00:00"
+    },
+    "forge02": "Restart requested; management did not return within twenty minutes. Local console shows Proxmox login; no authenticated local session available. Root cause unverified.",
+    "forge01": "Not rebooted; original remaining guests still running",
+    "cluster": "One compute node plus witness, quorate with two of three votes; quorum configuration unchanged",
+    "nas": "Both pools ONLINE and unlocked",
+    "full_reboot_accepted": false
+  },
+  "current_service_check": {
+    "observed_at_utc": "2026-10-27T14:46:15.443400+00:00",
+    "checks": {
+      "phoenix": {
+        "ok": true,
+        "kernel": "6.12.113+deb13-amd64",
+        "http_status": null,
+        "scope": null
+      },
+      "ca": {
+        "ok": true,
+        "kernel": "6.12.113+deb13-amd64",
+        "http_status": null,
+        "scope": null
+      },
+      "log": {
+        "ok": true,
+        "kernel": "6.12.113+deb13-amd64",
+        "http_status": null,
+        "scope": null
+      },
+      "mon": {
+        "ok": true,
+        "kernel": "6.12.113+deb13-amd64",
+        "http_status": null,
+        "scope": null
+      },
+      "argus": {
+        "ok": true,
+        "kernel": "6.12.0-207.111.5.5.el9uek.x86_64",
+        "http_status": null,
+        "scope": null
+      },
+      "plex": {
+        "ok": true,
+        "kernel": "6.12.0-211.68.1.el10_2.x86_64",
+        "http_status": 200,
+        "scope": null
+      },
+      "media": {
+        "ok": true,
+        "kernel": "6.12.0-211.68.1.el10_2.x86_64",
+        "http_status": null,
+        "scope": null
+      },
+      "download": {
+        "ok": true,
+        "kernel": "6.12.0-211.68.1.el10_2.x86_64",
+        "http_status": null,
+        "scope": null
+      },
+      "wazuh_web": {
+        "ok": true,
+        "kernel": null,
+        "http_status": null,
+        "scope": "TCP listener only; application and ingest not verified"
+      },
+      "git_ssh": {
+        "ok": true,
+        "kernel": null,
+        "http_status": null,
+        "scope": "TCP listener only; application and ingest not verified"
+      },
+      "wazuh_services": {
+        "ok": true,
+        "kernel": null,
+        "http_status": null,
+        "scope": "Existing fixed read-only autonomy probe; required service state only, not authenticated use or ingestion"
+      },
+      "git_services": {
+        "ok": true,
+        "kernel": "6.12.113+deb13-cloud-amd64",
+        "http_status": null,
+        "scope": null
+      }
+    },
+    "all_twelve_configured_checks_passed": true,
+    "full_reboot_accepted": false
+  },
+  "recovery": {
+    "restored_original_schedules": 10,
+    "held_schedules": 5,
+    "new_recovery_tests_passed": 9,
+    "timer_interval_seconds": 120,
+    "further_reboots": false,
+    "full_readiness_before_installation_timers_resume": true,
+    "evidence_limit": "Console recovery and full boot acceptance remain incomplete.",
+    "deployed_phoenix_record": {
+      "desktop_and_mobile_verified": true,
+      "javascript_errors": 0,
+      "scope": "Actual partial outcome and recovery tasks, using a browser certificate exception; no current client-trust or full boot acceptance claimed."
+    }
   }
 }

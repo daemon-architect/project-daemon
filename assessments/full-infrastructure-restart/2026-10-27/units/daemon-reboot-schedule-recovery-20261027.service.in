@@ -1,0 +1,21 @@
+[Unit]
+Description=Restore safe original schedules after the stopped October 27 reboot
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/home/operator/daemon-ops/environment-restart-20261027/automation-recovery-complete
+[Service]
+Type=oneshot
+User=operator
+Group=operator
+Environment=DAEMON_FORGE02_MANAGEMENT_ADDRESS={{FORGE02_ADDRESS}}
+Environment=SSH_AUTH_SOCK=/run/user/1000/openssh_agent
+Environment=PYTHONDONTWRITEBYTECODE=1
+WorkingDirectory=/home/operator/daemon-ops
+ExecStart=/usr/bin/python3 /home/operator/daemon-ops/environment-restart-20261027/resume_automation.py
+ExecStopPost=+/usr/bin/python3 -c "import pathlib,subprocess; subprocess.run(['/usr/bin/systemctl','--no-block','disable','--now','daemon-reboot-schedule-recovery-20261027.timer'],check=True) if pathlib.Path('/home/operator/daemon-ops/environment-restart-20261027/automation-recovery-complete').exists() else None"
+TimeoutStartSec=300
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+StandardOutput=append:/home/operator/daemon-ops/environment-restart-20261027/automation-recovery.log
+StandardError=append:/home/operator/daemon-ops/environment-restart-20261027/automation-recovery.log

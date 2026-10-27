@@ -1,0 +1,9 @@
+[Unit]
+Description=Bounded schedule restoration while Forge-02 returns
+[Timer]
+OnBootSec=120s
+OnUnitInactiveSec=120s
+AccuracySec=5s
+RandomizedDelaySec=5s
+[Install]
+WantedBy=timers.target
