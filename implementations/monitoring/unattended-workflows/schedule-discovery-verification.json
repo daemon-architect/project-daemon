@@ -1,0 +1,36 @@
+{
+  "verified_at_utc": "2026-10-27T03:30:12.226541+00:00",
+  "source_sha256": "cda2ce62e4e3dccd93fb03826f7a8eb7cb552ef760a04e235c24a7fdac27828b",
+  "before_sha256": "733fb0cb39f946a28233a4bfe9473685a5ba0e8d1ef29f236a6326a5d9fc93ff",
+  "registered_hosts": 13,
+  "inspected_timers": 245,
+  "registered_timers": 244,
+  "newly_observed_timers": {
+    "CTRL-01": [
+      "daemon-autonomy-observer.timer"
+    ]
+  },
+  "remaining_findings": 4,
+  "tests_passed": 41,
+  "native_timer_cycle_observed": true,
+  "manually_started_for_acceptance": false,
+  "services_restarted": false,
+  "authentication_changed": false,
+  "baselines_changed": false,
+  "ui": {
+    "route": "/#security-coverage",
+    "view": "Unattended operation / native five-minute schedule discovery",
+    "desktop": {
+      "width": 1600,
+      "no_page_overflow": true
+    },
+    "mobile": {
+      "width": 390,
+      "no_page_overflow": true,
+      "evidence_visible": true
+    },
+    "javascript_error_count": 0,
+    "visual_limit": "Headless authenticated Chromium; internal certificate trust was not tested by this browser context. DOM-only check; no screenshot captured."
+  },
+  "scope_limit": "Existing thirteen-host Linux registry only. New hosts, cron, user timers, application functionality, appliances, backup restores and security findings require separate acceptance."
+}

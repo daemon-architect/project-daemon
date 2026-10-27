@@ -45,8 +45,27 @@ def integrity_evidence(value, now):
     except (KeyError,TypeError,ValueError,OverflowError):
         return {'available':False}
 
+def timer_scope(registered, text, limit=512):
+    """Inspect newly enabled timers too; retain registered units if disabled or missing."""
+    valid=lambda name: isinstance(name,str) and bool(re.fullmatch(r'[a-zA-Z0-9_.@:-]+\.timer',name))
+    if not isinstance(registered,list) or not all(valid(name) for name in registered):
+        raise ValueError('Invalid registered timer scope')
+    enabled=set()
+    for line in text.splitlines():
+        if not line.strip():continue
+        columns=line.split()
+        if len(columns)<2 or not valid(columns[0]) or columns[1] not in ('enabled','enabled-runtime'):
+            raise ValueError('Unrecognized enabled timer inventory')
+        enabled.add(columns[0])
+    timers=sorted(set(registered)|enabled)
+    if len(timers)>limit:raise ValueError('Timer scope exceeds inspection bound')
+    return {'timers':timers,'registered_timer_count':len(set(registered)),
+            'discovered_timer_count':len(enabled),'newly_observed_timers':sorted(enabled-set(registered))}
+
 def main():
-    config=json.load(sys.stdin);timers=config['timers'];required=config.get('services',[])
+    config=json.load(sys.stdin)
+    scope=timer_scope(config['timers'],run(['systemctl','list-unit-files','--type=timer','--state=enabled,enabled-runtime','--no-legend','--no-pager']))
+    timers=scope['timers'];required=config.get('services',[])
     assert all(re.fullmatch(r'[a-zA-Z0-9_.@:-]+\.(timer|service)',x) for x in timers+required)
     expected=[]
     uptime=float(pathlib.Path('/proc/uptime').read_text().split()[0])
@@ -103,5 +122,5 @@ def main():
             recovery={'available':True,'observed_at':v['observed_at'],'checks':[{k:x[k] for k in ['unit','action','observed_state','after_state'] if k in x} for x in checks],'recent_events':recent}
         except (OSError,ValueError,KeyError,TypeError,AssertionError):
             recovery={'available':False};issues.append({'unit':'daemon-application-recovery.service','kind':'recovery_evidence','reason':'Application recovery receipt missing, invalid or stale'})
-    print(json.dumps({'application_recovery':recovery,'integrity_attribution':evidence,'available':True,'observed_at':time.time(),'issues':issues,'expected_inactive':expected,'timer_count':len(timers),'service_count':len(required),'state':'attention' if issues else 'healthy'}))
+    print(json.dumps({'application_recovery':recovery,'integrity_attribution':evidence,'available':True,'observed_at':time.time(),'issues':issues,'expected_inactive':expected,'timer_count':len(timers),'registered_timer_count':scope['registered_timer_count'],'discovered_timer_count':scope['discovered_timer_count'],'newly_observed_timers':scope['newly_observed_timers'],'timer_scope':'Registered requirements plus currently enabled system timers; user-session timers and cron are outside this probe.','service_count':len(required),'state':'attention' if issues else 'healthy'}))
 if __name__=='__main__':main()

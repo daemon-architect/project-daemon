@@ -4,7 +4,11 @@ System context: [phoenix](../../../docs/infrastructure/phoenix.md) · [mon](../.
 
 Deployed and checked October 26, 2026 UTC. This extends the existing Phoenix coverage view and MON metrics; it is not an autonomous repair engine or proof that the lab can already operate unattended for seven days.
 
-## Current checkpoint: October 26 source-freshness validation
+## Current checkpoint: October 27 automatic schedule discovery
+
+The normal observer cycle now checks 245 timers on thirteen registered hosts, including newly enabled system timers without a registry edit. Four existing findings remain visible. All 41 component tests and actual desktop/mobile UI checks pass. [Source, exact upgrade commands, scope, failure handling and rollback](SCHEDULE-DISCOVERY.md). This adds observation only; full unattended acceptance remains pending.
+
+## Historical checkpoint: October 26 source-freshness validation
 
 All 13 registered hosts remain inspectable across 244 schedules. The seven supervised applications are active, and their recovery receipts are current. The overnight AIDE and attribution schedules ran independently. Three integrity reviews and the Seerr candidate security gate remain unresolved; unattended acceptance is not complete.
 

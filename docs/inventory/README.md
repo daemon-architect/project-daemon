@@ -6,6 +6,7 @@
 
 | Scope | Source and interpretation |
 |---|---|
+| Current installed platforms, schedules and network/storage observations | [27 October native sweep](enterprise-20261027.md), [allowlisted facts](enterprise-20261027.json); both Forge nodes, thirteen Linux registrations and separate appliance checks |
 | Physical foundation, both Forge hosts | [Current consolidated architecture](../showcase/architecture.md#1-the-physical-foundation), [Forge-01](../infrastructure/forge-01.md), [Forge-02](../infrastructure/forge-02.md), [Arrakis](../infrastructure/arrakis.md), [Caladan](../infrastructure/caladan.md), [RelayX](../infrastructure/relayx.md), [Cerberus](../infrastructure/cerberus.md) |
 | Both Proxmox nodes and guest resources | [25 October two-node inventory](../../implementations/proxmox/rebuild-inventory/README.md), including CPU/memory, disks, boot order, storage/node scope, bridges and actual active bond members |
 | Guest OS and resource table | [Readable guest table](../../implementations/proxmox/rebuild-inventory/GUESTS.md); offline OS remains MISSING, configured ostype is not proof |

@@ -1,0 +1,424 @@
+{
+  "observed_at_utc": "2026-10-27T03:24:50.977169+00:00",
+  "method": "Read-only native systemd, procfs, os-release, Proxmox API, TrueNAS middleware and RouterOS inspection through established authorized management access. No active exploit or stress scan.",
+  "linux": [
+    {
+      "role": "CTRL-01",
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "6.12.113+deb13-amd64",
+      "memory_bytes": 8262782976,
+      "logical_cpus": 4
+    },
+    {
+      "role": "FORGE-01",
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "7.0.14-22-pve",
+      "memory_bytes": 270340558848,
+      "logical_cpus": 56,
+      "proxmox_version": "pve-manager/9.2.21/4f6e0ac86f9e8c7f (running kernel: 7.0.14-22-pve)"
+    },
+    {
+      "role": "FORGE-02",
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "7.0.14-25-pve",
+      "memory_bytes": 202697719808,
+      "logical_cpus": 48,
+      "proxmox_version": "pve-manager/9.2.21/4f6e0ac86f9e8c7f (running kernel: 7.0.14-25-pve)"
+    },
+    {
+      "role": "MON",
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "6.12.113+deb13-amd64",
+      "memory_bytes": 4041781248,
+      "logical_cpus": 2
+    },
+    {
+      "role": "LOG",
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "6.12.113+deb13-amd64",
+      "memory_bytes": 1998897152,
+      "logical_cpus": 2
+    },
+    {
+      "role": "ISSUING-CA",
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "6.12.113+deb13-amd64",
+      "memory_bytes": 1998897152,
+      "logical_cpus": 2
+    },
+    {
+      "role": "ARGUS-01",
+      "os": "Oracle Linux Server 9.8",
+      "kernel": "6.12.0-207.111.5.5.el9uek.x86_64",
+      "memory_bytes": 65485185024,
+      "logical_cpus": 16
+    },
+    {
+      "role": "WAZUH",
+      "os": "Rocky Linux 9.8 (Blue Onyx)",
+      "kernel": "5.14.0-687.54.1.el9_8.x86_64",
+      "memory_bytes": 8054063104,
+      "logical_cpus": 4
+    },
+    {
+      "role": "PLEX-01",
+      "os": "Rocky Linux 10.2 (Red Quartz)",
+      "kernel": "6.12.0-211.67.1.el10_2.x86_64",
+      "memory_bytes": 16420945920,
+      "logical_cpus": 16
+    },
+    {
+      "role": "MEDIA-OPS-01",
+      "os": "Rocky Linux 10.2 (Red Quartz)",
+      "kernel": "6.12.0-211.67.1.el10_2.x86_64",
+      "memory_bytes": 7981006848,
+      "logical_cpus": 4
+    },
+    {
+      "role": "MEDIA-DOWNLOAD-01",
+      "os": "Rocky Linux 10.2 (Red Quartz)",
+      "kernel": "6.12.0-211.67.1.el10_2.x86_64",
+      "memory_bytes": 7981010944,
+      "logical_cpus": 4
+    },
+    {
+      "role": "DAEMON-OPS-01",
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "6.12.113+deb13-cloud-amd64",
+      "memory_bytes": 4112961536,
+      "logical_cpus": 2
+    },
+    {
+      "role": "DAEMON-GIT-01",
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "kernel": "6.12.113+deb13-cloud-amd64",
+      "memory_bytes": 8263598080,
+      "logical_cpus": 4
+    }
+  ],
+  "cluster": {
+    "records": 42,
+    "running_by_node": {
+      "forge-01": 11,
+      "forge-02": 1
+    },
+    "source": "Matching native /cluster/resources observations from both nodes; resource records include stopped guests and templates, not only running VMs."
+  },
+  "nas": {
+    "arrakis": {
+      "version": "TrueNAS-25.10.7",
+      "pools": [
+        {
+          "name": "Datastore00",
+          "status": "ONLINE",
+          "healthy": true,
+          "warning": true,
+          "status_detail": "Some supported features are not enabled on the pool. The pool can still be used, but some features are unavailable."
+        }
+      ],
+      "interfaces": [
+        {
+          "name": "eno3",
+          "type": "PHYSICAL",
+          "lag_protocol": null,
+          "lag_ports": null,
+          "vlan_parent_interface": null,
+          "vlan_tag": null,
+          "link_state": "LINK_STATE_UP",
+          "active_media_type": "Ethernet",
+          "active_media_subtype": "1000Mb/s Twisted Pair"
+        },
+        {
+          "name": "eno4",
+          "type": "PHYSICAL",
+          "lag_protocol": null,
+          "lag_ports": null,
+          "vlan_parent_interface": null,
+          "vlan_tag": null,
+          "link_state": "LINK_STATE_DOWN",
+          "active_media_type": "Ethernet",
+          "active_media_subtype": "Unknown Twisted Pair"
+        },
+        {
+          "name": "eno1",
+          "type": "PHYSICAL",
+          "lag_protocol": null,
+          "lag_ports": null,
+          "vlan_parent_interface": null,
+          "vlan_tag": null,
+          "link_state": "LINK_STATE_UP",
+          "active_media_type": "Ethernet",
+          "active_media_subtype": "10000Mb/s Direct Attach Copper"
+        },
+        {
+          "name": "eno2",
+          "type": "PHYSICAL",
+          "lag_protocol": null,
+          "lag_ports": null,
+          "vlan_parent_interface": null,
+          "vlan_tag": null,
+          "link_state": "LINK_STATE_DOWN",
+          "active_media_type": "Ethernet",
+          "active_media_subtype": "Unknown Other"
+        },
+        {
+          "name": "vlan80",
+          "type": "VLAN",
+          "lag_protocol": null,
+          "lag_ports": null,
+          "vlan_parent_interface": "eno1",
+          "vlan_tag": 80,
+          "link_state": "LINK_STATE_UP",
+          "active_media_type": "Ethernet",
+          "active_media_subtype": "10000Mb/s Direct Attach Copper"
+        }
+      ],
+      "scrub_tasks": [
+        {
+          "pool_name": "Datastore00",
+          "enabled": true,
+          "schedule": {
+            "minute": "0",
+            "hour": "0",
+            "dom": "1",
+            "month": "*",
+            "dow": "*"
+          },
+          "threshold": 20
+        }
+      ],
+      "service_state": [
+        {
+          "service": "cifs",
+          "enable": true,
+          "state": "RUNNING"
+        },
+        {
+          "service": "ftp",
+          "enable": false,
+          "state": "STOPPED"
+        },
+        {
+          "service": "iscsitarget",
+          "enable": false,
+          "state": "STOPPED"
+        },
+        {
+          "service": "nfs",
+          "enable": true,
+          "state": "RUNNING"
+        },
+        {
+          "service": "snmp",
+          "enable": true,
+          "state": "RUNNING"
+        },
+        {
+          "service": "ssh",
+          "enable": true,
+          "state": "RUNNING"
+        },
+        {
+          "service": "ups",
+          "enable": false,
+          "state": "STOPPED"
+        },
+        {
+          "service": "nvmet",
+          "enable": false,
+          "state": "STOPPED"
+        }
+      ]
+    },
+    "caladan": {
+      "version": "TrueNAS-25.10.7",
+      "pools": [
+        {
+          "name": "caladan",
+          "status": "ONLINE",
+          "healthy": true,
+          "warning": false,
+          "status_detail": null
+        }
+      ],
+      "interfaces": [
+        {
+          "name": "eno3",
+          "type": "PHYSICAL",
+          "lag_protocol": null,
+          "lag_ports": null,
+          "vlan_parent_interface": null,
+          "vlan_tag": null,
+          "link_state": "LINK_STATE_UP",
+          "active_media_type": "Ethernet",
+          "active_media_subtype": "1000Mb/s Twisted Pair"
+        },
+        {
+          "name": "eno4",
+          "type": "PHYSICAL",
+          "lag_protocol": null,
+          "lag_ports": null,
+          "vlan_parent_interface": null,
+          "vlan_tag": null,
+          "link_state": "LINK_STATE_UP",
+          "active_media_type": "Ethernet",
+          "active_media_subtype": "1000Mb/s Twisted Pair"
+        },
+        {
+          "name": "eno1",
+          "type": "PHYSICAL",
+          "lag_protocol": null,
+          "lag_ports": null,
+          "vlan_parent_interface": null,
+          "vlan_tag": null,
+          "link_state": "LINK_STATE_UP",
+          "active_media_type": "Ethernet",
+          "active_media_subtype": "1000Mb/s Twisted Pair"
+        },
+        {
+          "name": "eno2",
+          "type": "PHYSICAL",
+          "lag_protocol": null,
+          "lag_ports": null,
+          "vlan_parent_interface": null,
+          "vlan_tag": null,
+          "link_state": "LINK_STATE_UP",
+          "active_media_type": "Ethernet",
+          "active_media_subtype": "1000Mb/s Twisted Pair"
+        },
+        {
+          "name": "bond0",
+          "type": "LINK_AGGREGATION",
+          "lag_protocol": "LACP",
+          "lag_ports": [
+            "eno3",
+            "eno4",
+            "eno1",
+            "eno2"
+          ],
+          "vlan_parent_interface": null,
+          "vlan_tag": null,
+          "link_state": "LINK_STATE_UP",
+          "active_media_type": "Ethernet",
+          "active_media_subtype": "4000Mb/s Other"
+        },
+        {
+          "name": "vlan80",
+          "type": "VLAN",
+          "lag_protocol": null,
+          "lag_ports": null,
+          "vlan_parent_interface": "bond0",
+          "vlan_tag": 80,
+          "link_state": "LINK_STATE_UP",
+          "active_media_type": "Ethernet",
+          "active_media_subtype": "4000Mb/s Other"
+        }
+      ],
+      "scrub_tasks": [
+        {
+          "pool_name": "caladan",
+          "enabled": true,
+          "schedule": {
+            "minute": "30",
+            "hour": "3",
+            "dom": "*",
+            "month": "*",
+            "dow": "7"
+          },
+          "threshold": 7
+        }
+      ],
+      "service_state": [
+        {
+          "service": "cifs",
+          "enable": true,
+          "state": "RUNNING"
+        },
+        {
+          "service": "ftp",
+          "enable": false,
+          "state": "STOPPED"
+        },
+        {
+          "service": "iscsitarget",
+          "enable": false,
+          "state": "STOPPED"
+        },
+        {
+          "service": "nfs",
+          "enable": false,
+          "state": "STOPPED"
+        },
+        {
+          "service": "snmp",
+          "enable": false,
+          "state": "STOPPED"
+        },
+        {
+          "service": "ssh",
+          "enable": true,
+          "state": "RUNNING"
+        },
+        {
+          "service": "ups",
+          "enable": false,
+          "state": "STOPPED"
+        },
+        {
+          "service": "nvmet",
+          "enable": false,
+          "state": "STOPPED"
+        }
+      ]
+    }
+  },
+  "core_network": {
+    "cerberus": {
+      "version": "OPNsense 26.7.6_3 (amd64)",
+      "services": {
+        "unbound": true,
+        "dhcpd": true,
+        "syslog-ng": true,
+        "monit": true
+      }
+    },
+    "relayx": {
+      "version": "7.24.2 (stable)",
+      "bonds": [
+        {
+          "name": "bond-caladan",
+          "slaves": [
+            "ether35",
+            "ether36",
+            "ether39",
+            "ether40"
+          ],
+          "mode": "802.3ad",
+          "lacp-rate": "1sec",
+          "transmit-hash-policy": "layer-3-and-4",
+          "running": true,
+          "disabled": false
+        },
+        {
+          "name": "bond-forge02",
+          "slaves": [
+            "ether42",
+            "ether41"
+          ],
+          "mode": "802.3ad",
+          "lacp-rate": "1sec",
+          "transmit-hash-policy": "layer-3-and-4",
+          "running": true,
+          "disabled": false
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Installed versions are not proof of vendor-latest status.",
+    "Memory is OS-visible bytes and CPUs are logical/guest-visible, not dedicated physical cores.",
+    "Thirteen registered Linux machines are not the complete Enterprise inventory. NAS appliances and the witness have separate monitors. The new inference guest has incomplete commissioning acceptance.",
+    "Carrier and configured bond membership do not prove per-flow throughput or LACP distributing state.",
+    "No credentials, MAC addresses, serials, guest notes, full configurations or workload paths were collected for this export."
+  ]
+}
