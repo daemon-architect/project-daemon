@@ -2,6 +2,9 @@
 
 [Home](../README.md) · [Network](showcase/network-map.md) · [Systems](infrastructure/README.md) · [Services](showcase/network-capabilities.md) · [Status](CURRENT-STATUS.md)
 
+
+[System handbooks](infrastructure/README.md) · [Connection register](infrastructure/connections.md) · [Script walkthroughs](reference/automation.md) · [Decisions](decisions/README.md)
+
 ## Build order
 
 | Step | Inputs and procedures | Acceptance |

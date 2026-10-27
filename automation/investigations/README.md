@@ -1,5 +1,7 @@
 # Bounded investigation worker
 
+System context: [argus](../../docs/infrastructure/argus.md) · [phoenix](../../docs/infrastructure/phoenix.md) · [Automation explanation](../../docs/reference/automation.md) · [Engineering decisions](../../docs/decisions/README.md)
+
 This is a reviewed copy of the deployed deterministic IOC evidence worker as of 15 October 2026. It is included so reviewers can inspect the implementation behind the showcase, not as a standalone installer.
 
 ## Execution path

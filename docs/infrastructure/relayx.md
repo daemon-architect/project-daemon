@@ -2,6 +2,40 @@
 
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
+
+## Port and consumer index
+
+| Port / bundle | Connected responsibility | Next page |
+|---|---|---|
+| ether1 | Cerberus VLAN trunk, recorded igb1 mapping | [Cerberus](cerberus.md) |
+| SFP+4 | Forge-01 production/storage uplink, 10 Gb | [Forge-01](forge-01.md) |
+| ether41 / ether42, bond-forge02 | Forge-02 two active 1 Gb LACP members; management VLAN 80 | [Forge-02](forge-02.md) |
+| SFP+3 | Arrakis recorded storage path, 10 Gb | [Arrakis](arrakis.md) |
+| ether35 / 36 / 39 / 40, bond-caladan | Caladan four-member LACP, tagged VLAN 80 | [Caladan](caladan.md) |
+| ether46 and SFP+1 | TAP input and capture output toward Forge/Argus | [Security capture path](security.md#argus--security-onion) |
+| ether2 / ether3 | Separate Wi-Fi bridge | [Connection scope and missing AP evidence](connections.md#evidence-still-required) |
+
+The [connection register](connections.md) records provenance and consumers. A port label, configured member, physical carrier, distributing member and end-to-end application success establish different facts.
+
+## Configuration decisions and script provenance
+
+Switch-local input policy protects RouterOS's own management services; inter-VLAN forwarding policy remains Cerberus's responsibility. The bridge CPU admits tagged management traffic while recorded Wi-Fi/TAP membership and hardware offload are preserved. LACP provides member resilience and aggregate capacity; it does not increase one ordinary flow to the sum of all members. [Decision record](../decisions/README.md#switching-and-link-aggregation).
+
+The five-minute health routine reports link/speed changes and increasing error counters through attributed TLS logging. The actual inline scheduler body is now [published with a source digest and current coverage audit](../../implementations/relayx-health/README.md). It is an extraction, not a complete rebuild installer. The [automation register](../reference/automation.md#relayx-native-health-and-hardening) distinguishes extracted source from missing scheduler/bootstrap inputs. [Dated security review](../../assessments/relayx/security-review-20261018.md) is a historical version/exposure assessment, not a current patch certificate.
+
+Read-only RouterOS terminal checks:
+
+```text
+/interface bonding print detail
+/interface bonding monitor [find where name="bond-caladan"] once
+/interface bonding monitor [find where name="bond-forge02"] once
+/interface bridge vlan print detail
+/interface bridge port print detail
+/ip firewall filter print detail
+```
+
+Inspect actual interface names and current output through authorized access. These commands read state; they do not apply the historical hardening script or upgrade firmware. Review both bond ends and fresh management access before a change. [Operating and rollback constraints](#recovery-and-safe-change-order).
+
 ## Purpose
 
 RelayX is the MikroTik CRS354 core switch. Its role includes VLAN transport, physical connectivity, storage aggregation, TAP/mirror delivery and its own management security. Cerberus makes routed firewall decisions. A switch-local input rule protects the switch itself; it is not an inter-VLAN access policy.
@@ -39,7 +73,7 @@ flowchart LR
     Health --> UI[Phoenix expandable switch and detection health]
 ```
 
-The native health script runs every five minutes. Its recorded baseline tracks link/speed changes, increments in FCS/overflow/transmit-drop counters, and sustained CPU, memory and flash pressure. Counter state is in memory and rebaselines after reboot. The original monitored-port set predates the later four-member Caladan bond; full per-member scheduler coverage should be rechecked before claiming all four members are covered by that older script. Phoenix's separate LACP view was tested against all four paths.
+The inline native health scheduler runs every five minutes; [actual source and 26 October coverage](../../implementations/relayx-health/README.md) are now published. Its recorded baseline tracks link/speed changes, increments in FCS/overflow/transmit-drop counters, and sustained CPU, memory and flash pressure. Counter state is in memory and rebaselines after reboot. The recovered port list omits ether35/39/40 and both Forge-02 members ether41/42. This verified coverage gap remains a separate remediation item; the scheduler cannot be described as monitoring every active bond member. Phoenix's separate LACP view was tested against all four paths.
 
 RelayX's CEF log delivery uses TLS to LOG's restricted receiver; onward delivery uses the enterprise authenticated logging path. Info and warning test messages were indexed once with RelayX attribution. Earlier records of an untrusted management certificate were superseded by the later CA-verified HTTPS acceptance; older screenshots and records must retain their dates.
 

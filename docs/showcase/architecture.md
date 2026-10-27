@@ -2,19 +2,20 @@
 
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
-This guide follows physical connectivity, runtime placement, data movement and operational authority. The 24 October review refreshed Forge guest metadata and its storage path. Hardware/OS observations from 19–23 October retain their own dates. Diagrams show documented relationships; they are not live firewall acceptance or throughput measurements.
+This guide follows physical connectivity, runtime placement, data movement and operational authority. The physical foundation below incorporates the accepted Forge-02 installation and cluster integration. Earlier hardware/OS observations retain their own dates; the 24–25 October guest table is a scoped snapshot. Diagrams show documented relationships; they are not live firewall acceptance or throughput measurements.
 
-> The tables below preserve the 24 October inventory. The [network map](network-map.md) and [current status](../CURRENT-STATUS.md) include the later Forge-02 integration. See the [cluster runbook](../runbooks/forge-cluster-quorum.md) for both members and the Arrakis-hosted witness. Older counts are not a current cluster total.
+> Use the linked system handbooks for configuration, connections, scripts, decisions and operation. The physical table includes both Forge hosts. The workload table retains its collection date and node scope; it is not a fresh cluster total. [Connection register](../infrastructure/connections.md) · [Automation walkthroughs](../reference/automation.md) · [Current status](../CURRENT-STATUS.md).
 
 ## 1. The physical foundation
 
 | System | Recorded hardware / platform | Actual responsibility | Inspectable evidence |
 |---|---|---|---|
-| Forge-01 | Dell R630; 2 × Xeon E5-2690 v4; 28 cores / 56 threads; about 252 GiB OS-visible memory; Proxmox VE 9.2.21 / Debian 13 | Guest compute, local infrastructure boot storage, backup execution and isolated restore tests | [Platform collection](../inventory/README.md), [current guest allocation](../../evidence/2026-10-24-topology/guest-inventory.json), [compute runbook](../infrastructure/forge.md) |
-| Arrakis | Dell R730xd; 2 × Xeon E5-2698 v3; 32 cores / 64 threads; about 252 GiB OS-visible memory; TrueNAS 25.10.7 | Production shared storage and encrypted datasets; two six-disk RAIDZ2 data vdevs recorded | [Platform receipt](../inventory/core-platforms.json), [storage design](../infrastructure/storage.md), [accepted cutover](../../assessments/arrakis-encryption-migration/FINAL-CUTOVER.md) |
-| Caladan | 2 × Xeon E5-2630; 12 cores / 24 threads; about 130 GiB OS-visible memory; TrueNAS 25.10.7 | Encrypted storage, recovery copies and workload-specific datasets; eleven 4 TB drives in one RAIDZ3 vdev recorded | [Platform receipt](../inventory/core-platforms.json), [storage and recovery](../infrastructure/storage.md#caladan) |
-| RelayX | MikroTik CRS354; 48 × 1 Gb, four 10 Gb SFP+, two 40 Gb QSFP+ capabilities | VLAN switching, NAS/compute connectivity, LACP and TAP/mirror transport | [Switch implementation and limits](../infrastructure/relayx.md), [fresh Forge port evidence](../../evidence/2026-10-24-topology/forge-path-evidence.json) |
-| Cerberus | OPNsense; recorded i7-8550U / eight visible logical CPUs / about 32 GiB memory | Routing/firewall policy, WireGuard access, provider egress policy, DNS and appliance monitoring | [Dated platform evidence](../../implementations/privilege-module-audit/enterprise-platforms.json), [routing and protected paths](../infrastructure/cerberus.md) |
+| [Forge-01](../infrastructure/forge-01.md) | Dell R630; 2 × Xeon E5-2690 v4; 28 cores / 56 threads; about 252 GiB OS-visible memory; Proxmox VE 9.2.21 / Debian 13 | Guest compute, local infrastructure boot storage, backup execution and isolated restore tests | [Platform collection](../inventory/README.md), [dated guest allocation](../../evidence/2026-10-24-topology/guest-inventory.json), [compute runbook](../infrastructure/forge.md) |
+| [Forge-02](../infrastructure/forge-02.md) | Dell R430; 2 × Xeon E5-2690 v3; 24 cores / 48 threads; recorded 192 GB ECC memory; Proxmox 9.2.21 / Debian 13; PERC virtual disk with ext4/LVM | Second joined compute host, local thin VM storage; two active 1 Gb LACP members; no automatic guest HA | [Installation and hardware](../runbooks/forge-02-proxmox-installation.md), [cluster](../runbooks/forge-cluster-quorum.md), [actual active bond](../../implementations/proxmox/rebuild-inventory/bond-verification.json) |
+| [Arrakis](../infrastructure/arrakis.md) | Dell R730xd; 2 × Xeon E5-2698 v3; 32 cores / 64 threads; about 252 GiB OS-visible memory; TrueNAS 25.10.7 | Production shared storage and encrypted datasets; two six-disk RAIDZ2 data vdevs recorded; hosts QUORUM-01 cluster witness | [Platform receipt](../inventory/core-platforms.json), [storage design](../infrastructure/storage.md), [accepted cutover](../../assessments/arrakis-encryption-migration/FINAL-CUTOVER.md) |
+| [Caladan](../infrastructure/caladan.md) | 2 × Xeon E5-2630; 12 cores / 24 threads; about 130 GiB OS-visible memory; TrueNAS 25.10.7 | Encrypted storage, recovery copies and workload-specific datasets; eleven 4 TB drives in one RAIDZ3 vdev recorded | [Platform receipt](../inventory/core-platforms.json), [storage and recovery](../infrastructure/storage.md#caladan) |
+| [RelayX](../infrastructure/relayx.md) | MikroTik CRS354; 48 × 1 Gb, four 10 Gb SFP+, two 40 Gb QSFP+ capabilities | VLAN switching, NAS/compute connectivity, LACP and TAP/mirror transport | [Switch implementation and limits](../infrastructure/relayx.md), [fresh Forge port evidence](../../evidence/2026-10-24-topology/forge-path-evidence.json) |
+| [Cerberus](../infrastructure/cerberus.md) | OPNsense; recorded i7-8550U / eight visible logical CPUs / about 32 GiB memory | Routing/firewall policy, WireGuard access, provider egress policy, DNS and appliance monitoring | [Dated platform evidence](../../implementations/privilege-module-audit/enterprise-platforms.json), [routing and protected paths](../infrastructure/cerberus.md) |
 
 OS-visible memory is not an installed-DIMM inventory. Versions are dated observations, not vendor-latest claims. Caladan's DMI manufacturer/model were absent; a chassis model is not guessed. Unprovisioned spare servers are not included as operating capacity.
 
@@ -22,13 +23,15 @@ OS-visible memory is not an installed-DIMM inventory. Versions are dated observa
 
 [![Verified Forge, RelayX and NAS connection diagram](../diagrams/storage-paths.svg)](../diagrams/storage-paths.svg)
 
-**Forge is physically connected.** Its host storage VLAN interface is `vmbr0.80`; its parent is bridge `vmbr0`; the physical bridge member is `nic5`. RelayX dynamically learned that physical NIC on `sfp-sfpplus4`, VLAN 80. Both ends reported 10 Gb, with full duplex on the switch and hardware offload on that bridge port. The port admits tagged frames. This replaces the earlier documentation's dotted-line-only representation.
+**Forge-01 is physically connected.** Its host storage VLAN interface is `vmbr0.80`; its parent is bridge `vmbr0`; the physical bridge member is `nic5`. RelayX dynamically learned that physical NIC on `sfp-sfpplus4`, VLAN 80. Both ends reported 10 Gb, with full duplex on the switch and hardware offload on that bridge port. The port admits tagged frames. This replaces the earlier documentation's dotted-line-only representation.
 
 Configured Forge stores were inspected directly: `ISO`, `BACKUP` and `VM` use NFS; `backup-caladan` and `lab-baselines-caladan` use CIFS/SMB. Every inspected server route uses `vmbr0.80` without a gateway hop. These storage packets are switched locally through RelayX; they do not traverse Cerberus simply because Cerberus manages routed networks. Protocol evidence does not by itself establish encryption of every share.
 
 Arrakis's current collector observes `eno1 → vlan80`, carrier up at 10 Gb; its dated port mapping is `sfp-sfpplus3`. Caladan's current collector observes four 1 Gb distributing LACP members, with recorded mappings `eno4/ether35`, `eno1/ether36`, `eno3/ether39`, `eno2/ether40`. The NAS mappings retain their original verification dates. Caladan's aggregate supports multiple flows; it does not turn one ordinary transfer into 4 Gb/s.
 
 [Forge route and switch evidence](../../evidence/2026-10-24-topology/forge-path-evidence.json) · [configured storage routes](../../evidence/2026-10-24-topology/storage-routes.json) · [NAS observation receipt](../../evidence/2026-10-24-topology/nas-evidence.json) · [collector and UI implementation](../../automation/storage-network/README.md).
+
+Forge-02 follows `eno1/eno2 → bond0 → vmbr0 → vmbr0.80`, through RelayX ether42/ether41. Two active 1 Gb LACP members are accepted. Read-only ISO/recovery mounts are node-scoped; wider guest VLAN transport and writable shared-store coordination are not implied. [Forge-02 handbook](../infrastructure/forge-02.md) · [connection evidence](../infrastructure/connections.md).
 
 ## 3. Network responsibilities and boundaries
 
@@ -43,7 +46,10 @@ flowchart TB
     X --- APP[Enterprise media services VLAN 20]
     X --- DMZ[DMZ VLAN 70 / acquisition and web roles]
     X --- RANGE[Range VLAN 60]
-    X --- SBX[Sandbox VLAN 160]
+    F1[Forge-01 virtual bridge vmbr2] --- SBX[Host-local Sandbox VLAN 160]
+    F2[Forge-02 virtual bridge vmbr2] --- SBX2[Separate host-local Sandbox segment]
+    K[Kali dual-attached guest] -.-> RANGE
+    K -.-> SBX
     X --> TAP[Recorded TAP / mirror transport]
     TAP --> ARGUS[Argus passive capture]
 ```
@@ -54,9 +60,9 @@ The management tunnel, home-client tunnel, tester assignment and outbound provid
 
 ## 4. Workload placement and resource allocation
 
-The 24 October hypervisor read found **41 VM records**, including **11 running guests** and **three templates**. Other records include exercise guests, offline root CA, canary/rehearsal systems and retained recovery guests. A record is not proof of a useful active service. [Full current inventory](../../evidence/2026-10-24-topology/guest-inventory.json).
+The 24–25 October inventory recorded **41 VM records**, including **11 running guests** on Forge-01 and **three templates**. Forge-02 was empty in that snapshot; a later running guest is recorded in the [runtime-check outcome](../../assessments/full-infrastructure-restart/README.md). These counts are not current cluster totals. Other records include exercise guests, offline root CA, canary/rehearsal systems and retained recovery guests. A record is not proof of a useful active service. [24 October inventory](../../evidence/2026-10-24-topology/guest-inventory.json), [25 October two-node resource/OS evidence](../../implementations/proxmox/rebuild-inventory/README.md).
 
-| Running role | Current vCPU / memory allocation | Recorded platform and responsibilities |
+| Running role at collection | Recorded vCPU / memory allocation | Recorded platform and responsibilities |
 |---|---|---|
 | ARGUS-01 | 16 vCPU / 62.6 GiB configured | Security Onion appliance on recorded Oracle Linux 9.8 base; capture, detections, search and Enterprise Fleet |
 | DAEMON-WAZUH-01 | 4 vCPU / 8 GiB | Recorded Rocky Linux 9.8; Wazuh manager/indexer/dashboard and host assessment |
@@ -121,7 +127,7 @@ sequenceDiagram
 
 Collectors are separated from page loads. Privileged execution is separated from the web identity. Workspaces include overview/bandwidth attribution, observed Atlas and design views, systems/services, coverage, Security Onion investigations, packet export/local CyberChef, scans, protected paths/VPN profiles, operations/recovery, media, Range exercises and records/work queue. [Workspace-to-source map](../infrastructure/phoenix.md) and [evidence map](evidence-map.md) give direct implementation links.
 
-R63 belongs to this dated inventory. Later R65, R66 and R67 work is recorded in the [Phoenix guide](../infrastructure/phoenix.md) and [current status](../CURRENT-STATUS.md). Backend maintenance does not automatically imply a new frontend version. Full clean Phoenix bootstrap and complete source/configuration separation remain unfinished under the rebuild issue.
+The published Phoenix guide records release work through R69, including cluster inventory, node-aware workflows and guarded host updates. See the [Phoenix guide](../infrastructure/phoenix.md) and [R69 source/acceptance](../../implementations/proxmox/hypervisor-updates/README.md). Backend maintenance does not automatically imply a new frontend version. Full clean Phoenix bootstrap and complete source/configuration separation remain unfinished under the rebuild issue.
 
 ## 7. Media is a dependency pipeline, not one VM
 

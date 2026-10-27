@@ -1,5 +1,7 @@
 # Forge integration reconciliation — 2026-10-25
 
+System context: [forge-01](../../../docs/infrastructure/forge-01.md) · [forge-02](../../../docs/infrastructure/forge-02.md) · [arrakis](../../../docs/infrastructure/arrakis.md) · [Automation explanation](../../../docs/reference/automation.md) · [Engineering decisions](../../../docs/decisions/README.md)
+
 Both cluster members were checked against freshly refreshed, signed repository metadata. Upgrade simulations proposed no package changes or removals. Both use the official Proxmox Trixie no-subscription repository; subscription-only repositories are disabled. Debian repository transport on Forge-01 was upgraded to HTTPS. Signature validation remains mandatory.
 
 Forge-01 has kernel 7.0.14-25 installed but still runs 7.0.14-22. Forge-02 runs 7.0.14-25. No reboot was performed; kernel activation requires a guest-aware maintenance plan, not a misleading claim that installed means active.

@@ -2,6 +2,22 @@
 
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
+
+## Read Cerberus by responsibility
+
+[Connections](connections.md) · [VPN script walkthrough](../reference/automation.md#proton-profile-switching) · [Policy decisions](../decisions/README.md#routing-and-provider-vpn) · [Updates](system-updates.md) · [Security evidence](security.md)
+
+| Question | Start here | Related dependency |
+|---|---|---|
+| Where does traffic go? | [Connection register](connections.md), [network boundaries](../showcase/architecture.md#3-network-responsibilities-and-boundaries) | RelayX switches same-VLAN data; Cerberus owns routed policy |
+| What changes when I switch Proton? | [Transaction and actual worker functions](../reference/automation.md#proton-profile-switching) | Profile store, controller hold, media acknowledgements, constrained receiver and rollback |
+| Why can normal Internet fall back while downloads stop? | [Routing decision](../decisions/README.md#routing-and-provider-vpn) | Management availability and acquisition privacy are distinct requirements |
+| What does the website exception change? | [DNS refresh implementation](../../automation/proton-activation/wifi_dns_refresh.py), [scope and limits](#exceptions-and-their-limits) | Interface, rule order, alias lifetime and existing client states |
+| What should be checked before a rule change? | [Maintenance](#maintenance-and-recovery), [connections](connections.md) | Aliases, state, gateway, actual client entry interface, DNS and protected WG1 access |
+| What is evidence that logging works? | [Source-to-index delivery](security.md#detection-path-proof) | A sender setting alone does not establish receiver/index arrival |
+
+The architecture records an i7-8550U with eight visible logical CPUs and about 32 GiB memory; the appliance platform is OPNsense. Hardware and version evidence retain their original dates in the [platform record](../../implementations/privilege-module-audit/enterprise-platforms.json). A complete sanitized native interface/rule/alias rebuild template is still required for whole-appliance reconstruction; the VPN source is a constrained integration, not a replacement firewall configuration.
+
 ## What it provides
 
 Cerberus runs OPNsense and is the routing/firewall authority. It separates management, infrastructure services, Wi-Fi clients and exercise environments according to the configured interfaces and rules. Enterprise, Range, Sandbox and DMZ labels in Phoenix describe operational roles; labels alone do not prove firewall isolation.

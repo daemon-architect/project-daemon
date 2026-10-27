@@ -18,7 +18,7 @@ The workflow observer covers 13 registered Enterprise hosts. Bounded failed-serv
 | Storage migration | Arrakis encrypted production cutover and original plaintext retirement completed. | [Recovery](../assessments/arrakis-encryption-migration/PRODUCTION-RECOVERY.md), [retirement](../implementations/verified-original-retirement/README.md) |
 | Retention | Workload-specific pruning deployed; expiry/reclamation results remain individually dated. | [Policy](../implementations/workload-backup-retention/README.md), [follow-up](../implementations/storage/retention-hardening/README.md) |
 | Controller | Expandable local LVM root accepted; retained recovery state has its own ownership and lifecycle. | [Cutover](../implementations/controller-lvm-replacement/CUTOVER.md) |
-| Phoenix | Release history includes R65 task durability, R66 scanner UI and R67 coverage freshness. These supersede the old R63 headline. | [R65](../implementations/phoenix-records-hardening/README.md), [R66](../implementations/phoenix-scanner-ui/README.md), [R67](../implementations/phoenix-coverage-freshness/README.md) |
+| Phoenix | Published release history extends through R69: task durability, scanner evidence, coverage freshness, two-host inventory and guarded hypervisor updates. Node-aware workflows have their own follow-up acceptance. | [R65](../implementations/phoenix-records-hardening/README.md), [R66](../implementations/phoenix-scanner-ui/README.md), [R67](../implementations/phoenix-coverage-freshness/README.md), [R68](../implementations/phoenix-cluster-inventory/README.md), [R69](../implementations/proxmox/hypervisor-updates/README.md) |
 | Security | Inventory, source-delivery checks and several hardening changes accepted. Broader configuration remediation and sustained capture-loss investigation remain open. | [Delivery](../implementations/enterprise-delivery-proof/README.md), [supervision and capture limits](../implementations/monitoring/independent-supervision/README.md) |
 | Media updates | October 23 native update-window and kernel activation acceptance recorded. Subsequent dependency remediation is separate. | [Media OS acceptance](../implementations/media-kernel-remediation/README.md) |
 | VPN profiles | Guarded activation and rollback accepted; management and acquisition policies remain distinct. | [Activation](../automation/proton-activation/README.md) |
@@ -35,7 +35,7 @@ The workflow observer covers 13 registered Enterprise hosts. Bounded failed-serv
 4. Verify remaining retention expiry, physical reclamation and recovery dependencies.
 5. Complete cluster guest-placement, shared-storage and host-loss acceptance without implying automatic HA.
 6. Complete broader Range learner access and remaining exercise workflows.
-7. Reconcile remaining VLAN roles and Wi-Fi links, and add tested collection-to-map drift detection.
+7. Reconcile remaining VLAN roles and Wi-Fi links, extend RelayX native health coverage to its newer Caladan/Forge-02 members, and add tested collection-to-map drift detection. [Recovered scheduler source and coverage gap](../implementations/relayx-health/README.md).
 
 ## Keep status consistent
 

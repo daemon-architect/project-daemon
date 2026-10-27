@@ -1,5 +1,7 @@
 # Unattended workflow observation
 
+System context: [phoenix](../../../docs/infrastructure/phoenix.md) · [mon](../../../docs/infrastructure/mon.md) · [wazuh](../../../docs/infrastructure/wazuh.md) · [media](../../../docs/infrastructure/media.md) · [Automation explanation](../../../docs/reference/automation.md) · [Engineering decisions](../../../docs/decisions/README.md)
+
 Deployed and checked October 26, 2026 UTC. This extends the existing Phoenix coverage view and MON metrics; it is not an autonomous repair engine or proof that the lab can already operate unattended for seven days.
 
 ## Current checkpoint: October 26 source-freshness validation

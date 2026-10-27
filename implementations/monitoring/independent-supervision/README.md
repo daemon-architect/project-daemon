@@ -1,5 +1,7 @@
 # Monitoring the monitor, and resolving genuine failures
 
+System context: [mon](../../../docs/infrastructure/mon.md) · [phoenix](../../../docs/infrastructure/phoenix.md) · [argus](../../../docs/infrastructure/argus.md) · [Automation explanation](../../../docs/reference/automation.md) · [Engineering decisions](../../../docs/decisions/README.md)
+
 October 25, 2026 follow-up to [evidence recovery](../evidence-recovery/README.md).
 
 ## Independent supervision

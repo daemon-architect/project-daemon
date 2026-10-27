@@ -1,5 +1,7 @@
 # Rolling encrypted recovery acceptance and retention
 
+System context: [arrakis](../../docs/infrastructure/arrakis.md) · [caladan](../../docs/infrastructure/caladan.md) · [Automation explanation](../../docs/reference/automation.md) · [Engineering decisions](../../docs/decisions/README.md)
+
 Implemented 2026-10-21 after original-dataset retirement. Eight native Caladan replication tasks now use SOURCE retention, following the existing 30-day Arrakis periodic snapshot policy. Names, schedules, source/destination paths, encryption and authentication are unchanged. No immediate replication or deletion was launched by this change. Expiry behavior at a future scheduled replication has not yet been observed.
 
 ## Why the verifier changed

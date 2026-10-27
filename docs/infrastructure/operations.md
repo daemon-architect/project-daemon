@@ -6,11 +6,14 @@ The environment is intended to run its routine checks without an interactive ass
 
 For OS and application patching, see the [system-update register](system-updates.md): eligibility, schedules, release checks, rollback and pending activation.
 
+
+[System handbooks](../infrastructure/README.md) · [Connection register](../infrastructure/connections.md) · [Script walkthroughs](../reference/automation.md) · [Decisions](../decisions/README.md)
+
 ## Automation register
 
 | Owner | Job / purpose | Recorded cadence | Gates, outcome and scope |
 |---|---|---|---|
-| RelayX | `daemon-relayx-health` | Every five minutes | Link/counter/resource observations; in-memory baseline resets on boot; original port list needs reconciliation with later topology changes |
+| RelayX | `daemon-relayx-health` | Every five minutes | Link/counter/resource observations; in-memory baseline resets on boot; 26 October source audit confirms missing newer Caladan/Forge-02 members; [actual inline body](../../implementations/relayx-health/README.md) |
 | CTRL | `daemon-defense-health.timer` | Every five minutes; canary once per hour | Indexed canary correlation, switch receipt freshness and sensor capture-drop deltas |
 | Enterprise Linux endpoints | `daemon-coverage-guard.timer` | Five minutes, up to sixty seconds jitter | Identity-bound Wazuh checks; limited repairs; thirty-minute cooldown; maximum three daily attempts; maintenance holds |
 | CTRL | `daemon-enterprise-vulnerability-monitor.timer` | Daily 05:15, up to fifteen minutes jitter | Fresh scanner database, valid package enumeration, bounded sequential assessment and thirty-day results retention |

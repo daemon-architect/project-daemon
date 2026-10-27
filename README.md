@@ -8,6 +8,12 @@ A home lab for everyday services and cybersecurity exercises. Cerberus and Relay
 
 **[Network map](docs/showcase/network-map.md) · [Systems](docs/infrastructure/README.md) · [Services](docs/showcase/network-capabilities.md) · [Build & operate](docs/IMPLEMENTATION.md) · [Status](docs/CURRENT-STATUS.md)**
 
+## Open a system
+
+[**Cerberus**](docs/infrastructure/cerberus.md) · [**RelayX**](docs/infrastructure/relayx.md) · [**Forge-01**](docs/infrastructure/forge-01.md) · [**Forge-02**](docs/infrastructure/forge-02.md) · [**Arrakis**](docs/infrastructure/arrakis.md) · [**Caladan**](docs/infrastructure/caladan.md) · [**Phoenix**](docs/infrastructure/phoenix.md)
+
+Each handbook connects the hardware and configuration to its consumers, scripts, design decisions, operating checks and recovery evidence. Follow [a connection](docs/infrastructure/connections.md), [an automation workflow](docs/reference/automation.md), or [a decision](docs/decisions/README.md) directly.
+
 ## Explore
 
 | Area | What is here | Details |
@@ -20,6 +26,8 @@ A home lab for everyday services and cybersecurity exercises. Cerberus and Relay
 | Range & Sandbox | Windows/AD, Linux, application servers, BSD, vulnerable targets and exercises | [Range guide](docs/showcase/range.md) |
 | Media | Requests, downloads, file checks, import, indexing and Plex playback | [Media services](docs/showcase/network-capabilities.md#media) |
 | Automation | Scheduled checks, guarded updates, bounded recovery and retained results | [Operations](docs/infrastructure/operations.md) |
+
+[How to follow and use the implementation](docs/reference/reading-the-repository.md) explains source files, runbooks, tests, receipts and safe command execution with Caladan and Cerberus examples.
 
 ## Implementation
 

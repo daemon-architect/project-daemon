@@ -12,6 +12,24 @@ Cerberus routes traffic and provides DNS, DHCP and VPN access. RelayX connects t
 
 The Range contains Windows, Active Directory, Linux, application servers and security tools. Sandbox holds practice targets such as Juice Shop and Metasploitable. Media services run separately from those exercise networks.
 
+## Select a system
+
+| On the map | Open the implementation and operating guide |
+|---|---|
+| Cerberus | [Firewall, VPNs, protected access and switching workflow](../infrastructure/cerberus.md) |
+| RelayX | [Ports, VLANs, LACP, capture transport and switch management](../infrastructure/relayx.md) |
+| Forge-01 | [R630 compute, guests, local boot, capture and shared storage](../infrastructure/forge-01.md) |
+| Forge-02 | [R430 compute, two active Ethernet members, cluster and enrollment](../infrastructure/forge-02.md) |
+| Arrakis | [Production storage, encryption, consumers and cluster witness](../infrastructure/arrakis.md) |
+| Caladan | [Four-member LACP, encrypted datasets, recovery and verification](../infrastructure/caladan.md) |
+| Phoenix | [Pages, APIs, collectors, brokers, workflows and acceptance](../infrastructure/phoenix.md) |
+| Security services | [Argus](../infrastructure/argus.md), [Wazuh](../infrastructure/wazuh.md), [LOG](../infrastructure/log.md), [MON](../infrastructure/mon.md), [PKI](../infrastructure/pki.md) |
+| Git | [Source, publication, project tracking and rebuild workflow](../infrastructure/git.md) |
+| Range / Sandbox | [Full exercise environment, baselines and tools](range.md) |
+| Media | [Requests through acquisition, file checks, import and playback](../infrastructure/media.md) |
+
+The table is the reliable GitHub navigation from the diagram. [Connection register](../infrastructure/connections.md) links both endpoints and the associated consumers; [automation](../reference/automation.md) explains the code behind the behavior.
+
 ## Connections
 
 [![Project DAEMON — connection detail](../diagrams/daemon-network-detail.svg)](../diagrams/daemon-network-detail.svg)

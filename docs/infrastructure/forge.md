@@ -2,6 +2,19 @@
 
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
+
+## Choose a host or workflow
+
+| Need | Direct guide |
+|---|---|
+| Forge-01 hardware, workload placement and physical paths | [Forge-01](forge-01.md) |
+| Forge-02 R430, RAID/LVM, active members and enrollment | [Forge-02](forge-02.md) |
+| Cluster voting and witness dependencies | [Cluster procedure](../runbooks/forge-cluster-quorum.md) |
+| Backup pruning and exact deletion guards | [Automation walkthrough](../reference/automation.md#workload-backup-pruning) |
+| Host updates, observer, certificates and configuration backup | [Automation walkthrough](../reference/automation.md#hypervisor-and-enrollment-automation) |
+| Every guest's recorded resources and OS evidence | [Rebuild inventory](../../implementations/proxmox/rebuild-inventory/README.md) |
+| Why the design uses local boot and separate witness | [Compute decisions](../decisions/README.md#compute-and-quorum) |
+
 ## Purpose and services
 
 Forge-01 and Forge-02 are the Proxmox members of the DAEMON cluster. Forge-01 hosts the established enterprise and exercise workloads; guest placement must be read per node. It provides virtual CPU, memory, disks and network interfaces; guest lifecycle operations; backup creation; and temporary isolated restores. Phoenix exposes selected observations and guarded operations, while Proxmox remains the execution authority.

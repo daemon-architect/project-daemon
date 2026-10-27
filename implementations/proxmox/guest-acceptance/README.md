@@ -1,5 +1,7 @@
 # Forge-02 guest and local recovery acceptance
 
+System context: [forge-02](../../../docs/infrastructure/forge-02.md) · [phoenix](../../../docs/infrastructure/phoenix.md) · [Automation explanation](../../../docs/reference/automation.md) · [Engineering decisions](../../../docs/decisions/README.md)
+
 A disposable Debian 13 guest exercised Forge-02 without moving production workloads. It used two virtual CPUs, 2 GiB RAM, an 8 GiB local-LVM disk and DHCP on management VLAN 80. Autostart was disabled. The source image was the existing checksum-verified Debian cloud image; its transfer used trusted SSH and a destination checksum check.
 
 ## Verified outcomes

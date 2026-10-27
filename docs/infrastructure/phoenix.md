@@ -2,9 +2,12 @@
 
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
-> **Documentation reconciled 26 October 2026:** The repository records later R65, R66 and R67 changes below. R63 is an earlier release, not the current release summary. See [current status](../CURRENT-STATUS.md) for dated deployment evidence and remaining work. This documentation review is not a fresh deployment check.
+> **Documentation reconciled 26 October 2026:** Published release records extend through R69, including cluster inventory and guarded hypervisor updates. Node-aware inventory, console and terminal routing have separate follow-up acceptance. See the dated source and results below; this documentation review is not a fresh deployment check.
 
 Phoenix joins observations from independent infrastructure systems and exposes guarded workflows. CTRL hosts its API, collectors and coordination components. The interface is designed to explain what a number means, where evidence came from, how fresh it is, and what action is actually permitted.
+
+
+[System connections](connections.md) · [Automation walkthroughs](../reference/automation.md) · [Architecture decisions](../decisions/README.md#phoenix-and-automation)
 
 ## What an operator can do, and how it is implemented
 
@@ -117,11 +120,11 @@ Guest configuration and address collection now resolve the actual owning host. A
 
 ## Console ownership and guarded execution
 
-Console configuration and serial/VNC transport now follow the verified guest owner; tickets are revalidated against that owner. Both Forge SSH transports passed strict host-key checks and the existing guest lookup preserved its mode. [Implementation, standalone installer, tests, limits and rollback](../../implementations/phoenix-node-console/README.md). The worker now rejects per-guest actions on hosts without execution acceptance. Forge-02 has no guests: its actual console, storage and guest-action acceptance remain pending.
+Console configuration and serial/VNC transport now follow the verified guest owner; tickets are revalidated against that owner. Both Forge SSH transports passed strict host-key checks and the existing guest lookup preserved its mode. [Implementation, standalone installer, tests, limits and rollback](../../implementations/phoenix-node-console/README.md). The worker now rejects per-guest actions on hosts without execution acceptance. At that initial routing checkpoint Forge-02 had no guests. The later temporary-guest serial/terminal acceptance below supersedes that limitation for those tested paths; graphical VNC and wider guest actions remain separate.
 
 ## Terminal ownership routing
 
-The terminal broker now routes guest-agent commands to the uniquely validated owning host. Both SSH transports passed strict checks; all 41 resource identities were preserved. [Implementation, standalone installer, tests, limits and rollback](../../implementations/phoenix-node-terminal/README.md). Forge-02 has no guests: its actual terminal, storage and guest-action acceptance remain pending. No guest commands or VM restarts were performed.
+The terminal broker now routes guest-agent commands to the uniquely validated owning host. Both SSH transports passed strict checks; all 41 resource identities were preserved. [Implementation, standalone installer, tests, limits and rollback](../../implementations/phoenix-node-terminal/README.md). At that initial routing checkpoint Forge-02 had no guests. Later temporary-guest terminal acceptance below supersedes that test gap; wider storage/action acceptance remains separate. No guest commands or VM restarts were performed.
 
 ## Forge-02 live console and terminal acceptance
 

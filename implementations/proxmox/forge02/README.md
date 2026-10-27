@@ -1,5 +1,7 @@
 # Forge-02 enrollment implementation
 
+System context: [forge-02](../../../docs/infrastructure/forge-02.md) · [pki](../../../docs/infrastructure/pki.md) · [log](../../../docs/infrastructure/log.md) · [Automation explanation](../../../docs/reference/automation.md) · [Engineering decisions](../../../docs/decisions/README.md)
+
 These are the deployed standard-library scripts and narrow integration patches. See [the enrollment runbook](../../../docs/runbooks/forge-02-enterprise-enrollment.md) for acceptance results, limits, dependencies and schedules.
 
 | File | Target and purpose |
