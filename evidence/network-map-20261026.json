@@ -1,0 +1,518 @@
+{
+  "date": "2026-10-26",
+  "method": "Read-only allowlisted native switch/router/host metadata; no traffic or failover tests",
+  "switch": {
+    "vlans": [
+      {
+        "vlan-ids": [
+          88.0
+        ],
+        "current-tagged": [
+          "VLAN-BRIDGE"
+        ],
+        "current-untagged": [
+          "ether48"
+        ]
+      },
+      {
+        "vlan-ids": [
+          10.0
+        ],
+        "current-tagged": [
+          "sfp-sfpplus3",
+          "ether1",
+          "sfp-sfpplus4"
+        ],
+        "current-untagged": []
+      },
+      {
+        "vlan-ids": [
+          20.0
+        ],
+        "current-tagged": [
+          "sfp-sfpplus3",
+          "ether1",
+          "sfp-sfpplus4"
+        ],
+        "current-untagged": []
+      },
+      {
+        "vlan-ids": [
+          30.0
+        ],
+        "current-tagged": [
+          "sfp-sfpplus3",
+          "ether1",
+          "sfp-sfpplus4"
+        ],
+        "current-untagged": []
+      },
+      {
+        "vlan-ids": [
+          40.0
+        ],
+        "current-tagged": [
+          "sfp-sfpplus3",
+          "ether1",
+          "sfp-sfpplus4"
+        ],
+        "current-untagged": []
+      },
+      {
+        "vlan-ids": [
+          50.0
+        ],
+        "current-tagged": [
+          "sfp-sfpplus3",
+          "ether1",
+          "sfp-sfpplus4"
+        ],
+        "current-untagged": []
+      },
+      {
+        "vlan-ids": [
+          60.0
+        ],
+        "current-tagged": [
+          "sfp-sfpplus3",
+          "ether1",
+          "sfp-sfpplus4"
+        ],
+        "current-untagged": []
+      },
+      {
+        "vlan-ids": [
+          70.0
+        ],
+        "current-tagged": [
+          "sfp-sfpplus3",
+          "ether1",
+          "sfp-sfpplus4"
+        ],
+        "current-untagged": []
+      },
+      {
+        "vlan-ids": [
+          80.0
+        ],
+        "current-tagged": [
+          "VLAN-BRIDGE",
+          "sfp-sfpplus3",
+          "ether1",
+          "sfp-sfpplus4",
+          "bond-caladan",
+          "bond-forge02"
+        ],
+        "current-untagged": [
+          "ether37",
+          "ether38"
+        ]
+      }
+    ],
+    "bonds": [
+      {
+        "name": "bond-caladan",
+        "slaves": [
+          "ether35",
+          "ether36",
+          "ether39",
+          "ether40"
+        ],
+        "mode": "802.3ad",
+        "transmit-hash-policy": "layer-3-and-4"
+      },
+      {
+        "name": "bond-forge02",
+        "slaves": [
+          "ether42",
+          "ether41"
+        ],
+        "mode": "802.3ad",
+        "transmit-hash-policy": "layer-3-and-4"
+      }
+    ]
+  },
+  "hosts": {
+    "forge": {
+      "interfaces": [
+        {
+          "name": "nic1",
+          "master": "vmbr1",
+          "kind": null,
+          "vlan": null,
+          "carrier": "1",
+          "speed_mbps": "10000"
+        },
+        {
+          "name": "nic5",
+          "master": "vmbr0",
+          "kind": null,
+          "vlan": null,
+          "carrier": "1",
+          "speed_mbps": "10000"
+        },
+        {
+          "name": "nic6",
+          "master": null,
+          "kind": null,
+          "vlan": null,
+          "carrier": null,
+          "speed_mbps": null
+        },
+        {
+          "name": "nic7",
+          "master": null,
+          "kind": null,
+          "vlan": null,
+          "carrier": null,
+          "speed_mbps": null
+        },
+        {
+          "name": "nic0",
+          "master": null,
+          "kind": null,
+          "vlan": null,
+          "carrier": null,
+          "speed_mbps": null
+        },
+        {
+          "name": "nic2",
+          "master": null,
+          "kind": null,
+          "vlan": null,
+          "carrier": null,
+          "speed_mbps": null
+        },
+        {
+          "name": "nic3",
+          "master": null,
+          "kind": null,
+          "vlan": null,
+          "carrier": null,
+          "speed_mbps": null
+        },
+        {
+          "name": "nic4",
+          "master": null,
+          "kind": null,
+          "vlan": null,
+          "carrier": null,
+          "speed_mbps": null
+        },
+        {
+          "name": "vmbr0",
+          "master": null,
+          "kind": "bridge",
+          "vlan": null,
+          "carrier": "1",
+          "speed_mbps": "10000"
+        },
+        {
+          "name": "vmbr0.80",
+          "master": null,
+          "kind": "vlan",
+          "vlan": 80,
+          "carrier": "1",
+          "speed_mbps": "10000"
+        },
+        {
+          "name": "vmbr1",
+          "master": null,
+          "kind": "bridge",
+          "vlan": null,
+          "carrier": "1",
+          "speed_mbps": "10000"
+        },
+        {
+          "name": "vmbr2",
+          "master": null,
+          "kind": "bridge",
+          "vlan": null,
+          "carrier": "1",
+          "speed_mbps": "10000"
+        },
+        {
+          "name": "dvpr-host",
+          "master": "vmbr0",
+          "kind": "veth",
+          "vlan": null,
+          "carrier": "1",
+          "speed_mbps": "10000"
+        },
+        {
+          "name": "dvps-host",
+          "master": "vmbr2",
+          "kind": "veth",
+          "vlan": null,
+          "carrier": "1",
+          "speed_mbps": "10000"
+        }
+      ]
+    },
+    "forge02": {
+      "interfaces": [
+        {
+          "name": "eno1",
+          "master": "bond0",
+          "kind": null,
+          "vlan": null,
+          "carrier": "1",
+          "speed_mbps": "1000"
+        },
+        {
+          "name": "eno2",
+          "master": "bond0",
+          "kind": null,
+          "vlan": null,
+          "carrier": "1",
+          "speed_mbps": "1000"
+        },
+        {
+          "name": "enp5s0f0",
+          "master": "bond0",
+          "kind": null,
+          "vlan": null,
+          "carrier": "0",
+          "speed_mbps": "-1"
+        },
+        {
+          "name": "eno3",
+          "master": "bond0",
+          "kind": null,
+          "vlan": null,
+          "carrier": "0",
+          "speed_mbps": "-1"
+        },
+        {
+          "name": "eno4",
+          "master": "bond0",
+          "kind": null,
+          "vlan": null,
+          "carrier": "0",
+          "speed_mbps": "-1"
+        },
+        {
+          "name": "enp5s0f1",
+          "master": "bond0",
+          "kind": null,
+          "vlan": null,
+          "carrier": "0",
+          "speed_mbps": "-1"
+        },
+        {
+          "name": "enp5s0f2",
+          "master": "bond0",
+          "kind": null,
+          "vlan": null,
+          "carrier": "0",
+          "speed_mbps": "-1"
+        },
+        {
+          "name": "enp5s0f3",
+          "master": "bond0",
+          "kind": null,
+          "vlan": null,
+          "carrier": "0",
+          "speed_mbps": "-1"
+        },
+        {
+          "name": "bond0",
+          "master": "vmbr0",
+          "kind": "bond",
+          "vlan": null,
+          "carrier": "1",
+          "speed_mbps": "2000"
+        },
+        {
+          "name": "vmbr0",
+          "master": null,
+          "kind": "bridge",
+          "vlan": null,
+          "carrier": "1",
+          "speed_mbps": "10000"
+        },
+        {
+          "name": "vmbr0.80",
+          "master": null,
+          "kind": "vlan",
+          "vlan": 80,
+          "carrier": "1",
+          "speed_mbps": "10000"
+        },
+        {
+          "name": "vmbr2",
+          "master": null,
+          "kind": "bridge",
+          "vlan": null,
+          "carrier": "1",
+          "speed_mbps": "-1"
+        }
+      ]
+    }
+  },
+  "router": {
+    "interfaces": [
+      {
+        "role": "lan",
+        "device": "igb1"
+      },
+      {
+        "role": "lo0",
+        "device": "lo0"
+      },
+      {
+        "role": "opt1",
+        "device": "igb2"
+      },
+      {
+        "role": "opt2",
+        "device": "igb3"
+      },
+      {
+        "role": "wan",
+        "device": "igb0"
+      },
+      {
+        "role": "opt3",
+        "device": "igb4"
+      },
+      {
+        "role": "opt4",
+        "device": "igb5"
+      },
+      {
+        "role": "openvpn",
+        "device": "openvpn"
+      },
+      {
+        "role": "opt5",
+        "device": "vlan0.10"
+      },
+      {
+        "role": "opt6",
+        "device": "vlan0.20"
+      },
+      {
+        "role": "opt7",
+        "device": "vlan0.30"
+      },
+      {
+        "role": "opt8",
+        "device": "vlan0.40"
+      },
+      {
+        "role": "opt9",
+        "device": "vlan0.50"
+      },
+      {
+        "role": "opt10",
+        "device": "vlan0.60"
+      },
+      {
+        "role": "opt11",
+        "device": "vlan0.70"
+      },
+      {
+        "role": "opt12",
+        "device": "vlan0.80"
+      },
+      {
+        "role": "opt13",
+        "device": "wg1"
+      },
+      {
+        "role": "wireguard",
+        "device": "wireguard"
+      },
+      {
+        "role": "opt14",
+        "device": "wg0"
+      },
+      {
+        "role": "Infrastructure",
+        "device": "Infrastructure"
+      },
+      {
+        "role": "Services",
+        "device": "Services"
+      },
+      {
+        "role": "IoT_Guests",
+        "device": "IoT_Guests"
+      },
+      {
+        "role": "DMZ",
+        "device": "DMZ"
+      },
+      {
+        "role": "Lab",
+        "device": "Lab"
+      },
+      {
+        "role": "Core",
+        "device": "Core"
+      },
+      {
+        "role": "opt15",
+        "device": "wg2"
+      },
+      {
+        "role": "opt16",
+        "device": "wg3"
+      },
+      {
+        "role": "opt17",
+        "device": "wg4"
+      }
+    ],
+    "vlans": [
+      {
+        "parent": "igb1",
+        "tag": "50",
+        "device": "vlan0.50"
+      },
+      {
+        "parent": "igb1",
+        "tag": "10",
+        "device": "vlan0.10"
+      },
+      {
+        "parent": "igb1",
+        "tag": "20",
+        "device": "vlan0.20"
+      },
+      {
+        "parent": "igb1",
+        "tag": "30",
+        "device": "vlan0.30"
+      },
+      {
+        "parent": "igb1",
+        "tag": "40",
+        "device": "vlan0.40"
+      },
+      {
+        "parent": "igb1",
+        "tag": "60",
+        "device": "vlan0.60"
+      },
+      {
+        "parent": "igb1",
+        "tag": "70",
+        "device": "vlan0.70"
+      },
+      {
+        "parent": "igb1",
+        "tag": "80",
+        "device": "vlan0.80"
+      }
+    ]
+  },
+  "nas_endpoint_evidence_date": "2026-10-24",
+  "limitations": [
+    "No fresh NAS endpoint/cable trace",
+    "No firewall acceptance or throughput tests",
+    "Configured guest networks do not prove guest runtime state",
+    "Reddit thread comments not retrieved"
+  ]
+}

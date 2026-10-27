@@ -6,7 +6,7 @@ DAEMON is a cybersecurity home lab built around a custom command center, **Phoen
 
 **[Start here](docs/README.md)** · [Architecture](docs/showcase/architecture.md) · [Source and verification](docs/showcase/evidence-map.md) · [Current status](docs/CURRENT-STATUS.md)
 
-[![Project DAEMON network architecture](docs/screenshots/daemon-public-master.png)](docs/screenshots/daemon-public-master.png)
+[![Project DAEMON network architecture](docs/diagrams/daemon-network-architecture.svg)](docs/diagrams/daemon-network-architecture.svg)
 
 *Open the image for the full-size map. This is a dated architecture illustration; [its scope](docs/showcase/network-map.md) and [current topology observations](evidence/2026-10-24-topology/README.md) are documented separately.*
 

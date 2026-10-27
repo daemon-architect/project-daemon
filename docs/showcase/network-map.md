@@ -1,34 +1,68 @@
-# Project DAEMON network map
+# Project DAEMON — network architecture and communication paths
 
-[Open the full-resolution architecture map](../screenshots/daemon-public-master.png).
+[![Network architecture with VLAN and connection identities](../diagrams/daemon-network-architecture.svg)](../diagrams/daemon-network-architecture.svg)
 
-[![Project DAEMON architecture: network, storage, security, operations and media dependencies](../screenshots/daemon-public-master.png)](../screenshots/daemon-public-master.png)
+[Full-resolution PNG](../diagrams/daemon-network-architecture.png) · [Editable SVG](../diagrams/daemon-network-architecture.svg) · [Generator](../diagrams/redraw.py) · [Current collection](../../evidence/network-map-20261026.json)
 
-## Read the paths
+This replaces the unlabelled connection view on the project homepage. It is a dated technical diagram, not a live health display. Physical links, VLAN attachments and logical communications have separate sections so an API arrow cannot be mistaken for another cable. The earlier [October illustration](../screenshots/daemon-public-master.png) remains historical; its counts, placements and encryption statements are not current acceptance evidence.
 
-- **Blue:** network connections through Cerberus and RelayX to compute, storage and clients.
-- **Green dashed:** storage and mount relationships between Arrakis, Caladan and their consumers.
-- **Orange:** application and media flow, from requests and acquisition through inspection, verified import and playback.
-- **Pink dotted:** log delivery and event ingestion.
-- **Cyan dotted:** metrics feeding monitoring and Phoenix.
-- **Purple dashed:** trust relationships and encrypted-access paths. Encryption labels apply to the indicated path or store, not automatically to the entire environment.
+## How to read the actual connections
 
-The nested service blocks show placement and dependencies; they do not represent additional physical cabling. Range and Sandbox are shown separately from Enterprise services.
+| Connection | Identity and transport | What it establishes |
+|---|---|---|
+| Cerberus to RelayX | Recorded igb1 to ether1 trunk; native router VLANs 10, 20, 30, 40, 50, 60, 70, 80 | Router subinterfaces and switch tag membership agree. Cable identity is from earlier project records; no fresh cable trace or throughput test. |
+| Forge-01 to RelayX | nic5 / vmbr0; SFP+4, 10 Gb; host management/storage via vmbr0.80 | Physical forwarding-table correlation on 24 October, refreshed host carrier/speed and switch membership on 26 October. |
+| Forge-02 to RelayX | eno1 + eno2 / bond0 / vmbr0; ether41 + ether42, 802.3ad; VLAN 80 | Two active 1 Gb host members, matching two-member switch bond. Additional configured members have no carrier and are not counted as active capacity. |
+| Arrakis to RelayX | eno1 / vlan80; SFP+3, 10 Gb | NAS endpoint evidence is dated 24 October; switch membership is refreshed 26 October. The switch admits additional tags on this trunk; that does not mean the NAS has corresponding IP interfaces. |
+| Caladan to RelayX | eno1/2/3/4, bond0, VLAN 80; ether35/36/39/40 | Four 1 Gb LACP members in the dated NAS receipt; current switch bond remains 802.3ad. Aggregate capacity is not single-flow speed or an independent redundant switch. |
+| Capture to Argus | TAP ether46; recorded mirror output SFP+1; Forge nic1 / vmbr1; Argus capture vNIC | Passive observation transport, separate from Argus management on VLAN 80. Coverage and packet loss require their own evidence. |
+| Sandbox | vmbr2 / guest tag 160 on Forge | Virtual attachment, absent from RelayX's physical VLAN table. Kali also has a VLAN 60 interface; virtual links and dual-homing prevent a blanket air-gap claim. |
+| Wi-Fi | Separate WIFI-BRIDGE, ether2/ether3 | Wi-Fi is not assumed to be one of the numbered production VLANs. A tunneled client enters policy through its WireGuard interface. |
 
-## Explore the implementation
+Enterprise describes a production role spanning management and selected application networks. Range is more than its BSD guests: it includes Windows/AD, application, database, file, Linux, scanner, sensor and exercise systems. The Range controller has a VLAN 80 attachment despite its name. The map does not infer trust from names.
 
-| Area | Implementation and operating detail |
-|---|---|
-| Compute and guests | [Forge](../infrastructure/forge.md) |
-| Storage and recovery dependencies | [Arrakis and Caladan](../infrastructure/storage.md) |
-| Routing and trust boundaries | [Cerberus](../infrastructure/cerberus.md) |
-| Switching and capture distribution | [RelayX](../infrastructure/relayx.md) |
-| Operator interface | [Phoenix](../infrastructure/phoenix.md) |
-| Detection, logs, metrics and PKI | [Security and observability](../infrastructure/security.md) |
-| Commands, source and rebuild inputs | [Implementation index](../IMPLEMENTATION.md) |
+## What communicates over those connections
 
-## Provenance and limits
+| Initiator / consumer | Destination | Protocol or dependency | Boundary and evidence limit |
+|---|---|---|---|
+| Hypervisors | Arrakis / Caladan | NFS and SMB/CIFS storage | Recorded Forge-01 storage routes use VLAN 80 without a gateway. Same-subnet storage bypasses the routed firewall. [Dated route evidence](../../evidence/2026-10-24-topology/storage-routes.json). |
+| Operator | Phoenix / management services | WireGuard access, HTTPS frontends, scoped SSH | Management VPN and provider VPN have different purposes. [Protected path implementation](../infrastructure/cerberus.md). |
+| Seerr | Radarr / Sonarr | Request and approval APIs | Same service environment; application authentication remains required. |
+| Radarr / Sonarr | Prowlarr and download service | Indexer integration and downloader APIs | VLAN 20 to VLAN 70 is routed; this diagram is not a new firewall permission grant. |
+| Downloader | External acquisition services | Provider-routed transfer, TLS Usenet where configured | Acquisition hold is separate from general Internet fallback. [Provider gates](../../automation/proton-activation/README.md). |
+| Acquisition / importer / Plex | Staging and NAS media | Filesystem, virtiofs, SMB; import followed by indexing | API success, file copy, indexing and playback are separate acceptance steps. [Media architecture](architecture.md#7-media-is-a-dependency-pipeline-not-one-vm). |
+| Enterprise hosts and appliances | LOG then Argus | Authenticated logging paths | [Logging implementation](../infrastructure/security.md). TLS labels apply to enrolled paths, not every protocol. |
+| Enterprise endpoint agents | Wazuh / Elastic Fleet | Inventory and host-event ingestion | Enrollment, online status and recent searchable events are independently checked. Agentless appliances are not drawn as Fleet agents. |
+| Network observation | Argus | Mirrored/TAP frames, Suricata and Zeek processing | Passive coverage is not proof that all east-west traffic is observed. [Capture limits](../infrastructure/relayx.md). |
+| MON and collectors | Phoenix | Metrics and source-attributed API evidence | Cached status must carry freshness and errors; the diagram is not evidence of current green status. |
+| Service certificate clients | Issuing CA | Certificate issuance/renewal | CA trust and encryption at rest do not imply end-to-end encryption for NFS, local IPC or all application APIs. |
 
-User-provided architecture illustration, published 21 October 2026. The image is labeled October 2026; its exact creation date is not independently established. It is a documentation snapshot, not a new inventory measurement, a health check, or proof of complete security coverage. Resource counts, placements and recovery records describe the supplied snapshot and may differ from subsequent operational changes. Use linked implementation records for dated verification and limitations.
+Exact application listeners and current firewall rule order are not asserted by this collection. Protocol names explain the dependency; do not build new allow rules from this table. The public view deliberately omits addresses, private DNS, account identities and provider endpoints.
 
-The image was visually reviewed before publication. Embedded ancillary metadata was stripped without changing the rendered pixel data. Addresses, private DNS, credentials and provider endpoint details are not included in this published map. The original source image remains local.
+## Evidence, reproduction and change controls
+
+The 26 October collection read allowlisted fields from RelayX bridge VLAN/port/bond tables, both Proxmox hosts' kernel interfaces and guest network assignments, and Cerberus native interface/VLAN configuration. It did not collect VM notes, addresses, authentication material, packet payloads or full appliance exports. It did not change routing, bonds, firewall rules, services or guests. Earlier NAS and storage observations retain their dates.
+
+To regenerate the SVG using Python's standard library:
+
+```sh
+python3 docs/diagrams/redraw.py
+```
+
+The generated SVG is the source of the PNG rendition. Review all text and final pixels before publishing; a regenerated figure must not silently convert dated evidence into a current verification claim. Refresh the evidence and reviewed labels together. The prior image remains available for rollback through Git; no history rewrite is needed.
+
+## Publication questions this view now answers
+
+- Which lines are physical, and which are service dependencies?
+- Which switch ports, NICs, bonds and VLANs are involved?
+- Which traffic is switched locally, routed, observed passively, or transported inside a VPN?
+- Where do workloads live, and where is their persistent data?
+- What does LACP add, and what does it not add?
+- Are exercise networks actually separated, including dual-homed guests?
+- Where can the reader inspect implementation evidence rather than trust a diagram?
+
+Remaining public-write-up gaps are stated rather than filled with invented numbers: current firewall reachability acceptance, all VLAN role assignments, precise per-service listeners, end-to-end throughput, power draw/cost/noise, failure-domain testing, and independent recovery evidence. Current backups are not proof of a completed disaster-recovery test. Full unattended-operation acceptance remains in progress.
+
+## Requested Reddit comparison: pending verification
+
+The requested title was “Rebuilt my media server from scratch,” described as an r/homelab post. Searches covered that title, variants, r/homelab and r/selfhosted. An indexed aggregator snippet mentioned the exact title but did not yield a verified post permalink or its comments; direct Reddit search returned HTTP 403. No comment has been attributed to that author or thread. The checklist above is this project's engineering review, not a fabricated summary of Reddit feedback. Thread-specific comparison remains pending.
