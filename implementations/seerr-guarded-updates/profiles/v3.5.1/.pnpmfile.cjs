@@ -1,0 +1,1 @@
+module.exports = {hooks: {readPackage(pkg) { if (pkg.name === 'sqlite3' && pkg.version === '5.1.7') { for (const k of ['dependencies', 'optionalDependencies', 'peerDependencies', 'peerDependenciesMeta']) { if (pkg[k]) delete pkg[k]['node-gyp']; } } return pkg; }}};

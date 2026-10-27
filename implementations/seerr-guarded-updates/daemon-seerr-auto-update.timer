@@ -1,0 +1,8 @@
+[Unit]
+Description=Daily guarded Seerr update check
+[Timer]
+OnCalendar=*-*-* 03:40:00 America/New_York
+RandomizedDelaySec=20min
+Persistent=true
+[Install]
+WantedBy=timers.target

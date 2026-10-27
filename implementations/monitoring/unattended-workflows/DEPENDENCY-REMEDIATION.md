@@ -1,3 +1,5 @@
+> **Reconciled 27 October 2026:** Seerr 3.5.1 subsequently passed its remediated build, production audit, isolated runtime and guarded native deployment. [Complete accepted updater source and current verification](../../seerr-guarded-updates/README.md). The staging failures/results below are historical; three media integrity reviews and wider unattended acceptance remain open.
+
 # Isolated application dependency remediation
 
 Status: staging experiment, not a deployed application update. Seerr production remains on its previous version. A clean dependency graph is not build, playback, authentication, database, or security acceptance.

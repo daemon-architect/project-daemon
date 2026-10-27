@@ -130,7 +130,7 @@ The recorded schedule is Saturday 05:30 America/New_York with up to fifteen minu
 
 `automation_probe.py` performs read-only host-side systemd inspection without exporting logs or environment variables. `autonomy_observer.py` orchestrates bounded parallel collection, atomically publishes `/opt/daemon/state/phoenix/automation-current.json` and retains eight days of aggregate history. The unit/timer uses a five-minute completion-based schedule. The Wazuh management path is restricted rather than enabling prohibited guest execution just to make the result green.
 
-The October 26 checkpoint reports thirteen registered hosts and 244 schedules. Source AIDE report age is checked independently of its attribution summary, so a freshly generated wrapper cannot conceal an old scan. Three integrity reviews and the Seerr update security/build gate remain unresolved. A new baseline was not accepted merely to clear the findings.
+The October 26 checkpoint reports thirteen registered hosts and 244 schedules. Source AIDE report age is checked independently of its attribution summary, so a freshly generated wrapper cannot conceal an old scan. At that checkpoint, three integrity reviews and the Seerr update security/build gate remained unresolved. Seerr subsequently passed the October 27 [native update and recovery acceptance](../../implementations/seerr-guarded-updates/README.md); the three integrity reviews remain. A new baseline was not accepted merely to clear the findings.
 
 [Complete source, registry schema, installation, source-freshness tests and rollback](../../implementations/monitoring/unattended-workflows/README.md), [dependency remediation](../../implementations/monitoring/unattended-workflows/DEPENDENCY-REMEDIATION.md). This observes and reports; the separate bounded recovery services have their own scopes. Seven-day absence tolerance and full failure acceptance remain work in progress.
 
@@ -145,4 +145,13 @@ The historical hardening transaction added switch-local ordered input accepts fo
 
 ## Automatic schedule discovery — October 27
 
-The read-only Linux probe now includes newly enabled system timers on every run while retaining disabled/missing registered requirements. The existing native cycle and desktop/mobile Phoenix views accepted 245 schedules across thirteen hosts; four findings remain. [Inputs, guards, output fields, exact deployment and rollback](../../implementations/monitoring/unattended-workflows/SCHEDULE-DISCOVERY.md). This does not discover unregistered hosts or authorize new recovery actions.
+The read-only Linux probe now includes newly enabled system timers on every run while retaining disabled/missing registered requirements. The existing native cycle and desktop/mobile Phoenix views accepted 245 schedules across thirteen hosts; four findings remained at that deployment checkpoint. The later Seerr acceptance reduced the current count to three. [Inputs, guards, output fields, exact deployment and rollback](../../implementations/monitoring/unattended-workflows/SCHEDULE-DISCOVERY.md). This does not discover unregistered hosts or authorize new recovery actions.
+
+
+## Native Seerr application updates — October 27 acceptance
+
+[Complete code, profile, service/timer, installer, tests and runbook](../../implementations/seerr-guarded-updates/README.md). Restricted builds pass production audits before/after pruning, 235 upstream tests, native SQLite/sharp checks and full artifact AV gates. Root seals the runtime; reviewed provenance survives transient status replacement. A journaled, 30-second state snapshot excludes build/virtual filesystems, and stop-post recovery restores the previous database/runtime after a failed or interrupted switch. Settings/records were preserved in the actual 3.5.1 deployment; the activation transaction took about 22 seconds. Local proxy routes passed; end-user Wi-Fi/WireGuard browser acceptance remains explicitly unverified. No integrity baseline was reset.
+
+## Prepared inference VM — base OS only
+
+[Build and bootstrap recovery inputs](../../implementations/local-inference-base/README.md) explain the corrected disk boot order, lowercase MAC match, primary-group collision, false-ready prevention and systemd-ordering repair. The actual base worker, guest unit, private-input schema, commands and acceptance are published. DAEMON-LLM-01 was shut down after base checks and remains manual-start. No inference application/model, continuous security enrollment, backup/restore acceptance or runtime AI capability is claimed.

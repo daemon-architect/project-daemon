@@ -1,0 +1,37 @@
+{
+  "observed_at": 1793080913.7109356,
+  "host": "FORGE-02",
+  "guest": "DAEMON-LLM-01",
+  "resources": {
+    "vcpus": 16,
+    "ram_gib": 64,
+    "disk_gib": 200,
+    "storage": "Forge-02 local-lvm"
+  },
+  "installed_os": "Ubuntu 24.04.5 LTS",
+  "running_kernel_before_shutdown": "6.8.0-147-generic",
+  "boot_disk_selected": true,
+  "key_pinned_ssh_management_verified": true,
+  "guest_agent_docker_ssh_before_shutdown": {
+    "ssh": "active",
+    "docker": "active",
+    "qemu-guest-agent": "active"
+  },
+  "repair_worker_sha256": "bf23398cccad5a8b8f71fcca5d1e9ed158093030092a5a2265b5d6147143156e",
+  "worker_matches_export": true,
+  "guest_unit_graph_verified": true,
+  "final_power_state": "stopped",
+  "automatic_boot": false,
+  "inference_application_installed": false,
+  "models_downloaded": false,
+  "fleet_wazuh_enrollment_verified": false,
+  "backup_restore_acceptance": false,
+  "fresh_corrected_build_executed": false,
+  "exported_recovery_worker": "Extracted from the deployed host worker; adds a fail-closed single-Linux-partition guard and guest-agent-online refusal. This consolidated export was syntax-checked, not rerun against the repaired guest.",
+  "limits": [
+    "This is base OS recovery acceptance, not a deployed AI capability.",
+    "The repaired guest is not part of the thirteen-host unattended registry.",
+    "No full-guest rebuild or snapshot-restore acceptance.",
+    "OS source verification used HTTPS publisher checksum; detached signature was not verified."
+  ]
+}
