@@ -1,0 +1,27 @@
+{
+  "controller_calendar_repair.py": {
+    "source_host": "daemon-ops",
+    "source": "environment-restart-20261027/observer_calendars.py:ROOT_CODE",
+    "execution_host": "CTRL-01"
+  },
+  "verification.json": {
+    "source_host": "CTRL-01",
+    "source": "/opt/daemon/state/phoenix/observer-calendar-recovery-current.json:verification",
+    "scope": "Native completion metadata and bounded acceptance only"
+  },
+  "cadence-60s.conf": {
+    "source_host": "CTRL-01",
+    "source": "/etc/systemd/system/<allowlisted-timer>.timer.d/90-reliable-calendar.conf",
+    "interval_seconds": 60
+  },
+  "cadence-30s.conf": {
+    "source_host": "CTRL-01",
+    "source": "/etc/systemd/system/<allowlisted-timer>.timer.d/90-reliable-calendar.conf",
+    "interval_seconds": 30
+  },
+  "cadence-180s.conf": {
+    "source_host": "CTRL-01",
+    "source": "/etc/systemd/system/<allowlisted-timer>.timer.d/90-reliable-calendar.conf",
+    "interval_seconds": 180
+  }
+}
