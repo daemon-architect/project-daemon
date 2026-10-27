@@ -41,3 +41,12 @@ The `documentation-baseline-2026-10-24` tag preserves the state before this navi
 Keep the same primary reading path: Network → Systems → Services → Build & operate → Status. The homepage introduces these routes; component indexes are references, not the first page a visitor must decipher. Use concrete system and service names. Put dates beside measurements; avoid undated counts and release headlines.
 
 Current summaries belong in CURRENT-STATUS.md. Dated delivery checkpoints belong in delivery-history.md. Update the affected system guide when recording a new outcome; preserve historical procedures with a clear date and a link to the current summary. Keep old source paths and anchors working when reorganizing documentation.
+
+
+## System and automation documentation contract
+
+A significant change is complete in documentation only when its system handbook, upstream/downstream connections, affected script explanation, acceptance and current summary agree. Each map name needs a direct system destination. Physical inventory includes every commissioned host; historical counts must identify collection date and node scope. An earlier empty-host receipt must not override later workload acceptance.
+
+For a script, document its problem/decision, target execution host, inputs and private prerequisites, trigger, reads/writes, guards, produced receipt, consumers, expected result, failure/stop behavior and rollback limits. Link the actual source and tests, not only a description. Use exact invocation from the implementation runbook; do not invent an installer or successful deployment. If source is missing, identify the missing artifact and keep it out of rebuild-complete claims.
+
+Keep fixed line references aligned when source changes; prefer named function descriptions alongside source links. Run the documentation verifier and system-reference checks. Review the exact outgoing artifact and preserve dated receipts instead of rewriting them as current measurements.

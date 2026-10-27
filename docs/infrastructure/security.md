@@ -4,6 +4,16 @@
 
 > **Status reconciled 22 October 2026:** Later inventory repair and end-to-end audit delivery are accepted; broader configuration remediation remains in progress. See [identity hardening](../../implementations/identity-hardening/README.md) and [manager coverage](../../implementations/manager-security-coverage/README.md). Early fresh-event gaps below are superseded for the verified audit tests, not every security workflow. [Current delivery status](../CURRENT-STATUS.md).
 
+
+[System handbooks](../infrastructure/README.md) · [Connection register](../infrastructure/connections.md) · [Script walkthroughs](../reference/automation.md) · [Decisions](../decisions/README.md)
+
+
+## Choose a service
+
+[Argus / Security Onion](argus.md) · [Enterprise Wazuh](wazuh.md) · [LOG](log.md) · [MON](mon.md) · [PKI](pki.md) · [Phoenix](phoenix.md)
+
+Each guide links its platform, producers/consumers, actual implementation, operational checks, decisions and recovery limits. The pipeline overview below ties them together.
+
 ## Argus / Security Onion
 
 Argus combines passive network observations, detections, indexed evidence and Enterprise endpoint Fleet visibility. Its evidence arrives through distinct paths: mirrored/TAP traffic, forwarded logs, and endpoint agents. Those paths can fail independently.

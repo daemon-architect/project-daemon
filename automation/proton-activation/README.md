@@ -1,5 +1,7 @@
 # Guarded Proton activation and Wi-Fi website exceptions
 
+System context: [cerberus](../../docs/infrastructure/cerberus.md) · [media](../../docs/infrastructure/media.md) · [Automation explanation](../../docs/reference/automation.md) · [Engineering decisions](../../docs/decisions/README.md)
+
 Implemented on 2026-10-17. This supplements the earlier staging-only implementation; historical staging receipts remain historical.
 
 ## Operator workflow

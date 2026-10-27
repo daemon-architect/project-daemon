@@ -1,5 +1,7 @@
 # Workload-specific backup retention
 
+System context: [forge](../../docs/infrastructure/forge.md) · [arrakis](../../docs/infrastructure/arrakis.md) · [caladan](../../docs/infrastructure/caladan.md) · [Automation explanation](../../docs/reference/automation.md) · [Engineering decisions](../../docs/decisions/README.md)
+
 Implemented: the blanket nightly backup job is replaced with explicit guest groups. Active Enterprise and production DMZ services retain five newest successful backups nightly. Range retains three weekly, Sandbox two monthly, and the offline root CA five monthly. Retired rehearsal/recovery guests are excluded from recurring jobs. Protected backups can exceed these limits and require separate review.
 
 The current five-copy policy deliberately uses keep-last=5, not combined daily/weekly/monthly tiers, which can exceed the requested cap. A time-diversified five-slot policy is not implemented.

@@ -1,5 +1,7 @@
 # Cluster rebuild evidence and security applicability
 
+System context: [forge-01](../../../docs/infrastructure/forge-01.md) · [forge-02](../../../docs/infrastructure/forge-02.md) · [Automation explanation](../../../docs/reference/automation.md) · [Engineering decisions](../../../docs/decisions/README.md)
+
 Collected October 25, 2026 through the deployed Proxmox API and established SSH. This closes the current guest resource/dependency inventory gap; it does not claim a complete clean-room rebuild.
 
 ## Start here

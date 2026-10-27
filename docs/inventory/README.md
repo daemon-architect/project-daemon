@@ -1,4 +1,21 @@
-# Verified core platform inventory
+# Hardware, operating systems and guest inventory
+
+[Systems](../infrastructure/README.md) · [Architecture](../showcase/architecture.md#1-the-physical-foundation) · [Connections](../infrastructure/connections.md) · [Status](../CURRENT-STATUS.md)
+
+## Choose the inventory you need
+
+| Scope | Source and interpretation |
+|---|---|
+| Physical foundation, both Forge hosts | [Current consolidated architecture](../showcase/architecture.md#1-the-physical-foundation), [Forge-01](../infrastructure/forge-01.md), [Forge-02](../infrastructure/forge-02.md), [Arrakis](../infrastructure/arrakis.md), [Caladan](../infrastructure/caladan.md), [RelayX](../infrastructure/relayx.md), [Cerberus](../infrastructure/cerberus.md) |
+| Both Proxmox nodes and guest resources | [25 October two-node inventory](../../implementations/proxmox/rebuild-inventory/README.md), including CPU/memory, disks, boot order, storage/node scope, bridges and actual active bond members |
+| Guest OS and resource table | [Readable guest table](../../implementations/proxmox/rebuild-inventory/GUESTS.md); offline OS remains MISSING, configured ostype is not proof |
+| Later node usage | [Runtime-check outcome](../../assessments/full-infrastructure-restart/README.md); supersedes initial empty Forge-02 assumption |
+| Platform/kernel observations | [15-system collection](../../implementations/privilege-module-audit/enterprise-platforms.json), [media delta](../../implementations/media-kernel-remediation/platform-delta.json), [Forge host updates](../../implementations/proxmox/hypervisor-updates/README.md) |
+
+Counts and versions are dated to collection, not live status. The earlier four-system snapshot below remains evidence; it is no longer the complete inventory entry point.
+
+## Historical core snapshot — 19 October 2026
+
 
 Read-only observations collected on 19 October 2026 through existing authorized management access. This is a four-system checkpoint, not the complete enterprise inventory or proof of rebuild acceptance. See [raw allowlisted evidence](core-platforms.json) and [collector source](collect_core_platform.py).
 

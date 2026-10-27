@@ -6,10 +6,10 @@ The repository is the implementation and rebuild source of truth. Issues define 
 
 ## Current setup
 
-[Open the private Project DAEMON board](https://github.com/users/daemon-architect/projects/1). GitHub authorization is verified. The board is linked to this repository and uses a Delivery board view with the six workflow statuses below. Issue #57 is complete; issue #58 remains In progress because isolated full rebuild acceptance is still outstanding. Privacy, repository linkage, issue membership and statuses were checked through the GitHub API. The board link was introduced in Phoenix R49; the current recorded release is R62. Phoenix provides a verified direct Project board link from Records and its Git view, alongside the Work queue link.
+[Open the private Project DAEMON board](https://github.com/users/daemon-architect/projects/1). GitHub authorization is verified. The board is linked to this repository and uses a Delivery board view with the six workflow statuses below. Issue #57 is complete; issue #58 remains In progress because isolated full rebuild acceptance is still outstanding. Privacy, repository linkage, issue membership and statuses were checked through the GitHub API. The board link was introduced in Phoenix R49; later published implementation records extend through [R69](../implementations/proxmox/hypervisor-updates/README.md). Phoenix provides a verified direct Project board link from Records and its Git view, alongside the Work queue link.
 
 - [Encrypted storage migration](https://github.com/daemon-architect/project-daemon/issues/57) — complete; encrypted production, scheduled recovery, isolated controller restore and subsequent original retirement have recorded acceptance.
-- [Rebuild reproducibility](https://github.com/daemon-architect/project-daemon/issues/58) — in progress; complete inventory and isolated rebuild acceptance are pending.
+- [Rebuild reproducibility](https://github.com/daemon-architect/project-daemon/issues/58) — in progress; the two-node resource inventory is published; remaining configuration/bootstrap inputs and isolated full rebuild acceptance are pending.
 
 ## Deployed workflow
 

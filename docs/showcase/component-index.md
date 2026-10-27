@@ -4,6 +4,9 @@
 
 This index began with tracked files on main at the start of the 24 October review and now includes the subsequently recovered deployed simulator controller. It lists 70 in-scope component directories. Links go straight to source, tests and each component's deployment/acceptance guide. A file existing is not proof it was deployed or that a whole-environment build works. Historical components retain their dates; consult the current acceptance register before reusing code. Private operational dependencies are not invented or exported.
 
+
+[System handbooks](../infrastructure/README.md) · [Connection register](../infrastructure/connections.md) · [Script walkthroughs](../reference/automation.md) · [Decisions](../decisions/README.md)
+
 ## Security evidence and hardening
 
 | Component and runbook | Representative source | Test files |
@@ -26,6 +29,8 @@ This index began with tracked files on main at the start of the 24 October revie
 | [user-action-hardening](../../implementations/user-action-hardening/README.md) | [login_notice.py](../../implementations/user-action-hardening/login_notice.py) · [user_action_audit.py](../../implementations/user-action-hardening/user_action_audit.py) · [user_action_detection.py](../../implementations/user-action-hardening/user_action_detection.py) | See component guide; no standalone file in this index |
 
 ## Network and storage
+
+[RelayX native health source](../../implementations/relayx-health/README.md) now includes the actual inline RouterOS body, extraction digest and verified newer-port coverage gap. [Script explanation](../reference/automation.md#relayx-native-health-and-hardening).
 
 | Component and runbook | Representative source | Test files |
 |---|---|---|
@@ -128,6 +133,6 @@ This index began with tracked files on main at the start of the 24 October revie
 |---|---|---|
 | [Scanner acquisition provenance](../../implementations/phoenix-scanner-provenance/README.md) | Historical staging source and rebuild boundaries | Live binary hashes match recorded versions; no download or scan performed |
 
-Latest additions: [R67 autonomous coverage freshness](../../implementations/phoenix-coverage-freshness/README.md), including deployed code/tests and a real panel capture; [DAEMON cluster and independent witness](../runbooks/forge-cluster-quorum.md), including provisioning source, exact commands and bounded acceptance.
+Release references: [R69 host updates](../../implementations/proxmox/hypervisor-updates/README.md), [R68 cluster inventory](../../implementations/phoenix-cluster-inventory/README.md), [R67 autonomous coverage freshness](../../implementations/phoenix-coverage-freshness/README.md), including deployed code/tests and a real panel capture; [DAEMON cluster and independent witness](../runbooks/forge-cluster-quorum.md), including provisioning source, exact commands and bounded acceptance.
 
 Related: [Project home](../../README.md) · [Evidence map](evidence-map.md) · [Rebuild entry point](../IMPLEMENTATION.md)

@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-10-26",
+  "scope": "Published documentation relationships; not live inventory",
+  "systems": [
+    {
+      "id": "cerberus",
+      "guide": "docs/infrastructure/cerberus.md",
+      "depends_on": [
+        "relayx"
+      ],
+      "decision": "routing-and-provider-vpn"
+    },
+    {
+      "id": "relayx",
+      "guide": "docs/infrastructure/relayx.md",
+      "depends_on": [],
+      "decision": "switching-and-link-aggregation"
+    },
+    {
+      "id": "forge-01",
+      "guide": "docs/infrastructure/forge-01.md",
+      "depends_on": [
+        "relayx",
+        "arrakis",
+        "caladan"
+      ],
+      "decision": "compute-and-quorum"
+    },
+    {
+      "id": "forge-02",
+      "guide": "docs/infrastructure/forge-02.md",
+      "depends_on": [
+        "relayx",
+        "arrakis"
+      ],
+      "decision": "compute-and-quorum"
+    },
+    {
+      "id": "arrakis",
+      "guide": "docs/infrastructure/arrakis.md",
+      "depends_on": [
+        "relayx"
+      ],
+      "decision": "storage-and-recovery"
+    },
+    {
+      "id": "caladan",
+      "guide": "docs/infrastructure/caladan.md",
+      "depends_on": [
+        "relayx",
+        "arrakis"
+      ],
+      "decision": "storage-and-recovery"
+    },
+    {
+      "id": "phoenix",
+      "guide": "docs/infrastructure/phoenix.md",
+      "depends_on": [
+        "forge-01",
+        "cerberus",
+        "relayx",
+        "arrakis",
+        "caladan"
+      ],
+      "decision": "phoenix-and-automation"
+    },
+    {
+      "id": "argus",
+      "guide": "docs/infrastructure/argus.md",
+      "depends_on": [
+        "forge-01",
+        "relayx",
+        "log"
+      ],
+      "decision": "phoenix-and-automation"
+    },
+    {
+      "id": "wazuh",
+      "guide": "docs/infrastructure/wazuh.md",
+      "depends_on": [
+        "forge-01"
+      ],
+      "decision": "phoenix-and-automation"
+    },
+    {
+      "id": "mon",
+      "guide": "docs/infrastructure/mon.md",
+      "depends_on": [
+        "forge-01",
+        "phoenix"
+      ],
+      "decision": "phoenix-and-automation"
+    },
+    {
+      "id": "log",
+      "guide": "docs/infrastructure/log.md",
+      "depends_on": [
+        "forge-01",
+        "pki"
+      ],
+      "decision": "phoenix-and-automation"
+    },
+    {
+      "id": "pki",
+      "guide": "docs/infrastructure/pki.md",
+      "depends_on": [
+        "forge-01"
+      ],
+      "decision": "evidence-and-rebuild-publication"
+    },
+    {
+      "id": "git",
+      "guide": "docs/infrastructure/git.md",
+      "depends_on": [
+        "forge-01"
+      ],
+      "decision": "evidence-and-rebuild-publication"
+    },
+    {
+      "id": "media",
+      "guide": "docs/infrastructure/media.md",
+      "depends_on": [
+        "forge-01",
+        "arrakis",
+        "caladan",
+        "cerberus"
+      ],
+      "decision": "routing-and-provider-vpn"
+    }
+  ]
+}

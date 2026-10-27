@@ -1,0 +1,143 @@
+# How the automation works
+
+[Home](../../README.md) · [Systems](../infrastructure/README.md) · [Connections](../infrastructure/connections.md) · [Decisions](../decisions/README.md) · [Source catalogue](../showcase/component-index.md) · [Status](../CURRENT-STATUS.md)
+
+[Provider switching](#proton-profile-switching) · [Storage observations](#storage-network-observation) · [Recovery verification](#rolling-recovery-verification) · [Backup pruning](#workload-backup-pruning) · [Original retirement](#original-filesystem-retirement) · [Coverage freshness](#coverage-freshness) · [Host enrollment and updates](#hypervisor-and-enrollment-automation) · [Unattended observation](#unattended-workflow-observation) · [RelayX](#relayx-native-health-and-hardening)
+
+## How to read an automation entry
+
+Start with the problem and execution owner. Then follow input → checks → effect → receipt → consumer. The source link establishes the code; a deployment record establishes where it ran; a test establishes only its stated acceptance. Scheduled and one-time work are different. Do not run a historical migration worker as routine maintenance.
+
+Each walkthrough identifies the decision, permitted changes, stop conditions, retained evidence and rollback limits. The adjacent component runbook contains exact deployment prerequisites and commands. Placeholders require protected local values. No successful receipt should be fabricated to make a gate pass. The [system pages](../infrastructure/README.md) explain the upstream/downstream effects.
+
+## Proton profile switching
+
+**Problem and decision.** Selecting a new outbound provider must preserve management WireGuard and keep acquisition from exposing the ordinary ISP path. A browser must not receive or directly execute provider key material. [Cerberus](../infrastructure/cerberus.md) owns the tunnel; CTRL coordinates the hold.
+
+**Input and owner.** The authenticated API accepts a saved profile ID, not an arbitrary command. Private configurations remain in the root-only profile store. The controller worker claims a bounded queued request under a lock and calls a forced-command receiver through pinned SSH. Its execution identity is separate from the web identity.
+
+**Actual trace.**
+
+1. The worker's `hold()` publishes the switch hold, runs the safety supervisor and requires each configured media gate to acknowledge a recent non-permitted state.
+2. The restricted receiver's `validate()` requires the pinned wg4 server/peer, valid profile fields, matching existing tunnel address and the expected single-peer layout.
+3. `signature()` compares protected native configuration; `runtime_invariants()` compares actual tunnel invariants without treating peer order or learned roaming endpoints as policy changes.
+4. `activate()` checkpoints the previous fields/runtime, arms the independent rollback watcher, changes only permitted fields and checks the handshake, tunnel probe and protected configuration.
+5. The broker publishes a sanitized status and bounded audit history. Failure rolls back or leaves acquisition held if transport state is ambiguous. A claimed request is not blindly replayed after a crash.
+
+**What it changes.** Only pinned provider peer/key/endpoint fields, transaction state and the media hold. Other remote-access tunnels, firewall policy, routes and DNS are protected by the recorded comparison. The normal Internet fallback and acquisition fail-closed policy are separate consumers of tunnel evidence.
+
+**Failure and recovery.** A failed prerequisite stops before the switch. A failed postcheck restores the prior provider; uncertain state does not release acquisition. Timer/startup rollback mechanisms have isolated tests, with the limits described in [recovery acceptance](../../automation/proton-activation/RECOVERY-VALIDATION.md). Rollback of the integration means disable its request/UI path while preserving pending recovery state, not restore an obsolete whole firewall export.
+
+**Inspect code:** [activation_worker.py → main()](../../automation/proton-activation/activation_worker.py#L23) · [activation_worker.py → hold()](../../automation/proton-activation/activation_worker.py#L15) · [activation_receiver.py](../../automation/proton-activation/activation_receiver.py#L1) · [activation_receiver.py → validate()](../../automation/proton-activation/activation_receiver.py#L17) · [activation_receiver.py → activate()](../../automation/proton-activation/activation_receiver.py#L70) · [activation_receiver.py → rollback()](../../automation/proton-activation/activation_receiver.py#L63)
+
+**Runbook and results:** [Deployed implementation](../../automation/proton-activation/README.md), [tests](../../automation/proton-activation/test_activation.py), [switch feedback](../../automation/proton-activation/SWITCH-FEEDBACK.md). A subsequent user-selected switch passed after false-negative comparisons were corrected. That result does not certify every future provider profile.
+
+## Storage network observation
+
+**Problem and decision.** Phoenix needs to explain the NAS path using actual kernel evidence while distinguishing current NAS state from a dated switch mapping. It must not invent a backup link or throughput measurement. CTRL schedules the Arrakis collector; Arrakis executes the read-only observation.
+
+**Inputs and execution.** Protected `/etc/daemon/arrakis-network.json` supplies the address, storage consumer and mapping metadata. `observe.collect()` reads `ip -d -j link`, addresses, sysfs carrier/speed/error counters, VLAN/bond attributes and route selection. Addresses become presence booleans; address/MAC values are omitted from its result.
+
+**Effects and consumers.** The controller's `main()` invokes that observation through pinned SSH with bounded timeouts. Under the existing publication lock it atomically updates `arrakis-network-current.json` and the `arrakis_network` field of `security-improvements-current.json`. The existing authenticated API and shared storage UI consume the result. The recorded timer is 60 seconds and UI current-state limit is 180 seconds. A failed source becomes unavailable; the collector does not alter interfaces, bonds or switch ports.
+
+**Why the separation matters.** Live carrier cannot refresh the verification date of an old switch mapping. Cumulative error counters are not rates. One link up without a usable address is not failover. Caladan's separate collector supplies the four member observations; Arrakis's collector is not evidence of Caladan or RelayX polling.
+
+**Inspect code:** [observe.py → collect()](../../automation/storage-network/observe.py#L4) · [collector.py → main()](../../automation/storage-network/collector.py#L4)
+
+**Operations and rollback:** [Actual units, installed paths, read-only commands, browser receipt and release rollback](../../automation/storage-network/README.md). Disable only the collector timer and restore its retained UI/API integration as documented; network reconfiguration is outside this rollback. [Arrakis](../infrastructure/arrakis.md), [Caladan](../infrastructure/caladan.md), [RelayX](../infrastructure/relayx.md).
+
+## Rolling recovery verification
+
+**Problem and decision.** A verifier that requires every original migration snapshot forever conflicts with legitimate retention. The deployed replacement keeps the historical property manifest but verifies the expected current midnight snapshot GUID on both source and destination.
+
+**Owner and input.** Caladan runs the SHA-256-pinned `completion_verifier.py` every five minutes through its native cron. It requires the immutable source property manifest, installed TrueNAS/zettarepl libraries and the protected existing transport. Eight native recovery tasks receive thirteen production filesystems from Arrakis.
+
+**Checks and result.** The script verifies current source evidence, inventory count, expected snapshot/GUID mapping, scheduled task success, healthy pool, encryption/key state, readonly destination, matching filesystem properties and absence of an interrupted receive token. Source failure, wrong-day evidence, missing/mismatched identity or inventory drift fails closed. The receipt is `/var/run/daemon-arrakis-verification.json`, consumed by recovery/status and destructive-maintenance prerequisites.
+
+**Effects.** The verifier reads state and publishes evidence; changing retention is a separate native `replication.update` operation. SOURCE retention follows the source's recorded thirty-day snapshot policy. It does not promise a full content read or application restore every five minutes.
+
+**Inspect code:** [completion_verifier.py](../../implementations/rolling-recovery-retention/completion_verifier.py#L1) · [Identity/age/count tests](../../implementations/rolling-recovery-retention/test_verifier.py).
+
+**Deployment and rollback:** [Exact target, cron pin, acceptance fields and retention commands](../../implementations/rolling-recovery-retention/README.md). Preserve code and cron command together. Changing retention back to NONE prevents future expiry but cannot undelete expired snapshots; restoring the old historical verifier after expiry can produce legitimate failures. Future scheduled expiry remains separately unverified in the cited receipt. [Arrakis](../infrastructure/arrakis.md), [Caladan](../infrastructure/caladan.md).
+
+## Workload backup pruning
+
+**Problem and decision.** A universal nightly policy wastes space and treats critical production, exercises and sealed recovery state alike. Native jobs now group active Enterprise/production DMZ, Range, Sandbox and offline root CA separately. Five production copies use `keep-last=5`; layered daily/weekly/monthly rules were not combined because they can exceed the requested count.
+
+**Owner and input.** `prune_five.py` runs on an authorized Proxmox host with Python and `pvesh`. JSON stdin supplies explicit `node`, `storage`, `dump_directory`, `vmids`, `receipt_path` and `apply`. This is an explicit candidate list, not a filesystem-wide age glob. Preview uses `apply=false`.
+
+**Actual checks.** `idle()` refuses concurrent backup/restore/image/prune tasks. `inventory()` records native backup content. `good()` requires supported archive name, regular non-symlink file, meaningful size and a bounded successful backup log without failure markers. `protected()` checks local recovery/baseline references and protection markers without exporting notes. The worker requires five good retained archives, unchanged native prune inventory and unprotected deletion candidates before a native apply, then verifies retained files.
+
+**Effects and result.** Applying removes the reviewed native backup archives and records deleted count/logical bytes. It does not remove VM disks, snapshots, keys or migration datasets. Protected groups can exceed five. File/log evidence is not a full restore test. Logical bytes removed do not equal immediately reclaimed ZFS pool bytes if snapshots still reference blocks.
+
+**Inspect code:** [prune_five.py](../../implementations/workload-backup-retention/prune_five.py#L1) · [prune_five.py → idle()](../../implementations/workload-backup-retention/prune_five.py#L4) · [prune_five.py → good()](../../implementations/workload-backup-retention/prune_five.py#L9) · [prune_five.py → protected()](../../implementations/workload-backup-retention/prune_five.py#L18)
+
+**Schedule/commands and rollback:** [Policy, stdin contract, native jobs and acceptance](../../implementations/workload-backup-retention/README.md). The five-copy worker is not itself proof of a deployed repeating prune timer; native backup jobs own their configured retention. Restoring prior job definitions reverses schedules, not deleted archives. Recovery uses retained copies. [Forge](../infrastructure/forge.md), [Arrakis](../infrastructure/arrakis.md), [Caladan](../infrastructure/caladan.md).
+
+## Original filesystem retirement
+
+**Historical operation: completed 21 October.** This is not a routine cleanup job. Its purpose was to reclaim original plaintext Arrakis trees after encrypted production and recovery acceptance. The worker obtains exact source/target identities from the accepted private cutover checkpoint; it does not discover deletion candidates by name or age.
+
+**Inputs and gates.** Thirteen filesystem mappings form eight original roots. The checkpoint must say `PRODUCTION_ENCRYPTED_VERIFIED`, writes released; the fresh authenticated recovery gate must say `RECOVERY_METADATA_VERIFIED` and scheduled PASS. Isolated restore/escrow evidence, pool health, mounted unlocked production targets, no partial receive, running sharing services and absent old-path consumers are independently checked.
+
+**Dependency trace.** Native NFS/SMB shares, cron, users, sync tasks, cloud tasks, replication and snapshot definitions are searched for old dataset/path references. Open files, clones, holds and changes after the accepted final snapshot stop the worker. A nonzero written counter is investigated with `zfs diff`, rather than equated automatically to changed files.
+
+**Effects and result.** It releases only known migration hold tags and destroys one exact original root at a time without force/dependent-clone destruction. It updates obsolete snapshot exclusions and writes progress. Failure attempts to restore released holds on surviving snapshots and stops; partial deletion is possible. The accepted outcome found all eight roots absent, encrypted targets mounted/unlocked, sharing services running and recovery checks passing.
+
+**Inspect code:** [retire_originals_worker.py](../../implementations/verified-original-retirement/retire_originals_worker.py#L1) · [Separate source-snapshot retirement](../../implementations/verified-original-retirement/retire_backup_snapshots.py).
+
+**Recovery limit:** no undelete command. Use verified independent encrypted recovery and retained archives. A timeout is not evidence deletion did not happen. Later rolling retention supersedes the early unbounded destination history description; the original operation keeps its date. [Full invocation/gates/results](../../implementations/verified-original-retirement/README.md), [storage decision](../decisions/README.md#storage-and-recovery).
+
+## Coverage freshness
+
+**Problem and decision.** An enabled timer or freshly rendered summary can conceal expired underlying evidence. CTRL's independent watchdog checks actual top-level and nested timestamps and expected schedules every minute. It permits only bounded recovery of named read collectors.
+
+**Input and checks.** The reviewed source targets Wazuh/endpoint/coverage evidence at 180 seconds, indexed-alert evidence at 600, delivery at 1,200, feed coverage at 720 and deep status at 180. Later hypervisor-observer integration adds its own 900-second target. Missing/malformed, future, expired or producer-unavailable evidence stays attention. The deployed source must be read with subsequent integration patches, not treated as one universal schema.
+
+**Recovery path.** Under a nonblocking lock it maintains rolling attempt history. A maximum of three attempts per target per day and 900-second cooldown bound retries. An already active/activating/reloading worker is left running. Otherwise it enables the expected timer and queues the allowlisted service nonblocking. A queued refresh stays awaiting evidence until a later check proves freshness. `/etc/daemon/coverage-freshness.pause` suppresses repairs but leaves observation active.
+
+**Effects and consumers.** It writes a protected attempt history and atomically publishes `coverage-freshness-current.json`. State transitions produce a local log event. Phoenix Security coverage exposes checks, issues and attempts; the watchdog itself becomes stale if its own receipt expires. No package installations, agent restarts, reboots, firewall edits or alert deletion are permitted here.
+
+**Inspect code:** [watchdog.py → check()](../../implementations/phoenix-coverage-freshness/watchdog.py#L23) · [watchdog.py → problems()](../../implementations/phoenix-coverage-freshness/watchdog.py#L32) · [watchdog.py → permitted()](../../implementations/phoenix-coverage-freshness/watchdog.py#L40) · [watchdog.py → main()](../../implementations/phoenix-coverage-freshness/watchdog.py#L51) · [Unit](../../implementations/phoenix-coverage-freshness/daemon-coverage-freshness.service) · [Timer](../../implementations/phoenix-coverage-freshness/daemon-coverage-freshness.timer).
+
+**Deployment/test/rollback:** [R67 component, commands and screenshot](../../implementations/phoenix-coverage-freshness/README.md), [later host observer integration](../../implementations/proxmox/hypervisor-updates/README.md). Disable the new timer and restore checkpointed UI/API integration if retiring it; preserve underlying collectors and receipts. Freshness is not full security compliance or source-to-index delivery. [Security services](../infrastructure/security.md), [Phoenix](../infrastructure/phoenix.md).
+
+## Hypervisor and enrollment automation
+
+**Problem and decision.** Forge-02 needed the same identity, evidence and scheduled-maintenance coverage as Forge-01. Updates needed to include signed Proxmox candidates while preserving live guests, quorum, recovery and SSH policy. Role-specific native automation replaces recurring assistant-issued commands.
+
+| Source | Execution owner and actual responsibility | Inputs / result / consequence |
+|---|---|---|
+| [renew-proxmox-cert.py](../../implementations/proxmox/forge02/renew-proxmox-cert.py) | Forge-02 certificate renewal | Uses existing certificate/key for mTLS, validates name/chain/key, retains prior certificate and rolls back failed application; signing credentials stay at CA |
+| [host-observation.py](../../implementations/proxmox/forge02/host-observation.py) | Forced-command host observer | Fixed inventory/package/coverage protocol; pinned source-restricted SSH; not caller-chosen shell execution |
+| [host-config-export.py](../../implementations/proxmox/forge02/host-config-export.py) | Host export before transfer | Encrypts native configuration for the designated recipient; raw configuration does not leave source in cleartext |
+| [host-config-backup.py](../../implementations/proxmox/forge02/host-config-backup.py) | Controller receipt/retention | Validates decryption and archive membership, retains five only after a new valid archive; no routine extraction/restore |
+| [worker.py](../../implementations/proxmox/hypervisor-updates/worker.py) | Fixed host-side maintenance protocol | Signed origin/release policy, package database, quorum/services/jobs/headroom checks; requested versions and guest/SSH invariants checked after installation |
+| [controller.py](../../implementations/proxmox/hypervisor-updates/controller.py) | Serialized cycle and observation | Fresh critical recovery/replica, source-encrypted config backup plus Arrakis copy; Forge-02 then 60-second observation then Forge-01; failure stops next host |
+| [observe.py](../../implementations/proxmox/hypervisor-updates/observe.py) | Read host maintenance state | Installed/running versions, holds, dated receipt and service result; read-only observation does not refresh APT metadata |
+| [install-host.py](../../implementations/proxmox/hypervisor-updates/install-host.py) | Per-host installer | Validates target identity, installs fixed worker/authorized forced-command key and preserves checkpoint |
+| [install-controller.py](../../implementations/proxmox/hypervisor-updates/install-controller.py) | Controller installer | Requires pinned known_hosts; starts observation, deliberately leaves installation timer disabled until accepted |
+| [install-phoenix.py](../../implementations/proxmox/hypervisor-updates/install-phoenix.py) | Matching R68.1-to-R69 integration | Installs static overlay/publication hook and retained release rollback; not a clean Phoenix installer |
+| [install-watchdog.py](../../implementations/proxmox/hypervisor-updates/install-watchdog.py) | Freshness integration | Allows only stale read-observer recovery, never an update cycle |
+
+The recorded schedule is Saturday 05:30 America/New_York with up to fifteen minutes jitter and persistent catch-up. Candidate major versions remain Proxmox 9 / Debian 13; held packages and removals stop acceptance. No automatic host reboot occurs. A successful zero-change cycle proves the gates/cycle ran, not that packages were installed or a new kernel activated.
+
+**Rebuild/operate:** [Exact deployment commands, paths, tests, pause files, prerequisites and rollback](../../implementations/proxmox/hypervisor-updates/README.md); [enrollment sequence](../runbooks/forge-02-enterprise-enrollment.md). Missing recovery producers block installation; never invent a receipt. Restore configuration/install checkpoints as documented, keep package rollback a separate assessed recovery and never kill dpkg as an undo. [Forge-01](../infrastructure/forge-01.md), [Forge-02](../infrastructure/forge-02.md), [Arrakis](../infrastructure/arrakis.md), [Caladan](../infrastructure/caladan.md).
+
+## Unattended workflow observation
+
+**Problem and decision.** Fresh Phoenix collectors hid failures in underlying schedules. A separate host probe now checks enabled/required schedules, required services and failed units independently of browser activity. The target registry must evolve with inventory; a host omitted from the registry is invisible to this observer.
+
+`automation_probe.py` performs read-only host-side systemd inspection without exporting logs or environment variables. `autonomy_observer.py` orchestrates bounded parallel collection, atomically publishes `/opt/daemon/state/phoenix/automation-current.json` and retains eight days of aggregate history. The unit/timer uses a five-minute completion-based schedule. The Wazuh management path is restricted rather than enabling prohibited guest execution just to make the result green.
+
+The October 26 checkpoint reports thirteen registered hosts and 244 schedules. Source AIDE report age is checked independently of its attribution summary, so a freshly generated wrapper cannot conceal an old scan. Three integrity reviews and the Seerr update security/build gate remain unresolved. A new baseline was not accepted merely to clear the findings.
+
+[Complete source, registry schema, installation, source-freshness tests and rollback](../../implementations/monitoring/unattended-workflows/README.md), [dependency remediation](../../implementations/monitoring/unattended-workflows/DEPENDENCY-REMEDIATION.md). This observes and reports; the separate bounded recovery services have their own scopes. Seven-day absence tolerance and full failure acceptance remain work in progress.
+
+## RelayX native health and hardening
+
+RelayX's recorded five-minute native health script observes link/speed transitions, increasing FCS/overflow/drop counters and sustained resource pressure. Baselines live in memory and reset after reboot. Attributed CEF over verified TLS reaches LOG and Security Onion. The current inline source omits Caladan ether35/39/40 and Forge-02 ether41/42. [Source and read-only collection receipt](../../implementations/relayx-health/README.md) establish that coverage gap.
+
+The historical hardening transaction added switch-local ordered input accepts followed by deny, tagged CPU admission, stale VLAN-reference cleanup and disabling an unused reverse proxy. A bounded rollback guard and fresh SSH checks protected management. Wi-Fi/TAP membership and offload were preserved. This was not an inter-VLAN policy replacement or firmware upgrade.
+
+**Source coverage:** [the native inline health body and digest](../../implementations/relayx-health/README.md) are now recovered. Full scheduler policy/logging bootstrap and a reusable sanitized hardening installer are not yet in the published package. Do not substitute a prose summary for rebuild inputs or run an unreviewed local historical script against a changed switch. [RelayX implementation/evidence](../infrastructure/relayx.md), [dated security review](../../assessments/relayx/security-review-20261018.md), [source gaps](../REBUILD-CONTRACT.md). Firmware remains deliberate manual maintenance under the standing policy.

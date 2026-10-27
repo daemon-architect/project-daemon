@@ -1,5 +1,7 @@
 # Guarded Forge updates and Phoenix R69
 
+System context: [forge-01](../../../docs/infrastructure/forge-01.md) · [forge-02](../../../docs/infrastructure/forge-02.md) · [arrakis](../../../docs/infrastructure/arrakis.md) · [caladan](../../../docs/infrastructure/caladan.md) · [phoenix](../../../docs/infrastructure/phoenix.md) · [Automation explanation](../../../docs/reference/automation.md) · [Engineering decisions](../../../docs/decisions/README.md)
+
 Forge-02 was absent from the scheduled Enterprise updater, and Proxmox packages were outside its Debian-security scope. This adds a serialized Proxmox cycle, independent configuration replicas and visible results for both hosts. It runs without an interactive operator or coding assistant.
 
 ![Actual deployed Phoenix update panel](phoenix-updates.png)

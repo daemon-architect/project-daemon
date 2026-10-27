@@ -1,5 +1,7 @@
 # Phoenix R68: cluster-wide host inventory
 
+System context: [forge-01](../../docs/infrastructure/forge-01.md) · [forge-02](../../docs/infrastructure/forge-02.md) · [phoenix](../../docs/infrastructure/phoenix.md) · [Automation explanation](../../docs/reference/automation.md) · [Engineering decisions](../../docs/decisions/README.md)
+
 The earlier inventory returned all guest resources but only Forge-01's host and storage observations. R68 adds `hosts[]` from the live Proxmox `/nodes` API and shows each member in Machines and Storage. Existing guest records, authorization and recovery data are preserved. Shared storage appears per host and is explicitly not additive capacity.
 
 ## Files and dependencies

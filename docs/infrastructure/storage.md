@@ -4,6 +4,13 @@
 
 > **Status reconciled 22 October 2026:** Production migration and original retirement are complete; hardware descriptions and measurements below retain their recorded dates. [Current delivery status](../CURRENT-STATUS.md).
 
+
+## Choose a storage system or process
+
+[Arrakis handbook](arrakis.md) covers production data, encryption, consumers, maintenance and witness hosting. [Caladan handbook](caladan.md) covers the four-member LACP path, encrypted dataset purposes, recovery receiver and verification. Each links configuration, scripts, decisions, operating checks, rollback and dated acceptance.
+
+[Connection register](connections.md) · [Storage decisions](../decisions/README.md#storage-and-recovery) · [Script walkthroughs](../reference/automation.md#storage-network-observation)
+
 ## Arrakis
 
 Arrakis provides the original production shared datasets and backup storage. Recorded topology is **two six-disk RAIDZ2 data vdevs** in `Datastore00`. Each vdev has its own parity tolerance; losing a vdev can lose the pool. This is not a mirror layout. The project records a migration from TrueNAS CORE to **TrueNAS 25.10.7**, with subsequent service repair and acceptance. That is a dated platform record, not a claim about the latest vendor release.

@@ -1,0 +1,21 @@
+{
+  "reviewed_at": "2026-10-26",
+  "base_commit": "3e4210eb75925048d7799059423b6531af1956ea",
+  "scope": "System handbooks, connection and source navigation, implementation explanations and factual reconciliation; no production changes",
+  "system_index": "docs/infrastructure/system-index.json",
+  "validation": {
+    "relative_links_checked": 2157,
+    "screenshot_references_checked": 18,
+    "systems_checked": 14,
+    "direct_source_line_links_checked": 18,
+    "markdown_section_links_checked": 112
+  },
+  "actual_source_recovered": "implementations/relayx-health/scheduler-on-event.rsc",
+  "source_digest_verified": true,
+  "limits": [
+    "Existing dated tests remain scoped to their original acceptance.",
+    "No whole-environment rebuild, new failure-mode test or security-compliance acceptance performed.",
+    "Native RelayX coverage gap documented, not remediated by this documentation change."
+  ],
+  "sanitization": "New outgoing text and exact native scheduler body reviewed; no raw appliance export, credentials, private keys, WAN or VPN addresses, packet captures or workload content included."
+}

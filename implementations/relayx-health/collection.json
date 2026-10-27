@@ -1,0 +1,35 @@
+{
+  "collected_at": "2026-10-27T01:32:03.814052+00:00",
+  "method": "Authorized read-only RouterOS scheduler query; no scheduler execution or configuration mutation",
+  "scheduler": {
+    "name": "daemon-relayx-health",
+    "disabled": false,
+    "interval": "00:05:00",
+    "run_count": 3725
+  },
+  "source_sha256": "6c0660e3c76216f0de0325b30622fb65496526933c4e3f3e7612c0945fba25a4",
+  "source_file": "scheduler-on-event.rsc",
+  "monitored_ports": [
+    "ether1",
+    "ether2",
+    "ether3",
+    "ether36",
+    "ether46",
+    "sfp-sfpplus1",
+    "sfp-sfpplus2",
+    "sfp-sfpplus3",
+    "sfp-sfpplus4"
+  ],
+  "newer_required_members_not_listed": [
+    "ether35",
+    "ether39",
+    "ether40",
+    "ether41",
+    "ether42"
+  ],
+  "limits": [
+    "Run count is not proof of indexed log delivery.",
+    "Memory baselines reinitialize after reboot.",
+    "No port failure or firmware change tested."
+  ]
+}

@@ -1,5 +1,7 @@
 # Verified Enterprise log delivery
 
+System context: [log](../../docs/infrastructure/log.md) · [wazuh](../../docs/infrastructure/wazuh.md) · [argus](../../docs/infrastructure/argus.md) · [Automation explanation](../../docs/reference/automation.md) · [Engineering decisions](../../docs/decisions/README.md)
+
 Deployed October 23, 2026. The operator can distinguish a configured, running
 agent from a test message that actually arrived in Security Onion. Existing
 Phoenix **Security → Coverage → Evidence & gaps** shows the delivery result,

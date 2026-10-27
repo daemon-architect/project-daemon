@@ -1,5 +1,7 @@
 # Bounded retained-packet evidence reader
 
+System context: [argus](../../docs/infrastructure/argus.md) · [phoenix](../../docs/infrastructure/phoenix.md) · [Automation explanation](../../docs/reference/automation.md) · [Engineering decisions](../../docs/decisions/README.md)
+
 [Project home](../../README.md) · [Security workbench](../../docs/showcase/security-workbench.md)
 
 This is an explicitly sanitized reference extraction of the deployed Security Onion retained-PCAP reader. The extraction, tuple matching and input validation functions are preserved; the capture root and approved network scopes are replaced with example values. Remote Fleet/index queries and credentials are omitted. This is not a production deployment script.

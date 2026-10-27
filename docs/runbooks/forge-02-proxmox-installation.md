@@ -2,7 +2,7 @@
 
 Verified 2026-10-25 UTC. This supersedes the deployment proposal in [the original hardware assessment](truenas-management-port-preparation.md); that assessment remains historical evidence.
 
-Current integration status: [Enterprise enrollment, source and verification](forge-02-enterprise-enrollment.md). The installation-stage pending list below is historical; the linked enrollment record identifies completed work and remaining gates.
+Current integration status: Forge-02 is joined to the [DAEMON cluster](forge-cluster-quorum.md), has [Enterprise enrollment](forge-02-enterprise-enrollment.md), and passed [isolated guest serial/terminal/restore checks](../../implementations/proxmox/guest-acceptance/README.md). The [Forge-02 handbook](../infrastructure/forge-02.md) consolidates current relationships. The installation-stage pending list below is historical; the linked enrollment record identifies completed work and remaining gates.
 
 ## Deployed hardware and operating system
 
@@ -54,4 +54,4 @@ Run the accompanying read-only script on the host to inspect the same core check
 
 Protected switch and host configuration checkpoints were retained locally. Network rollback must be coordinated across switch VLAN membership, bond members, management VLAN and host interfaces; reverting only one side can sever access. The previous empty operating system was replaced, so OS rollback would require a reinstall, not merely a configuration restore.
 
-The host is standalone. Shared storage, cluster/quorum design, guest VLAN commissioning, enterprise certificate issuance, monitoring enrollment, backup policy and Phoenix inventory integration require subsequent acceptance. A second Proxmox host alone is not high availability. Do not join a two-node cluster and claim fault tolerance without an independently assessed quorum and recovery design.
+**Historical installation checkpoint:** the host was standalone at this stage. Subsequent cluster/quorum, certificate, monitoring and Phoenix integration are documented in the current links above; broader storage and guest-placement acceptance remains scoped separately. A second Proxmox host alone is not high availability. Do not join a two-node cluster and claim fault tolerance without an independently assessed quorum and recovery design.

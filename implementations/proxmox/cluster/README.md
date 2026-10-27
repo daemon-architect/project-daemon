@@ -1,5 +1,7 @@
 # DAEMON cluster implementation
 
+System context: [forge-01](../../../docs/infrastructure/forge-01.md) · [forge-02](../../../docs/infrastructure/forge-02.md) · [arrakis](../../../docs/infrastructure/arrakis.md) · [Automation explanation](../../../docs/reference/automation.md) · [Engineering decisions](../../../docs/decisions/README.md)
+
 See the [ordered cluster runbook](../../../docs/runbooks/forge-cluster-quorum.md) for deployed topology, prerequisites, exact join commands, acceptance and recovery limits.
 
 These are actual site-specific scripts executed from the operations workspace. They depend on its established `integrate`/`tls_logging` access helpers, protected SSH identities and host mappings; supply equivalents for another environment. Read and adapt each script before execution. Scripts with creation assertions deliberately stop on unexpected existing state instead of silently overwriting it.

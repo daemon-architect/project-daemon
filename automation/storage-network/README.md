@@ -1,5 +1,7 @@
 # Shared storage network evidence
 
+System context: [arrakis](../../docs/infrastructure/arrakis.md) · [caladan](../../docs/infrastructure/caladan.md) · [relayx](../../docs/infrastructure/relayx.md) · [phoenix](../../docs/infrastructure/phoenix.md) · [Automation explanation](../../docs/reference/automation.md) · [Engineering decisions](../../docs/decisions/README.md)
+
 Deployed and browser-verified on 18 October 2026. Phoenix Network Atlas and Storage use one graphical pane for RelayX, Arrakis and Caladan. The pane renders current NAS observations, dated switch mappings and expandable interface evidence. It is not a throughput benchmark.
 
 [![Physical storage paths including Forge](../../docs/diagrams/storage-paths.svg)](../../docs/diagrams/storage-paths.svg)

@@ -1,5 +1,7 @@
 # Phoenix R67: autonomous coverage freshness
 
+System context: [phoenix](../../docs/infrastructure/phoenix.md) · [wazuh](../../docs/infrastructure/wazuh.md) · [Automation explanation](../../docs/reference/automation.md) · [Engineering decisions](../../docs/decisions/README.md)
+
 Deployed 2026-10-25. Existing collection timers did not independently prove that their output remained fresh. The new controller watchdog checks top-level and nested timestamps every minute, verifies the expected schedules, and refreshes only allowlisted read-only collectors when evidence is missing, unavailable or expired.
 
 The live browser investigation found current Wazuh evidence, 13 agent rows and no stale-connection labels or JavaScript errors. The reported all-stale condition was not reproduced; this release does not claim a proven cause for that earlier display. Forge-02 initially had package records without a completed synchronization timestamp; its next scheduled sync completed without an agent restart.

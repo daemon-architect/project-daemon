@@ -2,6 +2,11 @@
 
 [Home](../README.md) · [Network](showcase/network-map.md) · [Systems](infrastructure/README.md) · [Services](showcase/network-capabilities.md) · [Build & operate](IMPLEMENTATION.md) · [Status](CURRENT-STATUS.md)
 
+
+[System handbooks](infrastructure/README.md) · [Connection register](infrastructure/connections.md) · [Script walkthroughs](reference/automation.md) · [Decisions](decisions/README.md)
+
+Start with [Finding and using an implementation](reference/reading-the-repository.md) for concrete navigation and script examples.
+
 ## Reading order
 
 1. **[Network & Infrastructure](showcase/network-map.md)** — the overview, then ports, VLANs and protocols.

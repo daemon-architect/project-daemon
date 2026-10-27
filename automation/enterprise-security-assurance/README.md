@@ -1,5 +1,7 @@
 # Enterprise security assurance — 18 October 2026
 
+System context: [wazuh](../../docs/infrastructure/wazuh.md) · [argus](../../docs/infrastructure/argus.md) · [phoenix](../../docs/infrastructure/phoenix.md) · [Automation explanation](../../docs/reference/automation.md) · [Engineering decisions](../../docs/decisions/README.md)
+
 > **Current source, October 23:** [delivery-proof workers and acceptance](../../implementations/enterprise-delivery-proof/README.md) extend the older guard/collector snapshot here. [Package cleanup, default trust and assessment/database ordering](../../implementations/enterprise-package-hardening/README.md) provide the subsequent source and runbook. The implementation narrative and then-pending requests below are historical checkpoint material; consult [current status](../../docs/CURRENT-STATUS.md) for live delivery.
 
 
