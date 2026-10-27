@@ -1,5 +1,7 @@
 # Forge — compute and recovery
 
+> **October 27 operating checkpoint:** Forge-02 reaches an OS login prompt but its management path has not returned after the scheduled restart. Both links are physically up, with one active LACP member; the cause remains unverified. Forge-01 was not rebooted and remains quorate with the Arrakis witness. Further installation work is held. [Observed outcome and guarded schedule recovery](../../assessments/full-infrastructure-restart/2026-10-27/README.md#actual-outcome-and-recovery--october-27).
+
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 

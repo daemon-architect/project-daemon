@@ -16,5 +16,9 @@
   "bootstrap/relayx-onion/switch.py.in": "relayx-onion/switch.py (imported subset where documented)",
   "bootstrap/caladan-migration/access.py.in": "caladan-migration/access.py (imported subset where documented)",
   "bootstrap/environment-restart-20261020/restart_nas.py.in": "environment-restart-20261020/restart_nas.py (imported subset where documented)",
-  "application-config.json.in": "controller protected acceptance config (address/DNS placeholders only)"
+  "application-config.json.in": "controller protected acceptance config (address/DNS placeholders only)",
+  "resume_automation.py": "environment-restart-20261027/resume_automation.py",
+  "test_resume_automation.py": "environment-restart-20261027/test_resume_automation.py",
+  "units/daemon-reboot-schedule-recovery-20261027.service.in": "environment-restart-20261027/recovery.service (management address placeholder)",
+  "units/daemon-reboot-schedule-recovery-20261027.timer": "environment-restart-20261027/recovery.timer"
 }

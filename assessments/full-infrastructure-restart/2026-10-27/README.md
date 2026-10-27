@@ -1,6 +1,6 @@
 # Staged network reboot — October 27
 
-At the operator's request, a one-time restart is armed for **October 27, 2026, 08:15 America/New_York (12:15 UTC)**. This checkpoint records preparation and live preflight, **not a completed reboot**. The earlier October 26 exercise was aborted; it remains historical evidence.
+The **October 27, 2026, 08:15 America/New_York (12:15 UTC)** restart started, verified four physical-system boots, and stopped when Forge-02's management path did not return. Forge-01 and its remaining guests were not rebooted. Full acceptance is incomplete. The preparation receipt below remains a dated historical snapshot, not a claim that the whole reboot passed.
 
 The scope is Cerberus, RelayX, Arrakis, Caladan, Forge-02, Forge-01 and the eleven guests already running on Forge-01. Forge-02 is empty. Powered-off guests remain off. User devices and ISP equipment are outside this operation. Wi-Fi Internet and WireGuard temporarily disconnect when the network appliances reboot. Their configuration is preserved.
 
@@ -26,7 +26,7 @@ Running guests alone cannot produce application success. Known integrity differe
 | [application-config.json.in](application-config.json.in) | Actual non-secret configuration structure with address/DNS placeholders |
 | [bootstrap](bootstrap/) | Sanitized transport and native NAS-helper implementation used by this operation |
 | [SOURCE-INDEX.json](SOURCE-INDEX.json) | Mapping to operations-source locations |
-| [verification.json](verification.json) | Reviewed preparation receipt; execution remains pending |
+| [verification.json](verification.json) | Dated preparation, actual partial outcome and bounded recovery verification |
 
 The verified platform is Debian 13/Python 3.13 on controller/operations hosts, Proxmox VE 9.2 on both Forge hosts, TrueNAS 25.10.7, RouterOS 7.24.2 and OPNsense 26.7.6_3. No CPU/RAM allocation or firmware change is included. Reuse the running infrastructure and its documented storage mounts, protected identities and independently verified SSH host pins. No identity, private key, unlock key, token or password is supplied by this package.
 
@@ -130,3 +130,37 @@ Private receipts are `host-status.json` on Forge and `application-result.json` o
 Before execution, cancel with `systemctl disable --now daemon-full-reboot-20261027.timer`. **Do not stop a coordinator already quiescing storage.** Let its guarded restoration run. If NAS unlock or quorum fails, consumers remain held instead of forcing unmounts, reducing quorum requirements or substituting old data. Physical boot failure requires console/independent management access. Existing datasets, credentials, backups and network policy are not rewritten by this operation.
 
 To retire this exercise before execution, disable its timer and new verifiers, then restore older verifier enablement only if the protected previous-unit-state checkpoints say they were enabled. Retain attempted-run checkpoints. Removing these optional verifiers does not undo storage encryption or a completed reboot.
+
+
+## Actual outcome and recovery — October 27
+
+Cerberus returned at 08:18 Eastern, RelayX at 08:19, Arrakis at 08:25 and Caladan at 08:33. Their changed-boot/readiness checks passed. Forge-02's restart was requested at 08:33; its management path and the third vote did not return before the twenty-minute deadline. The final Forge-01 handoff was never reached. No quorum requirement was lowered, guest forced off or repeat network reboot initiated.
+
+The operator reports a Proxmox login prompt on Forge-02, so it reaches an OS console. SSH and the web interface are unavailable from three authorized management origins, with failed neighbor resolution. Both physical links are up; the switch reports one active LACP member. Its saved management address, automatic VLAN interface and bond declarations are present in the encrypted configuration backup. These observations narrow the failure to the host management path; they do not establish a specific driver, credential or interface-startup cause. No authenticated console session is available yet.
+
+Forge-01 and the Arrakis witness retain quorum with two votes. Both NAS systems are ONLINE/unlocked. Twelve current configured application checks pass. The three media guests, which restarted after NAS reconnection, run their already installed newer kernels. This is availability evidence within the documented probes, not full reboot, playback or security acceptance.
+
+### Restore automation without hiding the failed boot
+
+The original error cleanup incorrectly required all three votes even to restore backup schedules on the healthy host. [resume_automation.py](resume_automation.py) separates safe schedule restoration from installation readiness:
+
+- Existing quorum, healthy/unlocked NAS systems, original mount-source identities and the original running guest inventory are required before restoration.
+- Only unit names in the original per-host checkpoint and explicit allowlist can start. A subsequently disabled unit stays disabled.
+- Ten original backup/archive/metadata timers were restored. Five installation/offline-host backup timers remain held. Forge-02's own checkpoint is inspected only after it becomes reachable.
+- Both compute nodes, three votes, strict existing SSH trust, Forge-02 core PVE services, a clean package audit and valid SSH configuration are required before the remaining original schedules resume. The native update workers retain their own stricter checks.
+- A system timer retries every two minutes, writes durable per-host before/result receipts and publishes a bounded Phoenix recovery record. It never reboots, changes credentials, rewrites network policy, reduces quorum or starts a guest. On completion it retires its trigger. A changed inventory or unavailable dependency holds the action.
+
+Nine [recovery tests](test_resume_automation.py) pass, in addition to the original 31 workflow/template tests. The first live recovery restored ten timers; the native periodic invocation independently returned the same ten-restored/five-held state. The full-readiness release/return-record path has not been exercised against production while Forge-02 is unavailable; its policy gates are covered by isolated tests. Original STOP/started/boot receipts remain unchanged. Phoenix now records a partial restart and a specific Forge-02 recovery task rather than stale scheduled-only text.
+
+Install the recovery worker in the existing operations directory; render the additional [service template](units/daemon-reboot-schedule-recovery-20261027.service.in) through the same private site input. As root on daemon-ops:
+
+```sh
+install -m 0600 resume_automation.py /home/operator/daemon-ops/environment-restart-20261027/resume_automation.py
+install -m 0644 /protected/reboot-rendered/units/daemon-reboot-schedule-recovery-20261027.service units/daemon-reboot-schedule-recovery-20261027.timer /etc/systemd/system/
+systemd-analyze verify /etc/systemd/system/daemon-reboot-schedule-recovery-20261027.service /etc/systemd/system/daemon-reboot-schedule-recovery-20261027.timer
+systemctl daemon-reload
+systemctl enable --now daemon-reboot-schedule-recovery-20261027.timer
+systemctl show daemon-reboot-schedule-recovery-20261027.service -p Result -p ExecMainStatus
+```
+
+Private runtime receipt: `automation-recovery.json` beside the operations worker. Phoenix receives `environment-restart-recovery-current.json`; the existing Work Queue, enterprise record and Security Improvements state the actual partial outcome. To retire only this optional recovery watcher, disable its timer; this does not undo schedules already restored or reset failed reboot evidence. Do not remove a hold or mark full acceptance merely to raise a dashboard score.
