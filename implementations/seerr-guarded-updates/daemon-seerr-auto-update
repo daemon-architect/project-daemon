@@ -1,0 +1,154 @@
+#!/usr/bin/python3
+"""Stable Seerr native updater: unprivileged build, security gates, backup, rollback."""
+import pathlib,subprocess,json,os,time,re,shutil,fcntl,pwd,hashlib,sys,signal
+sys.path.insert(0,'/usr/local/lib/daemon')
+import seerr_overlay as overlay
+from seerr_artifact import seal_export,inspect_sealed
+from seerr_transaction import Transaction
+import seerr_candidate as candidate_receipt
+from seerr_service_health import wait_ready
+STATE=pathlib.Path('/var/lib/daemon/seerr-auto-update')
+HOME=pathlib.Path('/home/seerr/auto-update')
+DATA=pathlib.Path('/var/lib/media-automation/seerr')
+DROP=pathlib.Path('/etc/systemd/system/seerr.service.d/60-automatic-release.conf')
+class SecurityGateBlocked(RuntimeError):pass
+
+def version(v):
+ if not re.fullmatch(r'v?\d+\.\d+\.\d+',v):raise RuntimeError('Non-stable release rejected')
+ return tuple(map(int,v.lstrip('v').split('.')))
+def main():
+ os.umask(0o077);STATE.mkdir(parents=True,exist_ok=True);lock=(STATE/'lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ prior=json.loads((STATE/'current.json').read_text()) if (STATE/'current.json').exists() else {}
+ result={'started_at':time.time(),'state':'checking','application':'seerr'}
+ def save():
+  q=STATE/'current.tmp';q.write_text(json.dumps(result));q.replace(STATE/'current.json')
+ def run(args,timeout=120,as_user=False):
+  env=dict(os.environ)
+  if as_user:
+   env.update(HOME='/home/seerr',XDG_RUNTIME_DIR='/run/user/'+str(pwd.getpwnam('seerr').pw_uid))
+   args=['runuser','-u','seerr','--','env','HOME=/home/seerr','XDG_RUNTIME_DIR='+env['XDG_RUNTIME_DIR'],'DBUS_SESSION_BUS_ADDRESS=unix:path='+env['XDG_RUNTIME_DIR']+'/bus']+args
+  p=subprocess.run(args,capture_output=True,text=True,timeout=timeout,env=env,cwd='/home/seerr' if as_user else None)
+  if p.returncode:
+   (STATE/'last-error.log').write_text((p.stdout+p.stderr)[-100000:])
+   if 'clamscan' in args:
+    raise RuntimeError('Antivirus flagged candidate content; not activated' if p.returncode==1 else 'Antivirus inspection failed; candidate not activated')
+   if args and 'podman' in args and re.search(r'Error: building at STEP \"RUN pnpm audit --prod --audit-level high\":',p.stderr+p.stdout):
+    raise SecurityGateBlocked('Candidate rejected by dependency audit; installed version unchanged')
+   raise RuntimeError('Update step failed: '+('user task' if as_user else args[0])+'; see protected last-error.log')
+  return p.stdout
+ def health(expected=None,timeout=120):
+  return wait_ready(expected=expected,timeout=timeout)
+ def require_egress():
+  gate=json.loads(pathlib.Path('/run/daemon-media-proton-gate.json').read_text())
+  if not gate.get('permitted') or not -5<=time.time()-gate['observed_at']<=60:raise RuntimeError('Verified Proton egress unavailable; update deferred')
+ try:
+  save();assert run(['systemctl','show','seerr','-p','User','--value']).strip()=='seerr','Unexpected service identity';health(timeout=15);require_egress()
+  release=json.loads(run(['curl','-fsS','--proto','=https','--max-time','30','-H','User-Agent: daemon-seerr-updater','https://api.github.com/repos/seerr-team/seerr/releases/latest'],as_user=True))
+  assert not release.get('prerelease') and not release.get('draft')
+  tag=release['tag_name'];targetversion=version(tag)
+  cwd=run(['systemctl','show','seerr','-p','WorkingDirectory','--value']).strip()
+  current=json.loads((pathlib.Path(cwd)/'package.json').read_text())['version']
+  selected=overlay.profile(tag);profile_id=selected['identity'] if selected else None
+  install_name=tag+('-daemon-'+profile_id[:12] if profile_id else '')
+  result.update(current=current,latest=tag,reviewed_profile=profile_id)
+  if targetversion<version(current) or (targetversion==version(current) and (not selected or pathlib.Path(cwd).parent.name==install_name)):
+   result.update(state='up_to_date',finished_at=time.time());save();return
+  if shutil.disk_usage('/').free<12*1024**3:raise RuntimeError('Less than 12 GiB staging headroom; update deferred')
+  account=pwd.getpwnam('seerr');build=None
+  dest=pathlib.Path('/opt/daemon-seerr')/install_name
+  if dest.exists():
+   prior=candidate_receipt.load(STATE,install_name) or prior
+   result.update(state='verifying_candidate',candidate_path=str(dest));save()
+   if prior.get('candidate_path')!=str(dest) or prior.get('reviewed_profile')!=profile_id or prior.get('latest')!=tag or not isinstance(prior.get('artifact'),dict):
+    raise RuntimeError('Existing candidate lacks matching protected provenance; not overwritten')
+   checked=inspect_sealed(dest)
+   if checked!=prior['artifact']:raise RuntimeError('Sealed candidate changed; reuse rejected')
+   if json.loads((dest/'app/package.json').read_text())['version'].lstrip('v')!=tag.lstrip('v'):raise RuntimeError('Candidate version differs from release')
+   result.update(artifact=checked,candidate_path=str(dest),source_sha256=prior['source_sha256'],node_base_digest=prior['node_base_digest'],reused_sealed_candidate=True,build_started_at=prior.get('build_started_at') or prior['started_at'])
+   candidate_receipt.store(STATE,install_name,result)
+  else:
+   # Staging and all package/build execution run as the restricted Seerr account.
+   run(['mkdir','-p',str(HOME)],as_user=True)
+   build=HOME/tag
+   run(['python3','-c','import pathlib,shutil,sys;p=pathlib.Path(sys.argv[1]);shutil.rmtree(p) if p.exists() else None;p.mkdir()',str(build)],as_user=True)
+   archive=build/'source.tgz'
+   run(['curl','-fL','--proto','=https','--proto-redir','=https','--max-time','180','-o',str(archive),'https://api.github.com/repos/seerr-team/seerr/tarball/'+tag],timeout=200,as_user=True)
+   result['source_sha256']=run(['sha256sum',str(archive)],as_user=True).split()[0]
+   assert re.fullmatch(r'[0-9a-f]{64}',result['source_sha256'])
+   extract="import tarfile,sys; t=tarfile.open(sys.argv[1]); t.extractall(sys.argv[2],filter='data')"
+   run(['python3','-c',extract,str(archive),str(build)],as_user=True)
+   dirs=[p for p in build.iterdir() if p.is_dir() and not p.is_symlink()];assert len(dirs)==1
+   src=dirs[0]
+   account=pwd.getpwnam('seerr');result['overlay']=overlay.apply(src,selected,result['source_sha256'],account.pw_uid,account.pw_gid)
+   metadata=json.loads(run(['skopeo','inspect','docker://docker.io/library/node:22-bookworm-slim'],timeout=180,as_user=True))
+   digest=metadata['Digest'];assert re.fullmatch(r'sha256:[a-f0-9]{64}',digest)
+   result['node_base_digest']=digest
+   recipe="""FROM docker.io/library/node@DIGEST
+ ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1 CYPRESS_INSTALL_BINARY=0 NODE_OPTIONS=--max-old-space-size=1200
+ RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ ca-certificates && rm -rf /var/lib/apt/lists/* && corepack enable
+ WORKDIR /app
+ COPY . .
+ RUN pnpm install --frozen-lockfile
+ COMPAT_STEP
+ RUN pnpm audit --prod --audit-level high
+ RUN pnpm build && pnpm test
+ RUN node -e "const fs=require('fs');let p=require('./package.json');delete p.scripts.prepare;fs.writeFileSync('package.json',JSON.stringify(p))" && pnpm prune --prod
+ RUN node -e "const s=require('sqlite3');const db=new s.Database(':memory:');db.get('SELECT 1 AS value',(e,r)=>{if(e||r.value!==1)process.exit(1);db.close()});require('sharp')({create:{width:1,height:1,channels:3,background:'#000'}}).png().toBuffer().catch(()=>process.exit(1))"
+ RUN pnpm audit --prod --audit-level high
+ RUN mkdir -p /runtime/app && cp /usr/local/bin/node /runtime/node && cp -a package.json node_modules .next dist public /runtime/app/ && cp next.config.* /runtime/app/ && if [ -f seerr-api.yml ]; then cp seerr-api.yml /runtime/app/; fi
+ RUN rm -rf /runtime/app/.next/cache
+ """.replace('DIGEST',digest).replace('COMPAT_STEP','RUN node candidate-compat.cjs' if selected else '')
+   f=src/'Containerfile.autoupdate';overlay.write_staging(src,f.name,recipe.encode(),account.pw_uid,account.pw_gid)
+   result['state']='building';save()
+   image='localhost/seerr-autoupdate:'+tag
+   run(['podman','build','--memory','2g','--cpu-period','100000','--cpu-quota','150000','-f',str(f),'-t',image,str(src)],timeout=5400,as_user=True)
+   export=build/'runtime';run(['mkdir',str(export)],as_user=True)
+   container=run(['podman','create',image],as_user=True).strip()
+   try:run(['podman','cp',container+':/runtime/.',str(export)],timeout=180,as_user=True)
+   finally:run(['podman','rm',container],as_user=True)
+   sealed,summary=seal_export(export,STATE,account.pw_uid);result.update(state='scanning',artifact=summary);save()
+   if dest.exists():raise RuntimeError('Candidate installation path already exists; not overwritten')
+   result.update(candidate_path=str(dest),build_started_at=result['started_at']);candidate_receipt.store(STATE,install_name,result)
+   shutil.move(str(sealed),str(dest));dest.chmod(0o755)
+   if pathlib.Path('/usr/sbin/restorecon').exists():run(['/usr/sbin/restorecon','-R',str(dest)])
+   result['candidate_path']=str(dest);save()
+  definitions=list(pathlib.Path('/var/lib/clamav').glob('daily.c[vl]d'))
+  if not definitions or time.time()-max(p.stat().st_mtime for p in definitions)>72*3600:raise RuntimeError('Antivirus definitions stale; release not deployed')
+  result['state']='scanning';save()
+  scan_output=run(['clamscan','--recursive','--infected','--alert-exceeds-max=yes','--max-filesize=2000M','--max-scansize=2000M',str(dest)],timeout=3600,as_user=True)
+  if re.search(r'\b(ERROR|WARNING)\b',scan_output):raise RuntimeError('Antivirus inspection incomplete; candidate not activated')
+  candidate_node=run([str(dest/'node'),'--version'],as_user=True).strip()
+  current_node=run([str(pathlib.Path(cwd).parent/'node'),'--version'],as_user=True).strip()
+  if version(candidate_node)<version(current_node):raise RuntimeError('Node runtime downgrade refused')
+  result.update(candidate_node=candidate_node,candidate_path=str(dest))
+  require_egress()
+  result.update(state='deploying',antivirus_passed=True,antivirus_checked_at=time.time());save()
+  tx=Transaction(STATE,DATA,DROP,account.pw_uid,account.pw_gid,run,health)
+  switched=tx.switch(dest,current,tag,require_egress)
+  result.update(state='updated',deployed=tag,**switched)
+  if build is not None:run(['python3','-c','import shutil,sys;shutil.rmtree(sys.argv[1])',str(build)],as_user=True)
+  result['finished_at']=time.time();save()
+ except Exception as e:
+  result.update(state='security_blocked' if isinstance(e,SecurityGateBlocked) else 'deferred_or_failed',reason=str(e),finished_at=time.time());save();raise
+ finally:
+  run(['logger','-t','daemon-seerr-auto-update',result['state']])
+def recover_entry():
+ os.umask(0o077);STATE.mkdir(parents=True,exist_ok=True);lock=(STATE/'lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ def command(args,timeout=45):
+  p=subprocess.run(args,capture_output=True,text=True,timeout=timeout)
+  if p.returncode:raise RuntimeError('Recovery service operation failed; inspect protected unit journal')
+  return p.stdout
+ account=pwd.getpwnam('seerr');tx=Transaction(STATE,DATA,DROP,account.pw_uid,account.pw_gid,command,wait_ready)
+ result=tx.recover()
+ if result['state']=='rolled_back' and (STATE/'current.json').exists():
+  previous=json.loads((STATE/'current.json').read_text())
+  if previous.get('state')=='deploying':
+   previous.update(state='deferred_or_failed',reason='Interrupted update recovered to the previous verified runtime and application state',recovery=result,finished_at=time.time())
+   from seerr_transaction import atomic
+   atomic(STATE/'current.json',json.dumps(previous).encode())
+if __name__=='__main__':
+ if sys.argv[1:]==['--recover']:recover_entry()
+ elif sys.argv[1:]:raise SystemExit('Unsupported updater argument')
+ else:
+  def interrupted(*_):raise InterruptedError('Update interrupted; transaction recovery required')
+  signal.signal(signal.SIGTERM,interrupted);main()

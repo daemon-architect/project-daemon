@@ -1,0 +1,130 @@
+{
+  "verified_at_utc": "2026-10-27T06:08:58.253150+00:00",
+  "application": "Seerr",
+  "previous_version": "3.5.0",
+  "installed_version": "3.5.1",
+  "upstream_tests_passed": 235,
+  "support_tests_passed": 50,
+  "production_dependency_audit_known_vulnerabilities": 0,
+  "staged_network_none_runtime": {
+    "api_status": 200,
+    "public_settings_status": 200,
+    "fresh_frontend_redirect": 307,
+    "local_email_transport_passed": true
+  },
+  "native_deployment": {
+    "started_at": 1793080469.9406042,
+    "finished_at": 1793081338.25315,
+    "state": "updated",
+    "deployed": "v3.5.1",
+    "health": {
+      "version": "3.5.1",
+      "public_settings": true
+    },
+    "snapshot": {
+      "files": 3,
+      "bytes": 273912,
+      "database_quick_check": true
+    },
+    "antivirus_passed": true,
+    "artifact": {
+      "files": 69532,
+      "bytes": 1046649921,
+      "tree_sha256": "b5a3a002de92af22eef8efa262e63068ba61f147cd6cfa5a5ebf4e8dcb3636a2",
+      "mutable_by_build_user": false
+    },
+    "reused_sealed_candidate": true
+  },
+  "native_switch_seconds": 21.786,
+  "final_updater_source_sha256": "487a7acd82d3bb558123c70e249332903f008fe0eb1f55b0b9ed137db74cf5d7",
+  "final_source_native_noop_state": "up_to_date",
+  "durable_candidate_receipt_verified": true,
+  "configuration_preserved": {
+    "plex": true,
+    "radarr": true,
+    "sonarr": true
+  },
+  "databases": {
+    "snapshot_quick_check": true,
+    "installed_quick_check": true,
+    "aggregate_record_counts_match": true
+  },
+  "sibling_services": {
+    "radarr": "active",
+    "sonarr": "active",
+    "prowlarr": "active",
+    "daemon-media-proton-gate.timer": "active"
+  },
+  "proxy_routes": [
+    {
+      "route": "/",
+      "curl_exit": 0,
+      "http_status": 200
+    },
+    {
+      "route": "/requests/",
+      "curl_exit": 0,
+      "http_status": 307
+    },
+    {
+      "route": "/requests/login",
+      "curl_exit": 0,
+      "http_status": 200
+    }
+  ],
+  "production_frontend_limit": "TLS proxy routes checked locally on media host with certificate exception. Direct headless browser from management workstation timed out; no end-user Wi-Fi/WireGuard path or client trust acceptance is claimed. No screenshot.",
+  "boundary_checks_consistent": true,
+  "observer": {
+    "registered_hosts": 13,
+    "scheduled_checks": 245,
+    "remaining_findings": 3,
+    "unavailable_hosts": 0,
+    "native_cycle_observed": true
+  },
+  "phoenix_ui": {
+    "captured_at": 1793081814.5670853,
+    "route": "/#security-coverage",
+    "view": "Unattended operation after native Seerr 3.5.1 acceptance",
+    "displayed_summary": "Unattended operation\nAutomation needs attention\n\n13 Enterprise hosts \u00b7 245 scheduled checks \u00b7 Last inspected Oct 27, 02:12 AM.\n\nContinuous healthy observations: 0.0 / 7 days. Recovery tests and application acceptance are separate completion gates.\n\n",
+    "desktop": {
+      "width": 1600,
+      "no_page_overflow": true
+    },
+    "mobile": {
+      "width": 390,
+      "no_page_overflow": true,
+      "evidence_visible": true
+    },
+    "javascript_error_count": 0,
+    "visual_limit": "Headless authenticated Chromium; internal certificate trust was not tested by this browser context. DOM-only check; no screenshot captured."
+  },
+  "tool_versions": {
+    "python3": "3.12.15-1.el10_2",
+    "podman": "5.8.2-11.el10_2",
+    "skopeo": "1.22.2-5.el10_2",
+    "clamav": "1.4.6-2.el10_2"
+  },
+  "interruption_incident": {
+    "old_full_data_copy_stalled": true,
+    "old_service_restored_before_retry": true,
+    "root_cause": "Unbounded recursive backup entered legacy container build storage and virtual filesystems.",
+    "production_data_restored_from_incomplete_copy": false,
+    "corrected_snapshot_files": 3,
+    "corrected_snapshot_bytes": 273912
+  },
+  "limits": [
+    "No assertion of malware-free software, complete network coverage or zero unknown vulnerabilities.",
+    "No media OS reboot or Plex service/VM restart was requested for this update.",
+    "Source transport deployment verified; standalone installer and full-host rebuild not executed.",
+    "Deliberate rollback of an already accepted release not live-tested.",
+    "Three integrity reviews and sustained capture-loss acceptance remain separate."
+  ],
+  "abandoned_copy_cleanup": {
+    "state": "completed",
+    "abandoned_copy_removed": true,
+    "completed_snapshot_retained": true,
+    "filesystem_free_bytes_before": 27839553536,
+    "filesystem_free_bytes_after": 41489522688,
+    "limit": "Filesystem free-space change includes concurrent workload effects; deletion targeted only the known canceled copy."
+  }
+}

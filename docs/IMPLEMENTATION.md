@@ -402,3 +402,11 @@ The following links are generated from repository files. Consult each component 
 ## Bounded application failure recovery
 
 [Worker, host policies, timer, native acceptance fixture and rollback](../implementations/monitoring/unattended-workflows/README.md#bounded-application-recovery-deployed-october-26). Durable retry budgets preserve intentional stops and native storage/VPN guards.
+
+
+## October 27 implementation additions
+
+| Component | Reconstructable inputs | Proven outcome / remaining boundary |
+|---|---|---|
+| [Seerr guarded updater](../implementations/seerr-guarded-updates/README.md) | Actual updater, reviewed dependency profile/lockfile, five helpers, native service/timer, installer, tests, exact deployment/recovery commands | Native 3.5.1 update, state preservation, 50 support tests, independent observer and Phoenix coverage UI accepted; fresh host bootstrap and deliberate accepted-release rollback not accepted |
+| [Prepared inference guest](../implementations/local-inference-base/README.md) | Corrected Proxmox/cloud-init builder, exact deployed repair worker/unit, private-input schema, site-dependent recovery command and stop/rollback conditions | Base OS/key-pinned management/guest-agent/Docker accepted, then guest stopped; corrected fresh rebuild, security/application commissioning and restore remain unverified |

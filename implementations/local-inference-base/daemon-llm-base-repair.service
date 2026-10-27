@@ -1,0 +1,18 @@
+[Unit]
+Description=Guarded initial base repair for the dedicated inference guest
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=3600
+StartLimitBurst=3
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /var/lib/daemon/local-llm/repair_base_guest.py
+TimeoutStartSec=1000
+Restart=on-failure
+RestartSec=120
+UMask=0077
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target

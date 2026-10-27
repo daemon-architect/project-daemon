@@ -6,9 +6,9 @@ Documentation reconciled **27 October 2026 UTC** against published results. This
 
 ## Main priority: unattended operation
 
-The workflow observer covers 13 registered Enterprise hosts and discovers newly enabled system timers automatically (245 checked in the latest native cycle). Bounded failed-service recovery and persistent result history are deployed. Three media integrity reviews and a security-blocked application update remain unresolved. A staged Seerr dependency graph passed its production audit; build/runtime and deployment acceptance remain incomplete. No integrity baseline was accepted merely to clear a warning.
+The workflow observer covers 13 registered Enterprise hosts and discovers newly enabled system timers automatically (245 checked in the latest native cycle). Bounded failed-service recovery and persistent result history are deployed. Three media integrity reviews remain unresolved. Seerr 3.5.1 passed its remediated production audit, 235 upstream tests, isolated runtime and native deployment; settings/database preservation passed, and a subsequent native check reported up to date. The ordinary observer now reports three findings with no unavailable registered hosts. No integrity baseline was accepted merely to clear a warning.
 
-[Current installed platforms and scope](inventory/enterprise-20261027.md) · [Automatic schedule discovery](../implementations/monitoring/unattended-workflows/SCHEDULE-DISCOVERY.md) · [Automation source and acceptance](../implementations/monitoring/unattended-workflows/README.md) · [Dependency staging](../implementations/monitoring/unattended-workflows/DEPENDENCY-REMEDIATION.md)
+[Current installed platforms and scope](inventory/enterprise-20261027.md) · [Automatic schedule discovery](../implementations/monitoring/unattended-workflows/SCHEDULE-DISCOVERY.md) · [Automation source and acceptance](../implementations/monitoring/unattended-workflows/README.md) · [Accepted Seerr updater, exact source and limits](../implementations/seerr-guarded-updates/README.md)
 
 ## Accepted work and remaining limits
 
@@ -20,7 +20,8 @@ The workflow observer covers 13 registered Enterprise hosts and discovers newly 
 | Controller | Expandable local LVM root accepted; retained recovery state has its own ownership and lifecycle. | [Cutover](../implementations/controller-lvm-replacement/CUTOVER.md) |
 | Phoenix | Published release history extends through R69: task durability, scanner evidence, coverage freshness, two-host inventory and guarded hypervisor updates. Node-aware workflows have their own follow-up acceptance. | [R65](../implementations/phoenix-records-hardening/README.md), [R66](../implementations/phoenix-scanner-ui/README.md), [R67](../implementations/phoenix-coverage-freshness/README.md), [R68](../implementations/phoenix-cluster-inventory/README.md), [R69](../implementations/proxmox/hypervisor-updates/README.md) |
 | Security | Inventory, source-delivery checks and several hardening changes accepted. Broader configuration remediation and sustained capture-loss investigation remain open. | [Delivery](../implementations/enterprise-delivery-proof/README.md), [supervision and capture limits](../implementations/monitoring/independent-supervision/README.md) |
-| Media updates | October 23 native update-window and kernel activation acceptance recorded. Subsequent dependency remediation is separate. | [Media OS acceptance](../implementations/media-kernel-remediation/README.md) |
+| Media updates | October 23 OS acceptance is historical. Seerr 3.5.1 subsequently passed guarded native application update, bounded state backup and API/config/database checks; firmware/OS activation remain separate. | [Seerr implementation](../implementations/seerr-guarded-updates/README.md), [media OS checkpoint](../implementations/media-kernel-remediation/README.md) |
+| Inference staging | DAEMON-LLM-01 base boot/network/SSH/guest-agent/Docker repaired and verified, then shut down with auto-boot disabled. No model or inference service installed. | [Build/repair source and commissioning limits](../implementations/local-inference-base/README.md) |
 | VPN profiles | Guarded activation and rollback accepted; management and acquisition policies remain distinct. | [Activation](../automation/proton-activation/README.md) |
 | Range | OWASP pilot and synthetic exercise lifecycles delivered. Broader learner integration and delegated access remain incomplete. | [Exercise scope](../automation/range-exercises/README.md) |
 | Reboot exercise | Full-environment reboot was not performed. Runtime checks passed within their documented scope. | [Outcome](../assessments/full-infrastructure-restart/README.md) |
@@ -30,7 +31,7 @@ The workflow observer covers 13 registered Enterprise hosts and discovers newly 
 
 ## Next work that is genuinely open
 
-1. Resolve integrity attribution and application dependency/build acceptance; complete sustained unattended-operation and recovery checks.
+1. Resolve the three integrity reviews; complete sustained unattended-operation and recovery checks. Seerr application update acceptance is complete within its documented scope.
 2. Continue role-specific security remediation, source-to-index coverage and sustained capture-capacity investigation.
 3. Finish rebuild prerequisites and prove an isolated rebuild from Git.
 4. Verify remaining retention expiry, physical reclamation and recovery dependencies.

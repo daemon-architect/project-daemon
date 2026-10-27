@@ -4,7 +4,11 @@ System context: [phoenix](../../../docs/infrastructure/phoenix.md) · [mon](../.
 
 Deployed and checked October 26, 2026 UTC. This extends the existing Phoenix coverage view and MON metrics; it is not an autonomous repair engine or proof that the lab can already operate unattended for seven days.
 
-## Current checkpoint: October 27 automatic schedule discovery
+## Current checkpoint: October 27 requester acceptance
+
+The ordinary observer reports thirteen available registered hosts, 245 schedules and three remaining media integrity reviews. Seerr 3.5.1 passed its audited build and native update; [actual updater source, guarded state transaction, fresh scan, database/config checks and limits](../../seerr-guarded-updates/README.md) are published. Full seven-day absence/recovery acceptance is still incomplete.
+
+## Historical checkpoint: October 27 automatic schedule discovery
 
 The normal observer cycle now checks 245 timers on thirteen registered hosts, including newly enabled system timers without a registry edit. Four existing findings remain visible. All 41 component tests and actual desktop/mobile UI checks pass. [Source, exact upgrade commands, scope, failure handling and rollback](SCHEDULE-DISCOVERY.md). This adds observation only; full unattended acceptance remains pending.
 

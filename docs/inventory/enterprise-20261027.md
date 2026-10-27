@@ -2,7 +2,7 @@
 
 [Inventory index](README.md) · [System handbooks](../infrastructure/README.md) · [Connections](../infrastructure/connections.md) · [Structured observations](enterprise-20261027.json)
 
-This collection reads installed systems rather than reusing configured guest OS labels. It supersedes earlier snapshots for the facts below. Earlier evidence remains dated; no cold-boot, rebuild or whole-network security acceptance is implied.
+This dated collection preceded the later [Seerr application acceptance](../../implementations/seerr-guarded-updates/README.md) and [inference-base repair/shutdown](../../implementations/local-inference-base/README.md). Its running-guest count and unresolved Seerr gate are historical observations, not current application state. This collection reads installed systems rather than reusing configured guest OS labels. It supersedes earlier snapshots for the facts below. Earlier evidence remains dated; no cold-boot, rebuild or whole-network security acceptance is implied.
 
 ## Installed Linux systems
 

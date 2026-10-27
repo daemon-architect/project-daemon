@@ -1,0 +1,15 @@
+[Unit]
+Description=Seerr stable release check and guarded automatic update
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-seerr-auto-update
+ExecStopPost=/usr/bin/python3 /usr/local/sbin/daemon-seerr-auto-update --recover
+TimeoutStopSec=5min
+UMask=0077
+TimeoutStartSec=3h
+CPUQuota=200%
+MemoryMax=5G
+Nice=10
+IOSchedulingClass=idle

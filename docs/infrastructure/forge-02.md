@@ -18,7 +18,7 @@ The host has VLAN-aware `vmbr0` and a management VLAN 80 subinterface. The switc
 
 ## Cluster and workload scope
 
-The cluster uses QUORUM-01 on Arrakis for its third vote. Automatic guest failover is disabled. Node-scoped read-only ISO and backup-recovery NFS access is accepted; writable VM-store coordination and wider placement acceptance are separate tasks. The original empty-host installation receipt is historical: the later [runtime outcome](../../assessments/full-infrastructure-restart/README.md) records a running guest. [Cluster implementation and ordered commands](../runbooks/forge-cluster-quorum.md).
+The cluster uses QUORUM-01 on Arrakis for its third vote. Automatic guest failover is disabled. Node-scoped read-only ISO and backup-recovery NFS access is accepted; writable VM-store coordination and wider placement acceptance are separate tasks. The original empty-host installation receipt is historical: the later [runtime outcome](../../assessments/full-infrastructure-restart/README.md) records a running guest. That guest was subsequently repaired and verified at the base-OS level, then cleanly shut down with automatic boot disabled. It remains staging, not a commissioned inference workload. [Actual build/repair source, acceptance and missing dependencies](../../implementations/local-inference-base/README.md). [Cluster implementation and ordered commands](../runbooks/forge-cluster-quorum.md).
 
 ## Enrollment and scripts
 

@@ -1,0 +1,11 @@
+{
+  "tag": "v3.5.1",
+  "source_archive_sha256": "675930fe451d11d9c76010c1c454e5818db1338be60c4d7488c6f4cc340d8d2e",
+  "files": {
+    "package.json": "975890b75b388877be6b098e06ac32a6079d8155acc877422dbc96ccafe21086",
+    "pnpm-lock.yaml": "eb66048bf0090fa1a3f95bebd2082c2cf5139130440cfaf2fe6bc8945db39b56",
+    ".pnpmfile.cjs": "1c7b105a6967d69f4ae098bbe09e2b61e6c2749dc857cf855395c0a3515cc14a",
+    "candidate-compat.cjs": "4c9f20b40bd7b70861b81eeecaa1776b37475bd991420c2e7fd31093e11dfc32"
+  },
+  "acceptance": "235 upstream tests, clean production audit, SQLite/sharp and isolated API/frontend/local email transport passed; native installation remains separately gated."
+}

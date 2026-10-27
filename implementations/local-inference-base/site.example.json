@@ -1,0 +1,7 @@
+{
+  "operator_public_key": "<OPERATIONS_SSH_ED25519_PUBLIC_KEY>",
+  "mac": "<GUEST_MAC_LOWERCASE>",
+  "address": "<GUEST_STATIC_IPV4>",
+  "gateway": "<MANAGEMENT_GATEWAY_IPV4>",
+  "image_sha256": "<REVIEWED_OFFICIAL_IMAGE_SHA256>"
+}
