@@ -1,0 +1,10 @@
+{
+  "files": {
+    "release-identity.js": "Deployed frontend renderer and current version constant",
+    "install_release_identity.py": "Actual root R69.2\u2192R69.3 deployment entry point",
+    "verification.json": "Actual authenticated desktop/mobile-width and branch verification",
+    "release-identity.png": "Genuine reviewed cropped deployed Work queue header"
+  },
+  "private_inputs_required": false,
+  "production_service_restart_performed": false
+}

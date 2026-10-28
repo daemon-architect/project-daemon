@@ -132,7 +132,8 @@ def main():
             old['failed_starts'][key]=[x for x in values if isinstance(x,(int,float)) and 0<=now-x<86400][-3:]
         out={'available':True,'observed_at':now,'state':'checking','scope':'Approved Enterprise boot starts only; application health is verified separately.','policy':{'cadence_seconds':60,'failed_starts_per_24h':3,'cooldown_seconds':900,'reboots_allowed':False,'force_stop_allowed':False,'quorum_changes_allowed':False},'checks':[],'events':old['events'][-12:]}
         def save():
-            out['observed_at']=time.time();atomic(BASE/'current.json',out,0o644);old['events']=old['events'][-200:];atomic(private/'state.json',old)
+            out['observed_at']=time.time();atomic(private/'progress.json',out);old['events']=old['events'][-200:];atomic(private/'state.json',old)
+            if out['state']!='checking':atomic(BASE/'current.json',out,0o644)
         save()
         p=run(['pvesh','get','/cluster/resources','--type','vm','--output-format','json'],30)
         if p.returncode:raise RuntimeError('Guest inventory unavailable')

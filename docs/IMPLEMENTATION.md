@@ -414,3 +414,8 @@ The following links are generated from repository files. Consult each component 
 |---|---|---|
 | [Seerr guarded updater](../implementations/seerr-guarded-updates/README.md) | Actual updater, reviewed dependency profile/lockfile, five helpers, native service/timer, installer, tests, exact deployment/recovery commands | Native 3.5.1 update, state preservation, 50 support tests, independent observer and Phoenix coverage UI accepted; fresh host bootstrap and deliberate accepted-release rollback not accepted |
 | [Prepared inference guest](../implementations/local-inference-base/README.md) | Corrected Proxmox/cloud-init builder, exact deployed repair worker/unit, private-input schema, site-dependent recovery command and stop/rollback conditions | Base OS/key-pinned management/guest-agent/Docker accepted, then guest stopped; corrected fresh rebuild, security/application commissioning and restore remain unverified |
+
+
+## Release identity follow-up — R69.3
+
+[Exact frontend upgrade source and acceptance](../implementations/phoenix-release-identity/README.md) correct the stale Work queue version without rewriting old source-snapshot history. The [completed-boot-receipt upgrade](../implementations/monitoring/enterprise-boot-recovery/README.md#completed-receipt-publication-and-r693-follow-up) includes its regression and preserves existing policy/guards.
