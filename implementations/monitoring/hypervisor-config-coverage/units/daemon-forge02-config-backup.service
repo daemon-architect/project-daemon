@@ -1,0 +1,8 @@
+[Unit]
+Description=Encrypted off-host Forge-02 configuration backup
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-forge02-config-backup
+UMask=0077
+TimeoutStartSec=150

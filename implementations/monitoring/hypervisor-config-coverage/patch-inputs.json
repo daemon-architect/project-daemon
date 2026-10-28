@@ -1,0 +1,52 @@
+{
+  "forge": {
+    "/usr/local/sbin/daemon-forge01-config-export": {
+      "before_sha256": "8b7d4b288374bd07710a735439aea5072aeb9e2ed21d9467559f65459f388854",
+      "source": "#!/usr/bin/python3\n\"\"\"Export an encrypted configuration archive; plaintext never leaves this host.\"\"\"\nimport pathlib,subprocess,tempfile,sys,os,json\nos.umask(0o077)\nsys.path.insert(0,'/usr/local/lib/daemon')\nfrom config_archive_coverage import plan,MANIFEST\npaths,coverage=plan()\nwith tempfile.TemporaryDirectory(prefix='forge01-backup-',dir='/run') as td:\n p=pathlib.Path(td);plain=p/'config.tar.gz';encrypted=p/'config.cms'\n (p/MANIFEST).write_text(json.dumps(coverage));(p/MANIFEST).chmod(0o600)\n q=subprocess.run(['tar','--exclude=__pycache__','--exclude=*.pyc','-C','/','-czf',str(plain)]+paths+['-C',td,MANIFEST],capture_output=True);assert q.returncode==0,'Configuration archive failed'\n q=subprocess.run(['openssl','cms','-encrypt','-aes-256-cbc','-binary','-in',str(plain),'-outform','DER','-out',str(encrypted),'/etc/daemon/forge01-config-backup/recipient.crt'],capture_output=True);assert q.returncode==0,'Backup encryption failed'\n sys.stdout.buffer.write(encrypted.read_bytes())\n"
+    }
+  },
+  "ctrl": {
+    "/usr/local/sbin/daemon-forge01-config-backup": {
+      "before_sha256": "55f89fc623d68379a57efca314ab5b3c2a0252f0a2c0a455d9f8a9caa83db902",
+      "replacements": [
+        [
+          "import pathlib,json,subprocess,tempfile,tarfile,hashlib,time,os,fcntl",
+          "import pathlib,json,subprocess,tempfile,tarfile,hashlib,time,os,fcntl,sys\nsys.path.insert(0,'/usr/local/lib/daemon')\nfrom config_archive_coverage import validate,write_receipt"
+        ],
+        [
+          "   names=archive.getnames();assert 'etc/network/interfaces' in names and 'etc/pve/storage.cfg' in names\n   assert not any(n.startswith('/') or '..' in pathlib.PurePosixPath(n).parts for n in names)",
+          "   coverage=validate(archive)"
+        ],
+        [
+          "  for old in sorted(out.glob(",
+          "  receipt.update(coverage)\n  for old in sorted(out.glob("
+        ],
+        [
+          "state.write_text(json.dumps(receipt));state.chmod(0o644);",
+          "write_receipt(state,receipt);"
+        ]
+      ]
+    },
+    "/usr/local/sbin/daemon-forge02-config-backup": {
+      "before_sha256": "789416cbff3af0807c961fdf691e9c8e258be46c1cfdaf45364dbb79dabc020c",
+      "replacements": [
+        [
+          "import pathlib,json,subprocess,tempfile,tarfile,hashlib,time,os,fcntl",
+          "import pathlib,json,subprocess,tempfile,tarfile,hashlib,time,os,fcntl,sys\nsys.path.insert(0,'/usr/local/lib/daemon')\nfrom config_archive_coverage import validate,write_receipt"
+        ],
+        [
+          "   names=archive.getnames();assert 'etc/network/interfaces' in names and 'etc/pve/storage.cfg' in names\n   assert not any(n.startswith('/') or '..' in pathlib.PurePosixPath(n).parts for n in names)",
+          "   coverage=validate(archive)"
+        ],
+        [
+          "  for old in sorted(out.glob(",
+          "  receipt.update(coverage)\n  for old in sorted(out.glob("
+        ],
+        [
+          "state.write_text(json.dumps(receipt));state.chmod(0o644);",
+          "write_receipt(state,receipt);"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "recorded_at_utc": "2026-10-28T05:07:35Z",
+  "isolated_tests": 20,
+  "native_backup": {
+    "observed_at": 1793163046.971336,
+    "native_service_returncode": 0,
+    "receipt_fresh": true,
+    "receipt": {
+      "success": true,
+      "encrypted": true,
+      "decryption_verified": true,
+      "archive_integrity_verified": true,
+      "system_restore_tested": false,
+      "bytes": 128539,
+      "retention_copies": 5,
+      "coverage_schema": "daemon.hypervisor-config-coverage.v2",
+      "network_includes_verified": true,
+      "shared_modules_verified": true,
+      "unit_dropin_directories_verified": 2,
+      "archive_member_count": 220
+    },
+    "stored_copy_count": 5,
+    "timer_states_unchanged": {
+      "daemon-forge01-config-backup.timer": true,
+      "daemon-forge02-config-backup.timer": true
+    }
+  },
+  "native_model": {
+    "observed_at": 1793163247.0042233,
+    "model_service_returncode": 0,
+    "backup_nodes": [
+      {
+        "id": "service:forge01-config-backup",
+        "name": "Forge-01 configuration backup",
+        "status": "verified",
+        "state": null,
+        "reason": null,
+        "description": null,
+        "source": "forge01_backup",
+        "observed_at": 1793163046.9578803
+      },
+      {
+        "id": "service:forge02-config-backup",
+        "name": "Forge-02 configuration backup",
+        "status": "unknown",
+        "state": null,
+        "reason": null,
+        "description": null,
+        "source": "forge02_backup",
+        "observed_at": 1793087129.1336465
+      }
+    ],
+    "model_file": "/var/lib/phoenix-model/current.json",
+    "model_mtime_fresh": true,
+    "model_api_routes": []
+  },
+  "deployed_ui": {
+    "observed_at": 1793163863.422386,
+    "views": [
+      {
+        "width": 1600,
+        "route": "/#operate",
+        "api_http": 200,
+        "backup_states": {
+          "service:forge01-config-backup": "verified",
+          "service:forge02-config-backup": "unknown"
+        },
+        "evidence_dialog_open_close_passed": true,
+        "unknown_reason_preserved": true,
+        "version": "R69.4",
+        "javascript_errors": 0
+      },
+      {
+        "width": 390,
+        "route": "/#operate",
+        "api_http": 200,
+        "backup_states": {
+          "service:forge01-config-backup": "verified",
+          "service:forge02-config-backup": "unknown"
+        },
+        "evidence_dialog_open_close_passed": true,
+        "unknown_reason_preserved": true,
+        "version": "R69.4",
+        "javascript_errors": 0
+      }
+    ],
+    "screenshot": "screenshots/backup-evidence.png",
+    "limits": "Authenticated deployed UI with explicit TLS exception. Read-only evidence controls only. Screenshot is cropped to the standard host-backup detail dialog; no runtime archive or credentials captured."
+  },
+  "ui_version": "R69.4",
+  "limits": [
+    "No host/guest reboot or network reload",
+    "No Forge-02 native export or restore acceptance",
+    "Forge-02 backup pause preserved",
+    "No bare-metal restore test",
+    "Controller copy alone is not independent protection from loss of Forge-01"
+  ]
+}

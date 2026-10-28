@@ -4,6 +4,10 @@
 
 Forge-02 is the Dell R430 second Proxmox host. Earlier discovery called it an R640; installation and accepted inventory identify the R430. It is joined to Forge-01, with an Arrakis-hosted witness. [Common compute guide](forge.md), [Forge-01](forge-01.md).
 
+## Current recovery boundary
+
+After the October 27 restart, Forge-02 management remains unavailable. Current RelayX carrier is up but LACP is defaulted without collecting/distributing; the host root cause and boot stage are unverified. The accepted installation and enrollment evidence below is historical. The offline-host backup hold remains effective. Expanded backup validation is deployed on the controller, but this host's exporter cannot yet be updated or accepted. See [current status](../CURRENT-STATUS.md).
+
 ## Hardware, OS and storage
 
 Two Xeon E5-2690 v3, 24 physical cores / 48 threads; recorded 192 GB ECC memory. Four 2 TB HDDs behind PERC H730P Mini present roughly 6 TB. RAID 5 is owner-confirmed, not independently controller-CLI verified. The recorded disks have about 57,000 hours; passing SMART counters are not a remaining-life prediction.
@@ -12,7 +16,7 @@ Proxmox was installed from official verified 9.2-1 media, then upgraded from sig
 
 ## Connections
 
-`eno1 ↔ RelayX ether42` and `eno2 ↔ ether41` are the two active 1 Gb members of `bond0` / `bond-forge02`. Both ends use 802.3ad, fast LACP, minimum one member and layer3+4 hashing. Six other configured members have no carrier. Aggregate capacity is 2 Gb across suitable flows; one normal flow is generally bounded by 1 Gb. The failed 10 Gb adapter remains excluded with its driver disabled. [Live bond evidence](../../implementations/proxmox/rebuild-inventory/bond-verification.json).
+`eno1 ↔ RelayX ether42` and `eno2 ↔ ether41` were the two accepted active 1 Gb members of `bond0` / `bond-forge02` before the failed October 27 restart. Both ends use 802.3ad, fast LACP, minimum one member and layer3+4 hashing. Six other configured members have no carrier. Aggregate capacity is 2 Gb across suitable flows; one normal flow is generally bounded by 1 Gb. The failed 10 Gb adapter remains excluded with its driver disabled. [Last accepted bond snapshot](../../implementations/proxmox/rebuild-inventory/bond-verification.json).
 
 The host has VLAN-aware `vmbr0` and a management VLAN 80 subinterface. The switch evidence admits management VLAN 80 on this bond; host configuration of other guest VLANs is not proof the switch carries them. `vmbr2` is isolated and is not joined to Forge-01's same-named Sandbox bridge. Forge-02 has no fabricated capture bridge. [Connection register](connections.md).
 
@@ -53,3 +57,7 @@ Installation accepted either-member failure and final reboot, later enrollment a
 ## Native switch-health coverage
 
 The [RelayX observer v2](../../implementations/relayx-health/README.md) now includes the Forge-02 two-active-member Ethernet bond in its native five-minute health messages. Dynamic membership, indexed receipts and Phoenix show the current reported/carrier count. This does not replace LACP distributing state, storage or application acceptance. The transition changed observation only; no bond, VLAN, mount, firewall or firmware setting changed.
+
+## October 28: backup input coverage and Phoenix R69.4
+
+[Source, exact upgrade/rebuild inputs, native proof, screenshot and rollback](../../implementations/monitoring/hypervisor-config-coverage/README.md). Forge-01's real encrypted archive passes expanded coverage for network includes, shared modules and service drop-ins; five copies remain. Forge-02's controller validator is prepared, while its offline exporter and recovery acceptance remain pending. Phoenix now opens selected dependency evidence in place and retains the reason behind unknown coverage. An actual host restore remains untested.
