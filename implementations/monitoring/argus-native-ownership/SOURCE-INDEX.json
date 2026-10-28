@@ -1,0 +1,29 @@
+{
+  "scope": "Actual corrected implementation, prepared-base rebuild inputs, native units, 51 isolated tests and bounded native proof. Full clean product/bootstrap remains external; no raw vendor bodies, pillar, state results or legacy helper contents exported.",
+  "files": {
+    "test_ownership_guard.py": "00af76cf6a4cfa1a84e1d388bb57125e4e395a5e2785a094318269c01d7d5823",
+    "test_system_ownership.py": "4619cbc8501c751e5a1111fbcf5348e0a62080a409aa23e29c076d25cf82c911",
+    "README.md": "1b83ee1aacdd025f15a72c42d8e3882fe3808d0ae56909576fc0c00041987ddb",
+    "test_ownership_subset.py": "840e78292cfb084ad80b5f2860ab57062c8c564de68acf39fac766feca46f82a",
+    "make_payload.py": "7361a1fd765bba718db627dcc2e5fab0d7d4d025f3c66bc79fb1ea93aa9e10a6",
+    "ownership_subset.py": "3019d4fd4bf2f6041a6a639036cd61796069e8061076d905af4e9d65551beac0",
+    "daemon-argus-ownership-check.timer": "766e9d52d9a33e5818ac617a8ede6f1b23621eae230d6622f77f4f64911273a0",
+    "reconcile_ownership.py": "d6a5427c7a37981dfbb3a16a9476d2ab2a97d92cb5f3f4860c556016dbbc32a1",
+    "activate_ownership_policy.py": "b76d897b0e0354998eb3e6e6f0a1a5bbe9973a4e46b486e139b8d34ae8a06f20",
+    "verification.json": "ba053818564aaba9fb8881fa1ef03d017c80d3a5437026e796c57636fb2d3aa9",
+    "capture_lowstate.py": "1b28ab113f3e9d60360d8013371c224142950a50564972d54a7103391c0a4477",
+    "ownership_guard.py": "3322895562dafb922d731904243a119d8e7dac1bb75de984c2f87d4027a2685e",
+    "install_guard.py": "023afbbe5e3f6ad8b1655b92227b4c5732ddfbe4e4b0aa14625802fac6bbb217",
+    "daemon_vendor_source.py": "64a837337ee0c6da7ac75b9fdf25263231a7edab7ccd04ffd54c1977e3d54fe8",
+    "install_startup_budget.py": "a6de340140951d1c6bba4524ddb1073fa90ea801deb55b06840d4f2de5201eca",
+    "daemon_system_ownership.py": "87ab481e48dcf510b9f465abf3f8f1fa6127cf6c2da1e61c8827949021c1a88c",
+    "test_vendor_source.py": "01076bb2bc584a7e1dfb1aa4ffcc9b7a7f0f539be11ff7b3afb0e24848aa5f9b",
+    "daemon-argus-ownership-check.service": "0bf08795ef39d777fafb8e41d5f161c0ebc56cbc62f6dff6849390c5d243a3e9",
+    "platforms.json": "e46f1835d288243acb1d1136e2119d2be5ea293f8ed82f88f8d05b4ca931ee31",
+    "stage_policy.py": "af0fc5508cd036ed7cf12244f220b4b20210d253fe3b0821b3112fbf249a5275",
+    "test_activation.py": "aa35aea28fb2f68211b9546089a5091f8faf81d50f48b8995f6cde33a0e64aad",
+    "units/daemon-argus-ownership-check.timer": "766e9d52d9a33e5818ac617a8ede6f1b23621eae230d6622f77f4f64911273a0",
+    "units/daemon-argus-ownership-check.service": "0bf08795ef39d777fafb8e41d5f161c0ebc56cbc62f6dff6849390c5d243a3e9",
+    "units/salt-master.service.d/80-daemon-boot-retry.conf": "772ce809ae9586545c31157d3896e6ae77bf53c976cc697f771fbfc50a064d8a"
+  }
+}

@@ -1,0 +1,23 @@
+[Unit]
+Description=Verify native Argus administrative ownership policy
+After=local-fs.target
+ConditionPathExists=/var/lib/daemon/system-ownership/profile.json
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B /usr/local/sbin/daemon-argus-ownership-check.py
+TimeoutStartSec=45
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+RestrictNamespaces=yes
+CapabilityBoundingSet=CAP_CHOWN CAP_DAC_READ_SEARCH
+ReadWritePaths=/usr/sbin /var/lib/daemon/system-ownership

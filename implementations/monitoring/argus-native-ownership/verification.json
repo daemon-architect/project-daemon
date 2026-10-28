@@ -1,0 +1,104 @@
+{
+  "recorded_at_utc": "2026-10-28T12:12:12Z",
+  "isolated_tests": 51,
+  "activation": {
+    "stage": "accepted",
+    "observed_at": 1793187804.9685729,
+    "namespace_count": 20,
+    "native_ping": true,
+    "inspection_containers_unchanged": true
+  },
+  "compiled_graph": {
+    "ready": true,
+    "valid_lowstate": true,
+    "native_state_count": 1927,
+    "administrative_states": 35,
+    "all_administrative_states_root_owned": true,
+    "native_state_execution": false,
+    "compiled_at": 1793188462.1021707
+  },
+  "native_acceptance": {
+    "verified_at": 1793189091.608222,
+    "native_full_run_accepted": true,
+    "native_full_run_cache_time": 1793179514.090743,
+    "native_full_states": 1942,
+    "executed_command_zero_retcodes": 31,
+    "native_http_states_successful": 6,
+    "native_mine_update": true,
+    "historical_failed_boot_markers_cleared": true,
+    "new_boot_or_full_highstate_executed": false,
+    "inspection_container_starts_unchanged": true,
+    "guard": {
+      "success": true,
+      "checked_at": 1793188916.6762507,
+      "namespace_count": 20,
+      "administrative_children_checked": 666,
+      "parent_metadata_repairs": 0,
+      "native_policy_files_verified": true,
+      "child_ownership_verified": true,
+      "service_restart_requested": false,
+      "content_or_modes_changed": false
+    },
+    "ownership": {
+      "stage": "accepted",
+      "observed_at": 1793188758.3604875,
+      "native_file_states": 35,
+      "metadata_paths_changed": 193,
+      "administrative_paths_verified": 667,
+      "content_modes_types_paths_unchanged": true,
+      "all_states_successful": true,
+      "full_highstate_executed": false
+    },
+    "os_release": "Oracle Linux Server 9.8",
+    "system_python": "3.9.25",
+    "native_versions": {
+      "bundled_python": "3.10.19",
+      "salt": "3006.19"
+    },
+    "remaining_failed_units": []
+  },
+  "automatic_guard_tick": {
+    "receipt": {
+      "success": true,
+      "checked_at": 1793189106.6162395,
+      "namespace_count": 20,
+      "administrative_children_checked": 666,
+      "parent_metadata_repairs": 0,
+      "native_policy_files_verified": true,
+      "child_ownership_verified": true,
+      "service_restart_requested": false,
+      "content_or_modes_changed": false
+    },
+    "timer": [
+      "NextElapseUSecRealtime=Wed 2026-10-28 12:10:05 UTC",
+      "LastTriggerUSec=Wed 2026-10-28 12:05:06 UTC",
+      "ActiveState=active"
+    ]
+  },
+  "prior_full_run_evidence": {
+    "state_count": 1942,
+    "true": 1942,
+    "command_states": 52,
+    "executed_command_zero_retcodes": 31,
+    "mock_references": [
+      {
+        "state_module": "file",
+        "explicit_mock_return": false,
+        "path_reference": true
+      }
+    ],
+    "after_current_boot": true,
+    "native_run_cache_time": 1793179514.090743,
+    "http_true": 6,
+    "accepted": true,
+    "native_return_sha256": "edb1facc57ad67fbeae3e393001fba895bd32f55cad48cffd9992832073ea5b8"
+  },
+  "limits": [
+    "No new host/guest reboot or full highstate initiated",
+    "No claim that the full environment or offline Forge-02 recovered",
+    "No credential, firewall, VPN, storage or media changes",
+    "Private raw state data and native vendor source are not exported",
+    "Guard validates owned overlay/profile/code files and administrative metadata; it does not perform a fresh full compile, RPC health test or malware scan each tick",
+    "Full clean Security Onion bootstrap and native upgrade/grid compatibility require separate acceptance"
+  ]
+}
