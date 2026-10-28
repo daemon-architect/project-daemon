@@ -2,12 +2,12 @@
   "scope": "Reviewed component source and targeted evidence only; private checkpoints and credentials excluded",
   "files": {
     "enterprise_boot_recovery.py": {
-      "origin": "Reviewed implementation deployed during this change, or its isolated tests",
-      "local_sha256": "69395c33fb0df6b2b4d236e4f2c76decb48ef45c0b297d48a03a25b4bd97d4ff"
+      "origin": "Current deployed completed-receipt publication follow-up, with isolated regression coverage",
+      "local_sha256": "2057fc7cccba1278705205617ad6fb8bada0da1db38b0a2e73a0d734f229b44d"
     },
     "test_enterprise_boot_recovery.py": {
-      "origin": "Reviewed implementation deployed during this change, or its isolated tests",
-      "local_sha256": "3e3e21391cf7185191baa8dbf649e44de0760910cd83ee9e3cb093f8d2354af4"
+      "origin": "Current deployed completed-receipt publication follow-up, with isolated regression coverage",
+      "local_sha256": "1bf9f2f39828608ce88e4848d54b1821c55a81112f4a3bfbaa8b2dc436666908"
     },
     "test_native_evidence.py": {
       "origin": "Reviewed implementation deployed during this change, or its isolated tests",
@@ -76,6 +76,10 @@
     "resume_saved_maintenance.py.in": {
       "origin": "Actual October 27 maintenance ROOT_CODE, including NFS-only findmnt and automount ordering fixes",
       "difference": "Two site addresses replaced; explicit operator invocation, not an autonomous maintenance coordinator."
+    },
+    "upgrade_boot_receipts.py": {
+      "origin": "Actual native follow-up installer",
+      "difference": "No site values or secrets; policy, guards and private retry state remain on Forge"
     }
   }
 }

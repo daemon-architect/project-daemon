@@ -1,0 +1,35 @@
+{
+  "deployed": true,
+  "worker_sha256": "2057fc7cccba1278705205617ad6fb8bada0da1db38b0a2e73a0d734f229b44d",
+  "completed_decisions": 11,
+  "current_start_attempts": 0,
+  "policy_and_history_preserved": true,
+  "browser": {
+    "observed_at": 1793153291.2772772,
+    "route": "/#workqueue",
+    "views": [
+      {
+        "width": 1600,
+        "work_queue_ui_version": "R69.3",
+        "source_snapshot_version": "R66",
+        "snapshot_file_count": 53,
+        "native_boot_decisions": 11,
+        "javascript_errors": 0
+      },
+      {
+        "width": 390,
+        "work_queue_ui_version": "R69.3",
+        "source_snapshot_version": "R66",
+        "snapshot_file_count": 53,
+        "native_boot_decisions": 11,
+        "javascript_errors": 0
+      }
+    ],
+    "missing_snapshot_and_html_escaping_checked": true,
+    "production_operations_triggered": false,
+    "api_restarted": false,
+    "limits": "Authenticated live Chromium; explicit TLS exception; width tests are not physical-phone tests."
+  },
+  "isolated_recovery_evidence_tests": 41,
+  "live_cold_boot_tested": false
+}

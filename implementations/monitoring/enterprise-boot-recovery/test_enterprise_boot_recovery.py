@@ -57,6 +57,14 @@ class NativeFlow(unittest.TestCase):
   self.identity=False;v=self.run_cycle();self.assertEqual(v['checks'][0]['state'],'configuration_changed');self.assertEqual(self.starts(),[])
  def test_no_reboot_shutdown_unlock_or_quorum_override(self):
   self.run_cycle();self.assertTrue(all(a[:2] in [['pvesh','get'],['pvecm','status'],['qm','start'],['qm','status']] for a in self.calls))
+ def test_only_completed_cycle_replaces_public_receipt(self):
+  writes=[];original=r.atomic
+  def record(path,value,mode=0o600):
+   if path==self.base/'current.json':writes.append(json.loads(json.dumps(value)))
+   return original(path,value,mode)
+  with patch.object(r,'atomic',side_effect=record):self.run_cycle()
+  self.assertEqual(len(writes),1);self.assertNotEqual(writes[0]['state'],'checking');self.assertEqual(len(writes[0]['checks']),1)
+  self.assertTrue((self.base/'private/progress.json').exists())
  def test_missing_audit_holds_and_is_visible(self):
   self.admin=None;v=self.run_cycle();self.assertEqual(v['state'],'attention');self.assertEqual(v['checks'][0]['state'],'administrative_history_unavailable');self.assertEqual(self.starts(),[])
 

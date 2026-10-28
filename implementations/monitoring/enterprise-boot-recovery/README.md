@@ -124,3 +124,18 @@ Each root installer creates a local checkpoint and reports its exact directory. 
 For LOG, stop its timer, wait for any archive copy to finish, restore the checkpointed script and remove only `90-reliable-calendar.conf`; daemon-reload, rearm the prior timer and verify the original archive mount. Do not delete remote or local logs. For the collector, restore the checkpointed probe and reverse only the removed Forge boot-window entry if that old worker is restored. Preserve other inventory edits. For UI, atomically return `web` to its recorded R69.1 target and reload the browser; do not overwrite unrelated later releases. Verify scheduled completions, evidence age, named decisions and genuine findings after any rollback.
 
 A source/guard mismatch, failed normal quorum, corrupted retry history, missing mount identity, failed test or unexpected active release is a stop condition. Correct the underlying dependency before proceeding; never fabricate a healthy receipt, clear a lock or weaken a storage guard to complete a checklist.
+
+
+## Completed-receipt publication and R69.3 follow-up
+
+A subsequent live mobile check caught the observer sampling the worker's intermediate `checking` receipt before any guest decisions were populated. The worker now writes progress privately and replaces the public receipt only after a completed cycle. A worker error still publishes failure; the existing freshness deadline still rejects old results. This avoids an empty five-minute dashboard snapshot without making old evidence permanently healthy. The new regression checks that no incomplete cycle replaces the public receipt. Forty-one recovery/evidence tests pass after this change.
+
+For an already deployed original worker, use the reviewed [narrow upgrade](upgrade_boot_receipts.py). On Forge, from this directory:
+
+```sh
+python3 -c 'import json,pathlib,sys; json.dump({"source":pathlib.Path("enterprise_boot_recovery.py").read_text()},sys.stdout)' | sudo python3 upgrade_boot_receipts.py
+```
+
+It requires the exact original source digest, stops only its trigger, waits for an active check to finish, checkpoints the old worker, preserves policy/history, replaces source, rearms and verifies eleven decisions with zero starts. It never stops guests. An unexpected revision is a stop condition. Rollback stops the timer, waits for the bounded worker, restores that checkpoint's worker with its original mode, and rearms the previous schedule; no policy/history deletion is required. The first-install `install_boot.py` already accepts the current worker source.
+
+[Phoenix R69.3](../../phoenix-release-identity/README.md) also corrects a separate stale R66 Work queue label. The R66 Git source snapshot is retained as historical; one frontend version constant now drives the actual current Work queue and footer. [Follow-up deployment and browser evidence](receipt-publication-followup.json). The observer was explicitly refreshed once for this acceptance; the earlier native scheduled-cycle evidence remains separately dated. No cold boot or production recovery start was added.
