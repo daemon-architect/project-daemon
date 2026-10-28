@@ -1,0 +1,10 @@
+[Unit]
+Description=PROJECT DAEMON ARGUS to PHOENIX Detection Bridge
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/opt/daemon/scripts/daemon-argus-detection-bridge.py
+User=root
+Group=root
+Nice=10

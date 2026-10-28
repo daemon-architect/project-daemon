@@ -1,0 +1,11 @@
+[Unit]
+Description=PROJECT DAEMON ARGUS Detection Bridge Timer
+
+[Timer]
+OnBootSec=60s
+OnUnitActiveSec=30s
+AccuracySec=5s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

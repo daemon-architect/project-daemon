@@ -1,0 +1,10 @@
+[Unit]
+Description=PROJECT DAEMON ARGUS Detection Normalizer
+After=network-online.target docker.service
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-argus-detection-normalizer
+User=root
+Group=root
+Nice=10

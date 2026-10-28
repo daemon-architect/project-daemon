@@ -1,0 +1,54 @@
+{
+  "resources": {
+    "100": {
+      "name": "ARGUS-01",
+      "cores": 8,
+      "sockets": 2,
+      "memory": "64096",
+      "cpu": "host",
+      "ostype": "l26"
+    },
+    "529": {
+      "name": "PLEX-01",
+      "cores": 16,
+      "sockets": 1,
+      "memory": "16384",
+      "cpu": "host",
+      "ostype": "l26"
+    },
+    "523": {
+      "name": "DAEMON-CTRL-01",
+      "cores": 4,
+      "sockets": 1,
+      "memory": "8192",
+      "cpu": "host",
+      "ostype": "l26"
+    }
+  },
+  "argus": {
+    "os": {
+      "VERSION_ID": "9.8",
+      "PRETTY_NAME": "Oracle Linux Server 9.8"
+    },
+    "python": "3.9.25",
+    "systemd": "systemd 252 (252-67.0.2.el9_8.6)",
+    "security_onion": "3.3.0",
+    "salt": "salt-master 3006.19 (Sulfur)"
+  },
+  "ctrl": {
+    "os": {
+      "PRETTY_NAME": "\"Debian GNU/Linux 13 (trixie)\"",
+      "VERSION_ID": "\"13\""
+    },
+    "python": "3.13.5",
+    "systemd": "systemd 257 (257.13-1~deb13u1)"
+  },
+  "plex": {
+    "os": {
+      "VERSION_ID": "\"10.2\"",
+      "PRETTY_NAME": "\"Rocky Linux 10.2 (Red Quartz)\""
+    },
+    "python": "3.12.15",
+    "systemd": "systemd 257 (257-23.el10_2.1.rocky.0.1-ga8848ef)"
+  }
+}
