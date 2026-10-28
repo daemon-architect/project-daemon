@@ -1,0 +1,12 @@
+#!/usr/bin/python3
+import pathlib,json,sys,subprocess,time,hashlib
+v=json.load(sys.stdin);p=pathlib.Path('/usr/local/sbin/daemon-argus-detection-normalizer');assert hashlib.sha256(p.read_bytes()).hexdigest()=='1d5ac72c1d0a6c188b712b9272e418ef90ac140193ac76753f699a65889a5c7a';module=pathlib.Path('/usr/local/lib/daemon/argus_paging.py');assert not module.exists();drop=pathlib.Path('/etc/systemd/system/daemon-argus-detection-normalizer.timer.d/90-reliable-calendar.conf');assert not drop.exists()
+run=lambda args:subprocess.check_output(args,text=True,stderr=subprocess.PIPE,timeout=20).strip();assert run(['systemctl','show','daemon-argus-detection-normalizer.service','-p','ActiveState','--value']) not in ['active','activating','deactivating']
+cp=pathlib.Path('/var/backups/daemon')/('argus-normalizer-'+str(time.time_ns()));cp.mkdir(parents=True,mode=0o700);(cp/'worker').write_bytes(p.read_bytes());(cp/'worker').chmod(0o600)
+subprocess.run(['systemctl','stop','daemon-argus-detection-normalizer.timer'],capture_output=True,check=True,timeout=20)
+for dest,body,mode in [(p,v['worker'],p.stat().st_mode&0o777),(module,v['module'],0o750),(drop,v['calendar'],0o644)]:
+ if dest.suffix=='.py' or dest==p:compile(body,str(dest),'exec')
+ dest.parent.mkdir(parents=True,exist_ok=True);q=dest.with_name(dest.name+'.new');q.write_text(body);q.chmod(mode);q.replace(dest)
+subprocess.run(['systemd-analyze','verify','daemon-argus-detection-normalizer.timer','daemon-argus-detection-normalizer.service'],capture_output=True,check=True,timeout=20);subprocess.run(['systemctl','daemon-reload'],capture_output=True,check=True,timeout=20);subprocess.run(['systemctl','start','daemon-argus-detection-normalizer.timer'],capture_output=True,check=True,timeout=20);subprocess.run(['systemctl','start','daemon-argus-detection-normalizer.service'],capture_output=True,check=True,timeout=120)
+r=json.loads(pathlib.Path('/opt/daemon/argus/state/detection-normalizer-state.json').read_text());assert r['coverage_complete'] is True
+print(json.dumps({'deployed':True,'checkpoint':str(cp),'coverage_complete':r['coverage_complete'],'queried':r['queried'],'emitted':r['emitted_this_run'],'query_pages':{k:x['pages'] for k,x in r['query_coverage'].items()},'query_totals':{k:x['total'] for k,x in r['query_coverage'].items()},'execution_allowed':r['execution_allowed'],'source_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'paging_sha256':hashlib.sha256(module.read_bytes()).hexdigest()}))

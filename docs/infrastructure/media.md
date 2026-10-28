@@ -20,3 +20,7 @@ Requests, completed downloads, accepted imports, indexed items and successful pl
 [Arrakis](arrakis.md) and [Caladan](caladan.md) describe quotas, mounts, encryption and retained blocks. The recorded 12 TiB media quota does not describe downloader staging free space. File removal and ZFS physical reclamation must be checked separately.
 
 The repository contains component source and dated checks, not a complete independent media installer. Account credentials, provider configuration and runtime content are excluded. Seerr 3.5.1 build/runtime/native update acceptance passed on October 27; [source, profile, rollback tests, commands and limits](../../implementations/seerr-guarded-updates/README.md) are published. Three media integrity reviews, OS activation and sustained unattended acceptance remain separate in [Status](../CURRENT-STATUS.md).
+
+## October 28: Argus and Plex scheduled-service reliability
+
+[Actual watcher state recovery, complete bounded detection pagination, durable canonical bridge, native control retries, tests and deployment/rollback](../../implementations/monitoring/service-reliability/README.md). Plex's empty tracking file is recovered automatically without touching media or restarting playback. Argus's stranded detector schedule is rearmed, and a 20-event acknowledged sample matches the actual Phoenix journal. Salt master reachability, native configuration acceptance and inspection-container health remain distinct checks; consult the component's dated limits.

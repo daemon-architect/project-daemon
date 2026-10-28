@@ -419,3 +419,7 @@ The following links are generated from repository files. Consult each component 
 ## Release identity follow-up — R69.3
 
 [Exact frontend upgrade source and acceptance](../implementations/phoenix-release-identity/README.md) correct the stale Work queue version without rewriting old source-snapshot history. The [completed-boot-receipt upgrade](../implementations/monitoring/enterprise-boot-recovery/README.md#completed-receipt-publication-and-r693-follow-up) includes its regression and preserves existing policy/guards.
+
+## October 28: Argus and Plex scheduled-service reliability
+
+[Actual watcher state recovery, complete bounded detection pagination, durable canonical bridge, native control retries, tests and deployment/rollback](../implementations/monitoring/service-reliability/README.md). Plex's empty tracking file is recovered automatically without touching media or restarting playback. Argus's stranded detector schedule is rearmed, and a 20-event acknowledged sample matches the actual Phoenix journal. Salt master reachability, native configuration acceptance and inspection-container health remain distinct checks; consult the component's dated limits.

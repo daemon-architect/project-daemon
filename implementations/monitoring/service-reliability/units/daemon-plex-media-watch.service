@@ -1,0 +1,13 @@
+[Unit]
+Description=Detect stable media changes and request native Plex scans
+After=network-online.target plexmediaserver.service
+RequiresMountsFor=/srv/plex/media
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-plex-media-watch
+UMask=0077
+TimeoutStartSec=90
+CPUQuota=25%
+MemoryMax=192M
+NoNewPrivileges=true
+PrivateTmp=true

@@ -166,3 +166,7 @@ The read-only Linux probe now includes newly enabled system timers on every run 
 **Trace.** Native timer → exact allowlist and current-boot administrative history → quorum/storage guard → bounded `qm start` only when eligible → named receipt → existing controller observer → Phoenix R69.2. Separately, verified NFS source → rsync completion → dated archive receipt. Stale or failed evidence cannot become a successful copy merely because the timer is enabled. Deliberate maintenance holds require explicit checkpoint resumption.
 
 [Complete source, prerequisites, exact commands, retry limits, evidence, screenshots and rollback](../../implementations/monitoring/enterprise-boot-recovery/README.md). No new live cold-boot recovery start was exercised; full infrastructure restart acceptance remains incomplete while Forge-02 is unreachable.
+
+## October 28: Argus and Plex scheduled-service reliability
+
+[Actual watcher state recovery, complete bounded detection pagination, durable canonical bridge, native control retries, tests and deployment/rollback](../../implementations/monitoring/service-reliability/README.md). Plex's empty tracking file is recovered automatically without touching media or restarting playback. Argus's stranded detector schedule is rearmed, and a 20-event acknowledged sample matches the actual Phoenix journal. Salt master reachability, native configuration acceptance and inspection-container health remain distinct checks; consult the component's dated limits.

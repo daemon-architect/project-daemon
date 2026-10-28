@@ -77,3 +77,7 @@ Forge now checks eleven approved Enterprise automatic boot starts every minute w
 ### Follow-up: completed recovery receipts and accurate release identity
 
 A live browser check caught an intermediate boot receipt being sampled with no populated decisions. Public receipt replacement now occurs only after a completed cycle; failures and stale data still remain visible. Forty-one recovery/evidence tests pass. Phoenix R69.3 distinguishes its actual deployed UI version from the retained historical R66 source snapshot, using one frontend version constant. Desktop/mobile-width checks passed with eleven recovery decisions and no JavaScript errors. [Native receipt fix and exact upgrade](../implementations/monitoring/enterprise-boot-recovery/README.md#completed-receipt-publication-and-r693-follow-up) · [Release identity source and evidence](../implementations/phoenix-release-identity/README.md).
+
+## October 28: Argus and Plex scheduled-service reliability
+
+[Actual watcher state recovery, complete bounded detection pagination, durable canonical bridge, native control retries, tests and deployment/rollback](../implementations/monitoring/service-reliability/README.md). Plex's empty tracking file is recovered automatically without touching media or restarting playback. Argus's stranded detector schedule is rearmed, and a 20-event acknowledged sample matches the actual Phoenix journal. Salt master reachability, native configuration acceptance and inspection-container health remain distinct checks; consult the component's dated limits.

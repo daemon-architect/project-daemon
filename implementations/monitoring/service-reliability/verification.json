@@ -1,0 +1,93 @@
+{
+  "recorded_at_utc": "2026-10-28T04:42:11Z",
+  "isolated_core_tests": 27,
+  "watcher_native": {
+    "observed_at": 1793157776.2976124,
+    "receipt_age_seconds": 54.8,
+    "state": "healthy",
+    "public_standard_libraries_acknowledged": 3,
+    "public_standard_library_count": 3,
+    "last_good_exists": true,
+    "timer": {
+      "TimersCalendar": "{ OnCalendar=*-*-* *:*:00 ; next_elapse=Wed 2026-10-28 03:23:00 UTC }",
+      "NextElapseUSecRealtime": "Wed 2026-10-28 03:23:00 UTC",
+      "ActiveState": "active",
+      "SubState": "waiting"
+    },
+    "worker_state": "inactive",
+    "scheduled_completions_since_deployment": 5,
+    "scheduled_failures_since_deployment": 0,
+    "plex_process_unchanged": true
+  },
+  "normalizer": {
+    "deployed": true,
+    "observed_at": 1793158692.193854,
+    "source_sha256": "343ae4105b7f1ddbb8ff2097e792d5f7d9e0aefd5b8e8e061f512c221bbade8a",
+    "coverage_complete": true,
+    "queried": 221,
+    "emitted": 221,
+    "seen_count": 10000,
+    "query_pages": {
+      "logs-detections.alerts-so": 1,
+      "logs-suricata.alerts-so": 3
+    },
+    "execution_allowed": false,
+    "timer_rearmed": true
+  },
+  "bridge": {
+    "deployed": true,
+    "source_sha256": "0a9160e2ad8ae8cde9cd6a6ceb1674c13d47531e9caeead1a6f29bb135ddd1c0",
+    "pending_bytes": 0,
+    "execution_allowed": false,
+    "updated_at": "2026-10-28T03:46:30.959640+00:00"
+  },
+  "control_retries": {
+    "deployed": true,
+    "master_process_unchanged": true,
+    "master_retry_delay": "30s",
+    "master_retry_burst": "3",
+    "highstate_metadata_order_enforced": true,
+    "highstate_retry_delay": "2min",
+    "highstate_apply_requested": false
+  },
+  "canonical_delivery": {
+    "observed_at": 1793160987.8272002,
+    "consumed_source_sample": 20,
+    "exact_canonical_event_matches": 20,
+    "authorization_widened": false,
+    "scope": "Sample from the bridge acknowledged byte range; no event payloads exported"
+  },
+  "deployed_ui": {
+    "observed_at": 1793162457.7273958,
+    "views": [
+      {
+        "width": 1600,
+        "route": "/#plex",
+        "plex_api_http": 200,
+        "indexing_state": "healthy",
+        "indexing_receipt_age_seconds": 51.9,
+        "health_evidence_detail_rendered": true,
+        "javascript_errors": 0,
+        "payload_values_exported": false
+      },
+      {
+        "width": 390,
+        "route": "/#plex",
+        "plex_api_http": 200,
+        "indexing_state": "healthy",
+        "indexing_receipt_age_seconds": 55.9,
+        "health_evidence_detail_rendered": true,
+        "javascript_errors": 0,
+        "payload_values_exported": false
+      }
+    ],
+    "limits": "Authenticated existing deployed UI; explicit TLS exception. No screenshots of runtime media, operations, playback or reboot triggered."
+  },
+  "limits": [
+    "No host or guest reboot",
+    "No deliberate production failure injected",
+    "No new client playback or full malware/restore acceptance",
+    "Native complete highstate acceptance remains pending; an active master or test preview is not successful reconciliation",
+    "Forge-02 remains unavailable and incomplete-restart holds remain in force"
+  ]
+}
