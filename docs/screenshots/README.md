@@ -106,3 +106,7 @@ Dedicated Updates workspace: enabled schedules, next runs with host timezone, ex
 ![Deferred work and release identity](phoenix-work-queue.png)
 
 Live Phoenix Work queue with deferred update staging, patch activation and switch maintenance; editable priorities and statuses persist, and planning does not execute infrastructure changes. [Implementation](../../automation/phoenix-work-queue/README.md).
+
+## Enterprise boot and archive recovery — October 27 evening
+
+[Deployed R69.2 desktop and mobile-width captures with timestamps, route and limits](../../implementations/monitoring/enterprise-boot-recovery/screenshots/README.md) show eleven named Enterprise decisions and the last actual LOG archive copy. They were captured from live data, without triggering guest actions or a reboot.

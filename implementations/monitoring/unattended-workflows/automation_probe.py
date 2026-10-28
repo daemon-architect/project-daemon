@@ -62,6 +62,43 @@ def timer_scope(registered, text, limit=512):
     return {'timers':timers,'registered_timer_count':len(set(registered)),
             'discovered_timer_count':len(enabled),'newly_observed_timers':sorted(enabled-set(registered))}
 
+def boot_recovery_evidence(value,now):
+    """Only bounded native decisions; never forward arbitrary receipt fields."""
+    try:
+        stamp=float(value['observed_at']);state=value['state'];checks=value['checks'];policy=value['policy']
+        allowed={100,501,521,522,523,525,529,531,532,540,541}
+        states={'running','configuration_changed','power_state_unavailable','autostart_disabled','maintenance_hold','administrative_history_unavailable','administrative_stop','stopped_after_running','guest_locked','waiting_for_quorum','native_startup_in_progress','retry_limit','retry_cooldown','eligible','waiting_for_storage','guard_changed','recovered','start_failed','queued'}
+        assert value.get('available') is True and math.isfinite(stamp) and 0<=now-stamp<=180
+        assert state in {'healthy','waiting','attention','maintenance','checking'} and isinstance(checks,list) and len(checks)<=11
+        assert (state=='checking' or len(checks)==11) and len({r['vmid'] for r in checks})==len(checks)
+        assert all(r['vmid'] in allowed and r['state'] in states and isinstance(r['name'],str) and 0<len(r['name'])<=160 for r in checks)
+        assert all(policy.get(k) is False for k in ['reboots_allowed','force_stop_allowed','quorum_changes_allowed'])
+        if state=='healthy':assert all(r['state'] in ['running','recovered','autostart_disabled','administrative_stop','stopped_after_running'] for r in checks)
+        events=value.get('events',[]);assert isinstance(events,list) and len(events)<=12
+        rows=[{k:r[k] for k in ['vmid','name','state','message','action','observed_power'] if k in r} for r in checks]
+        history=[{k:r[k] for k in ['at','name','event'] if k in r} for r in events if r.get('event') in ['recovered','start_failed']]
+        return {'available':True,'observed_at':stamp,'state':state,'checks':rows,'events':history,'cadence_seconds':60,'start_attempt_count':value.get('start_attempt_count',0)}
+    except (KeyError,TypeError,ValueError,AssertionError,OverflowError):return {'available':False,'state':'unknown'}
+
+def archive_sync_evidence(value,now):
+    try:
+        stamp=float(value['observed_at']);state=value['state'];last=value.get('last_completion_at')
+        assert value.get('available') is True and math.isfinite(stamp) and 0<=now-stamp<=2700
+        assert state in ['healthy','copying','waiting_storage','failed'] and isinstance(value.get('source_verified'),bool)
+        assert isinstance(value.get('exit_status'),int) and 0<=value['exit_status']<=255
+        if last is not None:assert math.isfinite(float(last)) and float(last)<=now+5
+        if state=='healthy':assert value['source_verified'] is True and value['exit_status']==0 and last is not None and abs(float(last)-stamp)<5
+        return {k:value[k] for k in ['available','observed_at','state','message','exit_status','source_verified','step','last_completion_at','cadence_seconds'] if k in value}
+    except (KeyError,TypeError,ValueError,AssertionError,OverflowError):return {'available':False,'state':'unknown'}
+
+def bounded_native_receipt(path,evaluate,now):
+    try:
+        p=pathlib.Path(path);st=p.stat()
+        assert st.st_uid==0 and not st.st_mode&0o022 and st.st_size<=131072
+        return evaluate(json.loads(p.read_text()),now)
+    except (OSError,ValueError,TypeError,AssertionError):return {'available':False,'state':'unknown'}
+
+
 def main():
     config=json.load(sys.stdin)
     scope=timer_scope(config['timers'],run(['systemctl','list-unit-files','--type=timer','--state=enabled,enabled-runtime','--no-legend','--no-pager']))
@@ -122,5 +159,20 @@ def main():
             recovery={'available':True,'observed_at':v['observed_at'],'checks':[{k:x[k] for k in ['unit','action','observed_state','after_state'] if k in x} for x in checks],'recent_events':recent}
         except (OSError,ValueError,KeyError,TypeError,AssertionError):
             recovery={'available':False};issues.append({'unit':'daemon-application-recovery.service','kind':'recovery_evidence','reason':'Application recovery receipt missing, invalid or stale'})
-    print(json.dumps({'application_recovery':recovery,'integrity_attribution':evidence,'available':True,'observed_at':time.time(),'issues':issues,'expected_inactive':expected,'timer_count':len(timers),'registered_timer_count':scope['registered_timer_count'],'discovered_timer_count':scope['discovered_timer_count'],'newly_observed_timers':scope['newly_observed_timers'],'timer_scope':'Registered requirements plus currently enabled system timers; user-session timers and cron are outside this probe.','service_count':len(required),'state':'attention' if issues else 'healthy'}))
+    native_boot={};archive_sync={}
+    if 'daemon-media-boot-recovery.timer' in timers:
+        native_boot=bounded_native_receipt('/var/lib/daemon/enterprise-boot-recovery/current.json',boot_recovery_evidence,time.time())
+        if not native_boot.get('available'):
+            issues.append({'unit':'daemon-media-boot-recovery.service','kind':'boot_recovery_evidence','reason':'Native Enterprise boot-recovery evidence is missing, invalid or stale'})
+        elif native_boot['state'] in ['waiting','attention']:
+            issues.append({'unit':'daemon-media-boot-recovery.service','kind':'boot_recovery','reason':'Native boot recovery has waiting or blocked guests; inspect the named dependency decisions'})
+    if 'daemon-log-sync.timer' in timers:
+        archive_sync=bounded_native_receipt('/var/lib/daemon/log-archive-sync/current.json',archive_sync_evidence,time.time())
+        if not archive_sync.get('available'):
+            issues.append({'unit':'daemon-log-sync.service','kind':'archive_evidence','reason':'Archive completion evidence is missing, invalid or stale; local logging continues'})
+        elif archive_sync['state'] in ['waiting_storage','failed']:
+            issues.append({'unit':'daemon-log-sync.service','kind':'archive_recovery','reason':archive_sync.get('message','Archive delivery requires attention')})
+        elif archive_sync.get('last_completion_at') is None:
+            issues.append({'unit':'daemon-log-sync.service','kind':'archive_completion_pending','reason':'Archive copying is in progress; the first completion receipt has not been recorded'})
+    print(json.dumps({'native_boot_recovery':native_boot,'archive_sync':archive_sync,'application_recovery':recovery,'integrity_attribution':evidence,'available':True,'observed_at':time.time(),'issues':issues,'expected_inactive':expected,'timer_count':len(timers),'registered_timer_count':scope['registered_timer_count'],'discovered_timer_count':scope['discovered_timer_count'],'newly_observed_timers':scope['newly_observed_timers'],'timer_scope':'Registered requirements plus currently enabled system timers; user-session timers and cron are outside this probe.','service_count':len(required),'state':'attention' if issues else 'healthy'}))
 if __name__=='__main__':main()

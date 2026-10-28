@@ -1,0 +1,25 @@
+#!/usr/bin/python3
+import json,pathlib,subprocess,sys
+vm=int(sys.argv[1]);assert vm in (531,532)
+def check(path,fs,mode,source=None):
+ if subprocess.run(['mountpoint','-q',path]).returncode:
+  subprocess.run(['mount',path],check=True,capture_output=True,timeout=35)
+ data=json.loads(subprocess.check_output(['findmnt','-J','-M',path,'-o','TARGET,SOURCE,FSTYPE,OPTIONS']))['filesystems']
+ def walk(items):
+  for x in items:
+   yield x
+   yield from walk(x.get('children',[]))
+ match=[x for x in walk(data) if x.get('target')==path and x.get('fstype')==fs]
+ assert len(match)==1,'Expected storage filesystem missing'
+ m=match[0];assert {mode,'nodev','nosuid','noexec'}<=set(m['options'].split(',')),'Storage permission safeguards missing'
+ if source:assert m['source']==source
+ if fs=='cifs':assert 'seal' in m['options'].split(',')
+ if fs=='ext4':assert pathlib.Path(m['source'].split('[')[0]).resolve()==pathlib.Path('/dev/mapper/daemon-media-staging').resolve()
+if sys.argv[2]=='pre-start':
+ check('/mnt/daemon-media-staging','ext4','rw')
+ for path in ['/mnt/daemon-media-staging','/mnt/daemon-media-staging/usenet','/mnt/daemon-media-staging/usenet/complete','/mnt/daemon-media-staging/usenet/incomplete']:
+  st=pathlib.Path(path).stat();assert st.st_gid==2803 and st.st_mode&0o2000,'Shared download group inheritance missing'
+ if vm==531:
+  check('/mnt/daemon-media-import','cifs','rw','//<ARRAKIS_ADDRESS>/MEDIA_IMPORT')
+  check('/mnt/daemon-media-staging-ro','ext4','ro')
+  check('/mnt/daemon-media-staging-ro/usenet/complete','ext4','rw')

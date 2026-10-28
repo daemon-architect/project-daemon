@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+exec 9>/run/daemon-log-sync.lock
+flock -n 9 || exit 0
+SOURCE="/var/log/remote/"
+DEST="/archive/archive/"
+EXPECTED="<ARRAKIS_ADDRESS>:/mnt/Datastore00/encrypted/daemon-logs"
+ACTUAL="$(findmnt -rn -M /archive -t nfs,nfs4 -o SOURCE || true)"
+if [[ "$ACTUAL" != "$EXPECTED" ]]; then
+  logger -t daemon-log-sync -p daemon.err "Log archive sync refused: expected NFS storage is not mounted at /archive. Live local log collection continues."
+  exit 1
+fi
+rsync -a "$SOURCE" "$DEST"
+logger -t daemon-log-sync -p daemon.info "Log archive sync completed successfully to Arrakis NFS storage."

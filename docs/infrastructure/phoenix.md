@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
-> **Documentation reconciled 26 October 2026:** Published release records extend through R69, including cluster inventory and guarded hypervisor updates. Node-aware inventory, console and terminal routing have separate follow-up acceptance. See the dated source and results below; this documentation review is not a fresh deployment check.
+> **Documentation reconciled 28 October 2026 UTC:** Published release records extend through R69.2, including cluster inventory and guarded hypervisor updates. Node-aware inventory, console and terminal routing have separate follow-up acceptance. See the dated source and results below; this documentation review is not a fresh deployment check.
 
 Phoenix joins observations from independent infrastructure systems and exposes guarded workflows. CTRL hosts its API, collectors and coordination components. The interface is designed to explain what a number means, where evidence came from, how fresh it is, and what action is actually permitted.
 
@@ -138,3 +138,7 @@ Operate → Traffic paths → Detection and switch health now displays native ob
 
 
 **Observer scheduling:** Eleven reporting jobs retain their original 30/60/180-second cadences through persistent calendar overrides after enabled timers were found elapsed with no next run. Require a future deadline, advancing receipts and actual native completions; enabled state alone is insufficient. The current source, dependency scope, deployment, rollback and bounded evidence are [documented together](../../implementations/monitoring/observer-calendar-recovery/README.md). Full reboot and long-term unattended acceptance remain separate.
+
+## R69.2 boot and archive recovery evidence
+
+Security coverage → Unattended operation → Boot and storage recovery shows each approved Enterprise boot decision, the native one-minute cadence, the five-minute collection cadence, and the last real LOG archive completion. Missing, invalid and stale evidence stays unavailable. The live UI check also found and fixed an absent-action-history array error that prevented the Security Coverage page from finishing. [Actual source, R69.1→R69.2 installer, dependencies, real desktop/mobile captures and bounded acceptance](../../implementations/monitoring/enterprise-boot-recovery/README.md). No new poller, framework or API restart was introduced; no cold boot or client playback was triggered.

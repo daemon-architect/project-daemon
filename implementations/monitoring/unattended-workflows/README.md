@@ -4,7 +4,11 @@ System context: [phoenix](../../../docs/infrastructure/phoenix.md) · [mon](../.
 
 Deployed and checked October 26, 2026 UTC. This extends the existing Phoenix coverage view and MON metrics; it is not an autonomous repair engine or proof that the lab can already operate unattended for seven days.
 
-## Current checkpoint: October 27 requester acceptance
+## Current recovery implementation: October 27 evening
+
+[Persistent Enterprise boot/archive recovery and Phoenix R69.2](../enterprise-boot-recovery/README.md) supersede the old Forge thirty-minute boot window and add native receipt validation to this directory's canonical probe. They include exact deployment, explicit maintenance-resume commands and dated native completions. The partial infrastructure restart remains incomplete because Forge-02 is unreachable. Earlier availability/schedule counts below are historical checkpoints, not a claim that every system is currently reachable. [Reporting calendar repairs](../observer-calendar-recovery/README.md) supersede the earlier completion-relative scheduling workaround for those eleven collectors.
+
+## Historical checkpoint: October 27 requester acceptance
 
 The ordinary observer reports thirteen available registered hosts, 245 schedules and three remaining media integrity reviews. Seerr 3.5.1 passed its audited build and native update; [actual updater source, guarded state transaction, fresh scan, database/config checks and limits](../../seerr-guarded-updates/README.md) are published. Full seven-day absence/recovery acceptance is still incomplete.
 
@@ -71,7 +75,9 @@ Review the local receipt `/opt/daemon/state/phoenix/automation-current.json`. Ve
 
 For existing Phoenix, review the two narrow integration patches against the exact installed files before applying. Prepend `autonomyPanel` to the existing command module and render it in the security coverage view using `data.freshness_watchdog.automation`. Preserve existing helpers and escaping. The existing API already passes through that receipt. Update the command asset cache version and validate the ES module. The metric exporter must include the same `automation` source as the freshness supervisor. Reload only the exporter after validating Python; no application restart is required. These integration snippets are not a standalone Phoenix installer.
 
-## Scheduling repair
+## Historical scheduling repair
+
+The later [persistent calendar repair](../observer-calendar-recovery/README.md) supersedes this initial workaround for its eleven named collectors. Preserve the following as implementation history, not the current deployment recipe.
 
 Nine recurring controller collectors were stranded in elapsed state with no running worker. After reviewing their sources and consumers, each received a timer drop-in retaining its original 30- or 60-second interval:
 

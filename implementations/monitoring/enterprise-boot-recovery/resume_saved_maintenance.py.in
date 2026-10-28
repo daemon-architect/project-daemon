@@ -1,0 +1,61 @@
+import pathlib,json,sys,subprocess,time,os,re
+v=json.load(sys.stdin);b=pathlib.Path('/var/lib/daemon/arrakis-gpu-maintenance-20261027');p=b/'checkpoint.json';st=p.stat();assert st.st_uid==0 and st.st_mode&0o077==0;d=json.loads(p.read_text());assert d.get('role')==v['role'];assert d['phase'] in ['quiesced','restoring','restored']
+def run(a,timeout=60):
+ r=subprocess.run(a,capture_output=True,text=True,timeout=timeout)
+ if r.returncode:raise RuntimeError('Failed '+a[0])
+ return r.stdout.strip()
+def save():
+ q=p.with_suffix('.tmp');q.write_text(json.dumps(d,indent=2));q.chmod(0o600);q.replace(p)
+def mounted(m):
+ r=subprocess.run(['findmnt','-rn','-M',m['target'],'-t','nfs,nfs4' if m['type'] in ['nfs','nfs4'] else m['type'],'-o','SOURCE'],capture_output=True,text=True,timeout=10)
+ if r.returncode==0:assert r.stdout.strip()==m['source'],'Mounted source differs from checkpoint';return True
+ return False
+out={'role':v['role'],'action':v['action']};d['phase']='restoring';save()
+if v['role']=='forge':
+ s=run(['pvecm','status'],20);assert re.search(r'^Quorate:\s+Yes$',s,re.M),'Witness/quorum not ready'
+if v['action']=='mounts':
+ if v['role']=='log' and run(['systemctl','show','archive.automount','-p','ActiveState','--value'])!='active':
+  # The autofs mount must be established before the real NFS mount.
+  # Do not interrupt an archive copy to repair ordering.
+  assert run(['systemctl','show','daemon-log-sync.service','-p','ActiveState','--value']) not in ['active','activating','deactivating'],'Archive job active; restore must retry after completion'
+  run(['systemctl','stop','daemon-log-sync.timer'])
+  assert run(['systemctl','show','daemon-log-sync.service','-p','ActiveState','--value']) not in ['active','activating','deactivating'],'Archive job raced restoration; preserve it'
+  if subprocess.run(['mountpoint','-q','/archive']).returncode==0:run(['umount','/archive'],45)
+  run(['systemctl','start','archive.automount'])
+ for m in sorted(d['mounts'],key=lambda x:len(x['target'])):
+  assert '<ARRAKIS_ADDRESS>' in m['source'] or 'arrakis' in m['source'].lower()
+  if not mounted(m):
+   if m['target'].startswith('/mnt/pve/'):
+    run(['perl','-MPVE::Storage','-e','PVE::Storage::activate_storage(PVE::Storage::config(),$ARGV[0]);',m['target'].split('/')[-1]],100)
+   else:run(['mount',m['target']],90)
+  assert mounted(m)
+  r=subprocess.run(['stat','-f','--format=%T',m['target']],capture_output=True,text=True,timeout=15);assert r.returncode==0,'Mounted filesystem unavailable'
+ # Caladan mounts survived the NAS reboot. Verify they respond before media start.
+ count=0
+ if v['role']=='forge':
+  for line in pathlib.Path('/proc/mounts').read_text().splitlines():
+   a=line.split()
+   if a[2] in ['cifs','nfs','nfs4'] and '<CALADAN_ADDRESS>' in a[0]:
+    r=subprocess.run(['stat','-f','--format=%T',a[1]],capture_output=True,text=True,timeout=15);assert r.returncode==0,'Caladan mounted filesystem unavailable';count+=1
+ d['mounts_verified_at']=time.time();save();out.update(mounts_verified=len(d['mounts']),caladan_mounts_responding=count)
+elif v['action']=='guests':
+ assert v['role']=='forge' and d.get('mounts_verified_at',0)>time.time()-900
+ assert set(d['stopped_guests'])=={529,531,532};expected={529:'PLEX-01',531:'MEDIA-OPS-01',532:'MEDIA-DOWNLOAD-01'};started=[]
+ for vm in [529,531,532]:
+  c=json.loads(run(['pvesh','get','/nodes/forge-01/qemu/'+str(vm)+'/config','--output-format','json']));assert c.get('name')==expected[vm];assert not c.get('lock')
+  if run(['qm','status',str(vm)])=='status: stopped':run(['qm','start',str(vm)],150);started.append(vm)
+  assert run(['qm','status',str(vm)])=='status: running'
+ d['guests_restored_at']=time.time();save();out.update(running_guests=[529,531,532],started_guests=started)
+elif v['action']=='units':
+ assert d.get('mounts_verified_at',0)>time.time()-1800
+ restored=[];held=[]
+ for n,old in sorted(d['units'].items(),key=lambda item:(0 if item[0].endswith('.automount') else 1,item[0])):
+  if old['LoadState']!='loaded' or old['ActiveState']!='active':continue
+  fields=dict(x.split('=',1) for x in run(['systemctl','show',n,'-p','UnitFileState','-p','ActiveState']).splitlines() if '=' in x)
+  if fields.get('UnitFileState','').startswith('masked') or (old.get('UnitFileState')=='enabled' and fields.get('UnitFileState')=='disabled'):
+   held.append(n);continue
+  if fields.get('ActiveState')!='active':run(['systemctl','start',n],60)
+  assert run(['systemctl','show',n,'-p','ActiveState','--value'])=='active';restored.append(n)
+ d.update(phase='restored',restored_at=time.time(),restored_units=restored,respected_policy_holds=held);save();out.update(restored_units=restored,respected_policy_holds=held)
+else:raise ValueError('Unexpected action')
+print(json.dumps(out))

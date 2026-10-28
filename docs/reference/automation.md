@@ -158,3 +158,11 @@ The read-only Linux probe now includes newly enabled system timers on every run 
 
 
 **Observer scheduling:** Eleven reporting jobs retain their original 30/60/180-second cadences through persistent calendar overrides after enabled timers were found elapsed with no next run. Require a future deadline, advancing receipts and actual native completions; enabled state alone is insufficient. The current source, dependency scope, deployment, rollback and bounded evidence are [documented together](../../implementations/monitoring/observer-calendar-recovery/README.md). Full reboot and long-term unattended acceptance remain separate.
+
+## Enterprise boot and archive recovery
+
+**Owner and decision.** Forge completes unfulfilled approved Enterprise onboot starts after dependencies return; LOG independently retries a non-deleting archive copy. Replace the old thirty-minute boot window with a persistent one-minute calendar, preserving quorum, operator stops, local disk identity, encryption and pre-start guards. A guest already observed running this boot is not restarted after stopping. This is boot completion, not generic VM crash recovery.
+
+**Trace.** Native timer → exact allowlist and current-boot administrative history → quorum/storage guard → bounded `qm start` only when eligible → named receipt → existing controller observer → Phoenix R69.2. Separately, verified NFS source → rsync completion → dated archive receipt. Stale or failed evidence cannot become a successful copy merely because the timer is enabled. Deliberate maintenance holds require explicit checkpoint resumption.
+
+[Complete source, prerequisites, exact commands, retry limits, evidence, screenshots and rollback](../../implementations/monitoring/enterprise-boot-recovery/README.md). No new live cold-boot recovery start was exercised; full infrastructure restart acceptance remains incomplete while Forge-02 is unreachable.

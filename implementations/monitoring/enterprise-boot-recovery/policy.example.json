@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "guests": [
+    {
+      "vmid": 501,
+      "name": "DAEMON-CA-ISSUING",
+      "storage_ids": [
+        "local-lvm"
+      ],
+      "up_seconds": 10
+    },
+    {
+      "vmid": 523,
+      "name": "DAEMON-CTRL-01",
+      "storage_ids": [
+        "local-lvm"
+      ],
+      "up_seconds": 10
+    },
+    {
+      "vmid": 521,
+      "name": "DAEMON-LOG-01",
+      "storage_ids": [
+        "local-lvm"
+      ],
+      "up_seconds": 10
+    },
+    {
+      "vmid": 522,
+      "name": "DAEMON-MON-1",
+      "storage_ids": [
+        "local-lvm"
+      ],
+      "up_seconds": 10
+    },
+    {
+      "vmid": 525,
+      "name": "DAEMON-WAZUH-01",
+      "storage_ids": [
+        "local-lvm"
+      ],
+      "up_seconds": 10
+    },
+    {
+      "vmid": 100,
+      "name": "ARGUS-01",
+      "storage_ids": [
+        "local-lvm"
+      ],
+      "up_seconds": 15
+    },
+    {
+      "vmid": 529,
+      "name": "PLEX-01",
+      "storage_ids": [
+        "local-lvm"
+      ],
+      "up_seconds": 60,
+      "hookscript": "daemon-seed:snippets/plex-r10-media-guard.py",
+      "guard_path": "/var/lib/vz/daemon-seed/snippets/plex-r10-media-guard.py",
+      "guard_sha256": "<SHA256_OF_LOCALLY_RENDERED_APPROVED_GUARD>"
+    },
+    {
+      "vmid": 531,
+      "name": "MEDIA-OPS-01",
+      "storage_ids": [
+        "local-lvm"
+      ],
+      "up_seconds": 45,
+      "hookscript": "daemon-seed:snippets/media-native-storage-guard.py",
+      "guard_path": "/var/lib/vz/daemon-seed/snippets/media-native-storage-guard.py",
+      "guard_sha256": "<SHA256_OF_LOCALLY_RENDERED_APPROVED_GUARD>"
+    },
+    {
+      "vmid": 532,
+      "name": "MEDIA-DOWNLOAD-01",
+      "storage_ids": [
+        "local-lvm"
+      ],
+      "up_seconds": 45,
+      "hookscript": "daemon-seed:snippets/media-native-storage-guard.py",
+      "guard_path": "/var/lib/vz/daemon-seed/snippets/media-native-storage-guard.py",
+      "guard_sha256": "<SHA256_OF_LOCALLY_RENDERED_APPROVED_GUARD>"
+    },
+    {
+      "vmid": 541,
+      "name": "DAEMON-GIT-01",
+      "storage_ids": [
+        "local-lvm"
+      ],
+      "up_seconds": 30
+    },
+    {
+      "vmid": 540,
+      "name": "daemon-ops-01",
+      "storage_ids": [
+        "local-lvm"
+      ],
+      "up_seconds": 0
+    }
+  ]
+}
