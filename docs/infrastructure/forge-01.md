@@ -43,3 +43,7 @@ A quorate cluster, reachable Proxmox web interface and running guest are separat
 ## Maintenance and recovery
 
 Use the common [Forge maintenance procedure](forge.md#operating-checks-and-recovery-limits) and the [cluster runbook](../runbooks/forge-cluster-quorum.md#recovery-and-stop-conditions). Do not permanently force expected votes to one. Preserve the original guest and backup while verifying an isolated restore. No whole-host loss/partition test or full rebuild is claimed by the published component receipts.
+
+## October 28: backup input coverage and Phoenix R69.4
+
+[Source, exact upgrade/rebuild inputs, native proof, screenshot and rollback](../../implementations/monitoring/hypervisor-config-coverage/README.md). Forge-01's real encrypted archive passes expanded coverage for network includes, shared modules and service drop-ins; five copies remain. Forge-02's controller validator is prepared, while its offline exporter and recovery acceptance remain pending. Phoenix now opens selected dependency evidence in place and retains the reason behind unknown coverage. An actual host restore remains untested.

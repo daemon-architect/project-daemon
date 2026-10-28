@@ -170,3 +170,7 @@ The read-only Linux probe now includes newly enabled system timers on every run 
 ## October 28: Argus and Plex scheduled-service reliability
 
 [Actual watcher state recovery, complete bounded detection pagination, durable canonical bridge, native control retries, tests and deployment/rollback](../../implementations/monitoring/service-reliability/README.md). Plex's empty tracking file is recovered automatically without touching media or restarting playback. Argus's stranded detector schedule is rearmed, and a 20-event acknowledged sample matches the actual Phoenix journal. Salt master reachability, native configuration acceptance and inspection-container health remain distinct checks; consult the component's dated limits.
+
+## October 28: backup input coverage and Phoenix R69.4
+
+[Source, exact upgrade/rebuild inputs, native proof, screenshot and rollback](../../implementations/monitoring/hypervisor-config-coverage/README.md). Forge-01's real encrypted archive passes expanded coverage for network includes, shared modules and service drop-ins; five copies remain. Forge-02's controller validator is prepared, while its offline exporter and recovery acceptance remain pending. Phoenix now opens selected dependency evidence in place and retains the reason behind unknown coverage. An actual host restore remains untested.

@@ -1,0 +1,20 @@
+{
+  "forge": {
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "VERSION_ID": "13"
+    },
+    "python": "Python 3.13.5",
+    "openssl": "OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)",
+    "tar": "tar (GNU tar) 1.35"
+  },
+  "ctrl": {
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "VERSION_ID": "13"
+    },
+    "python": "Python 3.13.5",
+    "openssl": "OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)",
+    "tar": "tar (GNU tar) 1.35"
+  }
+}

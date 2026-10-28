@@ -1,0 +1,83 @@
+{
+  "scope": "Reviewed actual backup/template/upgrade sources, native units and bounded evidence; full Phoenix bootstrap remains separate",
+  "files": {
+    "README.md": {
+      "sha256": "7973810aea243581d010e69e69001b495d1628326b27eeb7af7bdb6b3d3408d6"
+    },
+    "install_component.py": {
+      "sha256": "23b2c83c7c6197205720dd1a0cd77bb3c78849aa7dd20d4a51d8b65dcffde60d"
+    },
+    "make_payload.py": {
+      "sha256": "4576c56d0fb502eb1b33f2222289b796ebad264e6f595903cd3c74f42138a528"
+    },
+    "install_model_coverage.py": {
+      "sha256": "c0fdb5c2ff95ddbac9d1bf98402876c0984e04e6e992c0ecae891479de321864"
+    },
+    "config_archive_coverage.py": {
+      "sha256": "1077d80748916d769fbe4ba78aae248a45ec6047941f1fe59488b616f187a18a"
+    },
+    "daemon-forge01-config-backup.py": {
+      "sha256": "13188a25aeaa94f6f441a23bc00f3a8b62baf66486519abf7629553e52996808"
+    },
+    "install_node_dialog.py": {
+      "sha256": "de72ebc13da84212be46101eb7dad90ac8c7fff9a187ca3918e980f3f37e4ee9"
+    },
+    "forge01-config-export.py": {
+      "sha256": "0259500eff8ea0f5d2ed9cf933a099a9d2e53dd78c1a781c563ce5c47410fa32"
+    },
+    "test_config_archive_coverage.py": {
+      "sha256": "2db99f7f6e98948c643eb7f00eb2a5858e1b85349d05a213126ef75cd15f25de"
+    },
+    "verification.json": {
+      "sha256": "1881cfcbc971e83c86a7cd8e9556e90daff5e04a7ea423f60ee3bdea46c514e7"
+    },
+    "daemon-forge02-config-backup.py": {
+      "sha256": "816668d2583585610fc76e6d4992319c7c087bef6e96cc8ccf0debf72941908d"
+    },
+    "patch-inputs.json": {
+      "sha256": "62f702d6ccce50d2043d69b062c7bb626a27fca3fcf6c736364299586c76dc6d"
+    },
+    "hypervisor_backup_view.py": {
+      "sha256": "ec0056dca2521117df7ddd150172616767d65cd9894c8796dd0fc368ebcf37a3"
+    },
+    "platforms.json": {
+      "sha256": "ff097cc84ed3e1102f17f7bf9a9eb322415003bd78cfa88e9b770aae1909bf61"
+    },
+    "test_hypervisor_backup_view.py": {
+      "sha256": "799a3c5633094771b5df8def303009b391bb96e3e2b681c97189e1fd4bf9fa16"
+    },
+    "screenshots/README.md": {
+      "sha256": "b8c3b17beeec0c23d426ad52b738ab14227795ca164b55a98e5d4fb404356b46"
+    },
+    "screenshots/backup-evidence.png": {
+      "sha256": "1ca036877967813f2dbcd6d79983e0b66eb73f61d37c9790b96d82d67f482326"
+    },
+    "units/daemon-phoenix-model.service": {
+      "sha256": "9ba0339e0547cb8c0fb70bbaf64b33674c6eeb249a7286a1ace6df26ad57b31a"
+    },
+    "units/daemon-phoenix-model.timer": {
+      "sha256": "712b500f06e5453e3f06c94473f55c051affd301d76d372789ac50ef565f0da9"
+    },
+    "units/daemon-forge01-config-backup.service": {
+      "sha256": "a41cf75125373dcddf94d992abd250fd17a89b6b7669d47984e1c56a9d4bdac9"
+    },
+    "units/daemon-forge02-config-backup.timer": {
+      "sha256": "af55af7ed33d1950ea8764bb78575d80af0a5cfa5bc99f6e38433ef4930b8c21"
+    },
+    "units/daemon-forge02-config-backup.service": {
+      "sha256": "156c76708cc83f070f1e93289cb65ba2bc9e44377425604e226e9313b918be79"
+    },
+    "units/daemon-forge01-config-backup.timer": {
+      "sha256": "13b671aa9e182b98b77c8b18f56d4c31ca4f0cfe21a0fae558615136454ac61b"
+    },
+    "units/daemon-forge02-config-backup.timer.d/91-reboot-recovery-hold-20261027.conf": {
+      "sha256": "2f60aac81def80b462f8f729f8720b48f4f7eafa34518e4eb28d3c3dba244b38"
+    },
+    "units/daemon-phoenix-model.service.d/cases.conf": {
+      "sha256": "ee965274cc182a3dbd8f9bc519b6402e4e5c09ef8fe8f672d970ecce2ce556ac"
+    },
+    "units/daemon-phoenix-model.service.d/web-access.conf": {
+      "sha256": "ebe94ad41cae6792f28d4e740571707760b7f11fe6b5f8b28346256e1b15831c"
+    }
+  }
+}

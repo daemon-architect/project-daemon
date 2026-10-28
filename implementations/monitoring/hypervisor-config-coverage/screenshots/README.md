@@ -1,0 +1,3 @@
+# Capture record
+
+`backup-evidence.png` is a genuine cropped Phoenix R69.4 dependency-evidence dialog, captured from the authenticated deployed interface on 28 October 2026 UTC. Route: `/#operate`, Traffic paths, Forge-01 encrypted configuration backup, Inspect. Exact dated browser checks are in [verification.json](../verification.json). The panel shows actual verified archive-input coverage, five-copy retention, the untested-restore boundary and the controller's dependence on Forge-01. No action, restore or reboot was executed for the screenshot. The browser used an explicit TLS exception; this image does not prove certificate trust. Final pixels and PNG metadata were reviewed before publication.
