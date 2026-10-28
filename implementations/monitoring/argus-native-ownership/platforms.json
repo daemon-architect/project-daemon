@@ -1,0 +1,8 @@
+{
+  "os_release": "Oracle Linux Server 9.8",
+  "system_python": "3.9.25",
+  "native_versions": {
+    "bundled_python": "3.10.19",
+    "salt": "3006.19"
+  }
+}
