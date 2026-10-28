@@ -1,0 +1,12 @@
+#!/usr/bin/python3
+import sys,subprocess,json,pathlib
+assert sys.argv[1]=='529','Rocky 10 Plex hook attached to an unexpected guest'
+if sys.argv[2]=='pre-start':
+ p='/mnt/daemon-plex-media'
+ if subprocess.run(['mountpoint','-q',p]).returncode:
+  result=subprocess.run(['mount',p],capture_output=True,timeout=35)
+  assert result.returncode==0,'Plex media mount unavailable; refusing to boot Plex candidate'
+ m=json.loads(subprocess.check_output(['findmnt','-J','-M',p,'-o','SOURCE,FSTYPE,OPTIONS']))['filesystems'][0]
+ assert m['source']=='//<ARRAKIS_ADDRESS>/PLEX_MEDIA' and m['fstype']=='cifs'
+ assert {'ro','seal','nodev','nosuid','noexec'}<=set(m['options'].split(','))
+ assert all((pathlib.Path(p)/n).is_dir() for n in ['Movies','TV','Music'])

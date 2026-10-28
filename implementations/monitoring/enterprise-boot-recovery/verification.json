@@ -1,0 +1,110 @@
+{
+  "collected_at_utc": "2026-10-28T01:56:35Z",
+  "native_schedules": {
+    "forge": {
+      "observed_at": 1793152262.981945,
+      "receipt_state": "healthy",
+      "receipt_age_seconds": 57.8,
+      "approved_guests": 11,
+      "running_guests": 11,
+      "current_start_attempts": 0,
+      "quorate": true,
+      "administrative_history_available": true,
+      "maintenance_override": false,
+      "timer": {
+        "NextElapseUSecRealtime": "Tue 2026-10-27 21:51:01 EDT",
+        "ActiveState": "active",
+        "UnitFileState": "enabled"
+      },
+      "successful_native_runs_last_15_minutes": 15,
+      "native_failures_last_15_minutes": 0,
+      "source_sha256": "69395c33fb0df6b2b4d236e4f2c76decb48ef45c0b297d48a03a25b4bd97d4ff"
+    },
+    "log": {
+      "observed_at": 1793152263.9416451,
+      "receipt": {
+        "available": true,
+        "observed_at": 1793152093.0157013,
+        "state": "healthy",
+        "message": "Archive copy completed successfully; local logs are retained.",
+        "exit_status": 0,
+        "source_verified": true,
+        "step": "completed",
+        "last_completion_at": 1793152093.0157013,
+        "cadence_seconds": 900
+      },
+      "timer": {
+        "NextElapseUSecRealtime": "Tue 2026-10-27 22:00:00 EDT",
+        "ActiveState": "active",
+        "UnitFileState": "enabled"
+      },
+      "successful_native_runs_last_45_minutes": 4,
+      "native_failures_last_45_minutes": 0
+    }
+  },
+  "restored_service_checks": {
+    "observed_at": 1793149177.0000224,
+    "probe_count": 12,
+    "passed": 12,
+    "failed_roles": [],
+    "scope": "Bounded service, Plex identity, container and selected listener checks; not client playback or full ingestion"
+  },
+  "nas_trusted_https": {
+    "observed_at": 1793151893.036442,
+    "nas_https": [
+      {
+        "name": "arrakis.daemon.home.arpa",
+        "expected_dns_address": true,
+        "trusted_https": true,
+        "http_status": 200
+      },
+      {
+        "name": "caladan.daemon.home.arpa",
+        "expected_dns_address": true,
+        "trusted_https": true,
+        "http_status": 200
+      }
+    ]
+  },
+  "ui": {
+    "observed_at": 1793152007.1848037,
+    "route": "/#security-coverage",
+    "views": [
+      {
+        "width": 1600,
+        "verification_height": 1050,
+        "capture_height": 1050,
+        "named_enterprise_decisions_rendered": 11,
+        "archive_completion_rendered": true,
+        "javascript_errors": 0,
+        "version": "R69.2",
+        "screenshot": "screenshots/native-recovery-desktop.png"
+      },
+      {
+        "width": 390,
+        "verification_height": 1050,
+        "capture_height": 2200,
+        "named_enterprise_decisions_rendered": 11,
+        "archive_completion_rendered": true,
+        "javascript_errors": 0,
+        "version": "R69.2",
+        "screenshot": "screenshots/native-recovery-mobile.png"
+      }
+    ],
+    "source": "Deployed authenticated Phoenix and live automation collector; no fixtures",
+    "limits": "Browser used an explicit certificate exception. No operation, console, reboot or client playback was triggered."
+  },
+  "isolated_tests": {
+    "passed": 40,
+    "command": "python3 -B -m unittest discover -s . -p 'test_*.py'",
+    "scope": "Mocked boot decisions, native-command flow and guard-integrity checks; bounded receipt validation. No real VM start or power cut."
+  },
+  "scope_limits": [
+    "No cold boot or power-failure test after deployment",
+    "No physical AC-restore firmware setting verified",
+    "No new client playback, full log-ingestion, malware or restore acceptance",
+    "Forge-02 remains unreachable; full infrastructure restart acceptance remains incomplete",
+    "No GPU installed; operator reports the card did not fit the riser",
+    "Deliberate maintenance stops require explicit checkpoint-based resumption; this is not a general VM crash restarter"
+  ]
+}

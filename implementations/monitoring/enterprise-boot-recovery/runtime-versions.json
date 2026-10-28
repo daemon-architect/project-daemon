@@ -1,0 +1,24 @@
+{
+  "forge": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "os_id": "debian",
+    "version_id": "13",
+    "python": "3.13.5",
+    "systemd": "systemd 257 (257.13-1~deb13u1)",
+    "proxmox": "pve-manager/9.2.21/4f6e0ac86f9e8c7f (running kernel: 7.0.14-25-pve)"
+  },
+  "log": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "os_id": "debian",
+    "version_id": "13",
+    "python": "3.13.5",
+    "systemd": "systemd 257 (257.13-1~deb13u1)"
+  },
+  "ctrl": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "os_id": "debian",
+    "version_id": "13",
+    "python": "3.13.5",
+    "systemd": "systemd 257 (257.13-1~deb13u1)"
+  }
+}

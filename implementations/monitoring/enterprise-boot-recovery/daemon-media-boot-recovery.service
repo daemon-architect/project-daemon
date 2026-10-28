@@ -1,0 +1,8 @@
+[Unit]
+Description=Recover approved Enterprise boot starts through existing storage guards
+After=pve-guests.service network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-media-boot-recovery
+TimeoutStartSec=420
+UMask=0077

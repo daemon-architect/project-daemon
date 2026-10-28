@@ -1,0 +1,81 @@
+{
+  "scope": "Reviewed component source and targeted evidence only; private checkpoints and credentials excluded",
+  "files": {
+    "enterprise_boot_recovery.py": {
+      "origin": "Reviewed implementation deployed during this change, or its isolated tests",
+      "local_sha256": "69395c33fb0df6b2b4d236e4f2c76decb48ef45c0b297d48a03a25b4bd97d4ff"
+    },
+    "test_enterprise_boot_recovery.py": {
+      "origin": "Reviewed implementation deployed during this change, or its isolated tests",
+      "local_sha256": "3e3e21391cf7185191baa8dbf649e44de0760910cd83ee9e3cb093f8d2354af4"
+    },
+    "test_native_evidence.py": {
+      "origin": "Reviewed implementation deployed during this change, or its isolated tests",
+      "local_sha256": "102820b40d81c854f1555b34f5958b293e9bd92c5a110fb9c2d98bfbdcbb3066"
+    },
+    "daemon-media-boot-recovery.service": {
+      "origin": "Reviewed implementation deployed during this change, or its isolated tests",
+      "local_sha256": "35435e80bc4a4f287274cba06ce84952323c78efb917f35d1f182724f7516ffd"
+    },
+    "daemon-media-boot-recovery.timer": {
+      "origin": "Reviewed implementation deployed during this change, or its isolated tests",
+      "local_sha256": "57f793a4614a3393fb41a22700cb0df00e9e3e9245176b69863c3fd14435c495"
+    },
+    "log_sync_receipts.fragment.sh": {
+      "origin": "Reviewed implementation deployed during this change, or its isolated tests",
+      "local_sha256": "e8cee4ef77125fbd4083198e177a5b5c0269b9dafe8f935a557dbc3eddffe358"
+    },
+    "log-sync-calendar.conf": {
+      "origin": "Reviewed implementation deployed during this change, or its isolated tests",
+      "local_sha256": "0f41af05fb10be3ebd513cd56156e8bb6e4f4f149e8767424a928f93c6b8c486"
+    },
+    "automation_probe.py": {
+      "origin": "Reviewed implementation deployed during this change, or its isolated tests",
+      "local_sha256": "99f6a15c817343c152498aee8ee5d1e0065f2ac3d0b2cf30f863dd95f7c015ce"
+    },
+    "native-recovery-panel.js": {
+      "origin": "Reviewed implementation deployed during this change, or its isolated tests",
+      "local_sha256": "a229b5ff26429e827f60d70cc67d5673f91c8f21bbf0efb818ecd194f0ddbdf9"
+    },
+    "native-recovery-panel.css": {
+      "origin": "Reviewed implementation deployed during this change, or its isolated tests",
+      "local_sha256": "2bd1ad4e2fbbc2fe4bf98c9bea1c3a25fa044397fc3322c2dc28fb8a115c97da"
+    },
+    "install_boot.py": {
+      "origin": "deploy_boot_recovery.py:CODE",
+      "difference": "Standalone entry point; LOG stdout omits the full site-configured script. Native deployment logic unchanged."
+    },
+    "install_log.py": {
+      "origin": "deploy_log_sync.py:code",
+      "difference": "Standalone entry point; LOG stdout omits the full site-configured script. Native deployment logic unchanged."
+    },
+    "install_probe.py": {
+      "origin": "deploy_probe.py:code",
+      "difference": "Standalone entry point; LOG stdout omits the full site-configured script. Native deployment logic unchanged."
+    },
+    "install_ui.py": {
+      "origin": "deploy_ui.py:code",
+      "difference": "Standalone entry point; LOG stdout omits the full site-configured script. Native deployment logic unchanged."
+    },
+    "prerequisites/plex-r10-media-guard.py.in": {
+      "source_host": "FORGE-01",
+      "source_path": "/var/lib/vz/daemon-seed/snippets/plex-r10-media-guard.py",
+      "deployed_sha256": "38a3e29e766025b663961f43bd0d3a8de2003fa127c142fbcc1d5a050f0d2b2f",
+      "difference": "Site address replaced with <ARRAKIS_ADDRESS>; unchanged guards, not installed again by this change."
+    },
+    "prerequisites/media-native-storage-guard.py.in": {
+      "source_host": "FORGE-01",
+      "source_path": "/var/lib/vz/daemon-seed/snippets/media-native-storage-guard.py",
+      "deployed_sha256": "7e456cfe254b19cdcd117bddff608af456d36d7882d29f626b1f367d6e930c69",
+      "difference": "Site address replaced with <ARRAKIS_ADDRESS>; unchanged guards, not installed again by this change."
+    },
+    "prerequisites/daemon-log-sync.before.sh.in": {
+      "origin": "Existing LOG script before the receipt-only extension",
+      "difference": "Archive server address replaced; original non-deleting rsync and exact NFS source guard preserved."
+    },
+    "resume_saved_maintenance.py.in": {
+      "origin": "Actual October 27 maintenance ROOT_CODE, including NFS-only findmnt and automount ordering fixes",
+      "difference": "Two site addresses replaced; explicit operator invocation, not an autonomous maintenance coordinator."
+    }
+  }
+}

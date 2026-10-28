@@ -20,6 +20,10 @@ This is a reading and dependency order, not a whole-lab installer. [Source catal
 
 [All in-scope source components](showcase/component-index.md) · [Capability-to-result map](showcase/evidence-map.md) · [Actual architecture](showcase/architecture.md). These direct indexes distinguish inspectable source from deployment/acceptance and from missing rebuild inputs.
 
+## Persistent Enterprise boot and archive recovery — October 27 evening
+
+[Actual native worker, units, root upgrade entry points, inherited storage-guard templates, observer/UI source, explicit maintenance-resume procedure, forty tests and real captures](../implementations/monitoring/enterprise-boot-recovery/README.md). This closes the thirty-minute late-storage startup gap without overriding operator stops or normal quorum. It is an upgrade component; base storage/keys/guests and a complete clean Phoenix install remain separate prerequisites. Cold-boot acceptance was not repeated.
+
 ## Dated implementation references
 
 The sections below retain their original component scope. Later acceptance is summarized in [Status](CURRENT-STATUS.md); an older pending statement is not the current task queue.

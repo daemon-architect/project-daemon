@@ -1,0 +1,10 @@
+[Unit]
+Description=Persistent Enterprise boot-recovery checks
+[Timer]
+OnBootSec=90s
+OnCalendar=*-*-* *:*:00
+AccuracySec=1s
+RandomizedDelaySec=3s
+Persistent=true
+[Install]
+WantedBy=timers.target
