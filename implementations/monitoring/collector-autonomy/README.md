@@ -45,3 +45,7 @@ Grafana actually renewed and passed trusted HTTPS/database health. Template main
 Readiness is not a successful installation. The repaired schedules do not prove a future package change, cold-boot recovery, full restore or seven uninterrupted days. Three media integrity findings remain subject to attribution; no baseline was accepted. Cerberus and RelayX firmware remain manual. Notification verification covers MON and Phoenix; out-of-band email delivery is not established.
 
 This is an overlay for the existing environment. It supplies the changed production code, units, helper tests, configuration schemas, explicit deployment steps and rollback. It does not contain secret material or replace the separately required PKI, trusted SSH, application-specific collectors, backup pipeline or complete Phoenix base installation. A clean-room rebuild remains unverified.
+
+## 30 October: native evidence behind integrity findings
+
+[Current integrity worker/probe/view source and exact commands](../integrity-validation/README.md) add bounded native validation while preserving this supervision contract, its 19 sources and all AIDE findings. The existing daily sandbox stays intact; the management probe completes the fixed nginx self-test. Phoenix R69.6 now separates workflow health from the retained security review and shows file/check counts.

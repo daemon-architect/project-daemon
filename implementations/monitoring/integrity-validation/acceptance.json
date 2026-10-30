@@ -1,0 +1,970 @@
+{
+  "status": "PASS for the stated deployment, native execution and UI checks; integrity authorization and complete autonomy are not accepted",
+  "tests": {
+    "count": 42,
+    "result": "PASS"
+  },
+  "native_workers": {
+    "hosts": [
+      {
+        "name": "PLEX-01",
+        "available": true,
+        "observed_at": 1793376265.8035753,
+        "state": "healthy",
+        "issues": [],
+        "validation": {
+          "categories": {
+            "package_matches": 427,
+            "package_configuration_differences": 2,
+            "generated_policy_differences": 3,
+            "generated_conversion_cache_differences": 1,
+            "other_package_differences": 0,
+            "unowned_present": 64,
+            "unowned_missing": 197,
+            "metadata_review": 78,
+            "generated_review": 626,
+            "other_review": 0
+          },
+          "metadata": {
+            "world_writable_regular_files": 0,
+            "unowned_privileged_regular_files": 0,
+            "unowned_capability_files": 0,
+            "unexpected_missing_paths": 0,
+            "metadata_unavailable": 0
+          },
+          "entries": 1398,
+          "schema_version": 1,
+          "observed_at": 1793375081.7441149,
+          "checks": [
+            {
+              "id": "selinux",
+              "state": "pass",
+              "warning_count": 0
+            },
+            {
+              "id": "nginx",
+              "state": "observer_required",
+              "warning_count": 0
+            },
+            {
+              "id": "accounts",
+              "state": "warning",
+              "warning_count": 1
+            },
+            {
+              "id": "groups",
+              "state": "pass",
+              "warning_count": 0
+            }
+          ],
+          "baseline_changed": false,
+          "state": "review_required",
+          "metadata_risk_count": 0,
+          "native_failure_count": 0,
+          "limit": "The management probe completes nginx validation outside this read-only worker. Native checks validate current configuration only. Package matches refer to the installed RPM database. Generated-file classification does not authorize changes, attest third-party origins or accept an AIDE baseline."
+        },
+        "triage_observed_at": 1793375081.6644065,
+        "source_report": "20261030T054841Z",
+        "baseline_unchanged": true,
+        "unit": {
+          "Result": "success",
+          "ExecMainExitTimestamp": "Fri 2026-10-30 15:44:41 UTC",
+          "ExecMainStatus": "0",
+          "Nice": "15",
+          "IOSchedulingClass": "3",
+          "ActiveState": "inactive"
+        },
+        "os": "Rocky Linux 10.2 (Red Quartz)",
+        "system_python": "3.12.15"
+      },
+      {
+        "name": "MEDIA-OPS-01",
+        "available": true,
+        "observed_at": 1793376265.5448937,
+        "state": "healthy",
+        "issues": [],
+        "validation": {
+          "categories": {
+            "package_matches": 3283,
+            "package_configuration_differences": 11,
+            "generated_policy_differences": 3,
+            "generated_conversion_cache_differences": 1,
+            "other_package_differences": 0,
+            "unowned_present": 2247,
+            "unowned_missing": 445,
+            "metadata_review": 613,
+            "generated_review": 629,
+            "other_review": 0
+          },
+          "metadata": {
+            "world_writable_regular_files": 0,
+            "unowned_privileged_regular_files": 0,
+            "unowned_capability_files": 0,
+            "unexpected_missing_paths": 0,
+            "metadata_unavailable": 0
+          },
+          "entries": 7232,
+          "schema_version": 1,
+          "observed_at": 1793375085.8165376,
+          "checks": [
+            {
+              "id": "selinux",
+              "state": "pass",
+              "warning_count": 0
+            },
+            {
+              "id": "nginx",
+              "state": "observer_required",
+              "warning_count": 0
+            },
+            {
+              "id": "accounts",
+              "state": "warning",
+              "warning_count": 1
+            },
+            {
+              "id": "groups",
+              "state": "pass",
+              "warning_count": 0
+            }
+          ],
+          "baseline_changed": false,
+          "state": "review_required",
+          "metadata_risk_count": 0,
+          "native_failure_count": 0,
+          "limit": "The management probe completes nginx validation outside this read-only worker. Native checks validate current configuration only. Package matches refer to the installed RPM database. Generated-file classification does not authorize changes, attest third-party origins or accept an AIDE baseline."
+        },
+        "triage_observed_at": 1793375085.6211812,
+        "source_report": "20261030T054439Z",
+        "baseline_unchanged": true,
+        "unit": {
+          "Result": "success",
+          "ExecMainExitTimestamp": "Fri 2026-10-30 15:44:45 UTC",
+          "ExecMainStatus": "0",
+          "Nice": "15",
+          "IOSchedulingClass": "3",
+          "ActiveState": "inactive"
+        },
+        "os": "Rocky Linux 10.2 (Red Quartz)",
+        "system_python": "3.12.15"
+      },
+      {
+        "name": "MEDIA-DOWNLOAD-01",
+        "available": true,
+        "observed_at": 1793376263.6470487,
+        "state": "healthy",
+        "issues": [],
+        "validation": {
+          "categories": {
+            "package_matches": 2711,
+            "package_configuration_differences": 6,
+            "generated_policy_differences": 3,
+            "generated_conversion_cache_differences": 1,
+            "other_package_differences": 0,
+            "unowned_present": 132,
+            "unowned_missing": 216,
+            "metadata_review": 185,
+            "generated_review": 624,
+            "other_review": 0
+          },
+          "metadata": {
+            "world_writable_regular_files": 0,
+            "unowned_privileged_regular_files": 0,
+            "unowned_capability_files": 0,
+            "unexpected_missing_paths": 0,
+            "metadata_unavailable": 0
+          },
+          "entries": 3878,
+          "schema_version": 1,
+          "observed_at": 1793375080.7193315,
+          "checks": [
+            {
+              "id": "selinux",
+              "state": "pass",
+              "warning_count": 0
+            },
+            {
+              "id": "nginx",
+              "state": "not_applicable",
+              "warning_count": 0
+            },
+            {
+              "id": "accounts",
+              "state": "warning",
+              "warning_count": 1
+            },
+            {
+              "id": "groups",
+              "state": "pass",
+              "warning_count": 0
+            }
+          ],
+          "baseline_changed": false,
+          "state": "review_required",
+          "metadata_risk_count": 0,
+          "native_failure_count": 0,
+          "limit": "The management probe completes nginx validation outside this read-only worker. Native checks validate current configuration only. Package matches refer to the installed RPM database. Generated-file classification does not authorize changes, attest third-party origins or accept an AIDE baseline."
+        },
+        "triage_observed_at": 1793375080.5661094,
+        "source_report": "20261030T054542Z",
+        "baseline_unchanged": true,
+        "unit": {
+          "Result": "success",
+          "ExecMainExitTimestamp": "Fri 2026-10-30 15:44:40 UTC",
+          "ExecMainStatus": "0",
+          "Nice": "15",
+          "IOSchedulingClass": "3",
+          "ActiveState": "inactive"
+        },
+        "os": "Rocky Linux 10.2 (Red Quartz)",
+        "system_python": "3.12.15"
+      }
+    ]
+  },
+  "consumer_preflight": {
+    "observed_at": 1793375169.1426005,
+    "native_js_syntax": "PASS",
+    "consumers": [
+      {
+        "name": "CTRL-01",
+        "available": true,
+        "workflow_issue_count": 0,
+        "security_finding_count": 0,
+        "integrity": {}
+      },
+      {
+        "name": "FORGE-01",
+        "available": true,
+        "workflow_issue_count": 0,
+        "security_finding_count": 0,
+        "integrity": {}
+      },
+      {
+        "name": "MON",
+        "available": true,
+        "workflow_issue_count": 0,
+        "security_finding_count": 0,
+        "integrity": {}
+      },
+      {
+        "name": "LOG",
+        "available": true,
+        "workflow_issue_count": 0,
+        "security_finding_count": 0,
+        "integrity": {}
+      },
+      {
+        "name": "ISSUING-CA",
+        "available": true,
+        "workflow_issue_count": 0,
+        "security_finding_count": 0,
+        "integrity": {}
+      },
+      {
+        "name": "ARGUS-01",
+        "available": true,
+        "workflow_issue_count": 0,
+        "security_finding_count": 0,
+        "integrity": {}
+      },
+      {
+        "name": "WAZUH",
+        "available": true,
+        "workflow_issue_count": 0,
+        "security_finding_count": 0,
+        "integrity": {}
+      },
+      {
+        "name": "PLEX-01",
+        "available": true,
+        "workflow_issue_count": 0,
+        "security_finding_count": 1,
+        "integrity": {
+          "available": true,
+          "observed_at": 1793375081.6644065,
+          "report_date": "20261030T054841Z",
+          "source_age_seconds": 35844,
+          "status": "review_required",
+          "entries": 1398,
+          "counts": {
+            "generated_package_file_review": 626,
+            "unowned_or_multiple_owners": 261,
+            "rpm_content_match": 427,
+            "metadata_or_nonregular_review": 78,
+            "rpm_content_difference": 6
+          },
+          "baseline_changed": false,
+          "validation": {
+            "available": true,
+            "observed_at": 1793375081.7441149,
+            "entries": 1398,
+            "categories": {
+              "package_matches": 427,
+              "package_configuration_differences": 2,
+              "generated_policy_differences": 3,
+              "generated_conversion_cache_differences": 1,
+              "other_package_differences": 0,
+              "unowned_present": 64,
+              "unowned_missing": 197,
+              "metadata_review": 78,
+              "generated_review": 626,
+              "other_review": 0
+            },
+            "metadata": {
+              "world_writable_regular_files": 0,
+              "unowned_privileged_regular_files": 0,
+              "unowned_capability_files": 0,
+              "unexpected_missing_paths": 0,
+              "metadata_unavailable": 0
+            },
+            "checks": [
+              {
+                "id": "selinux",
+                "state": "pass",
+                "warning_count": 0
+              },
+              {
+                "id": "nginx",
+                "state": "pass",
+                "warning_count": 0,
+                "observed_at": 1793375164.744115
+              },
+              {
+                "id": "accounts",
+                "state": "warning",
+                "warning_count": 1
+              },
+              {
+                "id": "groups",
+                "state": "pass",
+                "warning_count": 0
+              }
+            ],
+            "baseline_changed": false
+          }
+        }
+      },
+      {
+        "name": "MEDIA-OPS-01",
+        "available": true,
+        "workflow_issue_count": 0,
+        "security_finding_count": 1,
+        "integrity": {
+          "available": true,
+          "observed_at": 1793375085.6211812,
+          "report_date": "20261030T054439Z",
+          "source_age_seconds": 36086,
+          "status": "review_required",
+          "entries": 7232,
+          "counts": {
+            "generated_package_file_review": 629,
+            "unowned_or_multiple_owners": 2692,
+            "rpm_content_match": 3283,
+            "metadata_or_nonregular_review": 613,
+            "rpm_content_difference": 15
+          },
+          "baseline_changed": false,
+          "validation": {
+            "available": true,
+            "observed_at": 1793375085.8165376,
+            "entries": 7232,
+            "categories": {
+              "package_matches": 3283,
+              "package_configuration_differences": 11,
+              "generated_policy_differences": 3,
+              "generated_conversion_cache_differences": 1,
+              "other_package_differences": 0,
+              "unowned_present": 2247,
+              "unowned_missing": 445,
+              "metadata_review": 613,
+              "generated_review": 629,
+              "other_review": 0
+            },
+            "metadata": {
+              "world_writable_regular_files": 0,
+              "unowned_privileged_regular_files": 0,
+              "unowned_capability_files": 0,
+              "unexpected_missing_paths": 0,
+              "metadata_unavailable": 0
+            },
+            "checks": [
+              {
+                "id": "selinux",
+                "state": "pass",
+                "warning_count": 0
+              },
+              {
+                "id": "nginx",
+                "state": "pass",
+                "warning_count": 0,
+                "observed_at": 1793375165.0977325
+              },
+              {
+                "id": "accounts",
+                "state": "warning",
+                "warning_count": 1
+              },
+              {
+                "id": "groups",
+                "state": "pass",
+                "warning_count": 0
+              }
+            ],
+            "baseline_changed": false
+          }
+        }
+      },
+      {
+        "name": "MEDIA-DOWNLOAD-01",
+        "available": true,
+        "workflow_issue_count": 0,
+        "security_finding_count": 1,
+        "integrity": {
+          "available": true,
+          "observed_at": 1793375080.5661094,
+          "report_date": "20261030T054542Z",
+          "source_age_seconds": 36021,
+          "status": "review_required",
+          "entries": 3878,
+          "counts": {
+            "generated_package_file_review": 624,
+            "unowned_or_multiple_owners": 348,
+            "rpm_content_match": 2711,
+            "metadata_or_nonregular_review": 185,
+            "rpm_content_difference": 10
+          },
+          "baseline_changed": false,
+          "validation": {
+            "available": true,
+            "observed_at": 1793375080.7193315,
+            "entries": 3878,
+            "categories": {
+              "package_matches": 2711,
+              "package_configuration_differences": 6,
+              "generated_policy_differences": 3,
+              "generated_conversion_cache_differences": 1,
+              "other_package_differences": 0,
+              "unowned_present": 132,
+              "unowned_missing": 216,
+              "metadata_review": 185,
+              "generated_review": 624,
+              "other_review": 0
+            },
+            "metadata": {
+              "world_writable_regular_files": 0,
+              "unowned_privileged_regular_files": 0,
+              "unowned_capability_files": 0,
+              "unexpected_missing_paths": 0,
+              "metadata_unavailable": 0
+            },
+            "checks": [
+              {
+                "id": "selinux",
+                "state": "pass",
+                "warning_count": 0
+              },
+              {
+                "id": "nginx",
+                "state": "not_applicable",
+                "warning_count": 0
+              },
+              {
+                "id": "accounts",
+                "state": "warning",
+                "warning_count": 1
+              },
+              {
+                "id": "groups",
+                "state": "pass",
+                "warning_count": 0
+              }
+            ],
+            "baseline_changed": false
+          }
+        }
+      },
+      {
+        "name": "DAEMON-OPS-01",
+        "available": true,
+        "workflow_issue_count": 0,
+        "security_finding_count": 0,
+        "integrity": {}
+      },
+      {
+        "name": "DAEMON-GIT-01",
+        "available": true,
+        "workflow_issue_count": 0,
+        "security_finding_count": 0,
+        "integrity": {}
+      }
+    ]
+  },
+  "controller": {
+    "observed_at": 1793375555.438488,
+    "ui_version": "R69.6",
+    "source_sha256": {
+      "probe": "e7ed096147a5ae958a2ed52865beaee3050e2b922bf8c149f90a01d395dcd737",
+      "ui": "ef1d12a8fd9839d403b97781af3ccc6867ca976d401b7aad6db81ca15ed979e5",
+      "index": "0f46022061147591539d15dfe75660d69b31e640da9a4c63b7a1a5cb1696553e"
+    },
+    "native_observation_queued": true,
+    "application_restarts": false,
+    "sandbox_changed": false
+  },
+  "browser": {
+    "observed_at": 1793376677.2124455,
+    "views": [
+      {
+        "width": 1440,
+        "ui_version": "Version R69.6",
+        "workflow_passed_visible": true,
+        "three_findings_visible": true,
+        "validation_panels": 3,
+        "nginx_pass_labels": 2,
+        "ownership_label_accurate": true,
+        "baseline_unchanged_visible": true,
+        "workflow_issue_count": 0,
+        "security_finding_count": 3,
+        "validated_hosts": 3,
+        "guardian_state": "healthy",
+        "source_count": 19,
+        "native_checks": {
+          "PLEX-01": [
+            {
+              "id": "selinux",
+              "state": "pass",
+              "warning_count": 0
+            },
+            {
+              "id": "nginx",
+              "observed_at": 1793376498.38825,
+              "state": "pass",
+              "warning_count": 0
+            },
+            {
+              "id": "accounts",
+              "state": "warning",
+              "warning_count": 1
+            },
+            {
+              "id": "groups",
+              "state": "pass",
+              "warning_count": 0
+            }
+          ],
+          "MEDIA-OPS-01": [
+            {
+              "id": "selinux",
+              "state": "pass",
+              "warning_count": 0
+            },
+            {
+              "id": "nginx",
+              "observed_at": 1793376498.6638858,
+              "state": "pass",
+              "warning_count": 0
+            },
+            {
+              "id": "accounts",
+              "state": "warning",
+              "warning_count": 1
+            },
+            {
+              "id": "groups",
+              "state": "pass",
+              "warning_count": 0
+            }
+          ],
+          "MEDIA-DOWNLOAD-01": [
+            {
+              "id": "selinux",
+              "state": "pass",
+              "warning_count": 0
+            },
+            {
+              "id": "nginx",
+              "state": "not_applicable",
+              "warning_count": 0
+            },
+            {
+              "id": "accounts",
+              "state": "warning",
+              "warning_count": 1
+            },
+            {
+              "id": "groups",
+              "state": "pass",
+              "warning_count": 0
+            }
+          ]
+        },
+        "javascript_errors": 0,
+        "details_remain_open": true,
+        "horizontal_overflow_pixels": 0
+      },
+      {
+        "width": 390,
+        "ui_version": "Version R69.6",
+        "workflow_passed_visible": true,
+        "three_findings_visible": true,
+        "validation_panels": 3,
+        "nginx_pass_labels": 2,
+        "ownership_label_accurate": true,
+        "baseline_unchanged_visible": true,
+        "workflow_issue_count": 0,
+        "security_finding_count": 3,
+        "validated_hosts": 3,
+        "guardian_state": "healthy",
+        "source_count": 19,
+        "native_checks": {
+          "PLEX-01": [
+            {
+              "id": "selinux",
+              "state": "pass",
+              "warning_count": 0
+            },
+            {
+              "id": "nginx",
+              "observed_at": 1793376498.38825,
+              "state": "pass",
+              "warning_count": 0
+            },
+            {
+              "id": "accounts",
+              "state": "warning",
+              "warning_count": 1
+            },
+            {
+              "id": "groups",
+              "state": "pass",
+              "warning_count": 0
+            }
+          ],
+          "MEDIA-OPS-01": [
+            {
+              "id": "selinux",
+              "state": "pass",
+              "warning_count": 0
+            },
+            {
+              "id": "nginx",
+              "observed_at": 1793376498.6638858,
+              "state": "pass",
+              "warning_count": 0
+            },
+            {
+              "id": "accounts",
+              "state": "warning",
+              "warning_count": 1
+            },
+            {
+              "id": "groups",
+              "state": "pass",
+              "warning_count": 0
+            }
+          ],
+          "MEDIA-DOWNLOAD-01": [
+            {
+              "id": "selinux",
+              "state": "pass",
+              "warning_count": 0
+            },
+            {
+              "id": "nginx",
+              "state": "not_applicable",
+              "warning_count": 0
+            },
+            {
+              "id": "accounts",
+              "state": "warning",
+              "warning_count": 1
+            },
+            {
+              "id": "groups",
+              "state": "pass",
+              "warning_count": 0
+            }
+          ]
+        },
+        "javascript_errors": 0,
+        "details_remain_open": true,
+        "horizontal_overflow_pixels": 0
+      }
+    ],
+    "limits": "Authenticated deployed UI with a browser TLS exception; this does not prove certificate trust. No screenshots or operational actions were performed."
+  },
+  "limits": [
+    "No AIDE baseline or original finding accepted/cleared",
+    "Installed RPM database matches are not independent vendor artifact attestation",
+    "Generated-file categories do not prove authorized changes",
+    "Native configuration checks do not establish third-party application origin or prove absence of malware",
+    "Seven-day observation and independent application/recovery acceptance remain outstanding",
+    "No screenshots included; browser visual automation bypassed TLS trust"
+  ],
+  "scheduled_controller": {
+    "observed_at": 1793376302.6458352,
+    "workflow": {
+      "observed_at": 1793376184.2047913,
+      "workflow_state": "healthy",
+      "workflow_issue_count": 0,
+      "security_finding_count": 3,
+      "unavailable_hosts": 0,
+      "healthy_observation_seconds": 52033.021740436554,
+      "observation_window_met": false
+    },
+    "validated_hosts": {
+      "PLEX-01": {
+        "available": true,
+        "observed_at": 1793375081.7441149,
+        "entries": 1398,
+        "categories": {
+          "package_matches": 427,
+          "package_configuration_differences": 2,
+          "generated_policy_differences": 3,
+          "generated_conversion_cache_differences": 1,
+          "other_package_differences": 0,
+          "unowned_present": 64,
+          "unowned_missing": 197,
+          "metadata_review": 78,
+          "generated_review": 626,
+          "other_review": 0
+        },
+        "metadata": {
+          "world_writable_regular_files": 0,
+          "unowned_privileged_regular_files": 0,
+          "unowned_capability_files": 0,
+          "unexpected_missing_paths": 0,
+          "metadata_unavailable": 0
+        },
+        "checks": [
+          {
+            "id": "selinux",
+            "state": "pass",
+            "warning_count": 0
+          },
+          {
+            "id": "nginx",
+            "state": "pass",
+            "warning_count": 0,
+            "observed_at": 1793376181.755768
+          },
+          {
+            "id": "accounts",
+            "state": "warning",
+            "warning_count": 1
+          },
+          {
+            "id": "groups",
+            "state": "pass",
+            "warning_count": 0
+          }
+        ],
+        "baseline_changed": false
+      },
+      "MEDIA-OPS-01": {
+        "available": true,
+        "observed_at": 1793375085.8165376,
+        "entries": 7232,
+        "categories": {
+          "package_matches": 3283,
+          "package_configuration_differences": 11,
+          "generated_policy_differences": 3,
+          "generated_conversion_cache_differences": 1,
+          "other_package_differences": 0,
+          "unowned_present": 2247,
+          "unowned_missing": 445,
+          "metadata_review": 613,
+          "generated_review": 629,
+          "other_review": 0
+        },
+        "metadata": {
+          "world_writable_regular_files": 0,
+          "unowned_privileged_regular_files": 0,
+          "unowned_capability_files": 0,
+          "unexpected_missing_paths": 0,
+          "metadata_unavailable": 0
+        },
+        "checks": [
+          {
+            "id": "selinux",
+            "state": "pass",
+            "warning_count": 0
+          },
+          {
+            "id": "nginx",
+            "state": "pass",
+            "warning_count": 0,
+            "observed_at": 1793376182.0231557
+          },
+          {
+            "id": "accounts",
+            "state": "warning",
+            "warning_count": 1
+          },
+          {
+            "id": "groups",
+            "state": "pass",
+            "warning_count": 0
+          }
+        ],
+        "baseline_changed": false
+      },
+      "MEDIA-DOWNLOAD-01": {
+        "available": true,
+        "observed_at": 1793375080.7193315,
+        "entries": 3878,
+        "categories": {
+          "package_matches": 2711,
+          "package_configuration_differences": 6,
+          "generated_policy_differences": 3,
+          "generated_conversion_cache_differences": 1,
+          "other_package_differences": 0,
+          "unowned_present": 132,
+          "unowned_missing": 216,
+          "metadata_review": 185,
+          "generated_review": 624,
+          "other_review": 0
+        },
+        "metadata": {
+          "world_writable_regular_files": 0,
+          "unowned_privileged_regular_files": 0,
+          "unowned_capability_files": 0,
+          "unexpected_missing_paths": 0,
+          "metadata_unavailable": 0
+        },
+        "checks": [
+          {
+            "id": "selinux",
+            "state": "pass",
+            "warning_count": 0
+          },
+          {
+            "id": "nginx",
+            "state": "not_applicable",
+            "warning_count": 0
+          },
+          {
+            "id": "accounts",
+            "state": "warning",
+            "warning_count": 1
+          },
+          {
+            "id": "groups",
+            "state": "pass",
+            "warning_count": 0
+          }
+        ],
+        "baseline_changed": false
+      }
+    },
+    "guardian_state": "healthy",
+    "source_count": 19,
+    "readiness_state": "ready",
+    "native_observer_timer": {
+      "LastTriggerUSec": "Fri 2026-10-30 12:02:58 EDT",
+      "Result": "success"
+    },
+    "native_observer_service": {
+      "Result": "success",
+      "ExecMainExitTimestamp": "Fri 2026-10-30 12:03:04 EDT",
+      "ExecMainStatus": "0"
+    },
+    "core_update_cycle": {
+      "state": "healthy",
+      "started_at": 1793342825.3211935,
+      "completed_at": 1793342909.9559712
+    },
+    "core_update_unit": {
+      "Result": "success",
+      "ExecMainExitTimestamp": "Fri 2026-10-30 02:48:29 EDT",
+      "ExecMainStatus": "0"
+    }
+  },
+  "independent_mon": {
+    "observed_at": 1793376302.9016807,
+    "independent_mon": {
+      "supervisor_available": [
+        [
+          1793376302.867,
+          "1"
+        ]
+      ],
+      "supervisor_attention": [
+        [
+          1793376302.868,
+          "0"
+        ]
+      ],
+      "source_count": [
+        [
+          1793376302.869,
+          "19"
+        ]
+      ],
+      "security_findings": [
+        [
+          1793376302.872,
+          "3"
+        ]
+      ],
+      "supervisor_age": [
+        [
+          1793376302.873,
+          "54.504420042037964"
+        ]
+      ],
+      "monitoring_rules": [
+        {
+          "alert": "PhoenixMonitoringEndpointUnavailable",
+          "state": "inactive",
+          "health": "ok"
+        },
+        {
+          "alert": "PhoenixMonitoringSupervisorStale",
+          "state": "inactive",
+          "health": "ok"
+        },
+        {
+          "alert": "PhoenixMonitoringRecoveryNeedsAttention",
+          "state": "inactive",
+          "health": "ok"
+        }
+      ],
+      "security_finding_rules": [
+        {
+          "alert": "PhoenixAutomationSecurityFindings",
+          "state": "firing",
+          "health": "ok"
+        }
+      ],
+      "grafana": {
+        "expires": "Nov 29 00:26:43 2026 GMT",
+        "days_remaining": 29.35,
+        "renewal_acceptance": {
+          "renewed": true,
+          "expires": "Nov 29 00:26:43 2026 GMT",
+          "private_key_retained_on_host": true,
+          "grafana_healthy": true,
+          "readiness": {
+            "healthy": true,
+            "attempts": 8,
+            "last_error_type": null,
+            "http_status": 200,
+            "elapsed_seconds": 7.013
+          }
+        }
+      }
+    }
+  },
+  "final_ui_scope": {
+    "observed_at": 1793376456.719229,
+    "source_sha256": {
+      "ui": "b7c9e16683d11d0751c9b945be116fb8d7568d0196b768d78e34392f87172db2",
+      "index": "990963467554ec0088a9386c6b4f072f9c269266442c6d76938bd6dcc05de823"
+    },
+    "classification_labels": "No unique RPM owner includes absent and multiple package owners",
+    "ui_version": "R69.6",
+    "services_restarted": false
+  },
+  "captured_at": 1793376582.7585704
+}

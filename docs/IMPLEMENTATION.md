@@ -436,3 +436,7 @@ The following links are generated from repository files. Consult each component 
 ## Collector autonomy and guarded scheduling — 29 October
 
 [Current production source, 80 tests, units, role overlay, deployment/rollback commands and live evidence](../implementations/monitoring/collector-autonomy/README.md). Includes the 19-source shared monitoring registry, independent guardian supervision, update-hold separation, native cluster membership checks, Grafana renewal readiness, constrained signed template maintenance and Phoenix R69.5 activation evidence. This supersedes the older consumer lists and fixed-vote update preflight.
+
+## Native integrity validation — 30 October
+
+[Actual daily worker, validation module, fixed management probe, R69.6 view overlay, native units, 42 tests and exact deployment/rollback runbook](../implementations/monitoring/integrity-validation/README.md). Original AIDE results and baselines remain intact; counts and native checks explain the findings without treating package-byte matches as complete trust.
