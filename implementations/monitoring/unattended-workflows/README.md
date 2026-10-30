@@ -1,5 +1,8 @@
 # Unattended workflow observation
 
+> **Native evidence follow-up — 30 October 2026:** [Current worker, probe, strict forwarding, R69.6 overlay and deployment/rollback](../integrity-validation/README.md). The existing daily job now produces bounded native validation; nginx is tested through the existing management probe without loosening the daily sandbox. Original baselines/findings remain intact. This supersedes the earlier attribution-only presentation.
+
+
 > **Current overlay — 29 October 2026:** [Deployed observer, shared contracts, guardian supervision, metrics and evidence](../collector-autonomy/README.md). The current registered Linux scope is 12 hosts. Successfully reported integrity findings remain security attention; workflow execution is classified separately. The independent metric contract includes 19 sources, including expected-offline state. Old roster counts and findings-as-execution-failure descriptions below are retained history, not current acceptance.
 
 

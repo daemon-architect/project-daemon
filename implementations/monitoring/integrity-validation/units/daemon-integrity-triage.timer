@@ -1,0 +1,9 @@
+# /etc/systemd/system/daemon-integrity-triage.timer
+[Unit]
+Description=Daily integrity attribution without accepting baselines
+[Timer]
+OnCalendar=*-*-* 06:20:00 UTC
+RandomizedDelaySec=300
+Persistent=true
+[Install]
+WantedBy=timers.target

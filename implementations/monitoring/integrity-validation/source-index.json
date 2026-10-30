@@ -1,0 +1,30 @@
+[
+  {
+    "file": "source/automation_probe.py",
+    "sha256": "e7ed096147a5ae958a2ed52865beaee3050e2b922bf8c149f90a01d395dcd737"
+  },
+  {
+    "file": "source/integrity_triage.py",
+    "sha256": "006eaf7f37bed93a386117b188b4975b244bd369265320798cdc8457a1029c63"
+  },
+  {
+    "file": "source/integrity_validation.py",
+    "sha256": "2c0c34703041f4cedc98092d6ff435f9f2b55633df6076d20553b09bc4171925"
+  },
+  {
+    "file": "source/patch_integrity_view.py",
+    "sha256": "dc39f3a2c761e1e9e9f5d5e275b56668db0750fe8082ffaf46f6c057715742e7"
+  },
+  {
+    "file": "source/test_integrity_forwarding.py",
+    "sha256": "69fcf09b570e90eba472142d5444735ece7d73c219fd0d99927d00cd7e19e80c"
+  },
+  {
+    "file": "source/test_integrity_validation.py",
+    "sha256": "8dc0e2ecc29032689db919e13af846e1aca2e57693977b776c9146d530784aee"
+  },
+  {
+    "file": "source/test_probe_regressions.py",
+    "sha256": "560c80e0d592ab62a9d2d6e8d2cc85c8c095fcdf03881ce744d64f1b13b4e27c"
+  }
+]

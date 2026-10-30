@@ -1,0 +1,18 @@
+# /etc/systemd/system/daemon-integrity-triage.service
+[Unit]
+Description=Read-only attribution of AIDE differences to RPM file records
+After=daemon-aide-check.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-integrity-triage
+TimeoutStartSec=1800
+Nice=15
+IOSchedulingClass=idle
+CPUQuota=50%
+MemoryMax=256M
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/daemon/integrity
