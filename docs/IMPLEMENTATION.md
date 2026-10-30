@@ -432,3 +432,7 @@ The following links are generated from repository files. Consult each component 
 ## October 28: native Argus ownership and reconciliation
 
 [Implementation, exact prepared-base commands, native proof, scheduled guard and rollback](../implementations/monitoring/argus-native-ownership/README.md). The corrected 1,927-state compile enforces root ownership on all 35 administrative file states. Native file-only preview/apply corrected ownership on 193 paths while preserving content, modes, types and paths; one residual helper received a separate metadata-only correction. Twenty current-source overlays preserve vendor files and original source/Fleet/NIDS roots. A five-minute native guard passed its real scheduled tick. A genuine later 1,942-state full run and fresh mine update justify clearing the superseded boot-failure markers; no failed units remained. Fifty-one isolated tests pass. No new reboot/full highstate was initiated, and full environment/Forge-02 acceptance remains open.
+
+## Collector autonomy and guarded scheduling — 29 October
+
+[Current production source, 80 tests, units, role overlay, deployment/rollback commands and live evidence](../implementations/monitoring/collector-autonomy/README.md). Includes the 19-source shared monitoring registry, independent guardian supervision, update-hold separation, native cluster membership checks, Grafana renewal readiness, constrained signed template maintenance and Phoenix R69.5 activation evidence. This supersedes the older consumer lists and fixed-vote update preflight.

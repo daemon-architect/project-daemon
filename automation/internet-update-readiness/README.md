@@ -1,5 +1,8 @@
 # Autonomous update readiness and Plex stable releases
 
+> **Current overlay — 29 October 2026:** [Actual updated coordinator, kernel evidence, units, tests and deployment commands](../../implementations/monitoring/collector-autonomy/README.md). Quarter-hour calendar checks continue independently of installation holds; short-lived permits still require recovery and maintenance acceptance. Current native evidence and Phoenix R69.5 supersede the deployment-time hold and missing-marker descriptions below. Historical examples are not instructions to restore obsolete holds.
+
+
 > **Later activation acceptance:** Both remaining media guests passed coordinated reboot, service, mount and API checks. Phoenix shows zero confirmed pending reboots. Earlier pending-activation and torrent-check statements below are historical; future unattended execution remains separate. [Acceptance and limits](../../implementations/media-activation/README.md).
 
 > **Status reconciled 22 October 2026:** The deployment-time migration/recovery holds were resolved; core and three media security runs subsequently passed. All three media activations are accepted; future unattended-window acceptance remains outstanding. Historical startup failures below are not current universal holds. [Current delivery status](../../docs/CURRENT-STATUS.md).
@@ -22,7 +25,7 @@ Phoenix Operate and Records show [the panel](panel.js): owner, gate reason, late
 
 For an actual update it requires a valid permit, zero authenticated playback sessions, at least 5 GiB root headroom, an active service, no package transaction, the configured official HTTPS repository with signature checks, exact RPM name/version/architecture, a valid signature, ClamAV with fresh definitions and a clean scan. Permit and sessions are rechecked immediately before installation. Local preferences are preserved in a protected checkpoint. Running version and authenticated API health must pass afterward. Secrets remain in the protected host files and memory; they are not emitted in status.
 
-No silent downgrade or automatic VM restore is performed after failure. A failed health check remains a failure with protected logs and the retained recovery copy available for deliberate recovery. The live upgrade branch has **not** been exercised: the installed release already matched `1.43.4.10903-e5521bd8c` during acceptance.
+No silent downgrade or automatic VM restore is performed after failure. A failed health check remains a failure with protected logs and the retained recovery copy available for deliberate recovery. The live upgrade branch has **not** been exercised: the installed release already matched the then-current stable version during that historical acceptance.
 
 ## Recovery gate and current stop conditions
 
