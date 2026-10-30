@@ -1,5 +1,8 @@
 # Unattended workflow observation
 
+> **Current overlay — 29 October 2026:** [Deployed observer, shared contracts, guardian supervision, metrics and evidence](../collector-autonomy/README.md). The current registered Linux scope is 12 hosts. Successfully reported integrity findings remain security attention; workflow execution is classified separately. The independent metric contract includes 19 sources, including expected-offline state. Old roster counts and findings-as-execution-failure descriptions below are retained history, not current acceptance.
+
+
 System context: [phoenix](../../../docs/infrastructure/phoenix.md) · [mon](../../../docs/infrastructure/mon.md) · [wazuh](../../../docs/infrastructure/wazuh.md) · [media](../../../docs/infrastructure/media.md) · [Automation explanation](../../../docs/reference/automation.md) · [Engineering decisions](../../../docs/decisions/README.md)
 
 Deployed and checked October 26, 2026 UTC. This extends the existing Phoenix coverage view and MON metrics; it is not an autonomous repair engine or proof that the lab can already operate unattended for seven days.

@@ -1,0 +1,142 @@
+[
+  {
+    "file": "source/automation_outcomes.py",
+    "sha256": "967eb0201d1f6a9dc6c0ecb053ca70fda18791b857d0dac6b26ddf357756bb45",
+    "sanitized": false
+  },
+  {
+    "file": "source/autonomy_observer.py",
+    "sha256": "0864bfe2cde5dcb1d7890847f422a60e2d045047eb594d1af0245af66ab24d3e",
+    "sanitized": false
+  },
+  {
+    "file": "source/core_activation_probe.py",
+    "sha256": "9f63bdf9c3f2cc43efc2b20577c91430a97e9374b38e2216b06da2c2c97150ef",
+    "sanitized": false
+  },
+  {
+    "file": "source/core_reboot_evidence.py",
+    "sha256": "b2ba626d630e360febf6f30e49ed944c1bd171658a63ffb5bfb39cbef9abb392",
+    "sanitized": false
+  },
+  {
+    "file": "source/coverage_freshness.py",
+    "sha256": "fc203ae17bf0fcbf703f4dac8e7b5e5668d5e52f0300de536eb9c33aa8e3078f",
+    "sanitized": false
+  },
+  {
+    "file": "source/grafana_cert_renew.py",
+    "sha256": "52bfe0e6399bdbf055f0cf62ad4f42ea49a6cec11ccfcfd0586ed3af96904886",
+    "sanitized": true
+  },
+  {
+    "file": "source/grafana_renewal_health.py",
+    "sha256": "3b600cc8f6d8eb8ac5b00a76e380c5f42f57ec6e25bf4a3b2b8df13441d263d7",
+    "sanitized": false
+  },
+  {
+    "file": "source/hypervisor_health_policy.py",
+    "sha256": "2f732a6483fbbf7300e21788adeaa622dd70d9f29ea339850f4f46b646e7236f",
+    "sanitized": false
+  },
+  {
+    "file": "source/hypervisor_update.py",
+    "sha256": "b63945f4febb68c46a7d7e8104496146bd125ed23d5262b30cc0b2bf93e1b506",
+    "sanitized": false
+  },
+  {
+    "file": "source/maintain_templates.py",
+    "sha256": "94cd71054c4e649819a20b10e0f75d2f1639954401516c1f36700938f1268056",
+    "sanitized": false
+  },
+  {
+    "file": "source/monitoring_contracts.py",
+    "sha256": "92646814669a067e7a3a9712c0f8048c8dcab4acce7c8ac36cc7f7073dee4d70",
+    "sanitized": false
+  },
+  {
+    "file": "source/monitoring_metrics.py",
+    "sha256": "8805fcd6c2467c580847e4cd04d6fafb440adb302cc850dc1129e6c0aef69bfa",
+    "sanitized": false
+  },
+  {
+    "file": "source/patch_update_view.py",
+    "sha256": "a24b0bdfff5278f6c44c4a6eddd2357e4a8770cd1dc89e9f0458fc839542834f",
+    "sanitized": false
+  },
+  {
+    "file": "source/phoenix-watchdog.sh",
+    "sha256": "c2a21729bce1820fb5a5ef83208efd45cf7282ea29babbaacd99c9d4653f935e",
+    "sanitized": false
+  },
+  {
+    "file": "source/template_scope.py",
+    "sha256": "f50397cd9ed9814840b47297fe212e7b78b0e0b8716ed5a5dd00852363d50f8f",
+    "sanitized": false
+  },
+  {
+    "file": "source/test_automation_outcomes.py",
+    "sha256": "78b44df34a88277a92548d6980a582d4ebab1f1418f3ad70aae492a3d5f1deea",
+    "sanitized": false
+  },
+  {
+    "file": "source/test_core_activation_probe.py",
+    "sha256": "a5aa12991ad17d97fe0acbf9d123e525d8765d45090073789c8931ad199f0dcf",
+    "sanitized": false
+  },
+  {
+    "file": "source/test_coverage_contract.py",
+    "sha256": "39dc272f43fcc4239981ef25958ca38a2e1e239a3c021375e42d2115023cce7c",
+    "sanitized": false
+  },
+  {
+    "file": "source/test_grafana_renewal_health.py",
+    "sha256": "0111950521598b0465adaf85b83f0b2f00d6201ddb6c9bce052297eaf263e089",
+    "sanitized": false
+  },
+  {
+    "file": "source/test_hypervisor_health_policy.py",
+    "sha256": "132b2d04405c5db4ffa8123aca65e0706129277c0a1339857354c202fde64e9c",
+    "sanitized": false
+  },
+  {
+    "file": "source/test_monitoring_metrics.py",
+    "sha256": "eea428e919b6b1bacc6e81d65e123fe508d556974c6593311b1dc893d8535dcd",
+    "sanitized": false
+  },
+  {
+    "file": "source/test_observer_summary.py",
+    "sha256": "ed5b3acf50b9fdf4c442b2e8c553ad319d95b4f8e03c96914ea1192d0af81571",
+    "sanitized": false
+  },
+  {
+    "file": "source/test_template_scope.py",
+    "sha256": "84ed259332fa80e6282f1258812094e590b65c135ef247e5710ef546f67c4d49",
+    "sanitized": false
+  },
+  {
+    "file": "source/test_update_hold_policy.py",
+    "sha256": "9a146db47453ea230b2f9b730b4277484b2007040e4e9657324ead68e81c7afd",
+    "sanitized": false
+  },
+  {
+    "file": "source/test_watchdog_supervision.py",
+    "sha256": "f442c2f6f80ade2e991d9eb1378fc327cf54b0232c44183855055cfa7b836eae",
+    "sanitized": false
+  },
+  {
+    "file": "source/update_control.py",
+    "sha256": "23acd771197a58fd5bede5730eaa91473e00b7fd63cdfc5b063d0044b1f0bb3f",
+    "sanitized": false
+  },
+  {
+    "file": "source/update_hold_policy.py",
+    "sha256": "dfbae403a4b07571778f305697854079130aa562f882a1a0501173fd275c9871",
+    "sanitized": false
+  },
+  {
+    "file": "source/watchdog_supervision.py",
+    "sha256": "d33dad46f727eba7ac0dd9fe387a221a6460edf49474ff0aab66ddaf9239e5a4",
+    "sanitized": false
+  }
+]

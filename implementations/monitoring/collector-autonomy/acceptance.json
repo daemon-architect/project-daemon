@@ -1,0 +1,468 @@
+{
+  "collected_at": 1793327123.3449125,
+  "status": "PASS for the listed collection, scheduling and UI checks; broader autonomy acceptance remains open",
+  "controller": {
+    "observed_at": 1793327065.7534468,
+    "guardian": {
+      "state": "healthy",
+      "age_seconds": 17.19,
+      "sources": [
+        {
+          "name": "hypervisor_updates",
+          "state": "healthy",
+          "age_seconds": 77.98,
+          "finding_count": 0
+        },
+        {
+          "name": "witness",
+          "state": "healthy",
+          "age_seconds": 79.15,
+          "finding_count": 0
+        },
+        {
+          "name": "wazuh",
+          "state": "healthy",
+          "age_seconds": 22.07,
+          "finding_count": 0
+        },
+        {
+          "name": "delivery",
+          "state": "healthy",
+          "age_seconds": 132.45,
+          "finding_count": 0
+        },
+        {
+          "name": "network",
+          "state": "healthy",
+          "age_seconds": 197.94,
+          "finding_count": 0
+        },
+        {
+          "name": "deep",
+          "state": "healthy",
+          "age_seconds": 71.97,
+          "finding_count": 0
+        },
+        {
+          "name": "plex_usage",
+          "state": "healthy",
+          "age_seconds": 24.97,
+          "finding_count": 0
+        },
+        {
+          "name": "plex_health",
+          "state": "healthy",
+          "age_seconds": 159.47,
+          "finding_count": 0
+        },
+        {
+          "name": "media_health",
+          "state": "healthy",
+          "age_seconds": 54.63,
+          "finding_count": 0
+        },
+        {
+          "name": "media_pipeline",
+          "state": "healthy",
+          "age_seconds": 143.75,
+          "finding_count": 0
+        },
+        {
+          "name": "inventory",
+          "state": "healthy",
+          "age_seconds": 68.37,
+          "finding_count": 0
+        },
+        {
+          "name": "network_paths",
+          "state": "healthy",
+          "age_seconds": 24.75,
+          "finding_count": 0
+        },
+        {
+          "name": "storage",
+          "state": "healthy",
+          "age_seconds": 27.98,
+          "finding_count": 0
+        },
+        {
+          "name": "scanner",
+          "state": "expected_offline",
+          "age_seconds": 1036662.12,
+          "finding_count": 0
+        },
+        {
+          "name": "defense_checks",
+          "state": "healthy",
+          "age_seconds": 39.61,
+          "finding_count": 0
+        },
+        {
+          "name": "automation",
+          "state": "findings",
+          "age_seconds": 84.54,
+          "finding_count": 3
+        },
+        {
+          "name": "updates",
+          "state": "healthy",
+          "age_seconds": 563.95,
+          "finding_count": 0
+        },
+        {
+          "name": "services",
+          "state": "healthy",
+          "age_seconds": 24.82,
+          "finding_count": 0
+        },
+        {
+          "name": "Watchdog supervision",
+          "state": "healthy",
+          "age_seconds": 24.84,
+          "finding_count": 0
+        }
+      ]
+    },
+    "supervision": {
+      "state": "healthy",
+      "reason": "guardian_current",
+      "action": "none",
+      "timer_enabled": true,
+      "timer_active": true
+    },
+    "workflow": {
+      "state": "attention",
+      "workflow_state": "healthy",
+      "workflow_issue_count": 0,
+      "security_finding_count": 3,
+      "unavailable_hosts": 0,
+      "healthy_observation_seconds": 2830.027220249176,
+      "observation_window_met": false
+    },
+    "updates": {
+      "state": "ready",
+      "issues": [],
+      "observed_at": 1793326501.8026798,
+      "core_members": [
+        {
+          "name": "mon",
+          "available": true,
+          "required": false,
+          "running_kernel": "6.12.113+deb13-amd64",
+          "newest_installed_kernel": "6.12.113+deb13-amd64",
+          "running_kernel_is_newest_installed": true
+        },
+        {
+          "name": "log",
+          "available": true,
+          "required": false,
+          "running_kernel": "6.12.113+deb13-amd64",
+          "newest_installed_kernel": "6.12.113+deb13-amd64",
+          "running_kernel_is_newest_installed": true
+        },
+        {
+          "name": "ca",
+          "available": true,
+          "required": false,
+          "running_kernel": "6.12.113+deb13-amd64",
+          "newest_installed_kernel": "6.12.113+deb13-amd64",
+          "running_kernel_is_newest_installed": true
+        },
+        {
+          "name": "ctrl",
+          "available": true,
+          "required": false,
+          "running_kernel": "6.12.113+deb13-amd64",
+          "newest_installed_kernel": "6.12.113+deb13-amd64",
+          "running_kernel_is_newest_installed": true
+        },
+        {
+          "name": "forge",
+          "available": true,
+          "required": false,
+          "running_kernel": "7.0.14-25-pve",
+          "newest_installed_kernel": "7.0.14-25-pve",
+          "running_kernel_is_newest_installed": true
+        }
+      ]
+    },
+    "timers": {
+      "daemon-internet-update-control.timer": {
+        "NextElapseUSecRealtime": "Thu 2026-10-29 22:30:12 EDT",
+        "LastTriggerUSec": "Thu 2026-10-29 22:15:01 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting"
+      },
+      "daemon-service-directory.timer": {
+        "NextElapseUSecRealtime": "Thu 2026-10-29 22:26:00 EDT",
+        "LastTriggerUSec": "Thu 2026-10-29 22:24:00 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting"
+      },
+      "daemon-coverage-freshness.timer": {
+        "NextElapseUSecRealtime": "Thu 2026-10-29 22:25:01 EDT",
+        "LastTriggerUSec": "Thu 2026-10-29 22:24:07 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting"
+      },
+      "phoenix-watchdog.timer": {
+        "NextElapseUSecRealtime": "Thu 2026-10-29 22:25:00 EDT",
+        "LastTriggerUSec": "Thu 2026-10-29 22:24:00 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting"
+      },
+      "daemon-enterprise-update-cycle.timer": {
+        "NextElapseUSecRealtime": "Fri 2026-10-30 02:47:05 EDT",
+        "LastTriggerUSec": "Thu 2026-10-29 20:45:04 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting"
+      },
+      "daemon-hypervisor-updates.timer": {
+        "NextElapseUSecRealtime": "Sat 2026-10-31 05:34:44 EDT",
+        "LastTriggerUSec": "Sun 2026-10-25 08:40:46 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting"
+      },
+      "daemon-threadfin-update.timer": {
+        "NextElapseUSecRealtime": "Fri 2026-10-30 04:46:26 EDT",
+        "LastTriggerUSec": "Thu 2026-10-29 20:45:05 EDT",
+        "ActiveState": "active",
+        "SubState": "waiting"
+      }
+    },
+    "api_started": {
+      "ExecMainStartTimestamp": "Wed 2026-10-28 21:35:59 EDT"
+    },
+    "scanner": {
+      "state": "healthy",
+      "completed_at": 1793320424.0708058,
+      "template_count": 3,
+      "policy_retained_templates": [
+        {
+          "name": "deprecated-tls",
+          "source_commit": "6143fa35504d1bad54e5a30af6a25a17d3fab9fd",
+          "reason": "Upstream protocol schema exceeds approved TLS-only scope"
+        }
+      ],
+      "protocol_scope": "Approved TLS-only checks; new protocol behavior is not adopted automatically"
+    }
+  },
+  "independent_mon": {
+    "observed_at": 1793327066.2300713,
+    "independent_mon": {
+      "supervisor_available": [
+        [
+          1793327066.201,
+          "1"
+        ]
+      ],
+      "supervisor_attention": [
+        [
+          1793327066.202,
+          "0"
+        ]
+      ],
+      "source_count": [
+        [
+          1793327066.203,
+          "19"
+        ]
+      ],
+      "security_findings": [
+        [
+          1793327066.204,
+          "3"
+        ]
+      ],
+      "supervisor_age": [
+        [
+          1793327066.205,
+          "17.64159870147705"
+        ]
+      ],
+      "monitoring_rules": [
+        {
+          "alert": "PhoenixMonitoringEndpointUnavailable",
+          "state": "inactive",
+          "health": "ok"
+        },
+        {
+          "alert": "PhoenixMonitoringSupervisorStale",
+          "state": "inactive",
+          "health": "ok"
+        },
+        {
+          "alert": "PhoenixMonitoringRecoveryNeedsAttention",
+          "state": "inactive",
+          "health": "ok"
+        }
+      ],
+      "security_finding_rules": [
+        {
+          "alert": "PhoenixAutomationSecurityFindings",
+          "state": "firing",
+          "health": "ok"
+        }
+      ],
+      "grafana": {
+        "expires": "Nov 29 00:26:43 2026 GMT",
+        "days_remaining": 29.92,
+        "renewal_acceptance": {
+          "renewed": true,
+          "expires": "Nov 29 00:26:43 2026 GMT",
+          "private_key_retained_on_host": true,
+          "grafana_healthy": true,
+          "readiness": {
+            "healthy": true,
+            "attempts": 8,
+            "last_error_type": null,
+            "http_status": 200,
+            "elapsed_seconds": 7.013
+          }
+        }
+      }
+    }
+  },
+  "browser": {
+    "captured_at": 1793326032.2780204,
+    "views": [
+      {
+        "width": 1440,
+        "coverage_api_http": 200,
+        "guardian_state": "healthy",
+        "guardian_age_seconds": 43,
+        "source_count": 19,
+        "supervision_label_visible": true,
+        "undefined_label_visible": false,
+        "findings_still_visible": true,
+        "updates_stale_label_visible": false,
+        "update_summary_ready": true,
+        "update_summary_visible": true,
+        "unknown_reboot_owner_count": 0,
+        "version_label": "Version R69.5",
+        "overview_samples": [
+          {
+            "at": 1793325890.530707,
+            "service_card_unverified": false,
+            "updates_card_unverified": false
+          },
+          {
+            "at": 1793325905.5447176,
+            "service_card_unverified": false,
+            "updates_card_unverified": false
+          },
+          {
+            "at": 1793325920.5621004,
+            "service_card_unverified": false,
+            "updates_card_unverified": false
+          },
+          {
+            "at": 1793325935.5724869,
+            "service_card_unverified": false,
+            "updates_card_unverified": false
+          },
+          {
+            "at": 1793325950.580657,
+            "service_card_unverified": false,
+            "updates_card_unverified": false
+          },
+          {
+            "at": 1793325965.5886648,
+            "service_card_unverified": false,
+            "updates_card_unverified": false
+          },
+          {
+            "at": 1793325980.6035182,
+            "service_card_unverified": false,
+            "updates_card_unverified": false
+          },
+          {
+            "at": 1793325995.618765,
+            "service_card_unverified": false,
+            "updates_card_unverified": false
+          },
+          {
+            "at": 1793326010.630489,
+            "service_card_unverified": false,
+            "updates_card_unverified": false
+          },
+          {
+            "at": 1793326025.6442971,
+            "service_card_unverified": false,
+            "updates_card_unverified": false
+          }
+        ],
+        "javascript_errors": 0,
+        "server_error_responses": 0
+      },
+      {
+        "width": 390,
+        "coverage_api_http": 200,
+        "guardian_state": "healthy",
+        "guardian_age_seconds": 4,
+        "source_count": 19,
+        "supervision_label_visible": true,
+        "undefined_label_visible": false,
+        "findings_still_visible": true,
+        "updates_stale_label_visible": false,
+        "update_summary_ready": true,
+        "update_summary_visible": true,
+        "unknown_reboot_owner_count": 0,
+        "version_label": "Version R69.5",
+        "overview_samples": [
+          {
+            "at": 1793326032.171228,
+            "service_card_unverified": false,
+            "updates_card_unverified": false
+          }
+        ],
+        "javascript_errors": 0,
+        "server_error_responses": 0
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "screenshots/collector-supervision.png",
+        "route": "/#security-coverage",
+        "captured_at": 1793325886.6901238,
+        "caption": "Deployed collector supervision with current source evidence; integrity findings stay visible and an offline Range scanner is not counted as active scan coverage. Address and identity redaction applied before capture."
+      },
+      {
+        "file": "screenshots/update-readiness.png",
+        "route": "/#updates",
+        "captured_at": 1793325888.673519,
+        "caption": "Current guarded update scheduling and readiness after release of obsolete holds. Readiness is not a completed installation result. Address and identity redaction applied before capture."
+      }
+    ],
+    "limits": "Authenticated deployed UI; browser TLS exception, so this visual check does not prove browser certificate trust. No operational controls executed. Screenshot pixels were reviewed locally, but automatic approval review did not accept publication; no image files are exported."
+  },
+  "focused_tests": {
+    "count": 80,
+    "result": "PASS",
+    "command": "python3 -B -m unittest discover -s source -p 'test_*.py' -q"
+  },
+  "limits": [
+    "Seven-day workflow observation not yet complete",
+    "Three integrity findings preserved; no baseline acceptance or malware-free claim",
+    "No cold-boot, disruptive failover or full restore test in this repair",
+    "Readiness is not evidence of a new package installation",
+    "Cerberus and RelayX firmware updates remain manual",
+    "Independent alert rule state verified; out-of-band email delivery not established",
+    "Overlay root apply and full clean-room rebuild not tested"
+  ],
+  "security_alert_deployment": {
+    "observed_at": 1793326722.273168,
+    "native_reload": "PASS",
+    "promql_parse": "PASS",
+    "rule": {
+      "name": "PhoenixAutomationSecurityFindings",
+      "state": "pending",
+      "health": "ok"
+    },
+    "service_restarted": false,
+    "baseline_changed": false,
+    "before_sha256": "8fa25bf81138f66a3cbedcd49911c3510960fb8df2442af6055cf0ca94208e27",
+    "after_sha256": "b233b0ee95d761db0485b1794728a36444c55cfb178bd6189cc4b8d694c65488"
+  },
+  "image_publication": "HELD locally by automatic approval review; no image files included"
+}

@@ -74,3 +74,7 @@ A NAS shutdown can affect guest data even if guest boot disks are local. A host 
 [Storage network observations](../../automation/storage-network/README.md) refresh each minute and lose current status after three minutes. [Update readiness](../../automation/internet-update-readiness/README.md) refreshes every fifteen minutes and issues expiring host-bound permits. These jobs report failures and maintenance holds rather than turning missing evidence green.
 
 Related: [Infrastructure index](README.md) · [Security services](security.md) · [Storage](storage.md)
+
+## Keep observation running during maintenance
+
+Use the [collector autonomy runbook](../../implementations/monitoring/collector-autonomy/README.md) for the current registry, producer deadlines, guardian supervision, independent MON checks, update readiness and rollback. Do not re-enable obsolete dated recovery writers or erase real integrity findings. The existing watchdog/exporter are reused; no new VM or listener is needed.
