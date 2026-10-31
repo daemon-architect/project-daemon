@@ -187,3 +187,8 @@ The [current implementation](../../implementations/monitoring/collector-autonomy
 ## Native integrity validation — 30 October
 
 [Implementation and operator walkthrough](../../implementations/monitoring/integrity-validation/README.md): the existing daily worker adds file-metadata and account/SELinux evidence; the existing five-minute management probe completes only the fixed nginx syntax check. Strict aggregate forwarding excludes raw paths/account output. Phoenix R69.6 separates current workflow execution from retained security findings and displays the underlying counts/checks. The daily sandbox and original AIDE baselines are unchanged. Native units, real UI acceptance, 42 tests, limits and rollback are linked directly.
+
+
+## Native account-state provisioning — 30 October
+
+[Source, eight tests, native rule, command-level deployment/rollback and acceptance](../../implementations/monitoring/rpc-account-state/README.md). The guarded one-time provisioner creates only the locked RPC account state directory and an exact boot tmpfiles rule. It refuses unknown accounts, network storage, unsafe parents, enabled RPC and conflicting files. Existing daily checks and the five-minute observer expose failures; native boot machinery recreates the directory. All three native account checks now pass. No AIDE baseline or account authentication was changed.
