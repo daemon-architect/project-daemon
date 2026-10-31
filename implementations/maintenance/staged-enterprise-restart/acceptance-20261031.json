@@ -1,0 +1,86 @@
+{
+  "status": "SCHEDULED_NOT_EXECUTED",
+  "scheduled_local": "2026-11-01T04:00:00-05:00",
+  "scheduled_utc": "2026-11-01T09:00:00Z",
+  "timer_active": true,
+  "timer_waiting": true,
+  "coordinator_sha256": "8ea4f0dc93affe09f818339ededb58c600bee33fe35d537d6de646d07677a62a",
+  "transport_sha256": "e82af4ae630e9aa05be50d276b5f797faaedf8b50179958b4e6347484f036926",
+  "tests_passed": 36,
+  "workflow_observation_at": 1793480648.8596373,
+  "workflow_issue_count": 0,
+  "unavailable_hosts": 0,
+  "security_finding_count": 3,
+  "native_calendar_schedules": [
+    {
+      "name": "daemon-argus-attention",
+      "active": true,
+      "last_trigger": "Sat 2026-10-31 17:04:00 EDT",
+      "next": "Sat 2026-10-31 17:05:00 EDT"
+    },
+    {
+      "name": "daemon-security-intelligence-delta",
+      "active": true,
+      "last_trigger": "Sat 2026-10-31 17:04:00 EDT",
+      "next": "Sat 2026-10-31 17:05:00 EDT"
+    },
+    {
+      "name": "daemon-security-intelligence-timeline",
+      "active": true,
+      "last_trigger": "Sat 2026-10-31 17:04:00 EDT",
+      "next": "Sat 2026-10-31 17:05:00 EDT"
+    },
+    {
+      "name": "daemon-security-operator-brief",
+      "active": true,
+      "last_trigger": "Sat 2026-10-31 17:04:00 EDT",
+      "next": "Sat 2026-10-31 17:05:00 EDT"
+    },
+    {
+      "name": "daemon-security-situation-aggregator",
+      "active": true,
+      "last_trigger": "Sat 2026-10-31 17:04:00 EDT",
+      "next": "Sat 2026-10-31 17:04:30 EDT"
+    },
+    {
+      "name": "daemon-security-synthesis",
+      "active": true,
+      "last_trigger": "Sat 2026-10-31 17:04:00 EDT",
+      "next": "Sat 2026-10-31 17:05:00 EDT"
+    },
+    {
+      "name": "daemon-security-temporal-baseline",
+      "active": true,
+      "last_trigger": "Sat 2026-10-31 17:04:00 EDT",
+      "next": "Sat 2026-10-31 17:05:00 EDT"
+    }
+  ],
+  "wazuh_manager_active": true,
+  "wazuh_running_daemons": 9,
+  "installation_hold_retained": true,
+  "original_integrity_baselines_changed": false,
+  "postboot_acceptance_completed": false,
+  "whole_environment_rebuild_accepted": false,
+  "limits": [
+    "No future reboot or postboot result is claimed.",
+    "No external management-client, playback, restore, or full detection-pipeline acceptance was performed.",
+    "The ongoing recovery replica is not yet a newly verified recovery set."
+  ],
+  "media_kernels_verified": {
+    "PLEX-01": {
+      "available": true,
+      "kernel": "6.12.0-211.69.1.el10_2.x86_64"
+    },
+    "MEDIA-OPS-01": {
+      "available": true,
+      "kernel": "6.12.0-211.69.1.el10_2.x86_64"
+    },
+    "MEDIA-DOWNLOAD-01": {
+      "available": true,
+      "kernel": "6.12.0-211.69.1.el10_2.x86_64"
+    }
+  },
+  "pending_kernel_activations": 1,
+  "kernel_source_sha256": "6924ff16b0780404e139ae9242c08b06ebe474892ac3f4b45d7a609df3a0173d",
+  "native_result_recorder_deployed": true
+}

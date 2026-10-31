@@ -1,0 +1,13 @@
+[Unit]
+Description=Verify the approved Forge kernel maintenance after boot
+After=pve-guests.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-kernel-maintenance verify
+TimeoutStartSec=25min
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -10,6 +10,16 @@ Start with the problem and execution owner. Then follow input → checks → eff
 
 Each walkthrough identifies the decision, permitted changes, stop conditions, retained evidence and rollback limits. The adjacent component runbook contains exact deployment prerequisites and commands. Placeholders require protected local values. No successful receipt should be fabricated to make a gate pass. The [system pages](../infrastructure/README.md) explain the upstream/downstream effects.
 
+## Staged Enterprise restart
+
+**Problem and decision.** Cached cluster status rejected an already completed guest shutdown. The replacement uses the live node QEMU API, records prequiesced guests and keeps installations held on abort. The coordinator runs natively on daemon-ops; Forge owns the final shutdown and independent postboot verifier, so stopping the coordinator VM does not abandon acceptance.
+
+**Workflow.** Verify reviewed source hashes and the one-shot window; hold installation and pause owned schedules; gracefully stop nine guests and unmount network storage; reboot/check Cerberus, RelayX, Arrakis and Caladan; restore/check actual providers; hand off the two remaining guest shutdowns and host reboot; require real kernels, mounts, trusted Phoenix HTTPS and fresh workflow evidence before restoring the original installation-policy value. A stop condition restores only the original cohort through existing storage guards. It never force-stops a guest or substitutes an empty local directory.
+
+**Related readiness repairs.** The central probe now counts unresolved fresh integrity receipts after a reboot removes failed-unit history, without double-counting the same unit. Seven security timers use calendar recurrence; Wazuh manager has a longer measured startup budget and bounded retries. These do not accept integrity differences, bypass security gates or prove fresh ingestion.
+
+**Inspect and operate:** [Coordinator and sources](../../implementations/maintenance/staged-enterprise-restart/README.md), [native units and exact commands](../../implementations/maintenance/staged-enterprise-restart/RUNBOOK.md), [dated scheduled-state receipt](../../implementations/maintenance/staged-enterprise-restart/acceptance-20261031.json). The November 1, 04:00 Eastern reboot remains scheduled; completion and clean-environment rebuild are not claimed.
+
 ## Proton profile switching
 
 **Problem and decision.** Selecting a new outbound provider must preserve management WireGuard and keep acquisition from exposing the ordinary ISP path. A browser must not receive or directly execute provider key material. [Cerberus](../infrastructure/cerberus.md) owns the tunnel; CTRL coordinates the hold.

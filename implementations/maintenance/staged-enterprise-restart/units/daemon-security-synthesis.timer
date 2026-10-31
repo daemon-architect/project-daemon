@@ -1,0 +1,11 @@
+[Unit]
+Description=PROJECT DAEMON Security Intelligence Synthesis Timer
+
+[Timer]
+OnBootSec=65s
+OnCalendar=*-*-* *:*:00
+AccuracySec=5s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

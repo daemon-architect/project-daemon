@@ -1,0 +1,26 @@
+{
+  "created_at": "<CURRENT_UNIX_TIME>",
+  "boot_id": "<CURRENT_FORGE_BOOT_ID>",
+  "running_kernel": "<CURRENT_UNAME_RELEASE>",
+  "required_kernel": "7.0.14-26-pve",
+  "required_media_kernel": "6.12.0-211.69.1.el10_2.x86_64",
+  "controller": "<CONTROLLER_MANAGEMENT_ADDRESS>",
+  "expected_vmids": [
+    100,
+    501,
+    521,
+    522,
+    523,
+    525,
+    529,
+    531,
+    532,
+    540,
+    541
+  ],
+  "resume_units": [
+    "pvescheduler.service",
+    "daemon-media-boot-recovery.timer",
+    "daemon-caladan-replica.service"
+  ]
+}

@@ -1,8 +1,6 @@
 # Forge — compute and recovery
 
-> **October 27 operating checkpoint:** Forge-02 management has not returned after the scheduled restart. Its current boot stage cannot be verified remotely, and the operator is away without physical access. Both links are physically up, with one switch-selected fallback member and a defaulted LACP partner; the cause remains unverified. Forge-01 was not rebooted and remains quorate with the Arrakis witness. Further installation work is held. [Observed outcome and guarded schedule recovery](../../assessments/full-infrastructure-restart/2026-10-27/README.md#actual-outcome-and-recovery--october-27).
-
-The current link failure is more specific than physical carrier: the LACP peer is defaulted and neither alternative management path recovered the host. [Remote diagnosis, original-state restoration and exact remaining limits](../../assessments/full-infrastructure-restart/2026-10-27/README.md#missing-lacp-negotiation-bounded-remote-diagnosis).
+> **31 October current state:** Forge-01 is the active virtualization host, with normal single-node quorum (one expected and one present vote). Eleven Enterprise guests are running. The earlier maintenance attempt restored its guests but did not reboot Forge; the cached cluster-status gate is repaired. A staged infrastructure restart is armed for **1 November, 04:00 Eastern**. [Current source, readiness and postboot acceptance procedure](../../implementations/maintenance/staged-enterprise-restart/README.md). This scheduled operation has not yet passed boot acceptance.
 
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
@@ -12,18 +10,17 @@ The current link failure is more specific than physical carrier: the LACP peer i
 | Need | Direct guide |
 |---|---|
 | Forge-01 hardware, workload placement and physical paths | [Forge-01](forge-01.md) |
-| Forge-02 R430, RAID/LVM, active members and enrollment | [Forge-02](forge-02.md) |
-| Cluster voting and witness dependencies | [Cluster procedure](../runbooks/forge-cluster-quorum.md) |
+| Current quorum and coordinated maintenance | [Native restart preflight and acceptance](../../implementations/maintenance/staged-enterprise-restart/RUNBOOK.md) |
 | Backup pruning and exact deletion guards | [Automation walkthrough](../reference/automation.md#workload-backup-pruning) |
 | Host updates, observer, certificates and configuration backup | [Automation walkthrough](../reference/automation.md#hypervisor-and-enrollment-automation) |
 | Every guest's recorded resources and OS evidence | [Rebuild inventory](../../implementations/proxmox/rebuild-inventory/README.md) |
-| Why the design uses local boot and separate witness | [Compute decisions](../decisions/README.md#compute-and-quorum) |
+| Why infrastructure boot stays local | [Compute decisions](../decisions/README.md#compute-and-quorum); older cluster receipts retain their dates |
 
 ## Purpose and services
 
-Forge-01 and Forge-02 are the Proxmox members of the DAEMON cluster. Forge-01 hosts the established enterprise and exercise workloads; guest placement must be read per node. It provides virtual CPU, memory, disks and network interfaces; guest lifecycle operations; backup creation; and temporary isolated restores. Phoenix exposes selected observations and guarded operations, while Proxmox remains the execution authority.
+Forge-01 hosts the established Enterprise and exercise workloads. The current accepted compute scope is this active host; normal single-node quorum is verified before maintenance. It provides virtual CPU, memory, disks and network interfaces; guest lifecycle operations; backup creation; and temporary isolated restores. Phoenix exposes selected observations and guarded operations, while Proxmox remains the execution authority.
 
-For Forge-01, the recorded hardware inventory identifies **two Intel Xeon E5-2690 v4 CPUs: 28 physical cores and 56 threads total**. That is an inventory observation, not a current free-capacity measurement. A newly acquired GTX 1660 SUPER is a proposed Plex accelerator; installation and passthrough have not been verified. Memory, available slots, GPU power and riser compatibility must be checked before a hardware change.
+For Forge-01, the recorded hardware inventory identifies **two Intel Xeon E5-2690 v4 CPUs: 28 physical cores and 56 threads total**. That is an inventory observation, not a current free-capacity measurement. GPU acceleration is not an accepted part of the current configuration; installation and passthrough have not been verified. Memory, available slots, GPU power and riser compatibility must be checked before a hardware change.
 
 | Workload group | Functional purpose | Important dependency |
 |---|---|---|
@@ -48,7 +45,7 @@ This table describes roles, not a claim that every listed guest is powered on. E
 
 [![Forge physical storage uplink](../diagrams/storage-paths.svg)](../diagrams/storage-paths.svg)
 
-Current 24 October kernel and switch evidence maps `vmbr0.80` through `vmbr0` and `nic5` to RelayX `sfp-sfpplus4`. Both physical ends negotiated 10 Gb/s; the switch reports full duplex and hardware offload. All inspected NFS/CIFS stores route through this VLAN 80 interface without a gateway. The separate `nic1/vmbr1` path is not this storage route. [Detailed evidence and protocols](../showcase/architecture.md#2-physical-storage-transport).
+The dated 24 October kernel and switch evidence maps `vmbr0.80` through `vmbr0` and `nic5` to RelayX `sfp-sfpplus4`. Both physical ends negotiated 10 Gb/s; the switch reports full duplex and hardware offload. All inspected NFS/CIFS stores route through this VLAN 80 interface without a gateway. The separate `nic1/vmbr1` path is not this storage route. [Detailed evidence and protocols](../showcase/architecture.md#2-physical-storage-transport).
 
 ## Backup versus tested recovery
 
@@ -69,8 +66,8 @@ The recurring MON eligibility scheduler checks daily; a restore becomes due afte
 
 Before a NAS outage, identify active guest disks, external mounts, backup tasks and application writers. Before a Forge shutdown, stop dependent guests while storage and logging remain available. Do not assume a retained old disk is a current rollback target after the new disk has accepted writes.
 
-Forge-02 is a Dell R430 and is already joined to Forge-01. QUORUM-01 runs on Arrakis and provides the third vote. Automatic guest failover is not enabled. The witness shares site power and network dependencies, and quorum does not replace shared-storage availability. [Cluster configuration, commands and acceptance](../runbooks/forge-cluster-quorum.md).
+The October 31 preflight verifies single-node quorum: one expected vote, one present vote, no active qdevice and no configured HA resource. There is no automatic guest failover. NAS availability and guest/application startup remain separate dependencies; quorum alone does not establish either.
 
-The initial cluster receipt described an empty Forge-02. A later running guest is recorded in the [runtime-check outcome](../../assessments/full-infrastructure-restart/README.md); do not use the empty-host assumption for maintenance. The [26 October connection reference](../showcase/network-map-reference.md) identifies Forge-02's two active 1 Gb LACP members.
+The [native staged restart](../../implementations/maintenance/staged-enterprise-restart/README.md) preserves the original running cohort, uses graceful-only stops and leaves installation held on abort. Its independent boot verifier checks actual mounts, kernels, service state and fresh workflow evidence. The scheduled November 1 result and isolated whole-environment reconstruction remain pending.
 
 Related: [Infrastructure index](README.md) · [Storage dependencies](storage.md) · [Operating schedule](operations.md)

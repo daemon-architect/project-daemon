@@ -1,0 +1,121 @@
+{
+  "purpose": "Reviewed source, units, templates and dated scheduled-state evidence; no protected populated configuration.",
+  "files": [
+    {
+      "file": "README.md",
+      "sha256": "1af88796be513244f82d594d5e0133a96db891be72acf3a2d99daec1b3732dbe"
+    },
+    {
+      "file": "RUNBOOK.md",
+      "sha256": "b6a617403972db2380665f83978eafeb28e7fae82d92307da812a592014b8280"
+    },
+    {
+      "file": "acceptance-20261031.json",
+      "sha256": "8509ec6e47cb9413e8fe32112dc3f05d6d7954a78102745c05d6d9831bdc7e6c"
+    },
+    {
+      "file": "kernel-plan.example.json",
+      "sha256": "c14f0f0a705ea691bb9e6e727e02dc2b32834a2897bb1f19285812ded8bc7ad4"
+    },
+    {
+      "file": "plan.example.json",
+      "sha256": "1da4645ea038319d75c9887983f7156df6677502591b21bdbe9fda0b00c5b293"
+    },
+    {
+      "file": "platforms.json",
+      "sha256": "b5d4c2caa62f6a4407937fe058ac9891f7af5a592a7f5edebf6f8591600c96de"
+    },
+    {
+      "file": "source/automation_probe.py",
+      "sha256": "7e51b7e9d69e1591bd3886e2e071ab7f99f53c946d032713bdc895f4297584e6"
+    },
+    {
+      "file": "source/environment_maintenance.py",
+      "sha256": "8ea4f0dc93affe09f818339ededb58c600bee33fe35d537d6de646d07677a62a"
+    },
+    {
+      "file": "source/kernel_maintenance.py",
+      "sha256": "6924ff16b0780404e139ae9242c08b06ebe474892ac3f4b45d7a609df3a0173d"
+    },
+    {
+      "file": "source/record_restart_result.py",
+      "sha256": "832690dc0b979a6574fb9a1345954006131b3a6f37047ced8ff204cf56fc2342"
+    },
+    {
+      "file": "source/repair_security_timers.py",
+      "sha256": "a0636863f4b8e8469435cc8775402137554da5f8446e16379dabe4c1b5bdacb7"
+    },
+    {
+      "file": "source/repair_wazuh_manager.py",
+      "sha256": "b784c4eb326a5391a4d5e0b05b7d3cf2f86ff04194df6a32dbb3f22dca64e3be"
+    },
+    {
+      "file": "source/test_environment_maintenance.py",
+      "sha256": "a9a64d5394337b6e9a4c19606637579f2634ea6bbcc718c79955c18da1bd863f"
+    },
+    {
+      "file": "source/test_kernel_maintenance.py",
+      "sha256": "23974769eee59775bbf20951767e1b6c0ef89c251f0da38c8ca23eb6aeb013ac"
+    },
+    {
+      "file": "source/test_persistent_integrity.py",
+      "sha256": "647aecf8671dfb95d132427a97b155d27cae1ca718824b5e645625d91febe289"
+    },
+    {
+      "file": "source/test_record_restart_result.py",
+      "sha256": "8a00d0803b15a7751db13d2e06df63c2c546ae389401f23b1a9441e3e4ba4008"
+    },
+    {
+      "file": "source/test_transport.py",
+      "sha256": "c9b32ba6109164afb5523720d3fec21393d5eadd41e20b0ed2acf43f400b0c1a"
+    },
+    {
+      "file": "source/transport.py",
+      "sha256": "e82af4ae630e9aa05be50d276b5f797faaedf8b50179958b4e6347484f036926"
+    },
+    {
+      "file": "units/daemon-argus-attention.timer",
+      "sha256": "ec8b9f04a17f513f62233233672f646b854fba2d103342bbbcb8629195486daf"
+    },
+    {
+      "file": "units/daemon-environment-restart-20261101.service",
+      "sha256": "55c94bea8381936205580d5a2222aef3a82a68c4de60f5b9f9d0e0ecf1a22297"
+    },
+    {
+      "file": "units/daemon-environment-restart-20261101.timer",
+      "sha256": "602d3aa6a90bf3ac090b7cd4f9722d04f2c0b1eb41b5200db1148c054ed0c7c8"
+    },
+    {
+      "file": "units/daemon-kernel-maintenance-verify.service",
+      "sha256": "bf9ec942fcd79bdb22486bc25abcf8fb9410480f99cacb3ec95cca3c4a00ddb8"
+    },
+    {
+      "file": "units/daemon-security-intelligence-delta.timer",
+      "sha256": "d6152ca2d1a6dea7ec00944dabc4ccb6ea597f038e09e0dedc6a40e7efc275e8"
+    },
+    {
+      "file": "units/daemon-security-intelligence-timeline.timer",
+      "sha256": "accb32bd3f65f9c0ce0bb37da2251fd98e04902cc1d4b176feb9b386f317e2ae"
+    },
+    {
+      "file": "units/daemon-security-operator-brief.timer",
+      "sha256": "0a044e2683ce5d2cae52d9d71e241fe6ba85ed69f719ea6d42d14bcd8300809d"
+    },
+    {
+      "file": "units/daemon-security-situation-aggregator.timer",
+      "sha256": "0a6f1d83b868cd04e82adb6314680d773517a284aed564931509e612011f23d4"
+    },
+    {
+      "file": "units/daemon-security-synthesis.timer",
+      "sha256": "af532ec20083efb748d0dd1b41b3ff456848f7c2f0c7c22889e788ec0f796dc3"
+    },
+    {
+      "file": "units/daemon-security-temporal-baseline.timer",
+      "sha256": "0b27b0ea42fc7050488be20e6c6708f64eb5459d5a5db32bccd99b1b8e4a9bf9"
+    },
+    {
+      "file": "units/wazuh-manager-boot-recovery.conf",
+      "sha256": "6a6f74b5d185c944645c06e553d980562eedeae86302c0ad7c2d86f6fc157770"
+    }
+  ]
+}
