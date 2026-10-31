@@ -54,3 +54,8 @@ This is an overlay for the existing environment. It supplies the changed product
 ## 30 October: account checks reconciled
 
 [Native boot rule, guarded provisioner, source/tests and dated acceptance](../rpc-account-state/README.md) resolve the three media missing-home warnings. The existing observer and independent monitoring contracts remain unchanged. All three account checks pass; the separate AIDE findings remain visible.
+
+
+## 31 October: publisher-file evidence
+
+[Daily read-only publisher audit and R69.7 integration](../publisher-provenance/README.md) reuse this five-minute observer, API and independent supervision. The root-private producer supplies only bounded per-app evidence; missing/invalid/stale results are unavailable. The new timer has a real future deadline and successful native completion. Original AIDE findings and the seven-day requirement remain intact.

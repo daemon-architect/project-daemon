@@ -1,0 +1,140 @@
+{
+  "observed_at": 1793420318.1783292,
+  "state": "deployed_and_verified_with_reference_absence_retained",
+  "apps": [
+    {
+      "app": "Sonarr",
+      "version_components": [
+        4,
+        0,
+        20,
+        3014
+      ],
+      "observed_at": 1793419939.15284,
+      "state": "matches_reference",
+      "counts": {
+        "matches": 766,
+        "different": 0,
+        "missing": 0,
+        "unreadable": 0,
+        "unexpected": 0
+      },
+      "aide_paths_matching_reference": 766,
+      "publisher_sha256": "1fc48544b5a3401b2fc3df8d0642c1e6a73a28e41a351169edd9cd8f54770db5",
+      "reference_antivirus_passed": true,
+      "signature_age_seconds": 78075.27161,
+      "baseline_changed": false
+    },
+    {
+      "app": "Radarr",
+      "version_components": [
+        6,
+        4,
+        4,
+        10685
+      ],
+      "observed_at": 1793420049.4662435,
+      "state": "matches_reference",
+      "counts": {
+        "matches": 760,
+        "different": 0,
+        "missing": 0,
+        "unreadable": 0,
+        "unexpected": 0
+      },
+      "aide_paths_matching_reference": 760,
+      "publisher_sha256": "a1d726129535e739d4efaf93b5fdd771bb1c78349f55ceac70e365e37b5a12a3",
+      "reference_antivirus_passed": true,
+      "signature_age_seconds": 78331.845669,
+      "baseline_changed": false
+    },
+    {
+      "app": "Prowlarr",
+      "version_components": [
+        2,
+        7,
+        0,
+        5723
+      ],
+      "observed_at": 1793420156.9363015,
+      "state": "review_required",
+      "counts": {
+        "matches": 512,
+        "different": 0,
+        "missing": 242,
+        "unreadable": 0,
+        "unexpected": 0
+      },
+      "aide_paths_matching_reference": 512,
+      "publisher_sha256": "d65cb9fb442a8a3ded055d7027db9a08f519acb7908c7afe72175aa7c337783c",
+      "reference_antivirus_passed": true,
+      "signature_age_seconds": 78442.14261,
+      "baseline_changed": false
+    }
+  ],
+  "native_unit": {
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "MemoryPeak": "1857179648",
+    "CPUUsageNSec": "457829499000",
+    "LoadState": "loaded",
+    "ActiveState": "inactive"
+  },
+  "native_timer": {
+    "NextElapseUSecRealtime": "Sat 2026-10-31 07:14:58 UTC",
+    "ActiveState": "active",
+    "UnitFileState": "enabled"
+  },
+  "cache_bytes": 305504045,
+  "source_sha256": {
+    "/usr/local/sbin/daemon-media-provenance": "a2b4920fc2376b2fee3f2c829c351e706ed4bf8a00ff0147cb4dd4058465fd82",
+    "/etc/systemd/system/daemon-media-provenance.service": "f0ea44429f5457c3c3a91cd8bc9a77ca86ffbe569878a3587a909208fab6d6be",
+    "/etc/systemd/system/daemon-media-provenance.timer": "ac129dfe1e19becdcc0503a5030c0eab4f6caf023c2cb1445f25a1d47b70623b"
+  },
+  "candidate_consumers": 12,
+  "consumer_workflow_issues": 0,
+  "browser": {
+    "observed_at": 1793420667.4925294,
+    "views": [
+      {
+        "width": 1440,
+        "ui_version": "Version R69.7",
+        "publisher_panels": 1,
+        "publisher_three_apps_visible": true,
+        "publisher_missing_count_visible": true,
+        "publisher_limit_visible": true,
+        "details_remain_open": true,
+        "horizontal_overflow_pixels": 0,
+        "javascript_errors": 0,
+        "workflow_issue_count": 0,
+        "security_finding_count": 3,
+        "source_count": 19
+      },
+      {
+        "width": 390,
+        "ui_version": "Version R69.7",
+        "publisher_panels": 1,
+        "publisher_three_apps_visible": true,
+        "publisher_missing_count_visible": true,
+        "publisher_limit_visible": true,
+        "details_remain_open": true,
+        "horizontal_overflow_pixels": 0,
+        "javascript_errors": 0,
+        "workflow_issue_count": 0,
+        "security_finding_count": 3,
+        "source_count": 19
+      }
+    ],
+    "client_tls_trust_verified": false,
+    "screenshots_published": false
+  },
+  "tests": 72,
+  "installed_bytes_match": 2038,
+  "restored_vendor_files": false,
+  "baseline_accepted": false,
+  "limits": [
+    "Matching publisher bytes do not attest metadata, historic authorization, runtime CVEs or absence of malware.",
+    "Prowlarr updater reference absence remains counted; no live update/rollback was exercised.",
+    "Original three AIDE findings remain; seven-day/recovery/full rebuild acceptance is separate."
+  ]
+}

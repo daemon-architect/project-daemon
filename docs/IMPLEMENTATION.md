@@ -445,3 +445,8 @@ The following links are generated from repository files. Consult each component 
 ## Locked-account state repair — 30 October
 
 [Actual provisioner, native boot rule, exact prerequisites/deployment/rollback, eight safety tests and dated end-to-end evidence](../implementations/monitoring/rpc-account-state/README.md). This fixes one missing state directory on each media host while preserving locked accounts, disabled RPC and original integrity baselines. It uses the existing daily worker, observer, Phoenix R69.6 and MON; it adds no resident agent.
+
+
+## Publisher-file verification — 31 October
+
+[Source, native daily worker/units, exact prerequisites/deployment/rollback, 72 tests and real native/UI acceptance](../implementations/monitoring/publisher-provenance/README.md). This verifies exact installed versions against digest- and antivirus-checked publisher archives without installing or running them. It reuses existing UID egress protection, observer/API and Phoenix R69.7. The source and runbook distinguish reference absence, current-CVE assessment and historical change authorization.
