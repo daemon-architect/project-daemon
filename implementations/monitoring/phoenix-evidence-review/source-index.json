@@ -1,0 +1,90 @@
+{
+  "observed_date": "2026-10-31",
+  "scope": "R69.7 to R69.8 existing-install overlay; complete clean bootstrap is not supplied",
+  "source": [
+    {
+      "export": "source/evidence_time.py",
+      "origin": "api/evidence_time.py",
+      "treatment": "Exact deployed source",
+      "sha256": "e8808c5cbcfb3cd17d86ae6700997d040426e68205e0c9a57fb04ff817796828"
+    },
+    {
+      "export": "source/ui_helpers.js",
+      "origin": "web/api.js",
+      "treatment": "Exact deployed helper definitions",
+      "sha256": "b56210ba5e34b329d731ff3133e491ae1c0072bb17666e9af4f7317a13463f5f"
+    },
+    {
+      "export": "source/patch_review.py",
+      "origin": "review overlay",
+      "treatment": "Narrow reviewed transformations; original site bundle not exported",
+      "sha256": "2722942b6e6b6617d4ded7d14df7c4243051dbe61a25c8373dbe87a36a463acc"
+    },
+    {
+      "export": "source/server_contract_excerpt.py",
+      "origin": "api/server.py",
+      "treatment": "Actual function bodies; only site addresses replaced",
+      "sha256": "6be9764c480b906ab62420d1ca5738bca9b3c90816d385c1c8c0274b49971101"
+    },
+    {
+      "export": "source/interaction_contract.js",
+      "origin": "web/command.js",
+      "treatment": "Actual function bodies; test-only excerpt",
+      "sha256": "0ff6ffb3af30314518eb15346a5e0edd88ee98e9bb0ff0d46b337275f81b73d2"
+    },
+    {
+      "export": "source/apply_overlay.py",
+      "origin": "review workspace",
+      "treatment": "Regression test, reconstruction or guarded deployment helper; see RUNBOOK.md",
+      "sha256": "035c9856dc46af843962f15b8ff6a29ed46dbff085e92d907cbc50f98d04fde3"
+    },
+    {
+      "export": "source/build_overlay.py",
+      "origin": "review workspace",
+      "treatment": "Regression test, reconstruction or guarded deployment helper; see RUNBOOK.md",
+      "sha256": "2c846d65d84a76c830e61ae20610e8d3afabf25118fd6514cbcff3ea8e71e0a0"
+    },
+    {
+      "export": "source/test_api_contracts.py",
+      "origin": "review workspace",
+      "treatment": "Regression test, reconstruction or guarded deployment helper; see RUNBOOK.md",
+      "sha256": "f775186114a9eefa3a1fa040842fad08038e5a2d0a7c562765a753133e3304d1"
+    },
+    {
+      "export": "source/test_bootstrap.mjs",
+      "origin": "review workspace",
+      "treatment": "Regression test, reconstruction or guarded deployment helper; see RUNBOOK.md",
+      "sha256": "f016716bad8f6efa59e477fd33322c298041c9249758ef77157e16598d6eea4d"
+    },
+    {
+      "export": "source/test_deployment.py",
+      "origin": "review workspace",
+      "treatment": "Regression test, reconstruction or guarded deployment helper; see RUNBOOK.md",
+      "sha256": "c468c273aedbfe30b4897ae9a46e31404ddc0f7cc0ea33a3b76c5b757c0ae83e"
+    },
+    {
+      "export": "source/test_evidence_time.py",
+      "origin": "review workspace",
+      "treatment": "Regression test, reconstruction or guarded deployment helper; see RUNBOOK.md",
+      "sha256": "cf71e97612b3a649bad8aeb9458d1eb3f5b1df0f36b06ac50c4af65761c4bec4"
+    },
+    {
+      "export": "source/test_interactions.mjs",
+      "origin": "review workspace",
+      "treatment": "Regression test, reconstruction or guarded deployment helper; see RUNBOOK.md",
+      "sha256": "701e94eec6929b4ec7bdaac88d2a3ae90c4f8da234f6bbef9f202e615d65ab81"
+    },
+    {
+      "export": "source/test_source_dependencies.mjs",
+      "origin": "review workspace",
+      "treatment": "Regression test, reconstruction or guarded deployment helper; see RUNBOOK.md",
+      "sha256": "4ba85ed1415e7e7fb230d3b7874c3aab7802d2b08db7c8c976512244f9f02f6b"
+    },
+    {
+      "export": "source/test_ui_helpers.mjs",
+      "origin": "review workspace",
+      "treatment": "Regression test, reconstruction or guarded deployment helper; see RUNBOOK.md",
+      "sha256": "9ea327f9e6b7f4d90bb368c80dfdcbd0da8f7d82ba26bfd130ecf5eba389b5eb"
+    }
+  ]
+}

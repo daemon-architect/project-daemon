@@ -24,6 +24,10 @@ This is a reading and dependency order, not a whole-lab installer. [Source catal
 
 [Actual native worker, units, root upgrade entry points, inherited storage-guard templates, observer/UI source, explicit maintenance-resume procedure, forty tests and real captures](../implementations/monitoring/enterprise-boot-recovery/README.md). This closes the thirty-minute late-storage startup gap without overriding operator stops or normal quorum. It is an upgrade component; base storage/keys/guests and a complete clean Phoenix install remain separate prerequisites. Cold-boot acceptance was not repeated.
 
+## Phoenix evidence and interface overlay — October 31
+
+[Actual helper source, narrow R69.7 → R69.8 transformations, 66 regressions, native deployment/rollback and dated browser acceptance](../implementations/monitoring/phoenix-evidence-review/README.md). This corrects consumer interpretation and request dependencies without changing producer cadences, authentication or operation gates. A complete clean-controller bootstrap remains incomplete.
+
 ## Dated implementation references
 
 The sections below retain their original component scope. Later acceptance is summarized in [Status](CURRENT-STATUS.md); an older pending statement is not the current task queue.

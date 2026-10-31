@@ -197,3 +197,8 @@ The [current implementation](../../implementations/monitoring/collector-autonomy
 ## Publisher-file audit — 31 October
 
 [Implementation and command-level runbook](../../implementations/monitoring/publisher-provenance/README.md). Daily native timer → installed version → exact official bundle through the protected app UID → published SHA-256 and antivirus gates → no-extraction/no-follow file comparison → private receipt → existing five-minute observer → Phoenix R69.7. Root does not bypass the acquisition guard. Only bounded counters leave the host. Matching bytes never accept an AIDE baseline or imply current vulnerability clearance.
+
+
+## Phoenix evidence and refresh review
+
+[R69.8 implementation, tests and command-level deployment](../../implementations/monitoring/phoenix-evidence-review/README.md) follows producer → API envelope → UI state. Source timestamps outrank copied-file dates; future/unknown timestamps and producer stale flags cannot become current. Footer status describes only the current page requests and deferred rendering, not system health. Open controls retain their view; idle workspace hover no longer freezes refresh. Atlas checks/rollout load their registered stage dependencies. No producer threshold, update permit, authorization or action broker was relaxed.

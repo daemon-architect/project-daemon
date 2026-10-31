@@ -1,5 +1,7 @@
 # Unattended workflow observation
 
+> **31 October consumer follow-up:** [Phoenix R69.8 source and acceptance](../phoenix-evidence-review/README.md) preserve producer timestamp/stale semantics, page scope and focused controls. Existing observer schedules, source registry and retained findings are unchanged. Earlier version-specific receipts below are historical.
+
 > **Publisher-file follow-up — 31 October 2026:** [Native daily audit, guarded reference fetches, strict forwarding and R69.7 acceptance](../publisher-provenance/README.md). The existing observer discovers the new timer. Three app roots now have actual publisher-byte evidence; missing files and original AIDE findings remain visible. No application or baseline was replaced.
 
 > **Account-state follow-up — 30 October 2026:** [Actual guard, native boot rule, eight tests and end-to-end acceptance](../rpc-account-state/README.md). The three missing-home warnings are resolved without enabling RPC or accepting an integrity baseline. Current Linux observer scope remains 12 hosts; three AIDE findings remain review work.

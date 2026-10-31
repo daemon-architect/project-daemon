@@ -1,0 +1,26 @@
+{
+  "base": "R69.7",
+  "target": "R69.8",
+  "before": {
+    "api/alert_details.py": "4f1cbf1cb82ea158fec1567d28c2a8c99c6186b8fbb5d8a734aabbe76605cce9",
+    "api/server.py": "984fe3cb6caae24cd8ac35233a46971e9cc6b239190d9eff110554cabe568d36",
+    "api/evidence_time.py": null,
+    "api/lab_recovery.py": "b8e52e06df204827c1925f091511c22fe5510cb3684533e9f23b1b5a8b2df724",
+    "web/environment.js": "82f7385a78f4a7260d53c5712418737b8277a293aff48617c25a385e81557976",
+    "web/command.js": "d82388ddfd4057235c05de6c1b2850b93e5f72b236025cf2b60c1b12fc670bc1",
+    "web/investigation.js": "f1d0275a879699c0182b236df9351e79beb52136e19a110abda7133fab5cd9f4",
+    "web/api.js": "4aae00f9eb8d017ce90a30cf0e0fa9f1414efb3472c2ac0227b945d051bc3772",
+    "web/index.html": "b650dc6961ee52dc261ed9adfe45e01b38538077e254e26c1692453b38d6e11b"
+  },
+  "after": {
+    "api/alert_details.py": "fde3527aebc100bfbd81d03bdc64df96dd6c413eb3b8a185507fac47aedbbefd",
+    "api/server.py": "ae54483731a3375f4e41d3ee06d5202ac4a36e151cd71a7c5f86b1abdc38266a",
+    "api/evidence_time.py": "e8808c5cbcfb3cd17d86ae6700997d040426e68205e0c9a57fb04ff817796828",
+    "api/lab_recovery.py": "c05eb3de86b457d577bac4180b21d5d20bd60c7f36601c8ae1a667980ec40d40",
+    "web/environment.js": "b370e21d4b7085317f1d452d85739b62bce248fd8c5de95312a88acc55df5fa6",
+    "web/command.js": "f94320025e38812ed5b8bf476613ca62085366a5ddf134c7a4201587add9c510",
+    "web/investigation.js": "17fdd2163bd8eca76946ad785488da2d686714f39346a824b091edb52293663e",
+    "web/api.js": "ae9cff6442113522e6868fec5a2a2b11eb525ab3b72702375624bd15e5f0c835",
+    "web/index.html": "76be07ee592e82382f506e2008ce1dd60355c867ef759cfb98468f42ab42eac3"
+  }
+}

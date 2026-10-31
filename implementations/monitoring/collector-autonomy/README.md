@@ -1,5 +1,7 @@
 # Collector autonomy and guarded update scheduling
 
+> **31 October consumer follow-up:** [Phoenix R69.8 source and acceptance](../phoenix-evidence-review/README.md) preserve producer timestamp/stale semantics, page scope and focused controls. Existing observer schedules, source registry and retained findings are unchanged. Earlier version-specific receipts below are historical.
+
 Phoenix had current service processes but intermittently stale evidence. This component repairs the schedule, producer and consumer paths rather than extending stale-data thresholds. The deployed result was checked on October 29, 2026: 19 source contracts represented in independent MON metrics, current desktop/mobile views, no collector-recovery alert, and three integrity findings still visible.
 
 [Deployment and recovery commands](RUNBOOK.md) · [Actual source](source/) · [Source manifest](source-index.json) · [Dated acceptance](acceptance.json) · [Visual verification and publication limit](SCREENSHOTS.md) · [Automation reference](../../../docs/reference/automation.md)
