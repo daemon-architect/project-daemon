@@ -10,7 +10,7 @@
 | Step | Inputs and procedures | Acceptance |
 |---|---|---|
 | 1. Inventory and access | [Platform inventory](inventory/README.md), [network connections](showcase/network-map-reference.md) | Confirm hardware, interfaces and protected management access before changes. |
-| 2. Compute and storage | [Forge](infrastructure/forge.md), [Forge-02 installation](runbooks/forge-02-proxmox-installation.md), [cluster](runbooks/forge-cluster-quorum.md), [storage](infrastructure/storage.md) | Follow per-component preconditions; cluster membership does not enable HA. |
+| 2. Compute and storage | [Forge](infrastructure/forge.md), [storage](infrastructure/storage.md), [current observer scope](../implementations/monitoring/collector-autonomy/README.md) | Follow per-component preconditions; cluster membership does not enable HA. |
 | 3. Trust and monitoring | [Certificates and security services](infrastructure/security.md), [log delivery](../implementations/enterprise-delivery-proof/README.md) | Verify identities and actual delivery, not just running processes. |
 | 4. Phoenix | [Implementation](infrastructure/phoenix.md), [startup reconstruction](../implementations/phoenix-startup-recovery/README.md) | Clean bootstrap/configuration separation remains incomplete. |
 | 5. Workloads | [Range](showcase/range.md), [services](showcase/network-capabilities.md) | Use workload-specific deployment and reset checks. |
@@ -440,3 +440,8 @@ The following links are generated from repository files. Consult each component 
 ## Native integrity validation — 30 October
 
 [Actual daily worker, validation module, fixed management probe, R69.6 view overlay, native units, 42 tests and exact deployment/rollback runbook](../implementations/monitoring/integrity-validation/README.md). Original AIDE results and baselines remain intact; counts and native checks explain the findings without treating package-byte matches as complete trust.
+
+
+## Locked-account state repair — 30 October
+
+[Actual provisioner, native boot rule, exact prerequisites/deployment/rollback, eight safety tests and dated end-to-end evidence](../implementations/monitoring/rpc-account-state/README.md). This fixes one missing state directory on each media host while preserving locked accounts, disabled RPC and original integrity baselines. It uses the existing daily worker, observer, Phoenix R69.6 and MON; it adds no resident agent.

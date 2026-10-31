@@ -1,12 +1,12 @@
 # Status
 
-Documentation updated **28 October 2026 UTC / Eastern**; earlier results retain their original dates. This page summarizes acceptance; it is not a live service monitor.
+Documentation updated **30 October 2026 UTC / Eastern**; earlier results retain their original dates. This page summarizes acceptance; it is not a live service monitor.
 
 [Home](../README.md) · [Network](showcase/network-map.md) · [Systems](infrastructure/README.md) · [Services](showcase/network-capabilities.md) · [Build & operate](IMPLEMENTATION.md)
 
 ## Main priority: unattended operation
 
-The workflow observer covers thirteen registered Enterprise hosts and discovers newly enabled system timers. The subsequent partial infrastructure restart left Forge-02 unavailable; full restart and seven-day unattended recovery acceptance remain incomplete. Three media integrity reviews remain open. Seerr 3.5.1 passed its guarded native update. Persistent reporting-calendar repairs and the new Enterprise boot/archive recovery are deployed with separately dated native results; neither accepts an integrity baseline to make status green.
+The current workflow observer covers 12 registered Enterprise Linux hosts. At the dated 30 October check it had zero unavailable hosts or workflow execution issues, approximately 26 hours of healthy workflow observation, and 19 source contracts represented in independent MON. Phoenix R69.6 shows actual native integrity evidence. Missing-home account warnings on all three media systems were repaired and verified; three AIDE findings remain visible. Seven-day operation and independent application/recovery acceptance remain incomplete. Earlier roster, infrastructure-failure and held-schedule descriptions below are historical checkpoints.
 
 [Current installed platforms and scope](inventory/enterprise-20261027.md) · [Automatic schedule discovery](../implementations/monitoring/unattended-workflows/SCHEDULE-DISCOVERY.md) · [Automation source and acceptance](../implementations/monitoring/unattended-workflows/README.md) · [Accepted Seerr updater, exact source and limits](../implementations/seerr-guarded-updates/README.md)
 
@@ -14,11 +14,11 @@ The workflow observer covers thirteen registered Enterprise hosts and discovers 
 
 | Area | Published outcome | Evidence |
 |---|---|---|
-| Compute | Forge-01 and Forge-02 joined the DAEMON cluster, with QUORUM-01 on Arrakis. Automatic guest failover is not enabled. | [Cluster runbook](runbooks/forge-cluster-quorum.md) |
+| Compute | Forge-01 provides virtualization. Cluster and recovery measurements below retain their original scope/date; automatic guest failover is not enabled. | [Forge handbook](infrastructure/forge.md), [current observer scope](../implementations/monitoring/collector-autonomy/README.md) |
 | Storage migration | Arrakis encrypted production cutover and original plaintext retirement completed. | [Recovery](../assessments/arrakis-encryption-migration/PRODUCTION-RECOVERY.md), [retirement](../implementations/verified-original-retirement/README.md) |
 | Retention | Workload-specific pruning deployed; expiry/reclamation results remain individually dated. | [Policy](../implementations/workload-backup-retention/README.md), [follow-up](../implementations/storage/retention-hardening/README.md) |
 | Controller | Expandable local LVM root accepted; retained recovery state has its own ownership and lifecycle. | [Cutover](../implementations/controller-lvm-replacement/CUTOVER.md) |
-| Phoenix | Published release history extends through R69.4: visible dependency-evidence dialogs and explicit host-backup input coverage follow persistent Enterprise boot/archive evidence, task durability, scanner evidence, coverage freshness, two-host inventory and guarded hypervisor updates. Node-aware workflows have their own follow-up acceptance. | [R65](../implementations/phoenix-records-hardening/README.md), [R66](../implementations/phoenix-scanner-ui/README.md), [R67](../implementations/phoenix-coverage-freshness/README.md), [R68](../implementations/phoenix-cluster-inventory/README.md), [R69](../implementations/proxmox/hypervisor-updates/README.md), [R69.4](../implementations/monitoring/hypervisor-config-coverage/README.md) |
+| Phoenix | Deployed R69.6 separates successful workflow execution from retained security findings and shows their native checks, counts, dates and limits. | [Integrity worker, UI source and acceptance](../implementations/monitoring/integrity-validation/README.md), [account-state repair](../implementations/monitoring/rpc-account-state/README.md) |
 | Security | Inventory, source-delivery checks and several hardening changes accepted. Broader configuration remediation and sustained capture-loss investigation remain open. | [Delivery](../implementations/enterprise-delivery-proof/README.md), [supervision and capture limits](../implementations/monitoring/independent-supervision/README.md) |
 | Media updates | October 23 OS acceptance is historical. Seerr 3.5.1 subsequently passed guarded native application update, bounded state backup and API/config/database checks; firmware/OS activation remain separate. | [Seerr implementation](../implementations/seerr-guarded-updates/README.md), [media OS checkpoint](../implementations/media-kernel-remediation/README.md) |
 | Inference staging | DAEMON-LLM-01 base boot/network/SSH/guest-agent/Docker repaired and verified, then shut down with auto-boot disabled. No model or inference service installed. | [Build/repair source and commissioning limits](../implementations/local-inference-base/README.md) |
@@ -35,7 +35,7 @@ The workflow observer covers thirteen registered Enterprise hosts and discovers 
 2. Continue role-specific security remediation, source-to-index coverage and sustained capture-capacity investigation.
 3. Finish rebuild prerequisites and prove an isolated rebuild from Git.
 4. Verify remaining retention expiry, physical reclamation and recovery dependencies.
-5. Complete cluster guest-placement, shared-storage and host-loss acceptance without implying automatic HA.
+5. Validate compute placement, shared-storage and host-loss procedures against the available hardware; automatic HA is not established.
 6. Complete broader Range learner access and remaining exercise workflows.
 7. Reconcile remaining VLAN roles and Wi-Fi links, add tested collection-to-map drift detection. [Observer v2 and remaining clean-bootstrap limits](../implementations/relayx-health/README.md).
 
@@ -45,6 +45,10 @@ Update this summary and the affected system guide when an outcome changes. Keep 
 
 [Project tracking](PROJECT-TRACKING.md) · [Verification index](showcase/evidence-map.md) · [Documentation maintenance](MAINTAINING.md)
 
+
+## Dated delivery history
+
+The entries below preserve historical roster and failure evidence. Use the current summary above and each later component acceptance for present scope.
 
 ### October 27: partial network restart; Forge-02 management unavailable
 
@@ -98,3 +102,8 @@ A live browser check caught an intermediate boot receipt being sampled with no p
 ## 30 October: native integrity evidence and continued unattended execution
 
 [Deployed source and dated acceptance](../implementations/monitoring/integrity-validation/README.md). The observer continued for about 14.5 hours with zero unavailable registered hosts or workflow execution issues; the native overnight Enterprise updater completed healthy. All 19 MON sources were represented and freshness/recovery alerts inactive. Phoenix R69.6 shows native evidence for the three retained AIDE findings, which remain alarmed. Original baseline hashes and the daily sandbox are unchanged. Desktop/mobile checks and 42 focused/regression tests passed. This is not approval of historical differences, third-party file authenticity, seven-day operation or a full restore/rebuild.
+
+
+## 30 October: persistent account-state repair
+
+[Guarded implementation, boot rule, native acceptance, eight tests and exact rollback](../implementations/monitoring/rpc-account-state/README.md). All three media account checks now pass through the existing daily worker and Phoenix R69.6. RPC units stayed disabled, account/authentication metadata and AIDE baselines stayed unchanged. Native and desktop/mobile verification passed. The existing three AIDE findings and independent integrity alert remain visible; seven-day workflow and independent application/recovery acceptance remain incomplete.

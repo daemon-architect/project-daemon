@@ -1,0 +1,14 @@
+[
+  {
+    "file": "policy/daemon-rpcbind-state.conf",
+    "sha256": "5e4908888a5a716c5bfb5ab4105da865946097438fce6be09ea7b92b3c3cb2e3"
+  },
+  {
+    "file": "source/rpc_state.py",
+    "sha256": "165552e1b40e76f0afb27fb28992d5d588dee3164950c0839cb75b1f074df91b"
+  },
+  {
+    "file": "source/test_rpc_state.py",
+    "sha256": "461c0984e150481cf5cbf721cb2c12ac50d76ffc44fd326ae5733283ac4d238f"
+  }
+]

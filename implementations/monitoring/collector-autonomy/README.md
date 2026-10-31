@@ -49,3 +49,8 @@ This is an overlay for the existing environment. It supplies the changed product
 ## 30 October: native evidence behind integrity findings
 
 [Current integrity worker/probe/view source and exact commands](../integrity-validation/README.md) add bounded native validation while preserving this supervision contract, its 19 sources and all AIDE findings. The existing daily sandbox stays intact; the management probe completes the fixed nginx self-test. Phoenix R69.6 now separates workflow health from the retained security review and shows file/check counts.
+
+
+## 30 October: account checks reconciled
+
+[Native boot rule, guarded provisioner, source/tests and dated acceptance](../rpc-account-state/README.md) resolve the three media missing-home warnings. The existing observer and independent monitoring contracts remain unchanged. All three account checks pass; the separate AIDE findings remain visible.

@@ -1,0 +1,141 @@
+{
+  "observed_at": 1793417304.64532,
+  "state": "deployed_and_verified",
+  "scope": [
+    "PLEX-01",
+    "MEDIA-OPS-01",
+    "MEDIA-DOWNLOAD-01"
+  ],
+  "hosts": [
+    {
+      "name": "PLEX-01",
+      "state": "reconciled",
+      "pwck_exit": 0,
+      "baseline_unchanged": true,
+      "account_metadata_unchanged": true,
+      "rpc_activation_unchanged": true,
+      "selinux_label_valid": true
+    },
+    {
+      "name": "MEDIA-OPS-01",
+      "state": "reconciled",
+      "pwck_exit": 0,
+      "baseline_unchanged": true,
+      "account_metadata_unchanged": true,
+      "rpc_activation_unchanged": true,
+      "selinux_label_valid": true
+    },
+    {
+      "name": "MEDIA-DOWNLOAD-01",
+      "state": "reconciled",
+      "pwck_exit": 0,
+      "baseline_unchanged": true,
+      "account_metadata_unchanged": true,
+      "rpc_activation_unchanged": true,
+      "selinux_label_valid": true
+    }
+  ],
+  "native_checks": [
+    {
+      "name": "PLEX-01",
+      "native_validation_observed_at": 1793417259.7294319,
+      "native_checks": {
+        "selinux": "pass",
+        "nginx": "observer_required",
+        "accounts": "pass",
+        "groups": "pass"
+      },
+      "directory_compliant": true,
+      "persistent_rule_matches": true,
+      "rpc_units_disabled": true,
+      "account_locked": true,
+      "noninteractive": true,
+      "idempotence_passed": true,
+      "selinux_label_valid": true
+    },
+    {
+      "name": "MEDIA-OPS-01",
+      "native_validation_observed_at": 1793417265.9800446,
+      "native_checks": {
+        "selinux": "pass",
+        "nginx": "observer_required",
+        "accounts": "pass",
+        "groups": "pass"
+      },
+      "directory_compliant": true,
+      "persistent_rule_matches": true,
+      "rpc_units_disabled": true,
+      "account_locked": true,
+      "noninteractive": true,
+      "idempotence_passed": true,
+      "selinux_label_valid": true
+    },
+    {
+      "name": "MEDIA-DOWNLOAD-01",
+      "native_validation_observed_at": 1793417258.4034529,
+      "native_checks": {
+        "selinux": "pass",
+        "nginx": "not_applicable",
+        "accounts": "pass",
+        "groups": "pass"
+      },
+      "directory_compliant": true,
+      "persistent_rule_matches": true,
+      "rpc_units_disabled": true,
+      "account_locked": true,
+      "noninteractive": true,
+      "idempotence_passed": true,
+      "selinux_label_valid": true
+    }
+  ],
+  "workflow": {
+    "state": "attention",
+    "workflow_state": "healthy",
+    "workflow_issue_count": 0,
+    "security_finding_count": 3,
+    "unavailable_hosts": 0,
+    "healthy_observation_seconds": 93158.7501540184,
+    "observation_window_met": false
+  },
+  "independent_monitoring": {
+    "observed_at": 1793417369.061469,
+    "sources": 19,
+    "supervision_healthy": true,
+    "freshness_alerts": "inactive",
+    "integrity_alert": "firing"
+  },
+  "browser": {
+    "observed_at": 1793417366.6951747,
+    "views": [
+      {
+        "width": 1440,
+        "ui_version": "Version R69.6",
+        "account_checks_passed": true,
+        "workflow_passed_visible": true,
+        "three_findings_visible": true,
+        "details_remain_open": true,
+        "javascript_errors": 0,
+        "horizontal_overflow_pixels": 0
+      },
+      {
+        "width": 390,
+        "ui_version": "Version R69.6",
+        "account_checks_passed": true,
+        "workflow_passed_visible": true,
+        "three_findings_visible": true,
+        "details_remain_open": true,
+        "javascript_errors": 0,
+        "horizontal_overflow_pixels": 0
+      }
+    ],
+    "tls_trust_verified": false,
+    "screenshots_published": false
+  },
+  "tests": 8,
+  "limits": [
+    "No new cold boot or fault injection performed.",
+    "Installed package presence is not a vendor directory-metadata contract.",
+    "Existing AIDE findings and baselines retained; no third-party provenance or malware-free claim.",
+    "Seven-day and independent application/recovery acceptance remain incomplete."
+  ]
+}
