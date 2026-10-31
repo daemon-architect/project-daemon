@@ -1,5 +1,7 @@
 # Collector autonomy and guarded update scheduling
 
+> **31 October failure-path follow-up:** [Bounded cache recovery, durable native acceptance and cross-failure security counts](../cache-and-finding-resilience/README.md). Fresh integrity counts now remain exported during unrelated workflow/schedule failures. Real cache refreshes passed; no finding/baseline was suppressed.
+
 > **31 October service-activation follow-up:** [Bounded auxiliary worker, native units, exact commands, 32 tests and dated acceptance](../auxiliary-library-activation/README.md). All twelve media retained-library processes are cleared; the existing observer discovered the three schedules automatically. Four kernel-activation warnings and the three integrity findings remain.
 
 > **31 October consumer follow-up:** [Phoenix R69.8 source and acceptance](../phoenix-evidence-review/README.md) preserve producer timestamp/stale semantics, page scope and focused controls. Existing observer schedules, source registry and retained findings are unchanged. Earlier version-specific receipts below are historical.

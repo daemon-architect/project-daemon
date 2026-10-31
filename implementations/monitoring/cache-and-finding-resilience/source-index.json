@@ -1,0 +1,23 @@
+{
+  "guardian_before_sha256": "fc203ae17bf0fcbf703f4dac8e7b5e5668d5e52f0300de536eb9c33aa8e3078f",
+  "guardian_after_sha256": "aa87d54a2543dec9ea98d355ca742f93e1df196ba54a8ba3fe0464a1d567fcd5",
+  "installed_guardian": "/usr/local/sbin/daemon-coverage-freshness",
+  "installed_cache_override": "/etc/systemd/system/dnf-makecache.service.d/90-daemon-bounded-retry.conf",
+  "installed_validation_helper": "/usr/local/sbin/daemon-dnf-metadata-validation",
+  "unchanged_dependencies": [
+    "automation_outcomes.py",
+    "monitoring_contracts.py",
+    "monitoring_metrics.py"
+  ],
+  "source": {
+    "coverage_freshness.py": "aa87d54a2543dec9ea98d355ca742f93e1df196ba54a8ba3fe0464a1d567fcd5",
+    "patch_guardian.py": "6208f5b415cf21cf82081cd1db61a236b99c3f7899b89907ffce073ba9d5c5b0",
+    "test_monitoring_metrics.py": "eea428e919b6b1bacc6e81d65e123fe508d556974c6593311b1dc893d8535dcd",
+    "monitoring_contracts.py": "92646814669a067e7a3a9712c0f8048c8dcab4acce7c8ac36cc7f7073dee4d70",
+    "monitoring_metrics.py": "8805fcd6c2467c580847e4cd04d6fafb440adb302cc850dc1129e6c0aef69bfa",
+    "repository_validation.py": "b3bd03106e576e3976e98b74bec447b75d1c816a78be1a9147a226609901486a",
+    "automation_outcomes.py": "967eb0201d1f6a9dc6c0ecb053ca70fda18791b857d0dac6b26ddf357756bb45",
+    "dnf-cache-retry.conf": "bb7b873cde611362fafeddb1d3334b3d47e09b9fccd46cfe6c94f3be85472264",
+    "test_guardian_findings.py": "f03cb4fbe8230213129ee827440ffd4e5a5caf316bb69a721cb14010cb23f809"
+  }
+}

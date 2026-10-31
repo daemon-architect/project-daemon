@@ -207,3 +207,8 @@ The [current implementation](../../implementations/monitoring/collector-autonomy
 ## Auxiliary-library activation
 
 [Actual worker and command-level runbook](../../implementations/monitoring/auxiliary-library-activation/README.md): native 15-minute timer → identity/dependency/package-job checks → fixed active service with replaced system-code mapping → bounded restart → new PID/current mapping → protected application/network PID comparison → private receipt → existing automatic schedule discovery and library observer. Three attempts per unit/day and a 15-minute cooldown limit retries. It never starts absent/inactive services, restarts NetworkManager or applications, accepts an integrity baseline, installs packages or reboots. The separately approved one-shot NetworkManager operation and four pending kernel activations are recorded distinctly.
+
+
+## Package metadata retry and simultaneous findings
+
+[Implementation and exact operations](../../implementations/monitoring/cache-and-finding-resilience/README.md). Native dnf-makecache now has a ten-minute deadline, five-minute failure delay and three-start/two-hour ceiling. Existing timer/HTTPS/signature policy remain. A separate one-shot validation helper creates a root-owned dated result after an actual forced metadata refresh. Guardian findings are independent of workflow attention when producer evidence is current; missing/expired/future/nonfinite observations remain unavailable. No production failure was fabricated for testing.
