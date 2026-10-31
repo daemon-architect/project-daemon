@@ -1,0 +1,40 @@
+{
+  "start_at": 1793523600.0,
+  "timezone": "America/New_York",
+  "local_start": "2026-11-01T04:00:00-05:00",
+  "kernel_source_sha256": "6924ff16b0780404e139ae9242c08b06ebe474892ac3f4b45d7a609df3a0173d",
+  "connections": {
+    "forge": {
+      "user": "root",
+      "address": "<FORGE_ADDRESS>",
+      "identity_file": "<FORGE_IDENTITY_FILE>"
+    },
+    "ctrl": {
+      "address": "<CTRL_ADDRESS>",
+      "forge_identity_file": "<CTRL_FORGE_IDENTITY_FILE>",
+      "vmid": 523
+    },
+    "arrakis": {
+      "address": "<ARRAKIS_ADDRESS>"
+    },
+    "caladan": {
+      "user": "truenas_admin",
+      "address": "<CALADAN_ADDRESS>",
+      "identity_file": "<CALADAN_IDENTITY_FILE>",
+      "known_hosts": "<CALADAN_KNOWN_HOSTS>",
+      "host_key_alias": "<CALADAN_HOST_KEY_ALIAS>"
+    },
+    "cerberus": {
+      "user": "root",
+      "address": "<CERBERUS_ADDRESS>",
+      "identity_file": "<CERBERUS_IDENTITY_FILE>"
+    },
+    "relayx": {
+      "user": "daemon-ops",
+      "address": "<RELAYX_ADDRESS>",
+      "identity_file": "<RELAYX_IDENTITY_FILE>"
+    }
+  },
+  "coordinator_sha256": "8ea4f0dc93affe09f818339ededb58c600bee33fe35d537d6de646d07677a62a",
+  "transport_sha256": "e82af4ae630e9aa05be50d276b5f797faaedf8b50179958b4e6347484f036926"
+}

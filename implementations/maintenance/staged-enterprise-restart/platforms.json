@@ -1,0 +1,29 @@
+{
+  "forge": {
+    "os_id": "debian",
+    "version_id": "13",
+    "python": "3.13.5",
+    "kernel": "7.0.14-25-pve",
+    "systemd": "systemd 257 (257.13-1~deb13u1)",
+    "pve_manager": "pve-manager/9.2.24/66bc407c6d90a67a"
+  },
+  "ctrl": {
+    "os_id": "debian",
+    "version_id": "13",
+    "python": "3.13.5",
+    "kernel": "6.12.113+deb13-amd64",
+    "systemd": "systemd 257 (257.13-1~deb13u1)"
+  },
+  "wazuh": {
+    "os_id": "rocky",
+    "version_id": "9.8",
+    "python": "3.9.25",
+    "kernel": "5.14.0-687.54.1.el9_8.x86_64",
+    "systemd": "systemd 252 (252-67.el9_8.6.rocky.0.1)"
+  },
+  "coordinator": {
+    "os_id": "debian",
+    "version_id": "13",
+    "python": "3.13.5"
+  }
+}

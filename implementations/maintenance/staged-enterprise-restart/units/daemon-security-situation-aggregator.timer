@@ -1,0 +1,11 @@
+[Unit]
+Description=PROJECT DAEMON Security Situation Aggregator Timer
+
+[Timer]
+OnBootSec=75s
+OnCalendar=*-*-* *:*:00,30
+AccuracySec=5s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=PROJECT DAEMON ARGUS Operator Attention Timer
+
+[Timer]
+OnBootSec=75s
+OnCalendar=*-*-* *:*:00
+AccuracySec=5s
+Persistent=true
+Unit=daemon-argus-attention.service
+
+[Install]
+WantedBy=timers.target

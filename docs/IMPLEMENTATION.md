@@ -30,11 +30,15 @@ This is a reading and dependency order, not a whole-lab installer. [Source catal
 
 ## Guarded auxiliary-library activation — October 31
 
-[Source, native units, platform prerequisites, exact deployment/rollback, 32 tests and acceptance](../implementations/monitoring/auxiliary-library-activation/README.md). Automatic scope is only rngd, FreshClam and fwupd on three media hosts. NetworkManager activation was explicitly approved and performed once; kernels still require coordinated reboot.
+[Source, native units, platform prerequisites, exact deployment/rollback, 36 tests and acceptance](../implementations/monitoring/auxiliary-library-activation/README.md). Automatic scope is only rngd, FreshClam and fwupd on three media hosts. NetworkManager activation was explicitly approved and performed once; kernels still require coordinated reboot.
 
 ## Cache and finding-count resilience — October 31
 
 [Exact guardian source, native cache override, durable validation helper, 17 tests and command-level deployment/rollback](../implementations/monitoring/cache-and-finding-resilience/README.md). This follow-up preserves simultaneous workflow/security alarms and bounds an existing cache job; it does not install packages or change update/recovery permission.
+
+## Staged reboot and persistent readiness — October 31
+
+[Standalone coordinator and pinned transport, native Forge worker, actual repair sources/units, 36 tests, platform prerequisites, configuration schemas and exact deployment/rollback](../implementations/maintenance/staged-enterprise-restart/README.md). Wazuh startup and seven security schedules are repaired; dated integrity findings survive loss of failed-unit history. The November 1, 04:00 Eastern operation is armed; native verification will run after boot. Its execution/acceptance remains pending. This component has existing storage/trust/application dependencies; it does not establish a clean whole-lab rebuild.
 
 ## Dated implementation references
 

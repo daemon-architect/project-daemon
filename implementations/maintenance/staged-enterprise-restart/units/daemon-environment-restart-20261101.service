@@ -1,0 +1,15 @@
+[Unit]
+Description=One authorized staged Project DAEMON infrastructure restart
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=operator
+Group=operator
+WorkingDirectory=/home/operator/daemon-ops/environment-restart-20261101
+ExecStart=/usr/bin/python3 /home/operator/daemon-ops/environment-restart-20261101/environment_maintenance.py
+TimeoutStartSec=3h
+UMask=0077
+StandardOutput=append:/home/operator/daemon-ops/environment-restart-20261101/native.log
+StandardError=append:/home/operator/daemon-ops/environment-restart-20261101/native.log

@@ -1,5 +1,7 @@
 # Security services — collection, analysis and assurance
 
+> **31 October readiness repair:** Wazuh manager recovered after its vendor 45-second start budget expired. A 180-second start budget and three-attempt/fifteen-minute ceiling are deployed; nine manager daemons run. Seven recurring security schedules are repaired. Three dated integrity reviews remain visible even after failed-unit history is cleared; no baseline or malware verdict was accepted. [Actual source, native units, 36 tests and verification](../../implementations/maintenance/staged-enterprise-restart/README.md).
+
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 > **Status reconciled 22 October 2026:** Later inventory repair and end-to-end audit delivery are accepted; broader configuration remediation remains in progress. See [identity hardening](../../implementations/identity-hardening/README.md) and [manager coverage](../../implementations/manager-security-coverage/README.md). Early fresh-event gaps below are superseded for the verified audit tests, not every security workflow. [Current delivery status](../CURRENT-STATUS.md).

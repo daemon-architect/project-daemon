@@ -1,5 +1,7 @@
 # Phoenix / CTRL — the operator's entry point
 
+> **31 October operational data:** Phoenix remains R69.8. Its existing operations state now carries the scheduled November 1 restart and receives the independent native postboot result. The central read-only probe retains three dated integrity reviews across a reboot rather than relying only on systemd failed-unit history. [Source, schedule, verification and limits](../../implementations/maintenance/staged-enterprise-restart/README.md). The future reboot is not shown as completed.
+
 > **Current interface follow-up — 31 October 2026:** [R69.8 evidence review: exact source, 66 tests, deployed desktop/mobile checks, dependency fixes and rollback](../../implementations/monitoring/phoenix-evidence-review/README.md). The page status reports scoped data requests; current requests are not proof that every underlying system is healthy. Earlier version-specific receipts below keep their original dates.
 
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)

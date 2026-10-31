@@ -1,0 +1,11 @@
+[Unit]
+Description=PROJECT DAEMON Security Intelligence Operator Brief Timer
+
+[Timer]
+OnBootSec=70s
+OnCalendar=*-*-* *:*:00
+AccuracySec=5s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=PROJECT DAEMON Security Temporal Baseline Timer
+
+[Timer]
+OnBootSec=115s
+OnCalendar=*-*-* *:*:00
+AccuracySec=5s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

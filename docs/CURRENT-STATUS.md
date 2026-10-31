@@ -6,7 +6,7 @@ Documentation updated **31 October 2026 UTC / Eastern**; earlier results retain 
 
 ## Main priority: unattended operation
 
-The current workflow observer covers 12 registered Enterprise Linux hosts. At the dated 30 October check it had zero unavailable hosts or workflow execution issues, approximately 26 hours of healthy workflow observation, and 19 source contracts represented in independent MON. Phoenix R69.8 retains publisher-file verification and corrects timestamp precedence, page-scoped loading status, refresh behavior and Atlas evidence dependencies. Missing-home account warnings on all three media systems were repaired and verified; three AIDE findings remain visible. Seven-day operation and independent application/recovery acceptance remain incomplete. Earlier roster, infrastructure-failure and held-schedule descriptions below are historical checkpoints.
+The current workflow observer covers 12 registered Enterprise Linux hosts. The October 31 post-repair check reports zero unavailable hosts, zero workflow execution failures and three original integrity reviews still requiring analysis. Wazuh manager recovered, seven security schedules have working recurring deadlines, and the recovery replica is executing again. Phoenix remains R69.8. A native full Enterprise restart is armed for **1 November, 04:00 Eastern / 09:00 UTC**; its postboot acceptance has not happened. Seven-day unattended operation and an isolated whole-environment rebuild remain incomplete.
 
 [Current installed platforms and scope](inventory/enterprise-20261027.md) · [Automatic schedule discovery](../implementations/monitoring/unattended-workflows/SCHEDULE-DISCOVERY.md) · [Automation source and acceptance](../implementations/monitoring/unattended-workflows/README.md) · [Accepted Seerr updater, exact source and limits](../implementations/seerr-guarded-updates/README.md)
 
@@ -24,7 +24,7 @@ The current workflow observer covers 12 registered Enterprise Linux hosts. At th
 | Inference staging | DAEMON-LLM-01 base boot/network/SSH/guest-agent/Docker repaired and verified, then shut down with auto-boot disabled. No model or inference service installed. | [Build/repair source and commissioning limits](../implementations/local-inference-base/README.md) |
 | VPN profiles | Guarded activation and rollback accepted; management and acquisition policies remain distinct. | [Activation](../automation/proton-activation/README.md) |
 | Range | OWASP pilot and synthetic exercise lifecycles delivered. Broader learner integration and delegated access remain incomplete. | [Exercise scope](../automation/range-exercises/README.md) |
-| Reboot exercise | A partial October 27 infrastructure restart stopped when Forge-02 did not return. Full restart acceptance remains incomplete. | [Outcome](../assessments/full-infrastructure-restart/README.md) |
+| Reboot exercise | November 1 native staged restart is scheduled, not completed. The October 31 attempt restored its guests without rebooting Forge; its cached-inventory gate is repaired. | [Source, native units, readiness and exact runbook](../implementations/maintenance/staged-enterprise-restart/README.md) |
 | Rebuild | Component sources and procedures published; isolated whole-environment rebuild has not passed. | [Build coverage](IMPLEMENTATION.md) |
 | Switch health | Native dynamic bond-member coverage, source-to-index interpretation and actual Phoenix desktop/mobile acceptance completed; forwarding/management/schedules unchanged. | [Source, deployment, rollback and receipts](../implementations/relayx-health/README.md) |
 | Network documentation | Landscape overview, detailed connections, service guide and dated topology evidence published. | [Map](showcase/network-map.md), [sources and limits](showcase/network-map-reference.md) |
@@ -37,15 +37,20 @@ The current workflow observer covers 12 registered Enterprise Linux hosts. At th
 
 [A real cache timeout, bounded native retry/deadline, dated successful refreshes and cross-failure finding preservation](../implementations/monitoring/cache-and-finding-resilience/README.md). The final check found and repaired a slow metadata transfer; all three fresh validations and loaded native cache units passed. The guardian now preserves fresh integrity counts during unrelated workflow/schedule failure and rejects malformed/nonfinite clocks. Workflow execution is healthy at the dated check; original integrity findings remain visible.
 
+## Restart readiness — 31 October
+
+[Actual coordinator, standalone pinned transport, Forge boot verifier and repair sources](../implementations/maintenance/staged-enterprise-restart/README.md) include 36 passing tests, native units, platform versions, local-only configuration schemas and command-level recovery. The window covers Cerberus, RelayX, both NAS systems, Forge and the original eleven running Enterprise guests. Current stopped guests remain off. Installation policy stays held until actual postboot acceptance; no future success or full rebuild is claimed.
+
 ## Next work that is genuinely open
 
-1. Resolve the three integrity reviews; complete sustained unattended-operation and recovery checks. Seerr application update acceptance is complete within its documented scope.
-2. Continue role-specific security remediation, source-to-index coverage and sustained capture-capacity investigation.
-3. Finish rebuild prerequisites and prove an isolated rebuild from Git.
-4. Verify remaining retention expiry, physical reclamation and recovery dependencies.
-5. Validate compute placement, shared-storage and host-loss procedures against the available hardware; automatic HA is not established.
-6. Complete broader Range learner access and remaining exercise workflows.
-7. Reconcile remaining VLAN roles and Wi-Fi links, add tested collection-to-map drift detection. [Observer v2 and remaining clean-bootstrap limits](../implementations/relayx-health/README.md).
+1. Complete and review the scheduled November 1 infrastructure/application acceptance; publish the actual result.
+2. Resolve the three integrity reviews; complete sustained unattended-operation and recovery checks. Seerr application update acceptance is complete within its documented scope.
+3. Continue role-specific security remediation, source-to-index coverage and sustained capture-capacity investigation.
+4. Finish rebuild prerequisites and prove an isolated rebuild from Git.
+5. Verify remaining retention expiry, physical reclamation and recovery dependencies.
+6. Validate compute placement, shared-storage and host-loss procedures against the available hardware; automatic HA is not established.
+7. Complete broader Range learner access and remaining exercise workflows.
+8. Reconcile remaining VLAN roles and Wi-Fi links, add tested collection-to-map drift detection. [Observer v2 and remaining clean-bootstrap limits](../implementations/relayx-health/README.md).
 
 ## Keep status consistent
 
