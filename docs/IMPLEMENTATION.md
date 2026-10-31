@@ -28,6 +28,10 @@ This is a reading and dependency order, not a whole-lab installer. [Source catal
 
 [Actual helper source, narrow R69.7 → R69.8 transformations, 66 regressions, native deployment/rollback and dated browser acceptance](../implementations/monitoring/phoenix-evidence-review/README.md). This corrects consumer interpretation and request dependencies without changing producer cadences, authentication or operation gates. A complete clean-controller bootstrap remains incomplete.
 
+## Guarded auxiliary-library activation — October 31
+
+[Source, native units, platform prerequisites, exact deployment/rollback, 32 tests and acceptance](../implementations/monitoring/auxiliary-library-activation/README.md). Automatic scope is only rngd, FreshClam and fwupd on three media hosts. NetworkManager activation was explicitly approved and performed once; kernels still require coordinated reboot.
+
 ## Dated implementation references
 
 The sections below retain their original component scope. Later acceptance is summarized in [Status](CURRENT-STATUS.md); an older pending statement is not the current task queue.

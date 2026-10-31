@@ -1,5 +1,7 @@
 # Native integrity validation in Phoenix
 
+> **31 October service-activation follow-up:** [Bounded auxiliary worker, native units, exact commands, 32 tests and dated acceptance](../auxiliary-library-activation/README.md). All twelve media retained-library processes are cleared; the existing observer discovered the three schedules automatically. Four kernel-activation warnings and the three integrity findings remain.
+
 > **31 October consumer follow-up:** [Phoenix R69.8 source and acceptance](../phoenix-evidence-review/README.md) preserve producer timestamp/stale semantics, page scope and focused controls. Existing observer schedules, source registry and retained findings are unchanged. Earlier version-specific receipts below are historical.
 
 Three media systems kept reporting AIDE differences after legitimate package and service changes. A single warning count did not distinguish package byte matches, local configuration, generated files, missing paths or an actual execution problem. This addition retains the original AIDE result and attaches specific native evidence through the existing scheduled jobs and Phoenix R69.6.

@@ -1,0 +1,171 @@
+{
+  "date": "2026-10-31",
+  "state": "service_activation_verified_kernel_activation_incomplete",
+  "scope": [
+    "PLEX-01",
+    "MEDIA-OPS-01",
+    "MEDIA-DOWNLOAD-01"
+  ],
+  "platforms": {
+    "PLEX-01": {
+      "os": "Rocky Linux 10.2 (Red Quartz)",
+      "os_id": "rocky",
+      "version_id": "10.2",
+      "python": "3.12.15",
+      "architecture": "x86_64",
+      "vcpus": 16,
+      "memory_kib": 16036080
+    },
+    "MEDIA-OPS-01": {
+      "os": "Rocky Linux 10.2 (Red Quartz)",
+      "os_id": "rocky",
+      "version_id": "10.2",
+      "python": "3.12.15",
+      "architecture": "x86_64",
+      "vcpus": 4,
+      "memory_kib": 7793948
+    },
+    "MEDIA-DOWNLOAD-01": {
+      "os": "Rocky Linux 10.2 (Red Quartz)",
+      "os_id": "rocky",
+      "version_id": "10.2",
+      "python": "3.12.15",
+      "architecture": "x86_64",
+      "vcpus": 4,
+      "memory_kib": 7793952
+    }
+  },
+  "native_auxiliary_service_changes": 9,
+  "network_manager_restarts_explicitly_approved": 3,
+  "network_results": {
+    "PLEX-01": {
+      "observed_at": 1793452895.9474106,
+      "network_manager_replaced": true,
+      "kernel_network_unchanged": true,
+      "continuity_samples": 21,
+      "all_samples_unchanged": true,
+      "persistent_configuration_unchanged": true,
+      "protected_application_processes_unchanged": true,
+      "network_manager_deleted_code": false
+    },
+    "MEDIA-OPS-01": {
+      "observed_at": 1793452897.7018027,
+      "network_manager_replaced": true,
+      "kernel_network_unchanged": true,
+      "continuity_samples": 22,
+      "all_samples_unchanged": true,
+      "persistent_configuration_unchanged": true,
+      "protected_application_processes_unchanged": true,
+      "network_manager_deleted_code": false
+    },
+    "MEDIA-DOWNLOAD-01": {
+      "observed_at": 1793452897.0210774,
+      "network_manager_replaced": true,
+      "kernel_network_unchanged": true,
+      "continuity_samples": 20,
+      "all_samples_unchanged": true,
+      "persistent_configuration_unchanged": true,
+      "protected_application_processes_unchanged": true,
+      "network_manager_deleted_code": false
+    }
+  },
+  "media_processes_retaining_deleted_code_after": 0,
+  "scheduled_acceptance": {
+    "PLEX-01": {
+      "receipt_state": "healthy",
+      "changes_on_first_natural_run": 0,
+      "native_units": [
+        "Result=success",
+        "ExecMainStartTimestamp=Sat 2026-10-31 13:22:09 UTC",
+        "ExecMainStatus=0",
+        "Id=daemon-media-library-activation.service",
+        "ActiveState=inactive",
+        "",
+        "NextElapseUSecRealtime=Sat 2026-10-31 13:37:10 UTC",
+        "LastTriggerUSec=Sat 2026-10-31 13:22:09 UTC",
+        "Result=success",
+        "Id=daemon-media-library-activation.timer",
+        "ActiveState=active"
+      ]
+    },
+    "MEDIA-OPS-01": {
+      "receipt_state": "healthy",
+      "changes_on_first_natural_run": 0,
+      "native_units": [
+        "Result=success",
+        "ExecMainStartTimestamp=Sat 2026-10-31 13:22:06 UTC",
+        "ExecMainStatus=0",
+        "Id=daemon-media-library-activation.service",
+        "ActiveState=inactive",
+        "",
+        "NextElapseUSecRealtime=Sat 2026-10-31 13:37:00 UTC",
+        "LastTriggerUSec=Sat 2026-10-31 13:22:06 UTC",
+        "Result=success",
+        "Id=daemon-media-library-activation.timer",
+        "ActiveState=active"
+      ]
+    },
+    "MEDIA-DOWNLOAD-01": {
+      "receipt_state": "healthy",
+      "changes_on_first_natural_run": 0,
+      "native_units": [
+        "Result=success",
+        "ExecMainStartTimestamp=Sat 2026-10-31 13:22:23 UTC",
+        "ExecMainStatus=0",
+        "Id=daemon-media-library-activation.service",
+        "ActiveState=inactive",
+        "",
+        "NextElapseUSecRealtime=Sat 2026-10-31 13:37:22 UTC",
+        "LastTriggerUSec=Sat 2026-10-31 13:22:23 UTC",
+        "Result=success",
+        "Id=daemon-media-library-activation.timer",
+        "ActiveState=active"
+      ]
+    }
+  },
+  "observer_schedule_coverage": {
+    "PLEX-01": true,
+    "MEDIA-OPS-01": true,
+    "MEDIA-DOWNLOAD-01": true
+  },
+  "tests": {
+    "new": 17,
+    "preserved": 15,
+    "total_passed": 32
+  },
+  "current_update_attention_items": 4,
+  "activation_issues": [
+    "FORGE: newer installed kernel needs activation (running 7.0.14-25-pve; installed 7.0.14-26-pve); coordinate reboot separately.",
+    "Plex: reboot required; installed fixes may not be running.",
+    "Media Ops: reboot required; installed fixes may not be running.",
+    "Media Download: reboot required; installed fixes may not be running."
+  ],
+  "workflow": {
+    "state": "attention",
+    "workflow_state": "healthy",
+    "workflow_issue_count": 0,
+    "security_finding_count": 3,
+    "unavailable_hosts": 0,
+    "observation_window_met": false
+  },
+  "guardian": {
+    "state": "healthy",
+    "sources": 19
+  },
+  "supervision": {
+    "state": "healthy"
+  },
+  "protected_application_processes_preserved": true,
+  "persistent_network_configuration_changed": false,
+  "firewall_changed": false,
+  "automatic_network_restart_enabled": false,
+  "reboots_performed": false,
+  "integrity_baseline_changed": false,
+  "limits": [
+    "First real periodic execution passed; sustained seven-day absence/recovery acceptance remains incomplete.",
+    "Network checks sampled kernel interface/route/rule state, not continuous packet loss or every application transaction.",
+    "Forge retains four replaced-code processes including virtual TPMs; no live TPM or firewall restart attempted.",
+    "Newer kernels remain pending on Forge and all three media hosts.",
+    "No new software package was downloaded or installed; native helpers and units were deployed."
+  ]
+}

@@ -29,6 +29,10 @@ The current workflow observer covers 12 registered Enterprise Linux hosts. At th
 | Switch health | Native dynamic bond-member coverage, source-to-index interpretation and actual Phoenix desktop/mobile acceptance completed; forwarding/management/schedules unchanged. | [Source, deployment, rollback and receipts](../implementations/relayx-health/README.md) |
 | Network documentation | Landscape overview, detailed connections, service guide and dated topology evidence published. | [Map](showcase/network-map.md), [sources and limits](showcase/network-map-reference.md) |
 
+## Service activation follow-up — 31 October
+
+[Actual bounded worker, native schedule, approved one-shot network activation and acceptance](../implementations/monitoring/auxiliary-library-activation/README.md) cleared all twelve retained-library media processes while preserving application PIDs and network configuration. Three new native schedules were automatically discovered; their first natural runs passed without further changes. Four kernel-activation warnings remain on Forge and the media hosts. No host or VM reboot was performed.
+
 ## Next work that is genuinely open
 
 1. Resolve the three integrity reviews; complete sustained unattended-operation and recovery checks. Seerr application update acceptance is complete within its documented scope.

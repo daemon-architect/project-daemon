@@ -202,3 +202,8 @@ The [current implementation](../../implementations/monitoring/collector-autonomy
 ## Phoenix evidence and refresh review
 
 [R69.8 implementation, tests and command-level deployment](../../implementations/monitoring/phoenix-evidence-review/README.md) follows producer → API envelope → UI state. Source timestamps outrank copied-file dates; future/unknown timestamps and producer stale flags cannot become current. Footer status describes only the current page requests and deferred rendering, not system health. Open controls retain their view; idle workspace hover no longer freezes refresh. Atlas checks/rollout load their registered stage dependencies. No producer threshold, update permit, authorization or action broker was relaxed.
+
+
+## Auxiliary-library activation
+
+[Actual worker and command-level runbook](../../implementations/monitoring/auxiliary-library-activation/README.md): native 15-minute timer → identity/dependency/package-job checks → fixed active service with replaced system-code mapping → bounded restart → new PID/current mapping → protected application/network PID comparison → private receipt → existing automatic schedule discovery and library observer. Three attempts per unit/day and a 15-minute cooldown limit retries. It never starts absent/inactive services, restarts NetworkManager or applications, accepts an integrity baseline, installs packages or reboots. The separately approved one-shot NetworkManager operation and four pending kernel activations are recorded distinctly.

@@ -1,0 +1,21 @@
+[Unit]
+Description=Activate replaced libraries in reviewed media auxiliary services
+After=network-online.target
+ConditionPathExists=/etc/daemon/library-activation.json
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-media-library-activation
+User=root
+UMask=0077
+TimeoutStartSec=150
+Nice=15
+CPUQuota=20%
+MemoryMax=128M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/daemon/library-activation
+StandardOutput=journal
+StandardError=journal
