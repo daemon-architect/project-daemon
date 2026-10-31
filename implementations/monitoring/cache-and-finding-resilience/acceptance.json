@@ -1,0 +1,130 @@
+{
+  "date": "2026-10-31",
+  "state": "deployed_with_native_acceptance",
+  "scope": "Three Enterprise media hosts and current controller guardian",
+  "incident": {
+    "native_cache_failed_on": "MEDIA-DOWNLOAD-01",
+    "curl_error": 28,
+    "slow_transfer": true,
+    "vpn_handshake_and_repository_https_observed_working": true,
+    "native_deadline_before": "infinity",
+    "native_retry_before": "no"
+  },
+  "cache_policy": {
+    "MEDIA-DOWNLOAD-01": {
+      "Restart": "on-failure",
+      "RestartUSec": "5min",
+      "TimeoutStartUSec": "10min",
+      "StartLimitIntervalUSec": "2h",
+      "StartLimitBurst": "3"
+    },
+    "MEDIA-OPS-01": {
+      "Restart": "on-failure",
+      "RestartUSec": "5min",
+      "TimeoutStartUSec": "10min",
+      "StartLimitIntervalUSec": "2h",
+      "StartLimitBurst": "3"
+    },
+    "PLEX-01": {
+      "Restart": "on-failure",
+      "RestartUSec": "5min",
+      "TimeoutStartUSec": "10min",
+      "StartLimitIntervalUSec": "2h",
+      "StartLimitBurst": "3"
+    }
+  },
+  "durable_metadata_acceptance": {
+    "MEDIA-DOWNLOAD-01": {
+      "receipt": {
+        "started_at": 1793454080.8346443,
+        "state": "passed",
+        "packages_installed": false,
+        "observed_at": 1793454083.1933644,
+        "exit_status": 0,
+        "metadata_cache_created": true,
+        "completed_at": 1793454083.193363
+      },
+      "root_owned": true,
+      "native_cache": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Sat 2026-10-31 13:40:10 UTC",
+        "ExecMainExitTimestamp": "Sat 2026-10-31 13:40:10 UTC",
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "inactive"
+      }
+    },
+    "MEDIA-OPS-01": {
+      "receipt": {
+        "started_at": 1793454085.8822596,
+        "state": "passed",
+        "packages_installed": false,
+        "observed_at": 1793454093.0539756,
+        "exit_status": 0,
+        "metadata_cache_created": true,
+        "completed_at": 1793454093.0539734
+      },
+      "root_owned": true,
+      "native_cache": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Sat 2026-10-31 13:40:13 UTC",
+        "ExecMainExitTimestamp": "Sat 2026-10-31 13:40:13 UTC",
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "inactive"
+      }
+    },
+    "PLEX-01": {
+      "receipt": {
+        "started_at": 1793454093.364946,
+        "state": "passed",
+        "packages_installed": false,
+        "observed_at": 1793454095.2219388,
+        "exit_status": 0,
+        "metadata_cache_created": true,
+        "completed_at": 1793454095.221937
+      },
+      "root_owned": true,
+      "native_cache": {
+        "Result": "success",
+        "ExecMainStartTimestamp": "Sat 2026-10-31 13:40:13 UTC",
+        "ExecMainExitTimestamp": "Sat 2026-10-31 13:40:15 UTC",
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "ActiveState": "inactive"
+      }
+    }
+  },
+  "guardian": {
+    "state": "healthy",
+    "automation": {
+      "name": "automation",
+      "unit": "daemon-autonomy-observer",
+      "observed_at": 1793454273.3107789,
+      "max_age_seconds": 600,
+      "issues": [],
+      "state": "findings",
+      "action": "Current schedules and service checks; 3 security findings remain under review; baseline unchanged",
+      "finding_count": 3
+    }
+  },
+  "workflow": {
+    "workflow_state": "healthy",
+    "workflow_issue_count": 0,
+    "security_finding_count": 3,
+    "unavailable_hosts": 0
+  },
+  "tests": {
+    "guardian_and_export_path_new": 9,
+    "preserved_metrics_contracts": 8,
+    "passed": 17
+  },
+  "failure_injection": "Unit tests use isolated temporary files and mocked system commands; no production source failure was fabricated.",
+  "limitations": [
+    "Future native retry behavior is configured and verified, not proved by deliberately breaking production repositories.",
+    "A successful native metadata refresh is not a package installation or proof that every package is vulnerability-free.",
+    "No TLS/signature/update-permit policy was weakened, no baseline accepted, no application restarted and no reboot performed.",
+    "Transient-unit default properties are not acceptance; dated root-owned receipts and actual loaded-unit timestamps were required.",
+    "Four kernel activations and the three original integrity findings remain separate work."
+  ]
+}

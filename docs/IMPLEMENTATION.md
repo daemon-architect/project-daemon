@@ -32,6 +32,10 @@ This is a reading and dependency order, not a whole-lab installer. [Source catal
 
 [Source, native units, platform prerequisites, exact deployment/rollback, 32 tests and acceptance](../implementations/monitoring/auxiliary-library-activation/README.md). Automatic scope is only rngd, FreshClam and fwupd on three media hosts. NetworkManager activation was explicitly approved and performed once; kernels still require coordinated reboot.
 
+## Cache and finding-count resilience — October 31
+
+[Exact guardian source, native cache override, durable validation helper, 17 tests and command-level deployment/rollback](../implementations/monitoring/cache-and-finding-resilience/README.md). This follow-up preserves simultaneous workflow/security alarms and bounds an existing cache job; it does not install packages or change update/recovery permission.
+
 ## Dated implementation references
 
 The sections below retain their original component scope. Later acceptance is summarized in [Status](CURRENT-STATUS.md); an older pending statement is not the current task queue.

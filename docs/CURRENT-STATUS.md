@@ -33,6 +33,10 @@ The current workflow observer covers 12 registered Enterprise Linux hosts. At th
 
 [Actual bounded worker, native schedule, approved one-shot network activation and acceptance](../implementations/monitoring/auxiliary-library-activation/README.md) cleared all twelve retained-library media processes while preserving application PIDs and network configuration. Three new native schedules were automatically discovered; their first natural runs passed without further changes. Four kernel-activation warnings remain on Forge and the media hosts. No host or VM reboot was performed.
 
+## Cache and alarm resilience — 31 October
+
+[A real cache timeout, bounded native retry/deadline, dated successful refreshes and cross-failure finding preservation](../implementations/monitoring/cache-and-finding-resilience/README.md). The final check found and repaired a slow metadata transfer; all three fresh validations and loaded native cache units passed. The guardian now preserves fresh integrity counts during unrelated workflow/schedule failure and rejects malformed/nonfinite clocks. Workflow execution is healthy at the dated check; original integrity findings remain visible.
+
 ## Next work that is genuinely open
 
 1. Resolve the three integrity reviews; complete sustained unattended-operation and recovery checks. Seerr application update acceptance is complete within its documented scope.
