@@ -1,0 +1,165 @@
+{
+  "date": "2026-10-31",
+  "version": "R69.8",
+  "state": "deployed_and_verified_with_limits",
+  "native_contract_tests": {
+    "python": 30,
+    "javascript": 36,
+    "passed": 66
+  },
+  "published_reconstruction_tests": {
+    "python_including_rollback": 38,
+    "javascript": 36,
+    "passed": 74,
+    "all_nine_reconstructed_hashes_equal_deployed": true,
+    "new_deployment_cli_reexecuted_on_production": false
+  },
+  "browser": {
+    "page_viewport_checks": 50,
+    "unique_destinations": 25,
+    "widths": [
+      1440,
+      390
+    ],
+    "http_200": 50,
+    "javascript_errors": 0,
+    "horizontal_overflow": 0,
+    "unnamed_visible_buttons": 0,
+    "routes": [
+      "/#availability",
+      "/#certificates",
+      "/#command",
+      "/#git-records",
+      "/#investigations",
+      "/#livetv",
+      "/#network-checks",
+      "/#network-plan",
+      "/#network-rollout",
+      "/#operate",
+      "/#operations",
+      "/#plex",
+      "/#project",
+      "/#records",
+      "/#security-coverage",
+      "/#securityimprovements",
+      "/#services",
+      "/#storage",
+      "/#system-inventory",
+      "/#topology",
+      "/#updates",
+      "/#workqueue",
+      "/range-exercises/",
+      "/soc/",
+      "/tools/"
+    ],
+    "simulated_response_behavior": [
+      {
+        "width": 1440,
+        "in_scope_failure_visible": true,
+        "unrelated_page_not_tainted": true,
+        "deferred_update_notice_visible": true,
+        "open_details_preserved": true,
+        "future_observation_not_reachable": true,
+        "clock_mismatch_visible": true,
+        "javascript_errors": []
+      },
+      {
+        "width": 390,
+        "in_scope_failure_visible": true,
+        "unrelated_page_not_tainted": true,
+        "deferred_update_notice_visible": true,
+        "open_details_preserved": true,
+        "future_observation_not_reachable": true,
+        "clock_mismatch_visible": true,
+        "javascript_errors": []
+      }
+    ],
+    "stage_feeds_http_status": [
+      {
+        "path": "/api/v1/caladan/network",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/lab-recovery",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/arrakis",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/health",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/traffic",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/plex/usage",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/pki",
+        "status": 200
+      }
+    ],
+    "subsequent_rollout_reuses_same_cached_dependencies": true,
+    "certificate_trust_bypassed": true,
+    "operational_actions_executed": false
+  },
+  "authentication": {
+    "inventory": 401,
+    "operations": 401,
+    "health": 401,
+    "session": 200
+  },
+  "trusted_native_tls_session_readiness": true,
+  "independent_monitoring": {
+    "sources": 19,
+    "guardian_state": "healthy",
+    "supervision_state": "healthy",
+    "workflow_state": "healthy",
+    "workflow_issue_count": 0,
+    "unavailable_hosts": 0,
+    "security_findings_retained": 3,
+    "seven_day_observation_met": false,
+    "freshness_alerts": [
+      {
+        "alert": "PhoenixMonitoringEndpointUnavailable",
+        "state": "inactive",
+        "health": "ok"
+      },
+      {
+        "alert": "PhoenixMonitoringSupervisorStale",
+        "state": "inactive",
+        "health": "ok"
+      },
+      {
+        "alert": "PhoenixMonitoringRecoveryNeedsAttention",
+        "state": "inactive",
+        "health": "ok"
+      }
+    ],
+    "security_finding_alerts": [
+      {
+        "alert": "PhoenixAutomationSecurityFindings",
+        "state": "firing",
+        "health": "ok"
+      }
+    ]
+  },
+  "changes_not_performed": [
+    "Media application restart",
+    "Firewall/network/password changes",
+    "Integrity baseline acceptance",
+    "Active security scan or operational action",
+    "Freshness deadline relaxation"
+  ],
+  "limitations": [
+    "Existing-install overlay requires original R69.7 source; full clean-controller bootstrap remains incomplete.",
+    "No exhaustive upstream dependency/CVE audit, all-controls acceptance, live rollback or cold-boot test.",
+    "Browser tests do not establish client certificate trust; native readiness separately verifies CA/hostname.",
+    "Three security findings and independent application/recovery acceptance remain separate work."
+  ]
+}

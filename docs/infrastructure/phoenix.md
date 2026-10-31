@@ -1,5 +1,7 @@
 # Phoenix / CTRL — the operator's entry point
 
+> **Current interface follow-up — 31 October 2026:** [R69.8 evidence review: exact source, 66 tests, deployed desktop/mobile checks, dependency fixes and rollback](../../implementations/monitoring/phoenix-evidence-review/README.md). The page status reports scoped data requests; current requests are not proof that every underlying system is healthy. Earlier version-specific receipts below keep their original dates.
+
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 > **Documentation reconciled 28 October 2026 UTC:** Published release records extend through R69.3, including cluster inventory and guarded hypervisor updates. Node-aware inventory, console and terminal routing have separate follow-up acceptance. See the dated source and results below; this documentation review is not a fresh deployment check.
