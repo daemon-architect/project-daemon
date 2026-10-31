@@ -1,0 +1,12 @@
+[Unit]
+Description=Periodic guarded media auxiliary library activation
+
+[Timer]
+OnCalendar=*-*-* *:07,22,37,52:00
+Persistent=true
+RandomizedDelaySec=30s
+AccuracySec=5s
+Unit=daemon-media-library-activation.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,24 @@
+{
+  "readiness_before_sha256": "23acd771197a58fd5bede5730eaa91473e00b7fd63cdfc5b063d0044b1f0bb3f",
+  "readiness_after_sha256": "8ff654a98ef59f049d9935ea3df98ad363f5a486d855f0fd4b8d76b75a6c5691",
+  "native_paths": {
+    "auxiliary_activation.py": "/usr/local/sbin/daemon-media-library-activation",
+    "activation_notice.py": "/usr/local/libexec/daemon_activation_notice.py",
+    "daemon-media-library-activation.service": "/etc/systemd/system/daemon-media-library-activation.service",
+    "daemon-media-library-activation.timer": "/etc/systemd/system/daemon-media-library-activation.timer"
+  },
+  "files": {
+    "network_activation.py": "2290207acbcc78fdb18fa3e2a69bc086f6eb7f1a0c30c235f8c9adb44a208101",
+    "test_auxiliary_activation.py": "d4f81822dccb3da03adcd5fe17321a6b9a7e7419da8c4a10abe9d75cbdcfa37b",
+    "test_update_hold_policy.py": "9a146db47453ea230b2f9b730b4277484b2007040e4e9657324ead68e81c7afd",
+    "test_activation_notice.py": "607a2b00dc4851101a4102bbe5b4a6d2ff14a6299a93a25e731078fbfea742a4",
+    "test_core_activation_probe.py": "a5aa12991ad17d97fe0acbf9d123e525d8765d45090073789c8931ad199f0dcf",
+    "auxiliary_activation.py": "263a7b735f7251c3986d98c8e1f282e6569b62991366a9c81857760478404421",
+    "core_activation_probe.py": "9f63bdf9c3f2cc43efc2b20577c91430a97e9374b38e2216b06da2c2c97150ef",
+    "daemon-media-library-activation.service": "a12de63eafa4bc6d9123097b7c70ceab18b572c360ba2f10fcf87ff09b08fab9",
+    "activation_notice.py": "e86d91b080bea9d14282dbc586d5c35e7f77ad87d020152ed29e0cadff39ba19",
+    "update_hold_policy.py": "dfbae403a4b07571778f305697854079130aa562f882a1a0501173fd275c9871",
+    "patch_readiness.py": "10f39f6f007824f007c626af887fea5ead7a841974411f2e94ddc3adf680d6b2",
+    "daemon-media-library-activation.timer": "000149d5f9d8ccbb3f30f105ce38aeb099a26ed75a2f01d39b30a91646be5400"
+  }
+}
