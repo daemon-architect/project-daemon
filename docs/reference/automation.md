@@ -192,3 +192,8 @@ The [current implementation](../../implementations/monitoring/collector-autonomy
 ## Native account-state provisioning — 30 October
 
 [Source, eight tests, native rule, command-level deployment/rollback and acceptance](../../implementations/monitoring/rpc-account-state/README.md). The guarded one-time provisioner creates only the locked RPC account state directory and an exact boot tmpfiles rule. It refuses unknown accounts, network storage, unsafe parents, enabled RPC and conflicting files. Existing daily checks and the five-minute observer expose failures; native boot machinery recreates the directory. All three native account checks now pass. No AIDE baseline or account authentication was changed.
+
+
+## Publisher-file audit — 31 October
+
+[Implementation and command-level runbook](../../implementations/monitoring/publisher-provenance/README.md). Daily native timer → installed version → exact official bundle through the protected app UID → published SHA-256 and antivirus gates → no-extraction/no-follow file comparison → private receipt → existing five-minute observer → Phoenix R69.7. Root does not bypass the acquisition guard. Only bounded counters leave the host. Matching bytes never accept an AIDE baseline or imply current vulnerability clearance.

@@ -1,0 +1,12 @@
+[Unit]
+Description=Daily media publisher-file verification
+
+[Timer]
+OnCalendar=*-*-* 07:10:00 UTC
+RandomizedDelaySec=300
+AccuracySec=30
+Persistent=true
+Unit=daemon-media-provenance.service
+
+[Install]
+WantedBy=timers.target

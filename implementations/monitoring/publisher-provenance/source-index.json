@@ -1,0 +1,42 @@
+[
+  {
+    "file": "source/automation_probe.py",
+    "sha256": "38e598dbb5934713b017e9d880be3664e5b8c6aeaba3e314a29c6f8979e29f12"
+  },
+  {
+    "file": "source/media_provenance.py",
+    "sha256": "a2b4920fc2376b2fee3f2c829c351e706ed4bf8a00ff0147cb4dd4058465fd82"
+  },
+  {
+    "file": "source/patch_provenance_view.py",
+    "sha256": "8b3027f307fe34e54c53ff82f979cc062f8a2189ae58d7ca9c822f4352115fac"
+  },
+  {
+    "file": "source/provenance_forwarding.py",
+    "sha256": "1625a0a039b248eb0af7f89c8e4ce32f38d79303a8d8d1d3a6e1121d6859f312"
+  },
+  {
+    "file": "source/test_media_provenance.py",
+    "sha256": "9d6705317065d0f52706045d4b6611602a6a3d2480852e6eb06654d5a9fd91e8"
+  },
+  {
+    "file": "source/test_preserved_contracts.py",
+    "sha256": "f0e1ca56ddbdcefa73f1193b88628e19f9a3110aba5d65880ade1c1a1af8d8fa"
+  },
+  {
+    "file": "source/test_provenance_forwarding.py",
+    "sha256": "edc9078a4f262a9a28a089e90af01595aac7ce385af904159ccf54174287cf87"
+  },
+  {
+    "file": "source/test_provenance_guard.py",
+    "sha256": "67561ab5a76fdf929b885e969851a483f6b3e05413194a47bfc07a9868e304d2"
+  },
+  {
+    "file": "units/daemon-media-provenance.service",
+    "sha256": "f0ea44429f5457c3c3a91cd8bc9a77ca86ffbe569878a3587a909208fab6d6be"
+  },
+  {
+    "file": "units/daemon-media-provenance.timer",
+    "sha256": "ac129dfe1e19becdcc0503a5030c0eab4f6caf023c2cb1445f25a1d47b70623b"
+  }
+]

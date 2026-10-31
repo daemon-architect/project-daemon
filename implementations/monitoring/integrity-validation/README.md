@@ -34,3 +34,8 @@ Native metadata inspection found no world-writable regular file, unowned privile
 The unchanged AIDE database hashes were checked before/after native execution. Three baseline findings remain visible and alarmed. **These are not three confirmed malware infections, and this investigation does not prove that every difference is authorized or every third-party file authentic.** Generated-path labels are context, not an approval. A package byte match does not validate every current owner, mode or capability. A signed-artifact/provenance review and deliberate baseline maintenance remain separate work.
 
 Forty-two tests passed, including preserved scheduling, forced-command and observation-window regressions. The deployed view passed desktop 1440 px/mobile 390 px checks with three evidence panels, no JavaScript error, no horizontal overflow and retained expanded details during refresh. Browser TLS was bypassed for that visual automation; certificate trust is not established by it. No screenshots are included. Seven-day workflow observation and independent application/recovery acceptance remain incomplete.
+
+
+## Publisher provenance follow-up — 31 October
+
+[Current native worker, reference gates and R69.7 evidence](../publisher-provenance/README.md) additionally attribute 2,038 installed third-party files against their exact publisher bundles. Original RPM classifications and the three AIDE findings remain unchanged. Prowlarr has 242 absent reference updater files that remain counted. This supersedes the earlier lack of a byte-level publisher comparison for these three app roots; historic authorization, metadata and CVE assessment remain distinct.

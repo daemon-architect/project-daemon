@@ -1,12 +1,12 @@
 # Status
 
-Documentation updated **30 October 2026 UTC / Eastern**; earlier results retain their original dates. This page summarizes acceptance; it is not a live service monitor.
+Documentation updated **31 October 2026 UTC / Eastern**; earlier results retain their original dates. This page summarizes acceptance; it is not a live service monitor.
 
 [Home](../README.md) · [Network](showcase/network-map.md) · [Systems](infrastructure/README.md) · [Services](showcase/network-capabilities.md) · [Build & operate](IMPLEMENTATION.md)
 
 ## Main priority: unattended operation
 
-The current workflow observer covers 12 registered Enterprise Linux hosts. At the dated 30 October check it had zero unavailable hosts or workflow execution issues, approximately 26 hours of healthy workflow observation, and 19 source contracts represented in independent MON. Phoenix R69.6 shows actual native integrity evidence. Missing-home account warnings on all three media systems were repaired and verified; three AIDE findings remain visible. Seven-day operation and independent application/recovery acceptance remain incomplete. Earlier roster, infrastructure-failure and held-schedule descriptions below are historical checkpoints.
+The current workflow observer covers 12 registered Enterprise Linux hosts. At the dated 30 October check it had zero unavailable hosts or workflow execution issues, approximately 26 hours of healthy workflow observation, and 19 source contracts represented in independent MON. Phoenix R69.7 adds scheduled publisher-file verification to the native integrity evidence. Missing-home account warnings on all three media systems were repaired and verified; three AIDE findings remain visible. Seven-day operation and independent application/recovery acceptance remain incomplete. Earlier roster, infrastructure-failure and held-schedule descriptions below are historical checkpoints.
 
 [Current installed platforms and scope](inventory/enterprise-20261027.md) · [Automatic schedule discovery](../implementations/monitoring/unattended-workflows/SCHEDULE-DISCOVERY.md) · [Automation source and acceptance](../implementations/monitoring/unattended-workflows/README.md) · [Accepted Seerr updater, exact source and limits](../implementations/seerr-guarded-updates/README.md)
 
@@ -18,7 +18,7 @@ The current workflow observer covers 12 registered Enterprise Linux hosts. At th
 | Storage migration | Arrakis encrypted production cutover and original plaintext retirement completed. | [Recovery](../assessments/arrakis-encryption-migration/PRODUCTION-RECOVERY.md), [retirement](../implementations/verified-original-retirement/README.md) |
 | Retention | Workload-specific pruning deployed; expiry/reclamation results remain individually dated. | [Policy](../implementations/workload-backup-retention/README.md), [follow-up](../implementations/storage/retention-hardening/README.md) |
 | Controller | Expandable local LVM root accepted; retained recovery state has its own ownership and lifecycle. | [Cutover](../implementations/controller-lvm-replacement/CUTOVER.md) |
-| Phoenix | Deployed R69.6 separates successful workflow execution from retained security findings and shows their native checks, counts, dates and limits. | [Integrity worker, UI source and acceptance](../implementations/monitoring/integrity-validation/README.md), [account-state repair](../implementations/monitoring/rpc-account-state/README.md) |
+| Phoenix | Deployed R69.7 adds dated publisher-file verification while retaining separate workflow/security states and native checks. | [Integrity worker, UI source and acceptance](../implementations/monitoring/integrity-validation/README.md), [account-state repair](../implementations/monitoring/rpc-account-state/README.md), [publisher verification](../implementations/monitoring/publisher-provenance/README.md) |
 | Security | Inventory, source-delivery checks and several hardening changes accepted. Broader configuration remediation and sustained capture-loss investigation remain open. | [Delivery](../implementations/enterprise-delivery-proof/README.md), [supervision and capture limits](../implementations/monitoring/independent-supervision/README.md) |
 | Media updates | October 23 OS acceptance is historical. Seerr 3.5.1 subsequently passed guarded native application update, bounded state backup and API/config/database checks; firmware/OS activation remain separate. | [Seerr implementation](../implementations/seerr-guarded-updates/README.md), [media OS checkpoint](../implementations/media-kernel-remediation/README.md) |
 | Inference staging | DAEMON-LLM-01 base boot/network/SSH/guest-agent/Docker repaired and verified, then shut down with auto-boot disabled. No model or inference service installed. | [Build/repair source and commissioning limits](../implementations/local-inference-base/README.md) |
@@ -107,3 +107,8 @@ A live browser check caught an intermediate boot receipt being sampled with no p
 ## 30 October: persistent account-state repair
 
 [Guarded implementation, boot rule, native acceptance, eight tests and exact rollback](../implementations/monitoring/rpc-account-state/README.md). All three media account checks now pass through the existing daily worker and Phoenix R69.6. RPC units stayed disabled, account/authentication metadata and AIDE baselines stayed unchanged. Native and desktop/mobile verification passed. The existing three AIDE findings and independent integrity alert remain visible; seven-day workflow and independent application/recovery acceptance remain incomplete.
+
+
+## 31 October: automated publisher-file verification
+
+[Actual worker, UID-protected fetches, antivirus/archive gates, daily units, R69.7 overlay, source/tests and exact runbook](../implementations/monitoring/publisher-provenance/README.md). The installed native service completed: 2,038 installed files across three apps match their exact publisher bundles, with zero different/unreadable/additional files. All three references passed their SHA-256 and antivirus gates. Prowlarr retains 242 absent reference updater files; tagged vendor source uses the downloaded-package sandbox, so the live-folder omission is not itself proof of broken updates. No vendor files were restored, application restarted or AIDE baseline accepted. Desktop/mobile and all registered-consumer preflight passed. Original findings and seven-day/application-recovery acceptance remain separate.

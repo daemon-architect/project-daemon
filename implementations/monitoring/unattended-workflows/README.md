@@ -1,5 +1,7 @@
 # Unattended workflow observation
 
+> **Publisher-file follow-up — 31 October 2026:** [Native daily audit, guarded reference fetches, strict forwarding and R69.7 acceptance](../publisher-provenance/README.md). The existing observer discovers the new timer. Three app roots now have actual publisher-byte evidence; missing files and original AIDE findings remain visible. No application or baseline was replaced.
+
 > **Account-state follow-up — 30 October 2026:** [Actual guard, native boot rule, eight tests and end-to-end acceptance](../rpc-account-state/README.md). The three missing-home warnings are resolved without enabling RPC or accepting an integrity baseline. Current Linux observer scope remains 12 hosts; three AIDE findings remain review work.
 
 > **Native evidence follow-up — 30 October 2026:** [Current worker, probe, strict forwarding, R69.6 overlay and deployment/rollback](../integrity-validation/README.md). The existing daily job now produces bounded native validation; nginx is tested through the existing management probe without loosening the daily sandbox. Original baselines/findings remain intact. This supersedes the earlier attribution-only presentation.
