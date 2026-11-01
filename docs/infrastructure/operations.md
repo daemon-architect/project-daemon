@@ -39,7 +39,8 @@ systemctl status daemon-enterprise-vulnerability-monitor.timer
 systemctl status daemon-defense-health.timer
 
 # Forge
-systemctl status daemon-restore-verification.timer
+systemctl status daemon-enterprise-restore.timer
+systemctl status daemon-enterprise-restore-guard.timer
 ```
 
 For appliance maintenance, inspect native TrueNAS/OPNsense/RouterOS task state and last outcomes rather than installing parallel cron jobs. A timer being enabled is only one part of acceptance: the last run, result freshness, source coverage and failure reporting also matter.
