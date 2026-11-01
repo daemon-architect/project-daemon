@@ -1,0 +1,24 @@
+{
+  "images": [
+    {
+      "file": "images/restore-schedule-workflows-desktop.png",
+      "captured_at": 1793567686.9503117,
+      "route": "#assets / Security coverage / Unattended operation",
+      "width": 1440,
+      "sha256": "8c5dc984c9b760dabbeafbd9f61dc190d13cee3b93bdcef09deda62086940c70",
+      "scope": "Collapsed live workflow panel only; twelve Enterprise hosts, successful workflow checks, three retained security findings and incomplete observation window.",
+      "pixels_reviewed": true,
+      "metadata_reviewed": true
+    },
+    {
+      "file": "images/restore-schedule-workflows-mobile.png",
+      "captured_at": 1793567687.9422843,
+      "route": "#assets / Security coverage / Unattended operation",
+      "width": 390,
+      "sha256": "54f4bb2ffcbde0d0bbb8f875c884e4f5a1b6afc931fb9e26b280ed5d2238238a",
+      "scope": "Collapsed live workflow panel only; twelve Enterprise hosts, successful workflow checks, three retained security findings and incomplete observation window.",
+      "pixels_reviewed": true,
+      "metadata_reviewed": true
+    }
+  ]
+}

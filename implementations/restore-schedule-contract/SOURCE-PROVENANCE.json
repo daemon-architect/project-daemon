@@ -1,0 +1,11 @@
+{
+  "source_host": "CTRL",
+  "configuration_consumer": "/usr/local/sbin/daemon-autonomy-observer",
+  "protected_configuration_path": "/etc/daemon/autonomy-targets.json",
+  "helper": "reconcile_registry.py",
+  "helper_sha256": "d1444d6820edf1c26b65d1948311226a163c19eede5e1764b0c8ff32b703843c",
+  "execution": "Reviewed main(argv) executed in memory with the exact helper source; no new worker or schedule installed.",
+  "runtime_sources_and_existing_native_units_changed": false,
+  "site_registry_checkpoint_and_credentials_published": false,
+  "native_restore_source": "../enterprise-runtime-acceptance/rotating-restores/"
+}

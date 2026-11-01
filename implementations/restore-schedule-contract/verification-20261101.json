@@ -1,0 +1,98 @@
+{
+  "observed_at": 1793567791.5608447,
+  "passed": true,
+  "scope": "Existing observer requirement reconciliation, not a complete observer bootstrap, backup restore or whole-environment rebuild.",
+  "deployment": {
+    "changed": true,
+    "rollback": false,
+    "native_units_changed": false,
+    "restore_started": false,
+    "observation_refresh_required": true,
+    "observed_at": 1793567542.9136767,
+    "helper_sha256": "d1444d6820edf1c26b65d1948311226a163c19eede5e1764b0c8ff32b703843c",
+    "entry_point": "reviewed main(argv) executed in memory; no worker installation",
+    "target_count": 12,
+    "other_fields_and_sources_unchanged": true,
+    "new_required_timer_count": 22,
+    "idempotent_noop_verified": true,
+    "natural_observer_cycle_pending": true,
+    "original_integrity_baselines_changed": false
+  },
+  "native_preflight": {
+    "observed_at": 1793567542.4942508,
+    "native_state": "healthy",
+    "native_schedules": {
+      "daemon-enterprise-restore.timer": {
+        "NextElapseUSecRealtime": "Mon 2026-11-02 00:15:00 EST",
+        "ActiveState": "active",
+        "UnitFileState": "enabled"
+      },
+      "daemon-enterprise-restore-guard.timer": {
+        "NextElapseUSecRealtime": "Sun 2026-11-01 16:13:00 EST",
+        "ActiveState": "active",
+        "UnitFileState": "enabled"
+      },
+      "daemon-restore-verification.timer": {
+        "NextElapseUSecRealtime": "",
+        "ActiveState": "inactive",
+        "UnitFileState": "disabled"
+      }
+    },
+    "profile_count": 4,
+    "read_only": true
+  },
+  "later_natural_acceptance": {
+    "observed_at": 1793567725.9034426,
+    "passed": true,
+    "later_natural_observer_at": 1793567630.3404202,
+    "later_natural_guardian_at": 1793567703.6002853,
+    "workflow_issue_count": 0,
+    "unavailable_hosts": 0,
+    "security_findings_preserved": 3,
+    "forge_current_requirements_healthy": true,
+    "target_count": 12,
+    "guardian_automation_state": "findings",
+    "guardian_state": "healthy",
+    "functional_checks_passed": 32,
+    "current_registry_matches": true,
+    "observation_window_met": false,
+    "integrity_baselines_changed": false,
+    "manual_observer_refresh_submitted": false
+  },
+  "actual_desktop_mobile": {
+    "observed_at": 1793567688.0901372,
+    "views": [
+      {
+        "width": 1440,
+        "workflow_checks_passed": true,
+        "security_findings_preserved": true,
+        "enterprise_cohort_visible": true,
+        "window_not_claimed_complete": true,
+        "overflow": false,
+        "retired_timer_absent_from_findings": true,
+        "baseline_review_not_cleared": true,
+        "javascript_errors": []
+      },
+      {
+        "width": 390,
+        "workflow_checks_passed": true,
+        "security_findings_preserved": true,
+        "enterprise_cohort_visible": true,
+        "window_not_claimed_complete": true,
+        "overflow": false,
+        "retired_timer_absent_from_findings": true,
+        "baseline_review_not_cleared": true,
+        "javascript_errors": []
+      }
+    ],
+    "scope": "Actual deployed desktop/mobile read-only UI; no operation submitted. Browser trust bypass only for automation. Screenshot covers the collapsed workflow panel, not underlying raw records."
+  },
+  "protected_checkpoint_and_registry_contents_exported": false,
+  "limits": [
+    "Original three integrity findings and baselines remain unchanged.",
+    "Seven-day continuous observation is incomplete.",
+    "No restore, application operation, timer change or observer restart was submitted.",
+    "The helper main(argv) ran from the reviewed source in memory; no persistent worker was installed.",
+    "Rollback command is supplied but was not exercised against the live registry."
+  ]
+}
