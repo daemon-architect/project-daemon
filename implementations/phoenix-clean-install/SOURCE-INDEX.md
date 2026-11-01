@@ -96,3 +96,5 @@ Primary API and interface: R69.10. Worker files are recovered deployed implement
 | [`opt/daemon/phoenix-tools/engines.py`](payload/opt/daemon/phoenix-tools/engines.py) | Fixed, unprivileged scanner commands and bounded result projections. |
 | [`opt/daemon/phoenix-tools/evidence.py`](payload/opt/daemon/phoenix-tools/evidence.py) | Correlate existing inspection receipts by exact registered address; no scans. |
 | [`opt/daemon/phoenix-tools/index.html`](payload/opt/daemon/phoenix-tools/index.html) | Browser interface or stylesheet |
+
+The [inventory provider](providers/inventory/README.md) connects the core `infrastructure_inventory.py` and `inventory_transport.py` to its fixed remote `reader.py`. `build_reader.py` verifies the embedded schema matches the remote code. Its [configuration-backup implementation](providers/inventory/config-backup/README.md) preserves the reader and enforces current coverage in the model. Bootstrap and activation are separate from the read-only API; missing identities stay unavailable.

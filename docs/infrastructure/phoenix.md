@@ -144,3 +144,6 @@ Security coverage → Unattended operation → Boot and storage recovery shows e
 ## R69.3 consistent release identity
 
 [Actual shared version renderer, exact upgrade, screenshot and browser evidence](../../implementations/phoenix-release-identity/README.md) distinguish the deployed UI from the historical Git source snapshot. The existing API and task data remain unchanged. The native boot worker also now publishes only completed decision lists, avoiding a collector race without concealing failures or extending freshness.
+
+
+[Inventory reconstruction and authority](../../implementations/phoenix-clean-install/providers/inventory/README.md): the web reader has no SSH credentials; a separate unprivileged native collector reaches only the fixed hypervisor provider. The consumer path, observation timestamp, failure retention, restore records and topology remain coherent. Dated deployed Atlas, native timer, forced-command/forwarding and encrypted backup checks are linked with exact source and installation inputs.

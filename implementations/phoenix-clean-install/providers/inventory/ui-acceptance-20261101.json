@@ -1,0 +1,38 @@
+{
+  "observed_at": 1793504817.542678,
+  "views": [
+    {
+      "width": 1440,
+      "route": "#topology",
+      "inventory_http_status": 200,
+      "inventory_current": true,
+      "guest_count": 41,
+      "restore_records": 4,
+      "topology_evidence_present": true,
+      "physical_names_rendered": {
+        "Forge": true,
+        "Arrakis": true,
+        "Caladan": true
+      },
+      "overflow": false,
+      "javascript_error_count": 0
+    },
+    {
+      "width": 390,
+      "route": "#topology",
+      "inventory_http_status": 200,
+      "inventory_current": true,
+      "guest_count": 41,
+      "restore_records": 4,
+      "topology_evidence_present": true,
+      "physical_names_rendered": {
+        "Forge": true,
+        "Arrakis": true,
+        "Caladan": true
+      },
+      "overflow": false,
+      "javascript_error_count": 0
+    }
+  ],
+  "scope": "Actual deployed Atlas and authenticated inventory API; GET/login only; no screenshot or raw runtime payload exported. Browser trust bypass for automation; trusted native TLS separately checked."
+}

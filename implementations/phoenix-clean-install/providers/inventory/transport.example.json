@@ -1,0 +1,7 @@
+{
+  "schema": "daemon.phoenix.inventory-transport.v2",
+  "node": "forge-01",
+  "host": "<HYPERVISOR_PRIVATE_IPV4>",
+  "identity_file": "/var/lib/phoenix-inventory/private/id_ed25519",
+  "known_hosts_file": "/var/lib/phoenix-inventory/private/known_hosts"
+}

@@ -1,0 +1,13 @@
+{
+  "observed_at": 1793501978.999197,
+  "dedicated_readonly_rpc": true,
+  "guest_identity_set_preserved": true,
+  "guest_count": 41,
+  "caller_command_replaced_by_fixed_reader": true,
+  "ssh_forwarding_denied": true,
+  "private_key_unreadable_by_web": true,
+  "protected_configuration_unreadable_by_web": true,
+  "collection_duration_seconds": 16.519,
+  "transport_source_sha256": "66f12dad6cb9a01c7a26f8dd56519e24128db6c57717663cd9ce8776c20bc3b4",
+  "secrets_returned": false
+}

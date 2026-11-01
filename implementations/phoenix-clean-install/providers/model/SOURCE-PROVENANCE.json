@@ -52,9 +52,11 @@
       "source_host": "CTRL",
       "source_path": "/usr/local/lib/daemon/hypervisor_backup_view.py",
       "destination": "/usr/local/lib/daemon/hypervisor_backup_view.py",
-      "sha256": "ec0056dca2521117df7ddd150172616767d65cd9894c8796dd0fc368ebcf37a3",
+      "sha256": "9e4650e618774b0b93ed4cdbbeb369c7b5f84aa80635dd473a466a95ea97bf3e",
       "source_observed": "2026-10-31",
-      "modification": "None; exact deployed source"
+      "modification": "None; exact deployed source",
+      "updated_at": "2026-11-01T03:44:19.315654+00:00",
+      "change": "Require current v3 fixed-reader backup coverage; legacy archive integrity stays historical."
     },
     {
       "source_host": "CTRL",

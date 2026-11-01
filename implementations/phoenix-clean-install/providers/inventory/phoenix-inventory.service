@@ -1,0 +1,14 @@
+[Unit]
+Description=Phoenix read-only Proxmox inventory observer
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/daemon/phoenix-inventory/transport.json
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/daemon/phoenix/api/infrastructure_inventory.py --collect
+TimeoutStartSec=50
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+ProtectClock=yes
