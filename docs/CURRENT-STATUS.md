@@ -6,9 +6,15 @@ Documentation updated **31 October 2026 UTC / Eastern**; earlier results retain 
 
 ## Main priority: unattended operation
 
-The current workflow observer covers 12 registered Enterprise Linux hosts. The October 31 post-repair check reports zero unavailable hosts, zero workflow execution failures and three original integrity reviews still requiring analysis. Wazuh manager recovered, seven security schedules have working recurring deadlines, and the recovery replica is executing again. Phoenix remains R69.8. A native full Enterprise restart is armed for **1 November, 04:00 Eastern / 09:00 UTC**; its postboot acceptance has not happened. Seven-day unattended operation and an isolated whole-environment rebuild remain incomplete.
+The current workflow observer covers 12 registered Enterprise Linux hosts. The prior October 31 post-repair check reported zero unavailable hosts, zero workflow execution failures and three original integrity reviews still requiring analysis. Wazuh manager recovered, seven security schedules have working recurring deadlines, and the recovery replica is executing again. Phoenix is now R69.10. Functional and isolated reconstruction acceptance are tracked separately below. A native full Enterprise restart is armed for **1 November, 04:00 Eastern / 09:00 UTC**; its postboot acceptance has not happened. Seven-day unattended operation and an isolated whole-environment rebuild remain incomplete.
 
 [Current installed platforms and scope](inventory/enterprise-20261027.md) · [Automatic schedule discovery](../implementations/monitoring/unattended-workflows/SCHEDULE-DISCOVERY.md) · [Automation source and acceptance](../implementations/monitoring/unattended-workflows/README.md) · [Accepted Seerr updater, exact source and limits](../implementations/seerr-guarded-updates/README.md)
+
+## Functional and recovery acceptance — 31 October
+
+- [Functional checks](../implementations/monitoring/functional-assurance/README.md): deployed every three minutes, with real application API reads, trusted HTTPS, DNS and indexed-delivery evidence. Phoenix has desktop/mobile drilldowns; independent supervision now includes 21 source contracts. Pending indexing is not reported as a new pass.
+- [Isolated recovery](../implementations/enterprise-runtime-acceptance/rotating-restores/README.md): LOG, CTRL, Wazuh and MON commissioning is underway. The first LOG copy booted and was removed safely; its address-bind prerequisite is now supplied on loopback for the disconnected test. Recurring restore execution remains disabled until the revised real tests and cleanup pass.
+- [Fresh Phoenix source installation](../implementations/phoenix-clean-install/README.md): actual source/UI installation and native authorization/TLS tests passed on a fresh NIC-free Debian guest. Six browser workspaces loaded without JavaScript errors or overflow. The final version-matched Git package, broker acceptance and external-provider reconstruction are not yet complete.
 
 ## Accepted work and remaining limits
 
@@ -63,18 +69,6 @@ Update this summary and the affected system guide when an outcome changes. Keep 
 
 The entries below preserve historical roster and failure evidence. Use the current summary above and each later component acceptance for present scope.
 
-### October 27: partial network restart; Forge-02 management unavailable
-
-The 08:15 Eastern operation verified Cerberus, RelayX, Arrakis and Caladan after reboot, then stopped when Forge-02 management and the third vote did not return. Forge-01 and its remaining guests were not rebooted. Its witness retains a quorate two-vote cluster. Both NAS systems are ONLINE/unlocked and twelve current application probes pass; the three restarted media guests run their newer installed kernels.
-
-Correct the overly strict abort-cleanup gate: ten original backup/archive/metadata schedules are restored. Five installation/offline-host backup schedules remain held. A narrow two-minute watcher checks original mount identities, NAS readiness, existing quorum and original inventory; full node/quorum/core readiness is required before the remaining schedules resume. It does not reboot or alter credentials/network/quorum policy. Fifty-two isolated component/template/rollback tests pass. The operator is away without physical access. Current console/boot stage and root cause remain unverified. The current/previous addresses, bounded recorded-NIC link-local SSH paths and historical independent-management endpoint did not respond. No protected independent-management credential profile was found; full boot acceptance remains incomplete. [Actual outcome, recovery source and limits](../assessments/full-infrastructure-restart/2026-10-27/README.md#actual-outcome-and-recovery--october-27).
-
-
-### October 27: measured LACP failure and guarded remote attempts
-
-Both Forge-02 links negotiate 1 Gbps/full duplex, but the partner is defaulted with no collecting/distributing flags or partner ID. RelayX has no bridge/hardware ACLs that explain the loss. Isolated untagged and tagged management paths, targeted wake packets and one-at-a-time PHY renegotiation did not restore the host. All temporary switch changes were restored and independent rollback retired. The DHCP management lead was confirmed as Caladan IPMI. Selected preboot configuration has the expected static bond/VLAN and does not blacklist connected Gigabit drivers; external includes were not archived. Current boot stage and the precise host-side cause remain unverified. A new temporary-path gate prevents automatic completion during diagnostic connectivity. [Measured evidence, actual helper, native rollback service, commands and limits](../assessments/full-infrastructure-restart/2026-10-27/README.md#missing-lacp-negotiation-bounded-remote-diagnosis).
-
-
 ### October 27: eleven reporting schedules recovered
 
 The post-reboot audit found eleven enabled observer timers stuck elapsed, with inactive services and no future deadline. This explains stale reporting despite healthy applications; the evidence does not establish that all stalls began at reboot. Preserve their original 30/60/180-second cadences using persistent calendar overrides. Every repaired job completed automatically at least twice, all have future deadlines, coverage evidence is fresh, the API process start time is unchanged, and the controller sweep found no remaining stranded recurring timers. Genuine coverage findings remain attention. No new cold boot was attempted; full infrastructure restart acceptance remains incomplete. [Actual repair source, native overrides, commands, rollback and bounded evidence](../implementations/monitoring/observer-calendar-recovery/README.md).
@@ -101,12 +95,12 @@ A live browser check caught an intermediate boot receipt being sampled with no p
 
 ## October 28: backup input coverage and Phoenix R69.4
 
-[Source, exact upgrade/rebuild inputs, native proof, screenshot and rollback](../implementations/monitoring/hypervisor-config-coverage/README.md). Forge-01's real encrypted archive passes expanded coverage for network includes, shared modules and service drop-ins; five copies remain. Forge-02's controller validator is prepared, while its offline exporter and recovery acceptance remain pending. Phoenix now opens selected dependency evidence in place and retains the reason behind unknown coverage. An actual host restore remains untested.
+[Source, exact upgrade/rebuild inputs, native proof, screenshot and rollback](../implementations/monitoring/hypervisor-config-coverage/README.md). Forge-01's real encrypted archive passes expanded coverage for network includes, shared modules and service drop-ins; five copies remain. Phoenix now opens selected dependency evidence in place and retains the reason behind unknown coverage. An actual host restore remains untested.
 
 
 ## October 28: native Argus ownership and reconciliation
 
-[Implementation, exact prepared-base commands, native proof, scheduled guard and rollback](../implementations/monitoring/argus-native-ownership/README.md). The corrected 1,927-state compile enforces root ownership on all 35 administrative file states. Native file-only preview/apply corrected ownership on 193 paths while preserving content, modes, types and paths; one residual helper received a separate metadata-only correction. Twenty current-source overlays preserve vendor files and original source/Fleet/NIDS roots. A five-minute native guard passed its real scheduled tick. A genuine later 1,942-state full run and fresh mine update justify clearing the superseded boot-failure markers; no failed units remained. Fifty-one isolated tests pass. No new reboot/full highstate was initiated, and full environment/Forge-02 acceptance remains open.
+[Implementation, exact prepared-base commands, native proof, scheduled guard and rollback](../implementations/monitoring/argus-native-ownership/README.md). The corrected 1,927-state compile enforces root ownership on all 35 administrative file states. Native file-only preview/apply corrected ownership on 193 paths while preserving content, modes, types and paths; one residual helper received a separate metadata-only correction. Twenty current-source overlays preserve vendor files and original source/Fleet/NIDS roots. A five-minute native guard passed its real scheduled tick. A genuine later 1,942-state full run and fresh mine update justify clearing the superseded boot-failure markers; no failed units remained. Fifty-one isolated tests pass. No new reboot/full highstate was initiated, and full environment restart acceptance remains incomplete.
 
 ## 29 October: unattended freshness repair accepted
 

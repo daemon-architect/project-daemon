@@ -1,0 +1,64 @@
+# Rotating isolated restore acceptance
+
+[Original restore guide](../RESTORE-RUNBOOK.md) · [Functional checks](../../monitoring/functional-assurance/README.md) · [Phoenix source](../../phoenix-clean-install/README.md)
+
+This worker restores an actual recent native backup, boots one owned temporary copy, checks restored applications through the guest agent, gracefully stops it and removes only that exact copy. Production guests and backups remain intact. It refuses hardware mappings, executable hooks, stale backups, occupied VM IDs, insufficient memory/storage and active native hypervisor tasks.
+
+The original MON-only monthly test is being expanded to LOG, CTRL/Phoenix, Wazuh and MON. Recurrence stays disabled until the initial real acceptance and cleanup pass. A daily 00:15 Eastern eligibility check supports weekly rotation without losing a week to one busy-host deferral. Each profile becomes overdue after 35 days. A failed test retry is limited to once per day.
+
+## Isolation and ownership
+
+- No hypervisor NICs; source addresses are provided only on guest loopback for service bind/startup guards. This does not provide production routing or upstream reachability.
+- Automatic boot disabled, bounded CPU/RAM, one reserved owned test slot and a strict run marker.
+- Every attached and unused writable disk must belong to the test VM on the designated local storage. Original CD-ROM references are removed before boot.
+- Independent minute-by-minute expiry guard, 90-minute lease and refusal within three hours of the protected 04:00 maintenance window.
+- Cleanup may cancel only the exact owned native restore task. It never force-stops a guest or bypasses ownership/lock checks.
+
+CD-ROM ejection uses the post-restore configuration API: supplying a CD-ROM override together with `archive` is rejected by the native API before a restore starts.
+
+The native Proxmox CLI waits for its worker. The verifier captures its output privately and discovers the real task ID instead of timing out a parent while a restore continues unattended.
+
+## Install and commission
+
+On the approved Forge host, edit the example with the actual backup store, local test store and source VM identities. The `source_vmid` placeholder must become an integer. Reserve the temporary VM ID and preserve the current schedule until commissioning passes.
+
+```sh
+install -d -m 0700 /var/lib/daemon/enterprise-restore-assurance
+install -m 0755 enterprise_restore.py /usr/local/sbin/daemon-enterprise-restore-assurance
+install -m 0600 configuration.example.json /etc/daemon/enterprise-restore-assurance.json
+install -m 0644 daemon-enterprise-restore*.service daemon-enterprise-restore*.timer /etc/systemd/system/
+systemd-analyze verify daemon-enterprise-restore.service daemon-enterprise-restore.timer daemon-enterprise-restore-guard.service daemon-enterprise-restore-guard.timer
+systemctl daemon-reload
+systemctl enable --now daemon-enterprise-restore-guard.timer
+systemctl start daemon-enterprise-restore-guard.service
+python3 -m unittest -v test_enterprise_restore.py
+python3 /usr/local/sbin/daemon-enterprise-restore-assurance status
+python3 /usr/local/sbin/daemon-enterprise-restore-assurance run log
+```
+
+Commission each configured profile explicitly. Require a new `verified` result, successful local checks and `temporary_vm_removed` before enabling `daemon-enterprise-restore.timer`. Only then disable the superseded MON-only timer. Do not infer success from a zero exit code: deferred admission is deliberately not a successful test.
+
+On CTRL, after its pinned root SSH management path is provisioned:
+
+```sh
+install -m 0755 restore_publisher.py /usr/local/sbin/daemon-restore-assurance-publisher
+install -m 0600 publisher.example.json /etc/daemon/restore-assurance-publisher.json
+install -m 0644 daemon-restore-assurance-publisher.service daemon-restore-assurance-publisher.timer /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now daemon-restore-assurance-publisher.timer
+systemctl start daemon-restore-assurance-publisher.service
+```
+
+The publisher refreshes Phoenix every five minutes and retains the actual test dates separately from the status-collection time. It exports no raw VM configuration, backup notes, task logs or credentials. Jobs & recovery opens per-profile scope and local checks. The independent monitoring registry watches its 15-minute freshness bound and current acceptance state.
+
+## Tests and limits
+
+CTRL checks the actual API and trusted TLS/session response; LOG checks Rsyslog configuration, service readiness and a new local marker; MON checks its monitoring processes and readiness endpoints; Wazuh checks manager components, indexer/dashboard processes and local API sockets. These tests do not establish historical NAS-log restoration, source-to-index network delivery, all external provider behavior or clean application installation.
+
+The first LOG commissioning attempt proved boot, journal activity and new marker retrieval but failed Rsyslog readiness because the disconnected copy lacked its required IPv4 bind address. Its failed receipt and successful cleanup are retained. The harness now supplies that address on loopback; no production guard was removed. Initial acceptance of the revised profiles remains pending until dated receipts say otherwise.
+
+## Failure and rollback
+
+Stop the sequence on any failed test, unaccepted native task result, mismatched disk identity, unavailable guest agent or incomplete cleanup. Preserve the bounded failure receipt. Do not manually destroy a VM based on its number alone. Do not force a shutdown to turn an incomplete test green.
+
+To roll back scheduling, disable the new rotation timer while retaining its independent cleanup guard until no owned test remains. Restore the prior schedule from its checkpoint only if it is still intended and safe. Keep original backups and the historical acceptance evidence. Remove publisher/registry changes coherently and verify the actual deployed Phoenix result.

@@ -1,0 +1,248 @@
+{
+  "status": "in_progress",
+  "source_ui_version": "R69.10",
+  "first_native_install": {
+    "observed_at": 1793485580.844382,
+    "checks": [
+      {
+        "name": "Trusted TLS and anonymous session contract",
+        "passed": true
+      },
+      {
+        "name": "Anonymous protected read denied",
+        "passed": true
+      },
+      {
+        "name": "Installed protected password login succeeds",
+        "passed": true
+      },
+      {
+        "name": "Session cookie security flags",
+        "passed": true
+      },
+      {
+        "name": "UI and core evidence routes served",
+        "passed": true
+      },
+      {
+        "name": "Missing providers are not reported as available",
+        "passed": true
+      },
+      {
+        "name": "Read-only mutation denied /api/v1/operations",
+        "passed": true
+      },
+      {
+        "name": "Read-only mutation denied /api/v1/media/staging-action",
+        "passed": true
+      },
+      {
+        "name": "Read-only mutation denied /api/v1/tools/run",
+        "passed": true
+      },
+      {
+        "name": "Operational session denied /console",
+        "passed": true
+      },
+      {
+        "name": "Operational session denied /terminal",
+        "passed": true
+      },
+      {
+        "name": "Operational session denied /api/v1/ssh-launcher",
+        "passed": true
+      },
+      {
+        "name": "Unprivileged hardened service identity",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "routes": [
+      {
+        "path": "/",
+        "http_status": 200,
+        "response_bytes": 9911
+      },
+      {
+        "path": "/next/command.js",
+        "http_status": 200,
+        "response_bytes": 286343
+      },
+      {
+        "path": "/next/command.css",
+        "http_status": 200,
+        "response_bytes": 70428
+      },
+      {
+        "path": "/next/api.js",
+        "http_status": 200,
+        "response_bytes": 4914
+      },
+      {
+        "path": "/next/assurance.js",
+        "http_status": 200,
+        "response_bytes": 5962
+      },
+      {
+        "path": "/next/assurance.css",
+        "http_status": 200,
+        "response_bytes": 1449
+      },
+      {
+        "path": "/next/environment.js",
+        "http_status": 200,
+        "response_bytes": 52333
+      },
+      {
+        "path": "/next/environment.css",
+        "http_status": 200,
+        "response_bytes": 7405
+      },
+      {
+        "path": "/next/investigation.js",
+        "http_status": 200,
+        "response_bytes": 6857
+      },
+      {
+        "path": "/api/v1/session",
+        "http_status": 200,
+        "response_bytes": 95
+      },
+      {
+        "path": "/api/v1/inventory",
+        "http_status": 200,
+        "response_bytes": 300,
+        "unconfigured_is_unavailable": true
+      },
+      {
+        "path": "/api/v1/services",
+        "http_status": 200,
+        "response_bytes": 32
+      },
+      {
+        "path": "/api/v1/operations",
+        "http_status": 200,
+        "response_bytes": 1277
+      },
+      {
+        "path": "/api/v1/environment",
+        "http_status": 200,
+        "response_bytes": 137
+      },
+      {
+        "path": "/api/v1/functional-health",
+        "http_status": 200,
+        "response_bytes": 58,
+        "unconfigured_is_unavailable": true
+      },
+      {
+        "path": "/api/v1/restore-assurance",
+        "http_status": 200,
+        "response_bytes": 58,
+        "unconfigured_is_unavailable": true
+      },
+      {
+        "path": "/api/v1/reminders",
+        "http_status": 200,
+        "response_bytes": 45
+      },
+      {
+        "path": "/api/v1/security/improvements",
+        "http_status": 200,
+        "response_bytes": 19
+      },
+      {
+        "path": "/api/v1/updates/internet",
+        "http_status": 404,
+        "response_bytes": 102
+      },
+      {
+        "path": "/api/v1/tools",
+        "http_status": 200,
+        "response_bytes": 2938
+      },
+      {
+        "path": "/api/v1/soc/coverage",
+        "http_status": 200,
+        "response_bytes": 14
+      },
+      {
+        "path": "/api/v1/media/pipeline",
+        "http_status": 200,
+        "response_bytes": 32
+      }
+    ],
+    "scope": "Fresh Debian 13 VM, no NICs; installed source/UI, generated protected session material, actual default-password login, trusted local test TLS, unavailable-provider behavior and denied operations. Production providers, brokers and whole-environment reconstruction remain separate."
+  },
+  "isolated_browser": {
+    "observed_at": 1793486719.4579463,
+    "views": [
+      {
+        "page": "operations",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "command",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "topology",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "services",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "assets",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "investigations",
+        "read_only_notice": true,
+        "overflow": false
+      }
+    ],
+    "javascript_errors": [],
+    "relay_errors": [],
+    "scope": "Actual installed guest HTTP responses relayed over QEMU guest-agent stdin. Guest has no NICs. Loopback TLS proxy used only for browser QA; native guest TLS was checked separately. No operation submitted."
+  },
+  "production_ui": {
+    "observed_at": 1793486127.966421,
+    "views": [
+      {
+        "width": 1440,
+        "version_present": true,
+        "functional_panel": true,
+        "application_evidence": true,
+        "api_evidence": true,
+        "safe_details": true,
+        "overflow": false,
+        "escape_closes": true,
+        "delivery_limit_visible": true,
+        "javascript_errors": []
+      },
+      {
+        "width": 390,
+        "version_present": true,
+        "functional_panel": true,
+        "application_evidence": true,
+        "api_evidence": true,
+        "safe_details": true,
+        "overflow": false,
+        "escape_closes": true,
+        "delivery_limit_visible": true,
+        "javascript_errors": []
+      }
+    ],
+    "limits": "Authenticated read-only deployed UI. Browser trust bypass used only for automation; native trusted TLS separately passed. No operational action or content request executed."
+  },
+  "git_package_clean_install_accepted": false,
+  "operational_provider_acceptance": false
+}

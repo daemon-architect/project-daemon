@@ -1,0 +1,8 @@
+{
+  "key_aliases": {
+    "<SOURCE_FIELD>": "<CANONICAL_FIELD>"
+  },
+  "value_aliases": {
+    "<SOURCE_WORKER_ID>": "<CANONICAL_WORKER_ID>"
+  }
+}

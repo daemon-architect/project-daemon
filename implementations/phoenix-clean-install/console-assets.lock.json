@@ -1,0 +1,45 @@
+{
+  "packages": [
+    {
+      "name": "@xterm/xterm",
+      "version": "6.0.0",
+      "archive_url": "https://registry.npmjs.org/@xterm/xterm/-/xterm-6.0.0.tgz",
+      "archive_sha512": "4d0c037501adc300edfb67202832e7d0845a4b162ed6d4948e029aad20e450cd193624915c5a63c44b2f73f66073992ae68989f95d1af3f908336583dec30e62",
+      "members": [
+        {
+          "member": "package/lib/xterm.js",
+          "destination": "console-xterm.js",
+          "sha256": "14903579ff54664cd72f8e8699e6961a6272c21863ec1c3b118cdc8af5d4a972"
+        },
+        {
+          "member": "package/css/xterm.css",
+          "destination": "console-xterm.css",
+          "sha256": "854a7c0fb70e8b1a083c16797ab827299fb18744f5ad34f227b48337e33293c6"
+        },
+        {
+          "member": "package/LICENSE",
+          "destination": "xterm-LICENSE.txt",
+          "sha256": "b569f629d00f2626a8100df2a1798210535621e42164dfd426a6fe5aac7b0ccd"
+        }
+      ]
+    },
+    {
+      "name": "@xterm/addon-fit",
+      "version": "0.11.0",
+      "archive_url": "https://registry.npmjs.org/@xterm/addon-fit/-/addon-fit-0.11.0.tgz",
+      "archive_sha512": "8d87204fac6d558867860c61dd08180e79cd3184dc7fc1256f1c45cd7d08668faf69b42a48f0230b7735c09aca079135f55c107a2f3d40289964ff3a0c23c5ee",
+      "members": [
+        {
+          "member": "package/lib/addon-fit.js",
+          "destination": "console-fit.js",
+          "sha256": "ba3ea256ce0620a0992a197d6c9baea64823fc93d8da07a9e366ca9943c18527"
+        },
+        {
+          "member": "package/LICENSE",
+          "destination": "addon-fit-LICENSE.txt",
+          "sha256": "e256f01188af527e4d06d21d06fbf785ae9c50d4b328bf03cbe0ba7f0aa4228f"
+        }
+      ]
+    }
+  ]
+}

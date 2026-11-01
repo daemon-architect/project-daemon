@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phoenix Console</title><style>
+html,body{margin:0;height:100%;width:100%;background:#101319;color:#eef2f5;font:14px system-ui}body{display:flex;flex-direction:column}.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#191e26}strong{margin-right:auto}button{background:#232a34;color:#eef2f5;border:1px solid #46515e;border-radius:6px;padding:6px 10px;cursor:pointer}#screen{flex:1;min-height:0;width:100%;overflow:hidden}#status{color:#b7c3d2}button:disabled{opacity:.4}</style>
+<div class="bar"><strong id="name">Machine console</strong><span id="status" role="status">Connecting…</span><button id="reconnect">Reconnect</button><button id="keys" disabled>Ctrl + Alt + Delete</button><button id="fullscreen">Full screen</button></div><div id="screen"></div>
+<link rel="stylesheet" href="/assets/console-xterm.css"><script src="/assets/console-xterm.js"></script><script src="/assets/console-fit.js"></script><script type="module">
+import RFB from '/assets/console-rfb.js';
+import {attachConsoleInput} from '/assets/console-input.js';
+const query=new URLSearchParams(location.search),vmid=Number(query.get('vmid')),name=query.get('name')||'';
+document.querySelector('#name').textContent=name+' · Console';document.title=name+' · Phoenix Console';
+const status=document.querySelector('#status'),keys=document.querySelector('#keys');let rfb=null,serial=null,term=null,resize=null,connecting=false,generation=0,detachInput=null;
+function disconnect(){detachInput?.();detachInput=null;rfb?.disconnect();rfb=null;serial?.close();serial=null;resize?.disconnect();resize=null;term?.dispose();term=null}
+async function connect(){
+ if(connecting)return;connecting=true;const current=++generation;
+ disconnect();keys.disabled=true;document.querySelector('#screen').replaceChildren();status.textContent='Connecting…';
+ try{
+  const response=await fetch('/api/v1/console/session',{method:'POST',headers:{'Content-Type':'application/json','X-Phoenix-Operation':'1'},body:JSON.stringify({vmid,name})});
+  const data=await response.json();if(!response.ok)throw Error(data.error||'Console unavailable');
+  const url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/v1/console/socket?token='+encodeURIComponent(data.token);
+  if(data.mode==='serial'){
+   term=new Terminal({cursorBlink:true,fontSize:14,screenReaderMode:true,theme:{background:'#101319',foreground:'#eef2f5'}});
+   const fit=new FitAddon.FitAddon();term.loadAddon(fit);term.open(document.querySelector('#screen'));fit.fit();
+   resize=new ResizeObserver(()=>fit.fit());resize.observe(document.querySelector('#screen'));
+   serial=new WebSocket(url,['binary']);serial.binaryType='arraybuffer';
+   term.onData(text=>{if(serial?.readyState===WebSocket.OPEN)serial.send(new TextEncoder().encode(text))});
+   serial.onmessage=e=>{if(current===generation)term?.write(new Uint8Array(e.data))};
+   serial.onopen=()=>{if(current===generation){status.textContent='Connected';term.focus()}};
+   serial.onclose=()=>{if(current===generation)status.textContent='Disconnected · Reconnect to continue'};
+   serial.onerror=()=>{if(current===generation)status.textContent='Console connection failed · Reconnect to retry'};
+   return;
+  }
+  rfb=new RFB(document.querySelector('#screen'),url,{credentials:{password:data.password},shared:true});rfb.scaleViewport=true;rfb.resizeSession=true;
+  rfb.addEventListener('connect',()=>{if(current!==generation)return;status.textContent='Connected';keys.disabled=false;rfb.focus();detachInput=attachConsoleInput(document.querySelector('#screen canvas'))});
+  rfb.addEventListener('disconnect',e=>{if(current!==generation)return;status.textContent=e.detail.clean?'Disconnected · Reconnect to continue':'Connection lost · Reconnect to retry';keys.disabled=true});
+  rfb.addEventListener('securityfailure',()=>{if(current===generation)status.textContent='Console authentication failed · Reconnect to retry'});
+ }catch(e){status.textContent=e.message}finally{connecting=false}
+}
+document.querySelector('#reconnect').onclick=connect;
+keys.onclick=()=>rfb?.sendCtrlAltDel();
+document.querySelector('#fullscreen').onclick=()=>document.documentElement.requestFullscreen().catch(()=>{status.textContent='Full screen unavailable'});
+window.addEventListener('pagehide',disconnect);connect();
+</script></html>

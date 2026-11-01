@@ -2,99 +2,86 @@
 <title id="title">Project DAEMON — Network &amp; Infrastructure</title>
 <desc id="desc">Network overview with physical uplinks, VLANs, service placement and storage. Detailed connections and verification dates are in the companion guide.</desc>
 <style>text{font-family:Arial,sans-serif;fill:#dfe8f0}.name{font-size:25px;font-weight:700}.body{font-size:19px}.small{font-size:17px;fill:#a7bacb}.section{font-size:19px;letter-spacing:2px;fill:#91a9bd}</style>
-<rect width="1800" height="1120" fill="#0a1420"/>
+<rect width="1800" height="1120" fill="#0a1420" />
 <text x="40" y="53" class="name">PROJECT DAEMON</text>
 <text x="40" y="90" class="body">Network &amp; Infrastructure</text>
 <text x="1350" y="53" class="small">October 2026</text>
 <text x="1350" y="80" class="small">Ports and evidence in the detail view</text>
-<rect x="40" y="135" width="290" height="120" rx="10" fill="#112232" stroke="#294154"/>
-<rect x="40" y="149" width="4" height="92" rx="2" fill="#60bcec"/>
+<rect x="40" y="135" width="290" height="120" rx="10" fill="#112232" stroke="#294154" />
+<rect x="40" y="149" width="4" height="92" rx="2" fill="#60bcec" />
 <text x="60" y="169" class="name" style="fill:#60bcec">Internet</text>
 <text x="60" y="200" class="body">ISP connection</text>
 <text x="60" y="226" class="body">WAN → Cerberus igb0</text>
-<rect x="490" y="135" width="620" height="120" rx="10" fill="#112232" stroke="#294154"/>
-<rect x="490" y="149" width="4" height="92" rx="2" fill="#60bcec"/>
+<rect x="490" y="135" width="620" height="120" rx="10" fill="#112232" stroke="#294154" />
+<rect x="490" y="149" width="4" height="92" rx="2" fill="#60bcec" />
 <text x="510" y="169" class="name" style="fill:#60bcec">CERBERUS</text>
 <text x="510" y="200" class="body">OPNsense · firewall, routing, DNS and DHCP</text>
 <text x="510" y="226" class="body">WireGuard: management access and Proton egress</text>
-<rect x="1270" y="135" width="490" height="120" rx="10" fill="#112232" stroke="#294154"/>
-<rect x="1270" y="149" width="4" height="92" rx="2" fill="#b5a0ef"/>
+<rect x="1270" y="135" width="490" height="120" rx="10" fill="#112232" stroke="#294154" />
+<rect x="1270" y="149" width="4" height="92" rx="2" fill="#b5a0ef" />
 <text x="1290" y="169" class="name" style="fill:#b5a0ef">Remote access / Proton</text>
 <text x="1290" y="200" class="body">WG1: management  ·  WG0: home clients</text>
 <text x="1290" y="226" class="body">WG4: Proton outbound VPN</text>
-<polyline points="330,195 490,195" fill="none" stroke="#60bcec" stroke-width="3"/>
+<polyline points="330,195 490,195" fill="none" stroke="#60bcec" stroke-width="3" />
 <text x="380" y="181" class="small">WAN</text>
-<polyline points="1110,195 1270,195" fill="none" stroke="#b5a0ef" stroke-width="3" stroke-dasharray="7 6"/>
+<polyline points="1110,195 1270,195" fill="none" stroke="#b5a0ef" stroke-width="3" stroke-dasharray="7 6" />
 <text x="1140" y="181" class="small">WireGuard</text>
-<polyline points="800,255 800,310" fill="none" stroke="#60bcec" stroke-width="3"/>
+<polyline points="800,255 800,310" fill="none" stroke="#60bcec" stroke-width="3" />
 <text x="820" y="282" class="small">igb1 ↔ ether1 · tagged VLAN trunk</text>
-<rect x="40" y="310" width="1720" height="95" rx="10" fill="#112232" stroke="#294154"/>
-<rect x="40" y="324" width="4" height="67" rx="2" fill="#60bcec"/>
+<rect x="40" y="310" width="1720" height="95" rx="10" fill="#112232" stroke="#294154" />
+<rect x="40" y="324" width="4" height="67" rx="2" fill="#60bcec" />
 <text x="60" y="344" class="name" style="fill:#60bcec">RELAYX</text>
 <text x="60" y="375" class="body">MikroTik CRS354  ·  VLAN switching  ·  separate Wi-Fi bridge  ·  TAP / mirror feed to Argus</text>
-<polyline points="240,405 240,420" fill="none" stroke="#60bcec" stroke-width="3"/>
-<polyline points="240,476 240,495" fill="none" stroke="#60bcec" stroke-width="3"/>
-<polyline points="680,405 680,420" fill="none" stroke="#60bcec" stroke-width="3"/>
-<polyline points="680,476 680,495" fill="none" stroke="#60bcec" stroke-width="3"/>
-<polyline points="1120,405 1120,420" fill="none" stroke="#60bcec" stroke-width="3"/>
-<polyline points="1120,476 1120,495" fill="none" stroke="#60bcec" stroke-width="3"/>
-<polyline points="1560,405 1560,420" fill="none" stroke="#60bcec" stroke-width="3"/>
-<polyline points="1560,476 1560,495" fill="none" stroke="#60bcec" stroke-width="3"/>
+<polyline points="520,405 520,495" fill="none" stroke="#60bcec" stroke-width="3" />
+<polyline points="1120,405 1120,495" fill="none" stroke="#60bcec" stroke-width="3" />
+<polyline points="1720,405 1720,495" fill="none" stroke="#60bcec" stroke-width="3" />
 <text x="48" y="441" class="body">10 Gb · SFP+4</text>
 <text x="48" y="466" class="small">VLAN trunk</text>
-<text x="488" y="441" class="body">2 × 1 Gb · ether41/42</text>
-<text x="488" y="466" class="small">LACP · VLAN 80</text>
-<text x="928" y="441" class="body">10 Gb · SFP+3</text>
-<text x="928" y="466" class="small">VLAN 80 storage</text>
-<text x="1368" y="441" class="body">4 × 1 Gb · ether35/36/39/40</text>
-<text x="1368" y="466" class="small">LACP · VLAN 80</text>
-<rect x="40" y="495" width="400" height="150" rx="10" fill="#112232" stroke="#294154"/>
-<rect x="40" y="509" width="4" height="122" rx="2" fill="#60bcec"/>
+<text x="648" y="441" class="body">10 Gb · SFP+3</text>
+<text x="648" y="466" class="small">VLAN 80 storage</text>
+<text x="1248" y="441" class="body">4 × 1 Gb · ether35/36/39/40</text>
+<text x="1248" y="466" class="small">LACP · VLAN 80</text>
+<rect x="40" y="495" width="520" height="150" rx="10" fill="#112232" stroke="#294154" />
+<rect x="40" y="509" width="4" height="122" rx="2" fill="#60bcec" />
 <text x="60" y="529" class="name" style="fill:#60bcec">FORGE-01</text>
 <text x="60" y="560" class="body">Dell R630 · Proxmox VE</text>
 <text x="60" y="586" class="body">Phoenix, security and media guests</text>
 <text x="60" y="612" class="body">Range and Sandbox guests</text>
-<rect x="480" y="495" width="400" height="150" rx="10" fill="#112232" stroke="#294154"/>
-<rect x="480" y="509" width="4" height="122" rx="2" fill="#60bcec"/>
-<text x="500" y="529" class="name" style="fill:#60bcec">FORGE-02</text>
-<text x="500" y="560" class="body">Dell R430 · Proxmox VE</text>
-<text x="500" y="586" class="body">Second compute host</text>
-<text x="500" y="612" class="body">Two active Ethernet members</text>
-<rect x="920" y="495" width="400" height="150" rx="10" fill="#112232" stroke="#294154"/>
-<rect x="920" y="509" width="4" height="122" rx="2" fill="#8ad1a9"/>
-<text x="940" y="529" class="name" style="fill:#8ad1a9">ARRAKIS</text>
-<text x="940" y="560" class="body">Dell R730xd · TrueNAS</text>
-<text x="940" y="586" class="body">VM storage, media and backups</text>
-<text x="940" y="612" class="body">NFS / SMB</text>
-<rect x="1360" y="495" width="400" height="150" rx="10" fill="#112232" stroke="#294154"/>
-<rect x="1360" y="509" width="4" height="122" rx="2" fill="#8ad1a9"/>
-<text x="1380" y="529" class="name" style="fill:#8ad1a9">CALADAN</text>
-<text x="1380" y="560" class="body">TrueNAS</text>
-<text x="1380" y="586" class="body">Data, recovery and lab baselines</text>
-<text x="1380" y="612" class="body">SMB / storage shares</text>
+<rect x="640" y="495" width="520" height="150" rx="10" fill="#112232" stroke="#294154" />
+<rect x="640" y="509" width="4" height="122" rx="2" fill="#8ad1a9" />
+<text x="660" y="529" class="name" style="fill:#8ad1a9">ARRAKIS</text>
+<text x="660" y="560" class="body">Dell R730xd · TrueNAS</text>
+<text x="660" y="586" class="body">VM storage, media and backups</text>
+<text x="660" y="612" class="body">NFS / SMB</text>
+<rect x="1240" y="495" width="520" height="150" rx="10" fill="#112232" stroke="#294154" />
+<rect x="1240" y="509" width="4" height="122" rx="2" fill="#8ad1a9" />
+<text x="1260" y="529" class="name" style="fill:#8ad1a9">CALADAN</text>
+<text x="1260" y="560" class="body">TrueNAS</text>
+<text x="1260" y="586" class="body">Data, recovery and lab baselines</text>
+<text x="1260" y="612" class="body">SMB / storage shares</text>
 <text x="40" y="686" class="section">NETWORKS</text>
 <text x="920" y="686" class="small">Host and NAS storage traffic shares VLAN 80. LACP capacity is per bundle.</text>
-<rect x="40" y="708" width="320" height="158" rx="8" fill="#0f1e2b"/>
+<rect x="40" y="708" width="320" height="158" rx="8" fill="#0f1e2b" />
 <text x="55" y="740" class="body" style="fill:#60bcec">Management · 80</text>
 <text x="55" y="775" class="small">Phoenix · MON · LOG</text>
 <text x="55" y="801" class="small">Argus · Wazuh · CA</text>
-<text x="55" y="827" class="small">Forge hosts · NAS · Git</text>
-<rect x="390" y="708" width="320" height="158" rx="8" fill="#0f1e2b"/>
+<text x="55" y="827" class="small">Forge-01 · NAS · Git</text>
+<rect x="390" y="708" width="320" height="158" rx="8" fill="#0f1e2b" />
 <text x="405" y="740" class="body" style="fill:#60bcec">Services · 20</text>
 <text x="405" y="775" class="small">Plex</text>
 <text x="405" y="801" class="small">Seerr · Radarr · Sonarr</text>
 <text x="405" y="827" class="small">Prowlarr</text>
-<rect x="740" y="708" width="320" height="158" rx="8" fill="#0f1e2b"/>
+<rect x="740" y="708" width="320" height="158" rx="8" fill="#0f1e2b" />
 <text x="755" y="740" class="body" style="fill:#edbb7d">DMZ · 70</text>
 <text x="755" y="775" class="small">Download services</text>
 <text x="755" y="801" class="small">SABnzbd</text>
 <text x="755" y="827" class="small">Range web server</text>
-<rect x="1090" y="708" width="320" height="158" rx="8" fill="#0f1e2b"/>
+<rect x="1090" y="708" width="320" height="158" rx="8" fill="#0f1e2b" />
 <text x="1105" y="740" class="body" style="fill:#edbb7d">Range · 60</text>
 <text x="1105" y="775" class="small">Windows / AD · Linux</text>
 <text x="1105" y="801" class="small">App · database · file servers</text>
 <text x="1105" y="827" class="small">Scanners · sensors · BSD</text>
-<rect x="1440" y="708" width="320" height="158" rx="8" fill="#0f1e2b"/>
+<rect x="1440" y="708" width="320" height="158" rx="8" fill="#0f1e2b" />
 <text x="1455" y="740" class="body" style="fill:#edbb7d">Sandbox · 160</text>
 <text x="1455" y="775" class="small">Juice Shop · Metasploitable</text>
 <text x="1455" y="801" class="small">Kali · Linux · lab Wazuh</text>
@@ -104,8 +91,8 @@
 <text x="40" y="972" class="small">Seerr          Radarr / Sonarr       SABnzbd          Import and indexing</text>
 <text x="1010" y="941" class="body" style="fill:#e6a3b4">Hosts / appliances → LOG → Argus</text>
 <text x="1010" y="972" class="small">TAP → Argus  ·  agents → Wazuh / Fleet  ·  metrics → Phoenix</text>
-<polyline points="40,1000 1760,1000" fill="none" stroke="#294154" stroke-width="3"/>
+<polyline points="40,1000 1760,1000" fill="none" stroke="#294154" stroke-width="3" />
 <text x="40" y="1034" class="small">Physical links: solid blue   ·   VPN access: dashed purple   ·   Network headings show VLAN IDs</text>
-<text x="40" y="1064" class="small">Switch / host / router checks: 26 Oct. NAS connections: 24 Oct. Configuration snapshot; not live status.</text>
+<text x="40" y="1064" class="small">Compute inventory: 31 Oct. Uplink labels retain 26 Oct host/switch and 24 Oct NAS verification; not live status.</text>
 <text x="40" y="1093" class="small">Single router and switch; no UPS recorded. Same-site backups. Kali has Range and Sandbox interfaces.</text>
 </svg>

@@ -1,0 +1,13 @@
+[Unit]
+Description=Publish isolated restore assurance to Phoenix
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-restore-assurance-publisher
+TimeoutStartSec=45
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+ReadWritePaths=/opt/daemon/state/phoenix

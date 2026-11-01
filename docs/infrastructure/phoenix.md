@@ -1,6 +1,9 @@
 # Phoenix / CTRL — the operator's entry point
 
-> **31 October operational data:** Phoenix remains R69.8. Its existing operations state now carries the scheduled November 1 restart and receives the independent native postboot result. The central read-only probe retains three dated integrity reviews across a reboot rather than relying only on systemd failed-unit history. [Source, schedule, verification and limits](../../implementations/maintenance/staged-enterprise-restart/README.md). The future reboot is not shown as completed.
+> **31 October — Phoenix R69.10 implementation:** [Fresh Debian controller: source, templates, commands and acceptance](../../implementations/phoenix-clean-install/README.md). [Recurring functional checks](../../implementations/monitoring/functional-assurance/README.md) and [rotating isolated restores](../../implementations/enterprise-runtime-acceptance/rotating-restores/README.md) have separate scope and verification. The first fresh installation and six-workspace browser test passed; version-matched Git reconstruction and operational-provider acceptance remain in progress. The armed November 1 04:00 Eastern restart is unchanged.
+
+
+> **31 October operational data:** The prior restart-readiness work used R69.8; the current interface is R69.10. Its existing operations state now carries the scheduled November 1 restart and receives the independent native postboot result. The central read-only probe retains three dated integrity reviews across a reboot rather than relying only on systemd failed-unit history. [Source, schedule, verification and limits](../../implementations/maintenance/staged-enterprise-restart/README.md). The future reboot is not shown as completed.
 
 > **Current interface follow-up — 31 October 2026:** [R69.8 evidence review: exact source, 66 tests, deployed desktop/mobile checks, dependency fixes and rollback](../../implementations/monitoring/phoenix-evidence-review/README.md). The page status reports scoped data requests; current requests are not proof that every underlying system is healthy. Earlier version-specific receipts below keep their original dates.
 
@@ -116,29 +119,19 @@ Both Forge hosts now have explicit physical resource and storage observations in
 
 ## R69 guarded hypervisor updates
 
-[The actual implementation and rebuild runbook](../../implementations/proxmox/hypervisor-updates/README.md) provide serialized Forge-02/Forge-01 updates, fresh recovery gates, independently verified encrypted configuration copies, five-minute observations and bounded collector recovery. Updates shows the enabled schedule, dated installation results and installed/running kernels separately. The first cycle found no eligible package changes and preserved guest states. Forge-01 kernel activation remains planned; no automatic reboot or HA is implied.
+[The actual implementation and rebuild runbook](../../implementations/proxmox/hypervisor-updates/README.md) provide gated updates for the approved hypervisor, fresh recovery gates, independently verified encrypted configuration copies, five-minute observations and bounded collector recovery. Updates shows the enabled schedule, dated installation results and installed/running kernels separately. The first cycle found no eligible package changes and preserved guest states. Forge-01 kernel activation remains planned; no automatic reboot or HA is implied.
 
 ## Cluster guest inventory routing
 
-Guest configuration and address collection now resolve the actual owning host. All 41 existing guest configurations and prior address observations were preserved in live acceptance. [Implementation, installer, tests and rollback](../../implementations/phoenix-node-inventory/README.md). Forge-02 guest execution acceptance remains pending; this inventory change does not authorize migrations or imply automatic failover.
+Guest configuration and address collection now resolve the actual owning host. All 41 existing guest configurations and prior address observations were preserved in live acceptance. [Implementation, installer, tests and rollback](../../implementations/phoenix-node-inventory/README.md). This inventory change does not authorize migrations or imply automatic failover.
 
-## Console ownership and guarded execution
+## Console and terminal transport
 
-Console configuration and serial/VNC transport now follow the verified guest owner; tickets are revalidated against that owner. Both Forge SSH transports passed strict host-key checks and the existing guest lookup preserved its mode. [Implementation, standalone installer, tests, limits and rollback](../../implementations/phoenix-node-console/README.md). The worker now rejects per-guest actions on hosts without execution acceptance. At that initial routing checkpoint Forge-02 had no guests. The later temporary-guest serial/terminal acceptance below supersedes that limitation for those tested paths; graphical VNC and wider guest actions remain separate.
-
-## Terminal ownership routing
-
-The terminal broker now routes guest-agent commands to the uniquely validated owning host. Both SSH transports passed strict checks; all 41 resource identities were preserved. [Implementation, standalone installer, tests, limits and rollback](../../implementations/phoenix-node-terminal/README.md). At that initial routing checkpoint Forge-02 had no guests. Later temporary-guest terminal acceptance below supersedes that test gap; wider storage/action acceptance remains separate. No guest commands or VM restarts were performed.
-
-## Forge-02 live console and terminal acceptance
-
-The earlier no-guest limitation is now superseded for serial console and bounded terminal execution by an authenticated temporary-guest test: both returned HTTP 200, the serial WebSocket opened, and terminal output/exit status matched. [Acceptance and cleanup evidence](../../implementations/proxmox/guest-acceptance/README.md). The guest was removed afterward. Graphical VNC and operational power/backup controls still require separate acceptance.
-
-Related: [Infrastructure index](README.md) · [Full capability map](../showcase/capabilities.md) · [Real screenshot gallery](../screenshots/README.md)
+The current console and terminal sources are included in the [clean installation package](../../implementations/phoenix-clean-install/BROKERS.md). The published fresh-host path deliberately starts with an empty provider map and read-only web mode. Live provider identities, guest-owner acceptance and graphical/serial session verification remain explicit prerequisites before operations can be enabled.
 
 ## Dynamic RelayX health evidence
 
-Operate → Traffic paths → Detection and switch health now displays native observer version, reported ports and Caladan/Forge-02 member/carrier counts in the existing expandable RelayX detail. [Actual collector template, native units, parser, tests, screenshot and source-to-index acceptance](../../implementations/relayx-health/README.md). Stale, legacy or inconsistent membership cannot pass. No frontend version was invented for this collector-only change; existing capture-loss/canary results remain independent.
+Operate → Traffic paths → Detection and switch health now displays native observer version, reported ports and Caladan member/carrier counts in the existing expandable RelayX detail. [Actual collector template, native units, parser, tests, screenshot and source-to-index acceptance](../../implementations/relayx-health/README.md). Stale, legacy or inconsistent membership cannot pass. No frontend version was invented for this collector-only change; existing capture-loss/canary results remain independent.
 
 
 **Observer scheduling:** Eleven reporting jobs retain their original 30/60/180-second cadences through persistent calendar overrides after enabled timers were found elapsed with no next run. Require a future deadline, advancing receipts and actual native completions; enabled state alone is insufficient. The current source, dependency scope, deployment, rollback and bounded evidence are [documented together](../../implementations/monitoring/observer-calendar-recovery/README.md). Full reboot and long-term unattended acceptance remain separate.

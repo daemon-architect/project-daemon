@@ -1,0 +1,16 @@
+{
+  "node": "forge-01",
+  "test_vmid": 9910,
+  "restore_storage": "<LOCAL_RESTORE_STORAGE>",
+  "backup_storage": "<BACKUP_STORAGE>",
+  "profiles": [
+    {
+      "id": "log",
+      "name": "Logging relay",
+      "source_vmid": "<SOURCE_VM_ID>",
+      "cores": 2,
+      "memory": 2048,
+      "isolated_ipv4": "<SOURCE_LAN_IPV4>"
+    }
+  ]
+}

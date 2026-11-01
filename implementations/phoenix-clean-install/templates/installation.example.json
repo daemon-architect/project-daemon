@@ -1,0 +1,14 @@
+{
+  "mode": "read_only",
+  "bind_address": "127.0.0.1",
+  "port": 9400,
+  "allowed_hosts": [
+    "<CONTROLLER_FQDN>",
+    "localhost",
+    "127.0.0.1"
+  ],
+  "certificate": "/root/phoenix-provision/tls.crt",
+  "private_key": "/root/phoenix-provision/tls.key",
+  "root_ca": "/root/phoenix-provision/root-ca.crt",
+  "password_file": "/root/phoenix-provision/password"
+}

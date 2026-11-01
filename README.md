@@ -2,7 +2,7 @@
 
 Network & Infrastructure
 
-A home lab for everyday services and cybersecurity exercises. Cerberus and RelayX handle routing and switching. Two Forge hosts run virtual machines; Arrakis and Caladan provide storage. Phoenix brings service checks, security events and supported operations into one interface.
+A home lab for everyday services and cybersecurity exercises. Cerberus and RelayX handle routing and switching. Forge-01 runs the virtual machines; Arrakis and Caladan provide storage. Phoenix brings service checks, security events and supported operations into one interface.
 
 [![Project DAEMON — Network & Infrastructure](docs/diagrams/daemon-network-architecture.svg)](docs/showcase/network-map.md)
 
@@ -10,16 +10,20 @@ A home lab for everyday services and cybersecurity exercises. Cerberus and Relay
 
 ## Open a system
 
-[**Cerberus**](docs/infrastructure/cerberus.md) · [**RelayX**](docs/infrastructure/relayx.md) · [**Forge-01**](docs/infrastructure/forge-01.md) · [**Forge-02**](docs/infrastructure/forge-02.md) · [**Arrakis**](docs/infrastructure/arrakis.md) · [**Caladan**](docs/infrastructure/caladan.md) · [**Phoenix**](docs/infrastructure/phoenix.md)
+[**Cerberus**](docs/infrastructure/cerberus.md) · [**RelayX**](docs/infrastructure/relayx.md) · [**Forge-01**](docs/infrastructure/forge-01.md) · [**Arrakis**](docs/infrastructure/arrakis.md) · [**Caladan**](docs/infrastructure/caladan.md) · [**Phoenix**](docs/infrastructure/phoenix.md)
 
 Each handbook connects the hardware and configuration to its consumers, scripts, design decisions, operating checks and recovery evidence. Follow [a connection](docs/infrastructure/connections.md), [an automation workflow](docs/reference/automation.md), or [a decision](docs/decisions/README.md) directly.
+
+## Build Phoenix
+
+The [fresh-controller installation](implementations/phoenix-clean-install/README.md) links the actual API, interface, workers, protected configuration templates, commands and acceptance evidence. [Functional checks](implementations/monitoring/functional-assurance/README.md) verify application responses and indexed log delivery; [isolated restore tests](implementations/enterprise-runtime-acceptance/rotating-restores/README.md) verify bounded recovery separately. Deployment and reconstruction acceptance are distinguished.
 
 ## Explore
 
 | Area | What is here | Details |
 |---|---|---|
 | Network | Physical ports, VLANs, LACP, routing and VPN paths | [Connections and protocols](docs/showcase/network-map-reference.md) |
-| Compute | Forge-01 and Forge-02, Proxmox cluster and Arrakis-hosted quorum witness | [Hosts and cluster](docs/infrastructure/forge.md) |
+| Compute | Forge-01 virtualization and its storage dependencies | [Hosts and cluster](docs/infrastructure/forge.md) |
 | Storage | Production shares, encrypted datasets, backups and recovery copies | [Arrakis and Caladan](docs/infrastructure/storage.md) |
 | Phoenix | Network Atlas, service checks, investigations, consoles and operation results | [Interface and implementation](docs/infrastructure/phoenix.md) |
 | Security | Security Onion, Wazuh, centralized logs, metrics and delivery checks | [Monitoring](docs/infrastructure/security.md) |

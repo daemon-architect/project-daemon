@@ -1,0 +1,10 @@
+[Unit]
+Description=Network-isolated Enterprise restore acceptance
+After=pve-cluster.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-enterprise-restore-assurance cycle
+TimeoutStartSec=5700
+Nice=15
+IOSchedulingClass=idle
+UMask=0077

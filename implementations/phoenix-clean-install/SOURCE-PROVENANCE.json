@@ -1,0 +1,743 @@
+{
+  "observed_at": 1793491176.0452404,
+  "ui_version": "R69.10",
+  "files": [
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-tools/engines.py",
+      "source_sha256": "71642d51e24a7ba40af1fdd4db3f3207ef6d73940627c25c366ff5a7c59eaf2d",
+      "export_path": "payload/opt/daemon/phoenix-tools/engines.py",
+      "export_sha256": "71642d51e24a7ba40af1fdd4db3f3207ef6d73940627c25c366ff5a7c59eaf2d",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-tools/diagnostics.py",
+      "source_sha256": "3691941f709303b5b9b8c4ddc73357023b1bb74719032789e4100254a052a0e4",
+      "export_path": "payload/opt/daemon/phoenix-tools/diagnostics.py",
+      "export_sha256": "3691941f709303b5b9b8c4ddc73357023b1bb74719032789e4100254a052a0e4",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-tools/evidence.py",
+      "source_sha256": "9d820bcf50f68fcaba5736c252a9d29cba6a67ce4cb5518e8da2dc7d2697729a",
+      "export_path": "payload/opt/daemon/phoenix-tools/evidence.py",
+      "export_sha256": "9d820bcf50f68fcaba5736c252a9d29cba6a67ce4cb5518e8da2dc7d2697729a",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-tools/core.py",
+      "source_sha256": "038da01a99ff31dbc435b0159ab73a10e35230eb5712ded41b3cf92dec69bc1a",
+      "export_path": "payload/opt/daemon/phoenix-tools/core.py",
+      "export_sha256": "038da01a99ff31dbc435b0159ab73a10e35230eb5712ded41b3cf92dec69bc1a",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-tools/index.html",
+      "source_sha256": "b2b49b15ca0dc85d495326054420e7b2beb40bb294dca835a82212a050beef33",
+      "export_path": "payload/opt/daemon/phoenix-tools/index.html",
+      "export_sha256": "b2b49b15ca0dc85d495326054420e7b2beb40bb294dca835a82212a050beef33",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-exercises/exercise_api.py",
+      "source_sha256": "8d252caf5180fa3b81f7341a02d828298ce84442627261043f6f78b87bec9c9b",
+      "export_path": "payload/opt/daemon/phoenix-exercises/exercise_api.py",
+      "export_sha256": "8d252caf5180fa3b81f7341a02d828298ce84442627261043f6f78b87bec9c9b",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-exercises/retention.py",
+      "source_sha256": "576b9bc25bcf4d4a588d93a468503353199c52f0087fca1a1fc40cccc6b4f4e5",
+      "export_path": "payload/opt/daemon/phoenix-exercises/retention.py",
+      "export_sha256": "576b9bc25bcf4d4a588d93a468503353199c52f0087fca1a1fc40cccc6b4f4e5",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-exercises/worker.py",
+      "source_sha256": "2b7e9d0ed2c0ba1f2db20c7becd60cb4ea2fbe1a0c4c7d559b655ba566b0daf6",
+      "export_path": "payload/opt/daemon/phoenix-exercises/worker.py",
+      "export_sha256": "2b7e9d0ed2c0ba1f2db20c7becd60cb4ea2fbe1a0c4c7d559b655ba566b0daf6",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-soc/argus_read.py",
+      "source_sha256": "f5cc814c959d87706abe01c62b6835c287767e89655a3ca049f86147723b15b5",
+      "export_path": "payload/opt/daemon/phoenix-soc/argus_read.py",
+      "export_sha256": "f5cc814c959d87706abe01c62b6835c287767e89655a3ca049f86147723b15b5",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-soc/soc_worker.py",
+      "source_sha256": "336033810af91bf61556f70e06f3863849d72d8cc5a43c90c98551773f36cc0a",
+      "export_path": "payload/opt/daemon/phoenix-soc/soc_worker.py",
+      "export_sha256": "336033810af91bf61556f70e06f3863849d72d8cc5a43c90c98551773f36cc0a",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-soc/soc_api.py",
+      "source_sha256": "562f4ad07f795cc8803b35b6d6e147d5884ef569c51f1963808095f52f40b425",
+      "export_path": "payload/opt/daemon/phoenix-soc/soc_api.py",
+      "export_sha256": "562f4ad07f795cc8803b35b6d6e147d5884ef569c51f1963808095f52f40b425",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-proton-profiles/proton_location.py",
+      "source_sha256": "dcd4458a330dd5d20275a2246520e0ed330d2b115ab1fac958bf69b48a6f7e00",
+      "export_path": "payload/opt/daemon/phoenix-proton-profiles/proton_location.py",
+      "export_sha256": "dcd4458a330dd5d20275a2246520e0ed330d2b115ab1fac958bf69b48a6f7e00",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-proton-profiles/activation_worker.py",
+      "source_sha256": "8852e544c15c2a7f4b531df2a44aa14019f36560ad6016e23716e62e7eec649a",
+      "export_path": "payload/opt/daemon/phoenix-proton-profiles/activation_worker.py",
+      "export_sha256": "8852e544c15c2a7f4b531df2a44aa14019f36560ad6016e23716e62e7eec649a",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-proton-profiles/proton_api.py",
+      "source_sha256": "69ec3f3c580d9b2f181470224829504c46d4763c7c1cc3810e512460f2a30f8e",
+      "export_path": "payload/opt/daemon/phoenix-proton-profiles/proton_api.py",
+      "export_sha256": "69ec3f3c580d9b2f181470224829504c46d4763c7c1cc3810e512460f2a30f8e",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-proton-profiles/worker.py",
+      "source_sha256": "e9a8c4a843c89042893a8303043ed1c8bef5b3db88f6a3fc337d004744b62e9b",
+      "export_path": "payload/opt/daemon/phoenix-proton-profiles/worker.py",
+      "export_sha256": "e9a8c4a843c89042893a8303043ed1c8bef5b3db88f6a3fc337d004744b62e9b",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-proton-profiles/proton_profile.py",
+      "source_sha256": "d86605df16df986e37f16948ad7ff63126c8849bf92774fc4cc4722359306602",
+      "export_path": "payload/opt/daemon/phoenix-proton-profiles/proton_profile.py",
+      "export_sha256": "d86605df16df986e37f16948ad7ff63126c8849bf92774fc4cc4722359306602",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-next/web/navigation.css",
+      "source_sha256": "5549952a58e51e9ff88d24ed8c0c94bdb7201dd07b2dbe33ba34e5e1142bac6c",
+      "export_path": "payload/opt/daemon/phoenix-next/web/navigation.css",
+      "export_sha256": "5549952a58e51e9ff88d24ed8c0c94bdb7201dd07b2dbe33ba34e5e1142bac6c",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-next/web/environment.js",
+      "source_sha256": "b370e21d4b7085317f1d452d85739b62bce248fd8c5de95312a88acc55df5fa6",
+      "export_path": "payload/opt/daemon/phoenix-next/web/environment.js",
+      "export_sha256": "b370e21d4b7085317f1d452d85739b62bce248fd8c5de95312a88acc55df5fa6",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-next/web/diagnostics.js",
+      "source_sha256": "8157daa31cf28b3efc84bf0db0a31ca6b45611140f4cf31c6cd24a02f133dc3d",
+      "export_path": "payload/opt/daemon/phoenix-next/web/diagnostics.js",
+      "export_sha256": "8157daa31cf28b3efc84bf0db0a31ca6b45611140f4cf31c6cd24a02f133dc3d",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-next/web/command.js",
+      "source_sha256": "4efc2348205350f254d51ee333465c5347a0cc4b2cae3d7f8662fe7e3f1bb5b6",
+      "export_path": "payload/opt/daemon/phoenix-next/web/command.js",
+      "export_sha256": "4efc2348205350f254d51ee333465c5347a0cc4b2cae3d7f8662fe7e3f1bb5b6",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-next/web/investigation.js",
+      "source_sha256": "17fdd2163bd8eca76946ad785488da2d686714f39346a824b091edb52293663e",
+      "export_path": "payload/opt/daemon/phoenix-next/web/investigation.js",
+      "export_sha256": "17fdd2163bd8eca76946ad785488da2d686714f39346a824b091edb52293663e",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-next/web/api.js",
+      "source_sha256": "0ae4fcf1da4b7e22fc4f484d0560225889fd1eab1dd1ce6f9ddacad59a91bfe9",
+      "export_path": "payload/opt/daemon/phoenix-next/web/api.js",
+      "export_sha256": "0ae4fcf1da4b7e22fc4f484d0560225889fd1eab1dd1ce6f9ddacad59a91bfe9",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-next/web/assurance.css",
+      "source_sha256": "c08e9c52fe2a4cfc8e8d6519f9c088147266907eb95e672eea71781ca41d88b9",
+      "export_path": "payload/opt/daemon/phoenix-next/web/assurance.css",
+      "export_sha256": "c08e9c52fe2a4cfc8e8d6519f9c088147266907eb95e672eea71781ca41d88b9",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-next/web/command.css",
+      "source_sha256": "defe22c4c1b0399aeb8be4d8af425d3befaacd7e5cb1967eee657a34a99d4725",
+      "export_path": "payload/opt/daemon/phoenix-next/web/command.css",
+      "export_sha256": "defe22c4c1b0399aeb8be4d8af425d3befaacd7e5cb1967eee657a34a99d4725",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-next/web/intelligence.js",
+      "source_sha256": "1a3c186133fff790e6437fc25f4ee506a48d8a8a5bd85ec7dac2b1f2a0af9628",
+      "export_path": "payload/opt/daemon/phoenix-next/web/intelligence.js",
+      "export_sha256": "1a3c186133fff790e6437fc25f4ee506a48d8a8a5bd85ec7dac2b1f2a0af9628",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-next/web/assurance.js",
+      "source_sha256": "21938d66714b1b5a7e4e829486ca8c96ae83e83a138b43d9edc7b5f90d69d1d2",
+      "export_path": "payload/opt/daemon/phoenix-next/web/assurance.js",
+      "export_sha256": "21938d66714b1b5a7e4e829486ca8c96ae83e83a138b43d9edc7b5f90d69d1d2",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-next/web/plex.css",
+      "source_sha256": "5918ca6f60d98b329ed7a2c413445e21105c648d18914ca3c89323ba8fea6d83",
+      "export_path": "payload/opt/daemon/phoenix-next/web/plex.css",
+      "export_sha256": "5918ca6f60d98b329ed7a2c413445e21105c648d18914ca3c89323ba8fea6d83",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-next/web/environment.css",
+      "source_sha256": "7e397eda1f2b766f4903b76297138facad6a3d7ef33d908dc7340b63394368de",
+      "export_path": "payload/opt/daemon/phoenix-next/web/environment.css",
+      "export_sha256": "7e397eda1f2b766f4903b76297138facad6a3d7ef33d908dc7340b63394368de",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-next/web/intelligence.css",
+      "source_sha256": "432fbd090c4ceb6b8b9d262aff5a2e78c9b60dc98c291d12d95d8ce2050008bf",
+      "export_path": "payload/opt/daemon/phoenix-next/web/intelligence.css",
+      "export_sha256": "432fbd090c4ceb6b8b9d262aff5a2e78c9b60dc98c291d12d95d8ce2050008bf",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-next/web/index.html",
+      "source_sha256": "00fe16bf181c22da9346a0747d52452c330227df8554129f8d9d2f9838b16e83",
+      "export_path": "payload/opt/daemon/phoenix-next/web/index.html",
+      "export_sha256": "00fe16bf181c22da9346a0747d52452c330227df8554129f8d9d2f9838b16e83",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/network_telemetry.py",
+      "source_sha256": "9e62ffe93ac65473a8a8186bef8ae4a36cf3142cb77b5f50327135b4abcf444a",
+      "export_path": "payload/opt/daemon/phoenix/execution/network_telemetry.py",
+      "export_sha256": "9e62ffe93ac65473a8a8186bef8ae4a36cf3142cb77b5f50327135b4abcf444a",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/bandwidth.py",
+      "source_sha256": "f25f143c47cbffa6891588ed994b5d96c5e9b960434e7edfbed53358fab2f9cd",
+      "export_path": "payload/opt/daemon/phoenix/execution/bandwidth.py",
+      "export_sha256": "f25f143c47cbffa6891588ed994b5d96c5e9b960434e7edfbed53358fab2f9cd",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/windows_license.py",
+      "source_sha256": "ba6bc48b3a8ddd8457e24e6e653c2f8b95d6ef3ecddea6a87493c8135a5a936c",
+      "export_path": "payload/opt/daemon/phoenix/execution/windows_license.py",
+      "export_sha256": "ba6bc48b3a8ddd8457e24e6e653c2f8b95d6ef3ecddea6a87493c8135a5a936c",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/coverage_health.py",
+      "source_sha256": "f93b93b52a8d7b2be2ebe54d14f732b175453c90ba34477e39cbd5f3277cc5d7",
+      "export_path": "payload/opt/daemon/phoenix/execution/coverage_health.py",
+      "export_sha256": "f93b93b52a8d7b2be2ebe54d14f732b175453c90ba34477e39cbd5f3277cc5d7",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/lab_security_monitor.py",
+      "source_sha256": "10f63f6c68b2bc0e0fb7c965817bfbcc97d4565a1a2f1864ffd2b549bd4d57b0",
+      "export_path": "payload/opt/daemon/phoenix/execution/lab_security_monitor.py",
+      "export_sha256": "10f63f6c68b2bc0e0fb7c965817bfbcc97d4565a1a2f1864ffd2b549bd4d57b0",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/observe-security-forge.py",
+      "source_sha256": "8dfa42c7d97cbddae704b224296b2b647dd311cdd2f87e29afe6c5ba80a2cc84",
+      "export_path": "payload/opt/daemon/phoenix/execution/observe-security-forge.py",
+      "export_sha256": "8dfa42c7d97cbddae704b224296b2b647dd311cdd2f87e29afe6c5ba80a2cc84",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/renew_web_certificate.py",
+      "source_sha256": "31ea24638884e465610c022c4219197c852bf7fafb71fa5d07ecef1ba053c45b",
+      "export_path": "payload/opt/daemon/phoenix/execution/renew_web_certificate.py",
+      "export_sha256": "31ea24638884e465610c022c4219197c852bf7fafb71fa5d07ecef1ba053c45b",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/proton_egress_supervisor.py",
+      "source_sha256": "4ee44df2849df64b0f5937a596a210bc83b74055ccb0707d782423feeec3524c",
+      "export_path": "payload/opt/daemon/phoenix/execution/proton_egress_supervisor.py",
+      "export_sha256": "4ee44df2849df64b0f5937a596a210bc83b74055ccb0707d782423feeec3524c",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/traffic_monitor.py",
+      "source_sha256": "b89510e22696791a81c5bcc1486875855eecf47f356d8af45ae9f127b2e87b2c",
+      "export_path": "payload/opt/daemon/phoenix/execution/traffic_monitor.py",
+      "export_sha256": "b89510e22696791a81c5bcc1486875855eecf47f356d8af45ae9f127b2e87b2c",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/argus_deep_monitor.py",
+      "source_sha256": "f548eb3a31e4fe1b2ad1b26b8923207ee5659c4a5308b78e3cd91a2cf8ac4fa0",
+      "export_path": "payload/opt/daemon/phoenix/execution/argus_deep_monitor.py",
+      "export_sha256": "f548eb3a31e4fe1b2ad1b26b8923207ee5659c4a5308b78e3cd91a2cf8ac4fa0",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/bandwidth_activity.py",
+      "source_sha256": "a44250c6d68bbc0a8f13415533017d5f65bce92b36aa467704416ec668098549",
+      "export_path": "payload/opt/daemon/phoenix/execution/bandwidth_activity.py",
+      "export_sha256": "a44250c6d68bbc0a8f13415533017d5f65bce92b36aa467704416ec668098549",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/vulnerability_health.py",
+      "source_sha256": "5bcc02a46705ae9e5e48ef9b81eedd7ffb2cb8a5f143fcdf0b709f84f07d3ab4",
+      "export_path": "payload/opt/daemon/phoenix/execution/vulnerability_health.py",
+      "export_sha256": "5bcc02a46705ae9e5e48ef9b81eedd7ffb2cb8a5f143fcdf0b709f84f07d3ab4",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/broker_auth.py",
+      "source_sha256": "9f3d551af1f1c6c42ea4b2bb9e92e60e64adec1affbec13f15999e221a0c1cf3",
+      "export_path": "payload/opt/daemon/phoenix/execution/broker_auth.py",
+      "export_sha256": "9f3d551af1f1c6c42ea4b2bb9e92e60e64adec1affbec13f15999e221a0c1cf3",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/lab_monitor.py",
+      "source_sha256": "6a866d55846b1df40d93eae7796cdd5a28eb25c2e04d6957d1c554dbfc446733",
+      "export_path": "payload/opt/daemon/phoenix/execution/lab_monitor.py",
+      "export_sha256": "6a866d55846b1df40d93eae7796cdd5a28eb25c2e04d6957d1c554dbfc446733",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/controller_certificate.py",
+      "source_sha256": "cff80243364231f5e465f80a9611db91ac866971e0302793e036b715bc1672c6",
+      "export_path": "payload/opt/daemon/phoenix/execution/controller_certificate.py",
+      "export_sha256": "cff80243364231f5e465f80a9611db91ac866971e0302793e036b715bc1672c6",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/cerberus_status_monitor.py",
+      "source_sha256": "155507c4f62e9ea5fd990364eadcfd84be49ba055a2af85d27afd0df8154c28e",
+      "export_path": "payload/opt/daemon/phoenix/execution/cerberus_status_monitor.py",
+      "export_sha256": "c9b39f3ed7c0d073e015ad145818c8ba7647478887559be55387292397d4c938",
+      "normalization": "One extra EOF blank line removed; Python AST unchanged"
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/exit_identity.py",
+      "source_sha256": "2f65f1920851a8117f758a667bd9b207f7c1ccfbaad10acbe2d4e41013d2bcfc",
+      "export_path": "payload/opt/daemon/phoenix/execution/exit_identity.py",
+      "export_sha256": "2f65f1920851a8117f758a667bd9b207f7c1ccfbaad10acbe2d4e41013d2bcfc",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/argus_event_index.py",
+      "source_sha256": "9adf4375e09440972bac90ac623e1a458bce3c329a4330526a5aedf211c5a7aa",
+      "export_path": "payload/opt/daemon/phoenix/execution/argus_event_index.py",
+      "export_sha256": "9adf4375e09440972bac90ac623e1a458bce3c329a4330526a5aedf211c5a7aa",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/feed_coverage_monitor.py",
+      "source_sha256": "b391924fe61c0897c58dc0b07ac3cf80af4156025e4508686db7254ff3281acf",
+      "export_path": "payload/opt/daemon/phoenix/execution/feed_coverage_monitor.py",
+      "export_sha256": "b391924fe61c0897c58dc0b07ac3cf80af4156025e4508686db7254ff3281acf",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/range_log_bridge.py",
+      "source_sha256": "d89de888e18be28c19f7365e0a8b7504c1da6926c4ff04a6fbec0086d43ba360",
+      "export_path": "payload/opt/daemon/phoenix/execution/range_log_bridge.py",
+      "export_sha256": "d89de888e18be28c19f7365e0a8b7504c1da6926c4ff04a6fbec0086d43ba360",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/arrakis_monitor.py",
+      "source_sha256": "80388ed098d022a435d62a2e408c643affe615c0d27c5632f66df66591d07d7f",
+      "export_path": "payload/opt/daemon/phoenix/execution/arrakis_monitor.py",
+      "export_sha256": "80388ed098d022a435d62a2e408c643affe615c0d27c5632f66df66591d07d7f",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/terminal_broker.py",
+      "source_sha256": "df1d341fde3ae6f5a2ee9d4ff8f55e7eb55b26cf05f490e50a732df3c74ccd29",
+      "export_path": "payload/opt/daemon/phoenix/execution/terminal_broker.py",
+      "export_sha256": "df1d341fde3ae6f5a2ee9d4ff8f55e7eb55b26cf05f490e50a732df3c74ccd29",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/lab_reconciler.py",
+      "source_sha256": "5349466a8f3c5691271057bb142ecff710757abde04097a7334c75cee5660060",
+      "export_path": "payload/opt/daemon/phoenix/execution/lab_reconciler.py",
+      "export_sha256": "5349466a8f3c5691271057bb142ecff710757abde04097a7334c75cee5660060",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/console_gateway.py",
+      "source_sha256": "df830560feae2b7c9fb526e5f5b057bf1a6183d0bce215e48f89b487663363ea",
+      "export_path": "payload/opt/daemon/phoenix/execution/console_gateway.py",
+      "export_sha256": "df830560feae2b7c9fb526e5f5b057bf1a6183d0bce215e48f89b487663363ea",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/lab_recovery_monitor.py",
+      "source_sha256": "8847d39a0e3507a6667ef5860e180aec6d35cfee84d9fd9555eaab615043db5d",
+      "export_path": "payload/opt/daemon/phoenix/execution/lab_recovery_monitor.py",
+      "export_sha256": "8847d39a0e3507a6667ef5860e180aec6d35cfee84d9fd9555eaab615043db5d",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/enterprise_journal_relay.py",
+      "source_sha256": "8342c31c33bd11ecaf20003a79ed605403473273c2d50ca54d29e832700dd13a",
+      "export_path": "payload/opt/daemon/phoenix/execution/enterprise_journal_relay.py",
+      "export_sha256": "8342c31c33bd11ecaf20003a79ed605403473273c2d50ca54d29e832700dd13a",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/worker.py",
+      "source_sha256": "02c6a1c6397e94aff3546698396c78fc29eaf4f4c26940413304e019f49eb30e",
+      "export_path": "payload/opt/daemon/phoenix/execution/worker.py",
+      "export_sha256": "02c6a1c6397e94aff3546698396c78fc29eaf4f4c26940413304e019f49eb30e",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/range_windows_event_bridge.py",
+      "source_sha256": "f69b906ba6416587044e8d4392ed3b34e40cc92945f0d74a7bd94c29a2b1cbb3",
+      "export_path": "payload/opt/daemon/phoenix/execution/range_windows_event_bridge.py",
+      "export_sha256": "f69b906ba6416587044e8d4392ed3b34e40cc92945f0d74a7bd94c29a2b1cbb3",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/scanner_monitor.py",
+      "source_sha256": "a55bd29c74be92a5ad3dfdea2ab760943f6de7be93f8421e998927340810f7c8",
+      "export_path": "payload/opt/daemon/phoenix/execution/scanner_monitor.py",
+      "export_sha256": "a55bd29c74be92a5ad3dfdea2ab760943f6de7be93f8421e998927340810f7c8",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/execution/proton_exit_collector.py",
+      "source_sha256": "f91a169ecdf960592efc22686e00d7b2de47a77b349428b5af31d5ecc531786e",
+      "export_path": "payload/opt/daemon/phoenix/execution/proton_exit_collector.py",
+      "export_sha256": "f91a169ecdf960592efc22686e00d7b2de47a77b349428b5af31d5ecc531786e",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/tools_api.py",
+      "source_sha256": "476eb488b8da149d329c2a0591a4464fc6c841fde244e9c588c47a2e5882d129",
+      "export_path": "payload/opt/daemon/phoenix/api/tools_api.py",
+      "export_sha256": "476eb488b8da149d329c2a0591a4464fc6c841fde244e9c588c47a2e5882d129",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/argus_read.py",
+      "source_sha256": "f5cc814c959d87706abe01c62b6835c287767e89655a3ca049f86147723b15b5",
+      "export_path": "payload/opt/daemon/phoenix/api/argus_read.py",
+      "export_sha256": "f5cc814c959d87706abe01c62b6835c287767e89655a3ca049f86147723b15b5",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/exercise_api.py",
+      "source_sha256": "8d252caf5180fa3b81f7341a02d828298ce84442627261043f6f78b87bec9c9b",
+      "export_path": "payload/opt/daemon/phoenix/api/exercise_api.py",
+      "export_sha256": "8d252caf5180fa3b81f7341a02d828298ce84442627261043f6f78b87bec9c9b",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/alert_details.py",
+      "source_sha256": "fde3527aebc100bfbd81d03bdc64df96dd6c413eb3b8a185507fac47aedbbefd",
+      "export_path": "payload/opt/daemon/phoenix/api/alert_details.py",
+      "export_sha256": "fde3527aebc100bfbd81d03bdc64df96dd6c413eb3b8a185507fac47aedbbefd",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/shodan_lookup.py",
+      "source_sha256": "d17d6344a05d1b11cf4e994c088bb301b6bba5661248a472cac5cabcdc796e01",
+      "export_path": "payload/opt/daemon/phoenix/api/shodan_lookup.py",
+      "export_sha256": "d17d6344a05d1b11cf4e994c088bb301b6bba5661248a472cac5cabcdc796e01",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/traffic.py",
+      "source_sha256": "29e1754d127c2a4ab299d57a731cbd9f0fc3f4eab49ff94a25a5628487a896cb",
+      "export_path": "payload/opt/daemon/phoenix/api/traffic.py",
+      "export_sha256": "29e1754d127c2a4ab299d57a731cbd9f0fc3f4eab49ff94a25a5628487a896cb",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/operations.py",
+      "source_sha256": "0b00758cc89bdc082ba668f069e1ea6deb8ad0c0391add5fa04fbef3e7820e5e",
+      "export_path": "payload/opt/daemon/phoenix/api/operations.py",
+      "export_sha256": "0b00758cc89bdc082ba668f069e1ea6deb8ad0c0391add5fa04fbef3e7820e5e",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/soc_api.py",
+      "source_sha256": "562f4ad07f795cc8803b35b6d6e147d5884ef569c51f1963808095f52f40b425",
+      "export_path": "payload/opt/daemon/phoenix/api/soc_api.py",
+      "export_sha256": "562f4ad07f795cc8803b35b6d6e147d5884ef569c51f1963808095f52f40b425",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/infrastructure_inventory.py",
+      "source_sha256": "7fc6130513608014107d02ca7f066d4abf1a6a2538c14abbd4e701477424568e",
+      "export_path": "payload/opt/daemon/phoenix/api/infrastructure_inventory.py",
+      "export_sha256": "7fc6130513608014107d02ca7f066d4abf1a6a2538c14abbd4e701477424568e",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/staging_client.py",
+      "source_sha256": "9f671afbd020c9cf763792d667a34b57347191562788c32473606946858285e8",
+      "export_path": "payload/opt/daemon/phoenix/api/staging_client.py",
+      "export_sha256": "9f671afbd020c9cf763792d667a34b57347191562788c32473606946858285e8",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/guest_console.py",
+      "source_sha256": "51eb69be216050dd92c4ecd69a0dd9f38ad59304ee9ad868ef77ab87b211b705",
+      "export_path": "payload/opt/daemon/phoenix/api/guest_console.py",
+      "export_sha256": "51eb69be216050dd92c4ecd69a0dd9f38ad59304ee9ad868ef77ab87b211b705",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/encrypted_cleanup_action.py",
+      "source_sha256": "9f2004aa6048b0cb60f0066e205ab31c5318c9acf4236bed9a9d4f8a4864d4f8",
+      "export_path": "payload/opt/daemon/phoenix/api/encrypted_cleanup_action.py",
+      "export_sha256": "9f2004aa6048b0cb60f0066e205ab31c5318c9acf4236bed9a9d4f8a4864d4f8",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/proton_location.py",
+      "source_sha256": "dcd4458a330dd5d20275a2246520e0ed330d2b115ab1fac958bf69b48a6f7e00",
+      "export_path": "payload/opt/daemon/phoenix/api/proton_location.py",
+      "export_sha256": "dcd4458a330dd5d20275a2246520e0ed330d2b115ab1fac958bf69b48a6f7e00",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/staging_broker.py",
+      "source_sha256": "cc416cbb1ce1754c40bde66532e86b78ed3faa050cd89538c076f6edec84b5b7",
+      "export_path": "payload/opt/daemon/phoenix/api/staging_broker.py",
+      "export_sha256": "cc416cbb1ce1754c40bde66532e86b78ed3faa050cd89538c076f6edec84b5b7",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/server.py",
+      "source_sha256": "b46bcd9059900e6f115680b0ed188f8676a2592fac68f0cce36b36b11e6a0d93",
+      "export_path": "payload/opt/daemon/phoenix/api/server.py",
+      "export_sha256": "b46bcd9059900e6f115680b0ed188f8676a2592fac68f0cce36b36b11e6a0d93",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/evidence_time.py",
+      "source_sha256": "e8808c5cbcfb3cd17d86ae6700997d040426e68205e0c9a57fb04ff817796828",
+      "export_path": "payload/opt/daemon/phoenix/api/evidence_time.py",
+      "export_sha256": "e8808c5cbcfb3cd17d86ae6700997d040426e68205e0c9a57fb04ff817796828",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/proton_api.py",
+      "source_sha256": "69ec3f3c580d9b2f181470224829504c46d4763c7c1cc3810e512460f2a30f8e",
+      "export_path": "payload/opt/daemon/phoenix/api/proton_api.py",
+      "export_sha256": "69ec3f3c580d9b2f181470224829504c46d4763c7c1cc3810e512460f2a30f8e",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/broker_auth.py",
+      "source_sha256": "9f3d551af1f1c6c42ea4b2bb9e92e60e64adec1affbec13f15999e221a0c1cf3",
+      "export_path": "payload/opt/daemon/phoenix/api/broker_auth.py",
+      "export_sha256": "9f3d551af1f1c6c42ea4b2bb9e92e60e64adec1affbec13f15999e221a0c1cf3",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/reminders.py",
+      "source_sha256": "7184fc1be956137cacaf876edc8b1dcb325c725fccd2fc23d6c26d0f84e9f984",
+      "export_path": "payload/opt/daemon/phoenix/api/reminders.py",
+      "export_sha256": "7184fc1be956137cacaf876edc8b1dcb325c725fccd2fc23d6c26d0f84e9f984",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/site_bindings.py",
+      "source_sha256": "0d9c324ee42ce9926868f066b52e6542b2b5e55304cf42a6b336ed3d87a1939b",
+      "export_path": "payload/opt/daemon/phoenix/api/site_bindings.py",
+      "export_sha256": "0d9c324ee42ce9926868f066b52e6542b2b5e55304cf42a6b336ed3d87a1939b",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/operation_audit.py",
+      "source_sha256": "d8e2145b15e16b75f90b28652fc8ce34ae4055658ecacbf0109cc29fb68b9298",
+      "export_path": "payload/opt/daemon/phoenix/api/operation_audit.py",
+      "export_sha256": "d8e2145b15e16b75f90b28652fc8ce34ae4055658ecacbf0109cc29fb68b9298",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/staging_action.py",
+      "source_sha256": "e4e2a33e866c6cd422ce210cda227d6548b7ba12902cc77484c6b715b2bc1618",
+      "export_path": "payload/opt/daemon/phoenix/api/staging_action.py",
+      "export_sha256": "e4e2a33e866c6cd422ce210cda227d6548b7ba12902cc77484c6b715b2bc1618",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/guest_terminal.py",
+      "source_sha256": "5427acb548b98f7e483f6197ceac387d3cc845341196a130241a3a4786a8f43e",
+      "export_path": "payload/opt/daemon/phoenix/api/guest_terminal.py",
+      "export_sha256": "5427acb548b98f7e483f6197ceac387d3cc845341196a130241a3a4786a8f43e",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/lab_recovery.py",
+      "source_sha256": "c05eb3de86b457d577bac4180b21d5d20bd60c7f36601c8ae1a667980ec40d40",
+      "export_path": "payload/opt/daemon/phoenix/api/lab_recovery.py",
+      "export_sha256": "c05eb3de86b457d577bac4180b21d5d20bd60c7f36601c8ae1a667980ec40d40",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/request_intake.py",
+      "source_sha256": "5a305bac5db0028e98e0de250ebf84e3b813c1ab53c445fc41f8e08cddfaac9c",
+      "export_path": "payload/opt/daemon/phoenix/api/request_intake.py",
+      "export_sha256": "5a305bac5db0028e98e0de250ebf84e3b813c1ab53c445fc41f8e08cddfaac9c",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/environment_api.py",
+      "source_sha256": "dd28df6f2ce8c3da85d0dd843576485964aeaf46deccce3d4bac3545bb1c134a",
+      "export_path": "payload/opt/daemon/phoenix/api/environment_api.py",
+      "export_sha256": "dd28df6f2ce8c3da85d0dd843576485964aeaf46deccce3d4bac3545bb1c134a",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/secure_transport.py",
+      "source_sha256": "92551deb10211d76a93d4321dd0bae0cd22bbde322f061000104c1cd2378d1f2",
+      "export_path": "payload/opt/daemon/phoenix/api/secure_transport.py",
+      "export_sha256": "92551deb10211d76a93d4321dd0bae0cd22bbde322f061000104c1cd2378d1f2",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/proton_profile.py",
+      "source_sha256": "d86605df16df986e37f16948ad7ff63126c8849bf92774fc4cc4722359306602",
+      "export_path": "payload/opt/daemon/phoenix/api/proton_profile.py",
+      "export_sha256": "d86605df16df986e37f16948ad7ff63126c8849bf92774fc4cc4722359306602",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/delivery_check_action.py",
+      "source_sha256": "ab5dfafcd969c601f145dcd88c0ab084ca69b3c3aac36d3ffb1d73533ad2e692",
+      "export_path": "payload/opt/daemon/phoenix/api/delivery_check_action.py",
+      "export_sha256": "ab5dfafcd969c601f145dcd88c0ab084ca69b3c3aac36d3ffb1d73533ad2e692",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/session_auth.py",
+      "source_sha256": "5d5f7afd4b8b09ca468040c59cf902dacd1e909180fb49613fd1f1ba5588970f",
+      "export_path": "payload/opt/daemon/phoenix/api/session_auth.py",
+      "export_sha256": "5d5f7afd4b8b09ca468040c59cf902dacd1e909180fb49613fd1f1ba5588970f",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/web/console.html",
+      "source_sha256": "e297c743a65d080832d1a28b694a8fca409b766e83ea8d7f5c5069624fc22a73",
+      "export_path": "payload/opt/daemon/phoenix/web/console.html",
+      "export_sha256": "e297c743a65d080832d1a28b694a8fca409b766e83ea8d7f5c5069624fc22a73",
+      "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/web/terminal.html",
+      "source_sha256": "0758b6cc84685ad72b85e66d9c46d3aec4209782abc64322054d21554b914a25",
+      "export_path": "payload/opt/daemon/phoenix/web/terminal.html",
+      "export_sha256": "0758b6cc84685ad72b85e66d9c46d3aec4209782abc64322054d21554b914a25",
+      "normalization": null
+    }
+  ],
+  "runtime_configuration_collected": false
+}

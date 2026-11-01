@@ -1,0 +1,36 @@
+import json,unittest
+from unittest.mock import patch
+import enterprise_restore as r
+class RestoreContracts(unittest.TestCase):
+ def test_hardware_and_executable_mappings_rejected(self):
+  for key in ['hostpci0','usb0','virtiofs0','args','hookscript']:
+   with self.assertRaises(r.Refused):r.validate_backup_settings(key+': fixture')
+ def test_secret_notes_are_not_returned_in_public_status(self):
+  cfg={'profiles':[{'id':'log','name':'LOG'}]};history={'log':{'state':'verified','cleanup':'temporary_vm_removed','verified_at':r.time.time(),'backup':'not-public','task':'not-public','checks':[]}}
+  with patch.object(r,'read',side_effect=[history,{},{}]):value=r.status(cfg)
+  self.assertNotIn('not-public',json.dumps(value));self.assertTrue(value['profiles'][0]['current'])
+ def test_missing_receipt_is_not_healthy(self):
+  with patch.object(r,'read',return_value={}):self.assertEqual(r.status({'profiles':[{'id':'log','name':'LOG'}]})['state'],'attention')
+ def test_cleanup_required_before_success_display(self):
+  with patch.object(r,'read',side_effect=[{'log':{'state':'verified','verified_at':r.time.time(),'cleanup':'needs_review'}},{},{}]):self.assertFalse(r.status({'profiles':[{'id':'log','name':'LOG'}]})['profiles'][0]['current'])
+ def test_old_result_does_not_pass_coverage(self):
+  with patch.object(r,'read',side_effect=[{'log':{'state':'verified','verified_at':r.time.time()-36*86400,'cleanup':'temporary_vm_removed'}},{},{}]):self.assertFalse(r.status({'profiles':[{'id':'log','name':'LOG'}]})['profiles'][0]['current'])
+ def test_ownership_requires_exact_run_and_name(self):
+  report={'test_name':'VERIFY-LOG','run_id':'owned'};self.assertTrue(r.owned({'name':'VERIFY-LOG','description':'enterprise-restore-assurance:owned'},report));self.assertFalse(r.owned({'name':'VERIFY-LOG','description':'enterprise-restore-assurance:other'},report))
+ def test_link_down_is_not_accepted_as_final_isolation(self):self.assertFalse(r.isolation({'onboot':0,'net0':'virtio,link_down=1'}))
+ def test_no_nic_and_onboot_off_required(self):
+  self.assertTrue(r.isolation({'onboot':0}));self.assertFalse(r.isolation({'onboot':1}));self.assertFalse(r.isolation({'onboot':0,'hostpci0':'fixture'}))
+ def test_every_attached_and_unused_disk_must_belong_to_test_copy(self):
+  cfg={'restore_storage':'local-lvm','test_vmid':9910};good={'scsi0':'local-lvm:vm-9910-disk-0,size=32G','efidisk0':'local-lvm:vm-9910-disk-1','ide2':'none,media=cdrom'};self.assertTrue(r.owned_disks(good,cfg))
+  for key,value in [('unused0','local-lvm:vm-523-disk-0'),('scsi1','local-lvm:vm-99100-disk-0'),('ide2','local-lvm:vm-523-cloudinit,media=cdrom')]:self.assertFalse(r.owned_disks({**good,key:value},cfg))
+ def test_snapshot_sections_are_not_source_settings(self):self.assertEqual(r.validate_backup_settings('net0: fixture\n[snapshot]\nhookscript: ignored'),{'net0':'fixture'})
+ def test_dst_window_is_unambiguous(self):
+  from datetime import datetime
+  from zoneinfo import ZoneInfo
+  now=datetime(2026,11,1,1,0,tzinfo=ZoneInfo('America/New_York')).timestamp();due=r.next_maintenance(now);self.assertEqual(datetime.fromtimestamp(due,ZoneInfo('America/New_York')).hour,4);self.assertEqual(due-now,4*3600)
+ def test_cleanup_never_contains_force_stop(self):
+  import inspect
+  source=inspect.getsource(r.cleanup);self.assertNotIn("'stop'",source);self.assertNotIn('--forceStop',source);self.assertNotIn('--skiplock',source)
+ def test_all_guest_probes_are_valid_python(self):
+  for profile in ['ctrl','log','mon','wazuh']:compile(r.guest_script(profile,'test-marker'),'probe','exec')
+if __name__=='__main__':unittest.main()
