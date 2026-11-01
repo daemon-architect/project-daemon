@@ -42,9 +42,14 @@ class FunctionalContracts(unittest.TestCase):
   ns={'__name__':'isolated_probe_import'};exec(compile(pathlib.Path(p.__file__).read_text(),'probe','exec'),ns);self.assertTrue(callable(ns['main']))
  def test_one_unavailable_host_does_not_discard_other_application_checks(self):
   targets=[{'name':'A','role':'media_ops'},{'name':'B','role':'plex'}]
-  def collect(target,code):
+  def collect(target):
    if target['name']=='A':raise TimeoutError()
    return {'available':True,'observed_at':time.time(),'checks':[{'id':'plex','name':'Plex','state':'pass'}]}
-  with patch.object(a.runpy,'run_path',return_value={'collect':collect}),patch.object(a,'receipt',return_value=targets),patch.object(a,'LIB',types.SimpleNamespace(read_text=lambda:'pass')):
+  with patch.object(a.functional_transport,'collect',side_effect=collect):
    rows=a.media_checks({'media_targets':targets});self.assertEqual([r['state'] for r in rows],['unavailable','pass'])
+ def test_real_writer_keeps_observation_group_readable_without_world_read(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root=pathlib.Path(directory);output=root/'current.json';value={'available':True,'observed_at':1000,'state':'healthy','checks':[]}
+   with patch.object(a,'PRIVATE',root),patch.object(a,'OUTPUT',output),patch.object(a,'receipt',return_value={}),patch.object(a,'evaluate',return_value=value),patch('builtins.print'):a.main()
+   self.assertEqual(output.stat().st_mode&0o777,0o640);self.assertEqual(json.loads(output.read_text()),value)
 if __name__=='__main__':unittest.main()

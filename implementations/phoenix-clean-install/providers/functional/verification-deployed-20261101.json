@@ -1,0 +1,179 @@
+{
+  "observed_at": 1793563671.168772,
+  "passed": true,
+  "initial_upgrade": {
+    "observed_at": 1793559302.955308,
+    "deployed": true,
+    "checks": 32,
+    "unchanged_cohort": true,
+    "application_transport": "explicit_pinned_ssh",
+    "existing_identity_and_pins_unchanged": true,
+    "ssh_authorization_changed": false,
+    "root_role_unchanged": true,
+    "capabilities_empty": true,
+    "new_recurring_job": false,
+    "timer_unchanged": true,
+    "scope_peers": 9,
+    "consumer_link_preserved": true,
+    "api_or_application_restarted": false,
+    "checkpoint": "functional-transport-1793559300749855014",
+    "sources": {
+      "/usr/local/sbin/daemon-functional-assurance": "b1da449d0b4119f35694497f399671aec3c228d49e3474d503cb34b4f01f3b52",
+      "/usr/local/lib/daemon/functional_probe.py": "9749245258b36cd97d3d38f527b750b614884c1dcd51b77751dfd2a68f64c8b3",
+      "/usr/local/lib/daemon/functional_transport.py": "d7e839262b7a2b926829e6cc2cdef2242a0b5983051f245f6eb6418cdeb44af7",
+      "/etc/systemd/system/daemon-functional-assurance.service": "d050fbd0955ae154477fb415a10562b4ab7d191b78238829b44976c1da2f6176"
+    },
+    "later_natural_cycle_pending": true,
+    "source_git_commit": "cb9519b5547ca726a6cf579da49ee21be399ddba",
+    "installed_kit_directory": "/var/lib/daemon/functional-assurance/rebuild-kit-cb9519b5547ca726a6cf579da49ee21be399ddba"
+  },
+  "writer_correction": {
+    "corrected": true,
+    "observed_at": 1793560056.5957034,
+    "worker_sha256": "49bcc39faceaf3ee595f9a4fd06b579b6d02a22145f03f3a9971d64babc38db2",
+    "current_output_mode": "0o640",
+    "observation_time_not_modified": true,
+    "application_api_timer_or_identity_changed": false,
+    "checkpoint": "functional-output-mode-1793560056594757963",
+    "next_natural_write_pending": true
+  },
+  "current_runtime_source_git_commit": "28c7ef989bbc729d3e42d760cf2221b2c2a53c8b",
+  "later_natural_cycle": {
+    "observed_at": 1793562754.143238,
+    "passed": true,
+    "functional_observed_at": 1793562661.7179282,
+    "checks": 32,
+    "all_checks_passed": true,
+    "cohort_matches_configuration": true,
+    "later_natural_cycle": true,
+    "explicit_pinned_ssh": true,
+    "protected_inputs_unreadable_by_web": true,
+    "root_owned_consumer_and_output": true,
+    "dedicated_state_directory_only": true,
+    "capabilities_empty": true,
+    "native_timer_enabled_and_active": true,
+    "independent_guardian_healthy": true,
+    "source_hashes_match": true,
+    "peer_count": 9,
+    "application_or_api_restarted": false,
+    "secrets_returned": false
+  },
+  "actual_native_sandbox_preflight": {
+    "passed": true,
+    "observed_at": 1793558651.038864,
+    "native_probe": {
+      "observed_at": 1793558651.0134995,
+      "state": "healthy",
+      "checks": 32,
+      "application_transport": "explicit_pinned_ssh"
+    },
+    "actual_native_sandbox_and_explicit_egress": true,
+    "temporary_writable_directory_only": true,
+    "peers": 9,
+    "application_or_api_restarted": false,
+    "steady_producer_replaced": false,
+    "transient_job_collected": true,
+    "keys_or_raw_receipts_returned": false
+  },
+  "native_nonpeer_negative_control": {
+    "observed_at": 1793559516.4851696,
+    "passed": true,
+    "nonpeer_reachable_before": true,
+    "nonpeer_denied_under_native_policy": true,
+    "nonpeer_reachable_after": true,
+    "explicit_peers": 9,
+    "ssh_authentication_attempted": false,
+    "transient_job_collected": true,
+    "application_or_network_configuration_changed": false,
+    "scope": "Native policy negative control with TCP handshake only; not a packet trace or remote server authorization test."
+  },
+  "deployed_ui": {
+    "observed_at": 1793562815.345007,
+    "views": [
+      {
+        "width": 1440,
+        "version_present": true,
+        "functional_panel": true,
+        "application_evidence": true,
+        "api_evidence": true,
+        "safe_details": true,
+        "overflow": false,
+        "escape_closes": true,
+        "delivery_limit_visible": true,
+        "javascript_errors": []
+      },
+      {
+        "width": 390,
+        "version_present": true,
+        "functional_panel": true,
+        "application_evidence": true,
+        "api_evidence": true,
+        "safe_details": true,
+        "overflow": false,
+        "escape_closes": true,
+        "delivery_limit_visible": true,
+        "javascript_errors": []
+      }
+    ],
+    "limits": "Authenticated read-only deployed UI. Browser trust bypass used only for automation; native trusted TLS separately passed. No operational action or content request executed."
+  },
+  "controller_checkpoint": {
+    "observed_at": 1793561663.208391,
+    "completed": true,
+    "native_unit_result": "success",
+    "latest_backup_created_at": 1793559938,
+    "latest_backup_size_bytes": 10780110235,
+    "retained_copies": 5,
+    "source_controller_running": true,
+    "snapshot_zstd_policy_unchanged": true,
+    "native_oneshot_released": true,
+    "initial_cli_timeout_retained_in_evidence": true,
+    "full_restore_or_exact_archive_source_bytes_verified": false
+  },
+  "rollforward_already_current_noop": {
+    "already_current": true,
+    "source_sha256": "49bcc39faceaf3ee595f9a4fd06b579b6d02a22145f03f3a9971d64babc38db2",
+    "output_mode": "0640",
+    "state_changed": false
+  },
+  "initial_acceptance": {
+    "failed": true,
+    "observed_pending_case": {
+      "observed_at": 1793559623.5114186,
+      "link_is_symlink": true,
+      "root_owned_link": true,
+      "correct_target": true,
+      "producer_observed_at": 1793559601.9430306,
+      "producer_after_cutover": true,
+      "producer_age_seconds": 21.568500757217407,
+      "available": true,
+      "state": "checking",
+      "transport": "explicit_pinned_ssh",
+      "checks": 32,
+      "expected_ids": 32,
+      "cohort_matches": true,
+      "bad_checks": [
+        {
+          "id": "so-plex-01",
+          "state": "pending",
+          "error_type": null,
+          "http_status": null
+        }
+      ]
+    },
+    "subsequent_exact_mode_predicate": {
+      "passed": false,
+      "predicate": "assertion:15:22",
+      "functional_state": "healthy",
+      "checks": 32,
+      "observed_at": 1793559868.6052153
+    },
+    "correction": "The legacy worker generated 0644 while the new contract required 0640. Parent directory access remained restricted. Canonical writer was corrected, a real-write regression added, and actual configured fresh and postboot writes plus the later production cycle verified 0640. No timestamp was refreshed to claim success."
+  },
+  "checkpoint_scope": "First synchronous checkpoint request timed out and its task recorded unexpected status. A PID1-owned oneshot completed under the existing snapshot/zstd/five-copy/64MiB policy; its waiting CLI timed out without terminating the native job. Future starts must use --no-block. The successful archive predates the writer fix, so its restore requires the published source roll-forward. No full archive-source comparison or new restore was claimed.",
+  "limits": [
+    "The existing management credential retains administrative remote authority; client restrictions do not create a server-enforced read-only key.",
+    "Original integrity findings and software/security compliance remain separate from these functional checks.",
+    "Whole-environment reconstruction and sustained unattended acceptance remain in progress."
+  ]
+}

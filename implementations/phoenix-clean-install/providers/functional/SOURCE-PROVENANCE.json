@@ -1,0 +1,23 @@
+{
+  "files": [
+    {
+      "canonical": "implementations/monitoring/functional-assurance/functional_assurance.py",
+      "file": "functional_assurance.py",
+      "destination": "/usr/local/sbin/daemon-functional-assurance",
+      "sha256": "49bcc39faceaf3ee595f9a4fd06b579b6d02a22145f03f3a9971d64babc38db2"
+    },
+    {
+      "canonical": "implementations/monitoring/functional-assurance/functional_probe.py",
+      "file": "functional_probe.py",
+      "destination": "/usr/local/lib/daemon/functional_probe.py",
+      "sha256": "9749245258b36cd97d3d38f527b750b614884c1dcd51b77751dfd2a68f64c8b3"
+    },
+    {
+      "canonical": "implementations/monitoring/functional-assurance/functional_transport.py",
+      "file": "functional_transport.py",
+      "destination": "/usr/local/lib/daemon/functional_transport.py",
+      "sha256": "d7e839262b7a2b926829e6cc2cdef2242a0b5983051f245f6eb6418cdeb44af7"
+    }
+  ],
+  "configuration_collected": false
+}

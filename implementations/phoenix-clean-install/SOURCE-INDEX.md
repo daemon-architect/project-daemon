@@ -111,3 +111,7 @@ The [inventory provider](providers/inventory/README.md) connects the core `infra
 
 
 [`restore_projection.py`](payload/opt/daemon/phoenix/api/restore_projection.py) is the pure fixed-field recovery projection and identity correlation used by the fixed reader and local collector. [Build, trust boundaries and operations](providers/inventory/RESTORE.md).
+
+## Functional observation producer
+
+[Standalone installer, explicit transport, templates and acceptance](providers/functional/README.md) with [canonical source and tests](../monitoring/functional-assurance/README.md). Broader workflow observer import is removed; its own existing jobs remain separate.

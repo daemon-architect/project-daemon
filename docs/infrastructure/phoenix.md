@@ -163,3 +163,7 @@ Security coverage → Unattended operation → Boot and storage recovery shows e
 ## Restricted recovery observation provider
 
 [Exact source, fresh build, trust boundaries, expiry checks, migration and rollback](../../implementations/phoenix-clean-install/providers/inventory/RESTORE.md) consolidate recovery status into the existing restricted inventory RPC and minute cadence. The duplicate general-management SSH publisher is now disabled after verified dedicated output. [Production acceptance](../../implementations/phoenix-clean-install/providers/inventory/verification-recovery-deployed-20261101.json) and [exact-Git isolated acceptance](../../implementations/phoenix-clean-install/providers/inventory/verification-recovery-clean-20261101.json) passed their separate gates. Remaining producer/action reconstruction and whole-environment acceptance are still in progress.
+
+## Functional producer reconstruction
+
+[Canonical source, explicit transport, fresh staging, guarded upgrade, verification and rollback](../../implementations/phoenix-clean-install/providers/functional/README.md) remove the general-observer import dependency and preserve the existing 32-check cohort and timer. The [dated clean and production acceptance](../../implementations/phoenix-clean-install/providers/functional/README.md) verifies the corrected configured writer, 88 native lifecycle checks, 106 runtime hashes, actual reboot/cleanup, later natural production cycles and desktop/mobile views. Existing source-key authority is retained, not represented as server-enforced read-only access.
