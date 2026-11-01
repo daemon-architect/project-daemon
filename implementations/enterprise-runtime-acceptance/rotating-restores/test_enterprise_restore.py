@@ -2,6 +2,8 @@ import json,unittest
 from unittest.mock import patch
 import enterprise_restore as r
 class RestoreContracts(unittest.TestCase):
+ def setUp(self):
+  self.automation=patch.object(r,"automation_health",return_value={"healthy":True});self.automation.start();self.addCleanup(self.automation.stop)
  def test_hardware_and_executable_mappings_rejected(self):
   for key in ['hostpci0','usb0','virtiofs0','args','hookscript']:
    with self.assertRaises(r.Refused):r.validate_backup_settings(key+': fixture')
@@ -33,4 +35,27 @@ class RestoreContracts(unittest.TestCase):
   source=inspect.getsource(r.cleanup);self.assertNotIn("'stop'",source);self.assertNotIn('--forceStop',source);self.assertNotIn('--skiplock',source)
  def test_all_guest_probes_are_valid_python(self):
   for profile in ['ctrl','log','mon','wazuh']:compile(r.guest_script(profile,'test-marker'),'probe','exec')
+class AutomationContracts(unittest.TestCase):
+ def test_disabled_execution_requires_explicit_serial_transport(self):
+  info={'supported_commands':[{'name':'guest-ping','enabled':True},{'name':'guest-exec','enabled':False},{'name':'guest-exec-status','enabled':False}]}
+  self.assertTrue(r.transport_capable(info,'serial'));self.assertFalse(r.transport_capable(info,'qga'))
+ def test_missing_or_unknown_transport_cannot_pass_preflight(self):
+  self.assertFalse(r.transport_capable({},'qga'));self.assertFalse(r.transport_capable({},'serial'));self.assertFalse(r.transport_capable({'supported_commands':[{'name':'guest-ping','enabled':True}]},'unknown'))
+ def test_admission_refuses_without_independent_guard_before_any_restore(self):
+  cfg={'test_vmid':9910,'profiles':[{'id':'log','source_vmid':521}]}
+  with patch.object(r,'next_maintenance',return_value=r.time.time()+4*3600),patch.object(r,'cmd',return_value='active'),patch.object(r,'automation_health',return_value={'guard_recent':False,'expiry_guard':{}}):
+   with self.assertRaisesRegex(r.Refused,'Independent expiry guard'):r.run(cfg,'log')
+ def test_disabled_rotation_never_reports_healthy(self):
+  good={'enabled':True,'active':True,'future_deadline':True}
+  with patch.object(r,'timer_contract',side_effect=[{**good,'enabled':False},good]),patch.object(r,'read',return_value={'observed_at':1000,'cleanup_attention':False}):self.assertFalse(r.automation_health(1000)['healthy'])
+ def test_stale_or_future_guard_cannot_pass(self):
+  good={'enabled':True,'active':True,'future_deadline':True}
+  for observed in [0,1001]:
+   with patch.object(r,'timer_contract',return_value=good),patch.object(r,'read',return_value={'observed_at':observed,'cleanup_attention':False}):self.assertFalse(r.automation_health(1000)['healthy'])
+ def test_elapsed_timer_cannot_pass_even_when_enabled(self):
+  good={'enabled':True,'active':True,'future_deadline':False}
+  with patch.object(r,'timer_contract',return_value=good),patch.object(r,'read',return_value={'observed_at':1000,'cleanup_attention':False}):self.assertFalse(r.automation_health(1000)['healthy'])
+ def test_cleanup_attention_blocks_automation_health(self):
+  good={'enabled':True,'active':True,'future_deadline':True}
+  with patch.object(r,'timer_contract',return_value=good),patch.object(r,'read',return_value={'observed_at':1000,'cleanup_attention':True}):self.assertFalse(r.automation_health(1000)['healthy'])
 if __name__=='__main__':unittest.main()

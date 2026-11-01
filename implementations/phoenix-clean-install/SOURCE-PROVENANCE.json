@@ -141,10 +141,12 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/environment.js",
-      "source_sha256": "b370e21d4b7085317f1d452d85739b62bce248fd8c5de95312a88acc55df5fa6",
+      "source_sha256": "fda7adf745625dbb6a4ba44f739aae8d4e68130698b6dda4e698ca9e4034e42b",
       "export_path": "payload/opt/daemon/phoenix-next/web/environment.js",
-      "export_sha256": "b370e21d4b7085317f1d452d85739b62bce248fd8c5de95312a88acc55df5fa6",
-      "normalization": null
+      "export_sha256": "fda7adf745625dbb6a4ba44f739aae8d4e68130698b6dda4e698ca9e4034e42b",
+      "normalization": null,
+      "updated_at": "2026-11-01T00:30:10.607599+00:00",
+      "change": "Native four-profile recovery inventory and current schedule wording; deployed after the dated first Git-source acceptance."
     },
     {
       "source_host": "CTRL",
@@ -549,10 +551,12 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix/api/infrastructure_inventory.py",
-      "source_sha256": "7fc6130513608014107d02ca7f066d4abf1a6a2538c14abbd4e701477424568e",
+      "source_sha256": "dadbb6b8ec956df403b9c8411b344e341331fdb36139f36d4b39295fbf227a37",
       "export_path": "payload/opt/daemon/phoenix/api/infrastructure_inventory.py",
-      "export_sha256": "7fc6130513608014107d02ca7f066d4abf1a6a2538c14abbd4e701477424568e",
-      "normalization": null
+      "export_sha256": "dadbb6b8ec956df403b9c8411b344e341331fdb36139f36d4b39295fbf227a37",
+      "normalization": null,
+      "updated_at": "2026-11-01T00:30:10.607886+00:00",
+      "change": "Native four-profile recovery inventory and current schedule wording; deployed after the dated first Git-source acceptance."
     },
     {
       "source_host": "CTRL",

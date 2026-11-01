@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Owned, NIC-free Enterprise restore tests; no forced stops or source mutation."""
-import argparse,fcntl,json,os,pathlib,re,subprocess,time,uuid
+import argparse,fcntl,json,os,pathlib,re,subprocess,time,uuid,sys
+sys.path.insert(0,"/usr/local/lib/daemon")
 from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
 ROOT=pathlib.Path('/var/lib/daemon/enterprise-restore-assurance')
@@ -46,6 +47,15 @@ def qga(cfg,report,script,timeout=30):
  value=json.loads(cmd(['qm','guest','exec',str(cfg['test_vmid']),'--','python3','-c',script],timeout))
  if not value.get('exited') or value.get('exitcode')!=0:raise Refused('Isolated guest inspection failed')
  return json.loads(value.get('out-data',''))
+def transport_capable(info,transport):
+ enabled={row.get('name') for row in info.get('supported_commands',[]) if row.get('enabled') is True}
+ required={'guest-ping'} if transport=='serial' else {'guest-ping','guest-exec','guest-exec-status'} if transport=='qga' else None
+ return required is not None and required<=enabled
+def inspect_guest(cfg,report,profile,script,timeout=60):
+ if profile.get('inspection_transport','qga')=='serial':
+  from serial_restore_probe import inspect
+  return inspect(profile,cfg['test_vmid'],report['run_id'],script,timeout,node=cfg['node'])
+ return qga(cfg,report,script,timeout)
 def guest_script(profile,marker):
  # Values are fixed profile identifiers and a random nonsensitive test marker.
  return '''import json,subprocess,pathlib,urllib.request,urllib.error,ssl,socket,time
@@ -117,23 +127,46 @@ def cleanup(cfg,report):
  if get(cfg,base+'/status/current')['status']!='stopped':raise Refused('Graceful shutdown not accepted; no forced stop allowed')
  if not owned(get(cfg,base+'/config'),report):raise Refused('Cleanup ownership changed')
  cmd(['qm','destroy',vmid,'--purge','1'],90);return 'temporary_vm_removed'
-def guard(cfg):
+def guard_cleanup(cfg):
  report=read(ROOT/'active.json',{})
  if not report or report.get('cleanup')=='temporary_vm_removed':return
  if time.time()<report.get('deadline',0) and next_maintenance(time.time())-time.time()>1800:return
  try:report['cleanup']=cleanup(cfg,report)
  except Exception as error:report.update(cleanup='needs_review',cleanup_error=type(error).__name__)
  report.update(state='expired',finished_at=time.time());save(ROOT/'active.json',report)
+def guard(cfg):
+ guard_cleanup(cfg)
+ active=read(ROOT/'active.json',{})
+ save(ROOT/'guard-heartbeat.json',{'observed_at':time.time(),'cleanup_attention':active.get('cleanup')=='needs_review'})
+def timer_contract(name,now):
+ try:
+  raw=cmd(['systemctl','show',name,'--property=ActiveState,UnitFileState,NextElapseUSecRealtime'],5);values=dict(l.split('=',1) for l in raw.splitlines() if '=' in l);deadline=values.get('NextElapseUSecRealtime','')
+  epoch=float(cmd(['date','--date='+deadline,'+%s'],5)) if deadline and deadline!='n/a' else 0
+  return {'enabled':values.get('UnitFileState')=='enabled','active':values.get('ActiveState')=='active','future_deadline':epoch>now,'next_at':epoch or None}
+ except Exception:return {'enabled':False,'active':False,'future_deadline':False,'next_at':None}
+def automation_health(now):
+ rotation=timer_contract('daemon-enterprise-restore.timer',now);expiry=timer_contract('daemon-enterprise-restore-guard.timer',now);heartbeat=read(ROOT/'guard-heartbeat.json',{});age=now-heartbeat.get('observed_at',0);recent=0<=age<=180 and heartbeat.get('cleanup_attention') is False
+ healthy=recent and all(x.get(k) is True for x in [rotation,expiry] for k in ['enabled','active','future_deadline'])
+ return {'healthy':healthy,'rotation':rotation,'expiry_guard':expiry,'guard_recent':recent,'guard_checked_at':heartbeat.get('observed_at')}
 def run(cfg,profile_id):
  profile=next(x for x in cfg['profiles'] if x['id']==profile_id);now=time.time();report={'run_id':uuid.uuid4().hex,'profile':profile_id,'source_vmid':profile['source_vmid'],'test_vmid':cfg['test_vmid'],'test_name':'VERIFY-'+profile_id.upper(),'started_at':now,'deadline':min(now+5400,next_maintenance(now)-1800),'state':'preflight','cleanup':'not_needed','network_disconnected':False,'onboot_disabled':False};created=False
+ if profile.get('inspection_transport','qga')=='serial':
+  from serial_restore_probe import protected_password
+  protected_password(profile)
+ bandwidth=cfg.get('restore_bandwidth_kib',32768)
+ if type(bandwidth) is not int or not 8192<=bandwidth<=65536:raise Refused('Invalid bounded restore bandwidth')
  if next_maintenance(now)-now<10800:raise Refused('Test is too close to the protected maintenance window')
  for operation in ['is-enabled','is-active']:
   cmd(['systemctl',operation,'daemon-enterprise-restore-guard.timer'],10)
+ safety=automation_health(now)
+ if not safety['guard_recent'] or not all(safety['expiry_guard'].get(k) is True for k in ['enabled','active','future_deadline']):raise Refused('Independent expiry guard heartbeat or future deadline is unavailable')
  active=read(ROOT/'active.json',{})
  if active and active.get('cleanup') not in ['temporary_vm_removed','not_needed']:raise Refused('Previous test cleanup remains unresolved')
  resources=json.loads(cmd(['pvesh','get','/cluster/resources','--output-format','json']))
  if any(x.get('vmid')==cfg['test_vmid'] for x in resources):raise Refused('Reserved test VMID is occupied')
  if not any(x.get('vmid')==profile['source_vmid'] and x.get('status')=='running' for x in resources):raise Refused('Source Enterprise guest is not running; no automatic test during an outage')
+ info=json.loads(cmd(['qm','guest','cmd',str(profile['source_vmid']),'info'],15))
+ if not transport_capable(info,profile.get('inspection_transport','qga')):raise Refused('Source guest-agent policy does not support the configured inspection transport; no restore started')
  tasks=json.loads(cmd(['pvesh','get','/nodes/'+cfg['node']+'/tasks','--source','active','--output-format','json']))
  if tasks:raise Refused('An active hypervisor task must finish before restore acceptance')
  if get(cfg,'/storage/'+cfg['restore_storage']+'/status').get('avail',0)<150*1024**3:raise Refused('Insufficient local restore headroom')
@@ -143,7 +176,7 @@ def run(cfg,profile_id):
  backup=max(backups,key=lambda x:x.get('ctime',0))
  if not 0<=now-backup['ctime']<=48*3600:raise Refused('Source backup is older than 48 hours')
  settings=validate_backup_settings(cmd(['pvesm','extractconfig',backup['volid']],30));report.update(backup_created_at=backup['ctime'],backup=backup['volid'],state='restoring',cleanup='pending');save(ROOT/'active.json',report)
- args=['pvesh','create','/nodes/'+cfg['node']+'/qemu','--vmid',str(cfg['test_vmid']),'--archive',backup['volid'],'--storage',cfg['restore_storage'],'--unique','1','--start','0','--onboot','0','--name',report['test_name'],'--description','enterprise-restore-assurance:'+report['run_id'],'--bwlimit','32768','--output-format','json']
+ args=['pvesh','create','/nodes/'+cfg['node']+'/qemu','--vmid',str(cfg['test_vmid']),'--archive',backup['volid'],'--storage',cfg['restore_storage'],'--unique','1','--start','0','--onboot','0','--name',report['test_name'],'--description','enterprise-restore-assurance:'+report['run_id'],'--bwlimit',str(bandwidth),'--output-format','json']
  for k in settings:
   if re.fullmatch(r'net\d+',k):args+=['--'+k,'virtio,link_down=1']
  try:
@@ -193,19 +226,19 @@ def run(cfg,profile_id):
    address=str(ipaddress.IPv4Address(profile['isolated_ipv4']))
    if not ipaddress.ip_address(address).is_private:raise Refused('Isolated binding must use the configured private source address')
    script="import json,subprocess,socket;address="+repr(address)+";interfaces=json.loads(subprocess.check_output(['ip','-j','-4','addr','show','dev','lo'],text=True));present=any(x.get('local')==address for i in interfaces for x in i.get('addr_info',[]));subprocess.run(['ip','addr','add',address+'/32','dev','lo'],check=True,capture_output=True) if not present else None;s=socket.socket();s.bind((address,0));s.close();print(json.dumps({'bound':True}))"
-   binding=qga(cfg,report,script,30)
+   binding=inspect_guest(cfg,report,profile,script,45)
    if binding.get('bound') is not True:raise Refused('Isolated service bind address unavailable')
    report['loopback_binding_provided']=True;save(ROOT/'active.json',report)
   report['state']='application_checks';save(ROOT/'active.json',report);deadline=min(time.time()+480,report['deadline']-180)
   while time.time()<deadline:
    try:
-    value=qga(cfg,report,guest_script(profile_id,'restore-acceptance-'+report['run_id']),60);report['checks']=value['checks'];save(ROOT/'active.json',report)
+    value=inspect_guest(cfg,report,profile,guest_script(profile_id,'restore-acceptance-'+report['run_id']),60);report['checks']=value['checks'];save(ROOT/'active.json',report)
     if value.get('passed'):break
    except Exception as error:report['check_error']=type(error).__name__
    time.sleep(10)
   else:raise Refused('Restored application acceptance did not pass')
-  report.update(state='verified',verified_at=time.time(),scope='Backup restored to local storage and booted with no NICs. Source service addresses are provided on loopback solely for local bind/startup guards. Restored local application readiness checked through the guest agent. Production routing, upstream ingestion, NAS-data restoration and clean installation remain separate.')
- except Exception as error:report.update(state='failed',error_type=type(error).__name__,failure_reason=str(error) if isinstance(error,Refused) else 'Isolated verification could not complete; inspect the protected local receipt')
+  report.update(state='verified',verified_at=time.time(),inspection_transport=profile.get('inspection_transport','qga'),scope='Backup restored to local storage and booted with no NICs. Source service addresses are provided on loopback solely for local bind/startup guards. Restored local application readiness checked through the configured local inspection transport. Production routing, upstream ingestion, NAS-data restoration and clean installation remain separate.')
+ except Exception as error:report.update(last_phase=report.get('state'),state='failed',error_type=type(error).__name__,failure_reason=str(error) if isinstance(error,Refused) else 'Isolated verification could not complete; inspect the protected local receipt')
  finally:
   if created:
    try:report['cleanup']=cleanup(cfg,report)
@@ -216,9 +249,13 @@ def run(cfg,profile_id):
 def status(cfg):
  now=time.time();history=read(ROOT/'profiles.json',{});active=read(ROOT/'active.json',{});profiles=[]
  for p in cfg['profiles']:
-  raw=history.get(p['id'],{});last={k:raw[k] for k in ['state','cleanup','verified_at','duration_seconds','backup_created_at','network_disconnected','onboot_disabled','checks','scope','loopback_binding_provided','failure_reason','error_type'] if k in raw};profiles.append({'id':p['id'],'name':p['name'],'last_test':last,'current':last.get('state')=='verified' and last.get('cleanup')=='temporary_vm_removed' and 0<=now-last.get('verified_at',0)<=35*86400})
- running=active and not active.get('finished_at');good=all(p['current'] for p in profiles)
- return {'schema_version':1,'available':True,'observed_at':now,'state':'checking' if running else 'healthy' if good else 'attention','profiles':profiles,'active':{'name':active.get('profile'),'phase':active.get('state'),'started_at':active.get('started_at')} if running else None,'schedule':'Daily eligibility at 00:15 Eastern · Weekly rotating acceptance · No catch-up · Refuse within three hours of 04:00 maintenance','cleanup_attention':active.get('cleanup')=='needs_review','last_admission':read(ROOT/'admission.json',{})}
+  raw=history.get(p['id'],{});last={k:raw[k] for k in ['state','cleanup','verified_at','duration_seconds','backup_created_at','network_disconnected','onboot_disabled','checks','scope','loopback_binding_provided','inspection_transport','last_phase','failure_reason','error_type'] if k in raw};profiles.append({'id':p['id'],'name':p['name'],'source_vmid':p.get('source_vmid'),'last_test':last,'current':last.get('state')=='verified' and last.get('cleanup')=='temporary_vm_removed' and 0<=now-last.get('verified_at',0)<=35*86400})
+ for p in profiles:
+  last=p['last_test']
+  if last.get('inspection_transport')=='serial' and 'through the guest agent' in last.get('scope',''):
+   last['scope']=last['scope'].replace('through the guest agent','through the protected serial console');last['scope_note']='Transport wording normalized from the recorded inspection method; original native receipt retained.'
+ running=active and not active.get('finished_at');automation=automation_health(now);good=all(p['current'] for p in profiles) and automation['healthy']
+ return {'schema_version':1,'available':True,'observed_at':now,'automation':automation,'state':'checking' if running else 'healthy' if good else 'attention','profiles':profiles,'active':{'name':active.get('profile'),'phase':active.get('state'),'started_at':active.get('started_at')} if running else None,'schedule':('Daily eligibility at 00:15 Eastern · Weekly rotating acceptance · No catch-up · '+('Automation verified' if automation['healthy'] else 'Rotation schedule not confirmed' if not all(automation['rotation'].get(k) for k in ['enabled','active','future_deadline']) else 'Expiry guard needs attention')),'cleanup_attention':active.get('cleanup')=='needs_review','last_admission':read(ROOT/'admission.json',{})}
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('action',choices=['run','cycle','guard','status']);parser.add_argument('profile',nargs='?');args=parser.parse_args();ROOT.mkdir(mode=0o700,parents=True,exist_ok=True);cfg=read(CONFIG)
  if args.action=='status':print(json.dumps(status(cfg)));return

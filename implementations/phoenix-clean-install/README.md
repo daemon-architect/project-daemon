@@ -83,4 +83,17 @@ This installer targets a fresh host and refuses an existing installation. Keep t
 
 ## Current verification limits
 
-The first isolated source installation and six-workspace browser test passed with no guest NICs. A version-matched installation from the reviewed Git package is still being commissioned. External production providers, historical NAS-data recovery and every operational action are separate tests. See the dated receipts; do not promote this package to complete whole-environment rebuildability on the strength of a healthy web page.
+The [exact Git-sourced installation](verification-git-source.json) passed 13 native base checks, nine local broker checks and six real browser workspaces. All 92 installed source files matched the remote Git package; vendor assets and root-owned source permissions passed. The temporary guest and its credential-bearing seed were removed gracefully. The receipt identifies the exact source commit; later recovery-inventory changes retain separate verification. External production providers, historical NAS-data recovery and every operational action are separate tests. See the dated receipts; do not promote this package to complete whole-environment rebuildability on the strength of a healthy web page.
+
+## Verify the installed candidate
+
+Run on the new candidate with its protected configured password file still available:
+
+```sh
+python3 tests/verify_installed.py --password-file /root/phoenix-provision/password --base-url https://localhost:9400
+python3 tests/verify_brokers.py
+```
+
+The base URL must match a name on the candidate certificate. The isolated test used its own localhost certificate; that does not change production trust. The base verifier returns only dated check results, HTTP statuses and source hashes. It sends no operational request outside the intentionally denied read-only tests. The broker verifier uses invalid operations only and never creates a console or terminal session.
+
+**Isolated OS bootstrap:** Debian reserves a system group named `operator`. A cloud-init user with that name must specify `primary_group: operator`, or use a fresh nonreserved name. The first candidate's account initialization failed for that reason; it was removed and a corrected fresh candidate passed cloud-init, all native/browser checks and cleanup. Start the diagnostics agent before optional test packages, and do not print cloud-init user-data or credentials when troubleshooting. The application installer itself does not create this test login.
