@@ -8,7 +8,7 @@ This is deterministic Python code, including statistical latency baselines and e
 
 ## Files and deployment order
 
-The seven source files in `payload/` are exact copies of the reviewed deployed implementation. Their original paths and SHA-256 values are in the provenance file. The production reference service runs as root. The **fresh-host template** here instead provisions a dedicated `phoenix-model` identity with the `phoenix-web` reader group, a 0750 state directory and 0640 output. This makes the API's read dependency explicit without relying on an inherited ACL. The calendar timer provides a native future deadline every 30 seconds. These are candidate deployment changes, not a claim that production's unit has already changed.
+The eight source files in `payload/` are exact copies of the reviewed deployed implementation. Their original paths and SHA-256 values are in the provenance file. The production reference service runs as root; its observed drop-ins supply case post-processing and preserve a named web-reader ACL. The **fresh-host template** here instead provisions a dedicated `phoenix-model` identity with the `phoenix-web` reader group, a 0750 state directory and 0640 output. This makes the API's read dependency explicit without relying on an inherited ACL. The calendar timer provides a native future deadline every 30 seconds. These are candidate deployment changes, not a claim that production's unit has already changed.
 
 Prerequisites: an accepted fresh Debian 13 controller with Python 3.13, systemd, the base Phoenix installer, the unprivileged web identity and `PHOENIX_DEPLOYMENT_MODE=read_only`. No new package or secret is needed. The installer refuses existing model files, units, state or service identity.
 
@@ -25,7 +25,7 @@ The native verifier reads the actual API module as `phoenix-web`, checks install
 
 ## Upstream contracts
 
-Every input is under `/opt/daemon/state/phoenix`. The model uses each producer's observation time, not the time a file was copied. Files over 8 MiB or invalid JSON are unavailable. The full schema consumed is expressed in the seven source files; producer installation and protected provider authority must precede live-data acceptance.
+Every input is under `/opt/daemon/state/phoenix`. The model uses each producer's observation time, not the time a file was copied. Files over 8 MiB or invalid JSON are unavailable. The full schema consumed is expressed in the eight source files; producer installation and protected provider authority must precede live-data acceptance.
 
 | Input | Current producer | Maximum age | Model use |
 | --- | --- | ---: | --- |
@@ -41,14 +41,14 @@ Every input is under `/opt/daemon/state/phoenix`. The model uses each producer's
 | `quorum01-current.json` | `daemon-quorum01-observer` | 180 s | Witness health observations |
 | `quorum01-backup-current.json` | `daemon-quorum01-config-backup` | 108000 s | Witness configuration-copy observations |
 
-The source also reads up to 60 existing operation-job records for indexed receipt correlation. It writes `current.json`, `snapshot.json` and `performance-baseline.json` under `/var/lib/phoenix-model`. A separate case producer supplies `cases.json`; this installer does not invent cases or enable operations.
+The source also reads up to 60 existing operation-job records for indexed receipt correlation. It writes `current.json`, `snapshot.json` and `performance-baseline.json` under `/var/lib/phoenix-model`. The model service also runs the actual `daemon-phoenix-cases` post-step. It joins bounded Security Onion alerts, Wazuh observations, network samples, inventory and isolation-probe evidence into 15-minute cases. It adds flow/DNS context without claiming compromise or independent corroboration. Existing IOC results can annotate a matching case; the IOC runner remains a separate producer. No populated alerts or cases are included in Git.
 
 Four source-defined management TCP probes run at most once every two minutes. The fresh unit permits only their four internal destination addresses; adjust source and matching unit policy together when rebuilding a different site. A disconnected test guest is expected to fail these listener probes. It still must produce an honest current model with unknown upstream evidence. This is not a speed test, source-side segmentation test, management-VPN test or application login check.
 
 ## Acceptance, failure and rollback
 
-At publication time, the five evidence-contract tests pass; fresh native installation remains pending until a dated receipt is added. No operational provider acceptance is claimed. Production's current model is a separate observed deployment.
+At publication time, the nine evidence-contract tests pass; fresh native installation remains pending until a dated receipt is added. No operational provider acceptance is claimed. Production's current model is a separate observed deployment.
 
 Stop on a source digest mismatch, inaccessible source snapshot, output unreadable by the web identity, missing/frozen timer deadline or any missing source reported as current. Keep read-only mode until each upstream producer and operational authority has its own acceptance. Do not copy populated state, keys or credentials from a running controller into Git to fill a missing reconstruction input.
 
-For rollback on the **new candidate only**, stop/disable `daemon-phoenix-model.timer`, wait for its bounded service to finish, then restore the prior candidate checkpoint or gracefully remove the owned test guest. Remove only the seven owned source paths and newly installed units if reverting this component independently. Do not run that deletion on production. No production address, service or firewall policy is changed by this installer.
+For rollback on the **new candidate only**, stop/disable `daemon-phoenix-model.timer`, wait for its bounded service to finish, then restore the prior candidate checkpoint or gracefully remove the owned test guest. Remove only the eight owned source paths and newly installed units if reverting this component independently. Do not run that deletion on production. No production address, service or firewall policy is changed by this installer.

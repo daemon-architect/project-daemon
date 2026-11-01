@@ -7,6 +7,7 @@ User=phoenix-model
 Group=phoenix-web
 Environment=PYTHONDONTWRITEBYTECODE=1
 ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-phoenix-model
+ExecStartPost=/usr/bin/python3 /usr/local/sbin/daemon-phoenix-cases
 StateDirectory=phoenix-model
 StateDirectoryMode=0750
 UMask=0027

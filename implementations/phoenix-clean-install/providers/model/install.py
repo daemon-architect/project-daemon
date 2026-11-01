@@ -2,7 +2,7 @@
 """Fresh read-only Phoenix model provider; existing deployments refused."""
 import grp,hashlib,json,os,pathlib,pwd,shutil,subprocess
 ROOT=pathlib.Path(__file__).resolve().parent
-EXPECTED={'/usr/local/sbin/daemon-phoenix-model','/usr/local/sbin/audit_delivery.py','/usr/local/sbin/firewall_evidence.py','/usr/local/sbin/migration_incidents.py','/usr/local/sbin/operations_intelligence.py','/usr/local/sbin/policy_context.py','/usr/local/lib/daemon/hypervisor_backup_view.py'}
+EXPECTED={'/usr/local/sbin/daemon-phoenix-cases','/usr/local/sbin/daemon-phoenix-model','/usr/local/sbin/audit_delivery.py','/usr/local/sbin/firewall_evidence.py','/usr/local/sbin/migration_incidents.py','/usr/local/sbin/operations_intelligence.py','/usr/local/sbin/policy_context.py','/usr/local/lib/daemon/hypervisor_backup_view.py'}
 def command(*argv):return subprocess.run(argv,check=True,capture_output=True,text=True,timeout=40)
 def main():
  assert os.geteuid()==0,'Root provisioning is required'

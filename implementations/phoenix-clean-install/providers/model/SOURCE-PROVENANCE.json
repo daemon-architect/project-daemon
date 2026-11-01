@@ -55,7 +55,15 @@
       "sha256": "ec0056dca2521117df7ddd150172616767d65cd9894c8796dd0fc368ebcf37a3",
       "source_observed": "2026-10-31",
       "modification": "None; exact deployed source"
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/usr/local/sbin/daemon-phoenix-cases",
+      "destination": "/usr/local/sbin/daemon-phoenix-cases",
+      "sha256": "362f60628370581c8770c8b22d737985fe3c7c9c879c9c670e290f2ab79bd42b",
+      "source_observed": "2026-10-31",
+      "modification": "None; exact deployed source"
     }
   ],
-  "scope": "Seven manually reviewed credential-free source files. Populated evidence and configuration are not included."
+  "scope": "Eight manually reviewed credential-free source files, including actual case-generation post-processing. Populated evidence and configuration are not included."
 }
