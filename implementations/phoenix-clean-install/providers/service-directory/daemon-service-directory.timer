@@ -1,0 +1,9 @@
+[Unit]
+Description=Observe configured Phoenix services every two minutes
+[Timer]
+OnCalendar=*-*-* *:0/2:00
+AccuracySec=1s
+Persistent=true
+Unit=daemon-service-directory.service
+[Install]
+WantedBy=timers.target

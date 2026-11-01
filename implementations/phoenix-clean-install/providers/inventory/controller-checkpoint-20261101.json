@@ -1,0 +1,24 @@
+{
+  "observed_at": 1793506755.0246959,
+  "native_unit": "daemon-controller-identity-backup-20261101.service",
+  "native_state": {
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ActiveState": "inactive"
+  },
+  "latest_progress": {
+    "percent": 100,
+    "copied": "64.0 GiB",
+    "total": "64.0 GiB"
+  },
+  "backup_count": 5,
+  "latest_backup_created": 1793505593,
+  "latest_backup_size_bytes": 10707934048,
+  "new_checkpoint_passed": true,
+  "controller_running": true,
+  "controller_locked": false,
+  "guest_rebooted": false,
+  "checkpoint_after_identity_provisioning": true,
+  "retention_policy": 5,
+  "native_backup_retains_secrets_inside_protected_storage": true
+}

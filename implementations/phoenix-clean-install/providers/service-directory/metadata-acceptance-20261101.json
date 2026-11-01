@@ -1,0 +1,28 @@
+{
+  "updated": true,
+  "observed_at": 1793506538.3452168,
+  "service_count": 34,
+  "metadata_entries_reconciled": [
+    "caladan",
+    "media-downloader",
+    "media-requests",
+    "plex",
+    "plex-upload",
+    "prowlarr",
+    "radarr",
+    "scanner",
+    "sonarr",
+    "usenet-downloader"
+  ],
+  "later_automatic_consumer_cycle": true,
+  "targets_ports_urls_scope_and_holds_unchanged": true,
+  "historical_commissioning_retained_in_protected_checkpoint": true,
+  "dynamic_override": {
+    "id": "scanner",
+    "field": "details",
+    "scope": "Current held-image assessment remains authoritative over catalog help text."
+  },
+  "catalog_sha256": "322eb82295961d8d1a287c79db7547f58ad9294710acefed92048999d9acb861",
+  "application_restart": false,
+  "firewall_or_network_policy_changed": false
+}

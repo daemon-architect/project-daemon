@@ -98,3 +98,6 @@ Primary API and interface: R69.10. Worker files are recovered deployed implement
 | [`opt/daemon/phoenix-tools/index.html`](payload/opt/daemon/phoenix-tools/index.html) | Browser interface or stylesheet |
 
 The [inventory provider](providers/inventory/README.md) connects the core `infrastructure_inventory.py` and `inventory_transport.py` to its fixed remote `reader.py`. `build_reader.py` verifies the embedded schema matches the remote code. Its [configuration-backup implementation](providers/inventory/config-backup/README.md) preserves the reader and enforces current coverage in the model. Bootstrap and activation are separate from the read-only API; missing identities stay unavailable.
+
+
+[Configured service observations](providers/service-directory/README.md) connect the exact collector and catalog to the Services API, Atlas and model. The package includes the actual two-minute calendar, protected catalog/output schema, dedicated fresh-host identity and separate configured/unconfigured acceptance.

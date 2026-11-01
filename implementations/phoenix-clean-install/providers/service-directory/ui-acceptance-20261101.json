@@ -1,0 +1,44 @@
+{
+  "observed_at": 1793508274.2314172,
+  "views": [
+    {
+      "width": 1440,
+      "route": "#services",
+      "service_count": 34,
+      "api_current": true,
+      "obsolete_setup_claims_removed": true,
+      "detail_views": [
+        {
+          "service": "prowlarr",
+          "corrected_metadata_visible": true
+        },
+        {
+          "service": "caladan",
+          "corrected_metadata_visible": true
+        }
+      ],
+      "overflow": false,
+      "javascript_error_count": 0
+    },
+    {
+      "width": 390,
+      "route": "#services",
+      "service_count": 34,
+      "api_current": true,
+      "obsolete_setup_claims_removed": true,
+      "detail_views": [
+        {
+          "service": "prowlarr",
+          "corrected_metadata_visible": true
+        },
+        {
+          "service": "caladan",
+          "corrected_metadata_visible": true
+        }
+      ],
+      "overflow": false,
+      "javascript_error_count": 0
+    }
+  ],
+  "scope": "Actual deployed Services API and expandable details, desktop/mobile. GET/login only; no service operation or screenshot containing runtime data."
+}

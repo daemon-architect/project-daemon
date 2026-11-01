@@ -1,0 +1,33 @@
+[Unit]
+Description=Bounded configured Phoenix service observations
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/daemon/phoenix/services-catalog.json
+[Service]
+Type=oneshot
+User=phoenix-directory
+Group=phoenix-web
+Environment=PHOENIX_SERVICE_CATALOG=/etc/daemon/phoenix/services-catalog.json
+Environment=PHOENIX_SERVICE_OUTPUT=/var/lib/phoenix-directory/current.json
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-service-directory
+TimeoutStartSec=45
+StateDirectory=phoenix-directory
+StateDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/phoenix-directory
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_UNIX
+MemoryMax=128M
+CPUQuota=50%
+InaccessiblePaths=-/opt/daemon/secrets -/opt/daemon/phoenix/auth.json -/opt/daemon/phoenix/broker-auth -/etc/ssh -/etc/shadow -/etc/gshadow -/etc/daemon/pki/phoenix/tls.key -/run/systemd/private -/run/dbus
