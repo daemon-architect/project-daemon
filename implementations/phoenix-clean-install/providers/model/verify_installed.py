@@ -5,14 +5,16 @@ B=pathlib.Path(__file__).resolve().parent
 def props(unit):
  raw=subprocess.check_output(['systemctl','show',unit,'-p','ActiveState','-p','UnitFileState','-p','NextElapseUSecRealtime','-p','User','-p','Group'],text=True)
  return dict(x.split('=',1) for x in raw.splitlines() if '=' in x)
-def timer_future(unit,wait=5):
+def timer_future(unit,wait=12):
  deadline=time.monotonic()+wait
  while True:
   value=props(unit)
-  if value.get('ActiveState')!='active' or value.get('UnitFileState')!='enabled' or not value.get('NextElapseUSecRealtime'):return False
-  try:next_at=float(subprocess.check_output(['date','--date',value['NextElapseUSecRealtime'],'+%s'],text=True))
-  except (ValueError,subprocess.CalledProcessError):return False
-  if next_at>time.time():return True
+  if value.get('ActiveState')!='active' or value.get('UnitFileState')!='enabled':return False
+  next_value=value.get('NextElapseUSecRealtime')
+  if next_value:
+   try:next_at=float(subprocess.check_output(['date','--date',next_value,'+%s.%N'],text=True))
+   except (ValueError,subprocess.CalledProcessError):return False
+   if next_at>time.time():return True
   if time.monotonic()>=deadline:return False
   time.sleep(.2)
 def main():

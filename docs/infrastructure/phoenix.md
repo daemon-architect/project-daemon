@@ -115,7 +115,7 @@ The [recovered scanner bundle](../../implementations/phoenix-scanner-recovery/RE
 
 ## R68 cluster inventory
 
-Both Forge hosts now have explicit physical resource and storage observations in Machines and Storage. [Source, controller installer, tests, acceptance and rollback](../../implementations/phoenix-cluster-inventory/README.md) are included. Existing guest controls are preserved; this does not enable automatic guest failover or complete clean-install acceptance.
+This historical R68 implementation added physical resource and storage observations for the then-configured compute hosts. Current deployment and policy use Forge-01; current inventory supersedes that historical scope. [Source, controller installer, tests, acceptance and rollback](../../implementations/phoenix-cluster-inventory/README.md) are included. Existing guest controls are preserved; this does not enable automatic guest failover or complete clean-install acceptance.
 
 ## R69 guarded hypervisor updates
 

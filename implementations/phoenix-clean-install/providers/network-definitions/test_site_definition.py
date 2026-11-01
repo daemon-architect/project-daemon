@@ -14,7 +14,7 @@ class SiteDefinition(unittest.TestCase):
   d=self.value();d['password']='<SECRET>'
   with self.assertRaises(ValueError):validate(d)
  def test_public_subnet_is_rejected(self):
-  d=self.value();d['zones'][0]['subnet']='8.8.8.0/24'
+  d=self.value();d['zones'][0]['subnet']='203.0.113.0/24'
   with self.assertRaises(ValueError):validate(d)
  def test_wrong_host_only_gateway_is_rejected(self):
   d=self.value();next(z for z in d['zones'] if z['host_only'])['gateway']='192.168.160.1'
