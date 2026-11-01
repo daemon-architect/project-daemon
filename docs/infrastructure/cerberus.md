@@ -81,3 +81,7 @@ No firewall reload, route change, service restart or reboot. Historical source/p
 Reordered existing native service definitions: Forge, Arrakis, Caladan, RelayX and Cerberus SSH; then Phoenix; then Argus, MON and LOG; then DNS, Issuing CA and remaining program/resource checks. This groups existing system-level checks without inventing new coverage or removing resource checks. The native status XML consumed by the standard widget confirmed this order after a Monit reload. The dashboard JavaScript was not patched. A protected configuration checkpoint was retained, and the PHP error report remained empty.
 
 Related: [Infrastructure index](README.md) · [Switching boundaries](relayx.md) · [Logging and PKI](security.md)
+
+## Website exception update — 1 November 2026
+
+[Current worker, scoped policy reference, guarded hostname command, rollback and dated acceptance](../../implementations/networking/website-exceptions/README.md) capture the Wi-Fi-only HTTPS ISP exception. Infinite Campus and observed login destinations are included; district-specific names remain protected local inputs. No firewall configuration, WireGuard management, NAT or media VPN policy changed. The existing minute refresh naturally repopulates the bounded destination table. This is routing acceptance, not an account-login test.

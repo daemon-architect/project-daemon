@@ -5,3 +5,7 @@ Renamed Cerberus's Lowe-specific operator labels to Wi-Fi Website Exceptions, wi
 The configuration reverse-normalization check showed only the expected six reference/label changes. Cached destinations were preserved. Configd/filter/cron reload, refresh action and firewall syntax validation passed. A subsequent read-only check found zero old active configuration references and confirmed the replacement helper/action paths. Historical checkpoints retain their original names. No new browser acceptance request was performed in this phase.
 
 See rename_wifi_exceptions.php for the one-shot implementation, website-exceptions-verification.json for deployment evidence and website-exceptions-postcheck.json for dependency validation. Do not rerun the one-shot script on the already-renamed configuration.
+
+## Website exception update — 1 November 2026
+
+[Current worker, scoped policy reference, guarded hostname command, rollback and dated acceptance](../../implementations/networking/website-exceptions/README.md) capture the Wi-Fi-only HTTPS ISP exception. Infinite Campus and observed login destinations are included; district-specific names remain protected local inputs. No firewall configuration, WireGuard management, NAT or media VPN policy changed. The existing minute refresh naturally repopulates the bounded destination table. This is routing acceptance, not an account-login test.
