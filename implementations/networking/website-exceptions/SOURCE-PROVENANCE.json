@@ -3,7 +3,7 @@
   "source_path": "/usr/local/sbin/daemon-website-exceptions-refresh",
   "source_sha256": "ae580693085e53e7e518ad006c5bf8d34636644c97868c10f855b4d1013d728d",
   "template": "refresh.template.py",
-  "export_sha256": "cc94d5e92e1f22531f1980897d852f7c4e30e40c41d4b9967930be1fae3f1698",
-  "normalization": "Only two district-specific HOSTS entries replaced with explicit hostname placeholders; worker behavior otherwise preserved.",
+  "export_sha256": "36db885fdc0c1114fa36251b950ab10fc9f4e76d90fe211ada5e09bcffa0ef7a",
+  "normalization": "All six HOSTS entries are explicit placeholders. Resolver/cache/table logic is preserved. Actual website identities and identifying local checkpoint paths remain local; they are not rebuild inputs in Git.",
   "raw_firewall_configuration_and_client_traffic_exported": false
 }

@@ -3,7 +3,7 @@
 import fcntl,ipaddress,json,os,subprocess,time
 from pathlib import Path
 import dns.resolver
-ROOT=Path('/var/db/daemon-wifi-website-exceptions');TABLE='WIFI_WEBSITE_EXCEPTIONS';HOSTS=('lowes.com', 'www.lowes.com', 'infinitecampus.com', 'www.infinitecampus.com', '<APPROVED_LOGIN_HOST_1>', '<APPROVED_LOGIN_HOST_2>');TTL=3600;CAP=256
+ROOT=Path('/var/db/daemon-wifi-website-exceptions');TABLE='WIFI_WEBSITE_EXCEPTIONS';HOSTS=('<APPROVED_WEBSITE_HOST_1>', '<APPROVED_WEBSITE_HOST_2>', '<APPROVED_WEBSITE_HOST_3>', '<APPROVED_WEBSITE_HOST_4>', '<APPROVED_WEBSITE_HOST_5>', '<APPROVED_WEBSITE_HOST_6>');TTL=3600;CAP=256
 
 def candidates(old, observed, now):
  result={}

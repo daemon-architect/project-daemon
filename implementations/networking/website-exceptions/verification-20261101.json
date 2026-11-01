@@ -1,7 +1,7 @@
 {
   "observed_at": 1793561304.7676532,
   "applied": true,
-  "public_site": "infinitecampus.com",
+  "public_site": "<APPROVED_WEBSITE>",
   "approved_vendor_hosts": 4,
   "all_approved_current_ipv4_answers_in_active_table": true,
   "alias_entries": 154,
@@ -25,5 +25,7 @@
     "later_natural_refresh_verified": true
   },
   "client_authentication_tested": false,
-  "normalization": "District-specific hostnames remain protected local inputs; this receipt contains counts only."
+  "normalization": "District-specific hostnames remain protected local inputs; this receipt contains counts only.",
+  "checkpoint": "<LOCAL_CHECKPOINT_NAME>",
+  "publication_normalization": "Website identities and the identifying local checkpoint name are placeholders; counts, timing and validation results retain the original dated scope."
 }

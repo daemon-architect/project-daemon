@@ -1,9 +1,9 @@
 #!/usr/local/bin/python3
-"""Bounded exact-host DNS cache for the Wi-Fi-only Lowes exception. No secrets emitted."""
+"""Historical pre-rename template; supply private hostnames/legacy paths locally."""
 import fcntl,ipaddress,json,os,subprocess,time
 from pathlib import Path
 import dns.resolver
-ROOT=Path('/var/db/daemon-wifi-lowes');TABLE='WIFI_DIRECT_LOWES';HOSTS=('lowes.com','www.lowes.com');TTL=3600;CAP=256
+ROOT=Path('/var/db/daemon-wifi-<LEGACY_SITE_LABEL>');TABLE='WIFI_DIRECT_<LEGACY_SITE_LABEL>';HOSTS=('<APPROVED_WEBSITE_HOST_1>', '<APPROVED_WEBSITE_HOST_2>');TTL=3600;CAP=256
 
 def candidates(old, observed, now):
  result={}
@@ -16,6 +16,7 @@ def candidates(old, observed, now):
  return result
 
 def main():
+ if any("<" in host or host.endswith(".invalid") for host in HOSTS):raise ValueError("Unfilled historical hostnames; no state was written")
  os.umask(0o077);ROOT.mkdir(mode=0o700,exist_ok=True)
  with (ROOT/'lock').open('a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
