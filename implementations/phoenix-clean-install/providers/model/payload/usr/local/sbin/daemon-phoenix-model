@@ -1,0 +1,218 @@
+#!/usr/bin/python3
+"""Bounded, credential-free Phoenix model. No changes to monitored systems."""
+import migration_incidents
+import concurrent.futures, hashlib, json, os, pathlib, re, socket, time
+from datetime import datetime
+from firewall_evidence import correlate
+from audit_delivery import summarize
+from policy_context import context as policy_context
+from operations_intelligence import summarize as interpret
+STATE=pathlib.Path('/opt/daemon/state/phoenix')
+OUT=pathlib.Path('/var/lib/phoenix-model')
+SOURCES={'defense': ('defense-health-current.json', 720), 'policy': ('cerberus-current.json', 180), 'firewall': ('feed-coverage-current.json', 300), 'inventory': ('inventory-current.json', 180), 'services': ('services-current.json', 600), 'media': ('media-pipeline-current.json', 300), 'proton': ('proton-egress-current.json', 45), 'caladan': ('caladan-network-current.json', 180), 'forge01_backup': ('forge01-backup-current.json', 108000), 'quorum01': ('quorum01-current.json', 180), 'quorum01_backup': ('quorum01-backup-current.json', 108000)}
+PROBES=[('forge','Forge management','192.168.80.10',8006),('cerberus','Cerberus management','192.168.80.1',443),('phoenix','Phoenix management','192.168.80.23',9400),('sab','SABnzbd management','192.168.70.26',8443)]
+import sys
+sys.path.insert(0,'/usr/local/lib/daemon')
+from hypervisor_backup_view import backup_status
+
+def epoch(value):
+ try:
+  if isinstance(value,(int,float)):return float(value)
+  return datetime.fromisoformat(str(value).replace('Z','+00:00')).timestamp()
+ except (ValueError,TypeError,OverflowError):return 0
+
+def fresh(at,ttl,now):return bool(at and -5<=now-at<=ttl)
+def read(path):
+ try:
+  if path.stat().st_size>8*1024*1024:raise ValueError('Oversized source')
+  value=json.loads(path.read_text())
+  return value if isinstance(value,dict) else {}
+ except (OSError,ValueError):return {}
+def environment(g):
+ if g.get('template'):return 'templates'
+ nics=g.get('interfaces',[])
+ if any(n.get('bridge')=='vmbr2' or str(n.get('vlan'))=='160' for n in nics):return 'sandbox'
+ if any(str(n.get('vlan'))=='60' for n in nics):return 'range'
+ if any(str(n.get('vlan'))=='70' for n in nics):return 'dmz'
+ if g.get('pool') in ['CORE','OPS','SECURITY'] or 'enterprise' in str(g.get('tags','')).split(';'):return 'enterprise'
+ return 'unassigned'
+def probe(spec):
+ ident,label,address,port=spec;start=time.monotonic()
+ try:
+  with socket.create_connection((address,port),timeout=2):pass
+  status='passed';detail='TCP connection accepted; application login and client-side access are separate checks.'
+ except OSError:
+  status='failed';detail='TCP connection did not succeed from CTRL; this does not identify the failing hop.'
+ return {'id':ident,'name':label,'source':'CTRL / VLAN80','destination':address,'port':port,'status':status,'detail':detail,'observed_at':time.time(),'latency_ms':round((time.monotonic()-start)*1000,1)}
+
+def build(data,now,checks=None):
+ nodes={};edges=[];sources=[];incidents=[]
+ def node(ident,name,kind,env,state,detail,source,at=0,**extra):
+  nodes[ident]={'id':ident,'name':str(name)[:100],'kind':kind,'environment':env,'status':state,'detail':str(detail)[:500],'source':source,'observed_at':at,**extra};return ident
+ def edge(src,dst,kind,evidence):
+  if src in nodes and dst in nodes and src!=dst and not any(e['from']==src and e['to']==dst and e['kind']==kind for e in edges):edges.append({'from':src,'to':dst,'kind':kind,'evidence':evidence})
+ valid={};times={}
+ for name,(_,ttl) in SOURCES.items():
+  d=data.get(name,{}) or {};at=epoch(d.get('observed_at'));times[name]=at
+  valid[name]=d.get('available') is not False and not d.get('error') and not d.get('errors') and not d.get('stale') and d.get('status') not in ['stale','unavailable'] and fresh(at,ttl,now)
+  sources.append({'id':name,'name':{'defense': 'Detection pipeline and switch health', 'policy': 'Current Cerberus policy', 'firewall': 'Indexed Cerberus evidence', 'inventory': 'Forge inventory', 'services': 'Service checks', 'media': 'Media delivery checks', 'proton': 'Proton verification', 'caladan': 'Caladan link state', 'forge01_backup': 'Forge-01 encrypted configuration backup', 'quorum01': 'Quorum witness health', 'quorum01_backup': 'Quorum witness encrypted configuration backup'}[name],'observed_at':at,'max_age_seconds':ttl,'status':'current' if valid[name] else 'unknown'})
+ inv=data.get('inventory',{});svc=data.get('services',{});media=data.get('media',{})
+ # Physical systems: listener health is never described as complete hardware health.
+ physical={'192.168.80.10': ('forge', 'Forge-01'), '192.168.80.11': ('arrakis', 'Arrakis'), '192.168.80.13': ('caladan', 'Caladan'), '192.168.80.1': ('cerberus', 'Cerberus'), '192.168.80.2': ('relayx', 'RelayX')}
+ for address,(ident,name) in physical.items():node('host:'+ident,name,'physical','enterprise','unknown','No current hardware health evidence in this model.','inventory',times['inventory'],address=address)
+ for g in inv.get('guests',[])[:500]:
+  if not isinstance(g.get('vmid'),int):continue
+  env=environment(g);state=('running' if g.get('status')=='running' else 'offline') if valid['inventory'] else 'unknown'
+  ident=node('vm:'+str(g['vmid']),g.get('name') or str(g['vmid']),'machine',env,state,'Observed power state; service checks are separate.','inventory',times['inventory'],vmid=g['vmid'],zone=sorted(set(str(n.get('vlan') or n.get('bridge') or '') for n in g.get('interfaces',[]))))
+  if g.get('node')=='forge-01':edge('host:forge',ident,'compute','Forge guest inventory')
+ for s in inv.get('storage',[])[:100]:
+  if not s.get('enabled',True):continue
+  ident=node('storage:'+s['storage'],s['storage'],'storage','enterprise',('available' if s.get('active') else 'failed') if valid['inventory'] else 'unknown','Forge storage availability; does not prove restore integrity.','inventory',times['inventory'])
+  server=s.get('config',{}).get('server');host=physical.get(server,('forge',))[0]
+  edge('host:'+host,ident,'storage provider','Forge storage configuration')
+ for g in inv.get('guests',[])[:500]:
+  for k,v in g.get('config',{}).items():
+   if re.fullmatch(r'(scsi|sata|virtio|ide)\d+',k) and isinstance(v,str) and 'media=cdrom' not in v:
+    store=v.split(':',1)[0];edge('storage:'+store,'vm:'+str(g.get('vmid')),'disk','Forge disk configuration')
+ for share in inv.get('directory_storage',[])[:100]:
+  source=str(share.get('source') or '');match=re.match(r'(?:/{2})?(192\.168\.80\.\d+)(?:/|:)',source)
+  provider=physical.get(match.group(1),('unmapped',))[0] if match else 'forge'
+  ident=node('share:'+share['id'],{'plex-media':'Plex library','media-import':'Media library imports','media-download-rw':'Download staging','media-download-ro':'Import staging'}.get(share['id'],share['id']),'storage','enterprise','available' if valid['inventory'] and source else 'unknown','Observed '+str(share.get('filesystem') or 'unknown')+' mount; '+('read-only' if share.get('read_only') else 'writable')+' at Forge.','inventory',times['inventory'])
+  edge('host:'+provider,ident,'shared data','Forge runtime mount plus Proxmox directory mapping')
+  for guest in inv.get('guests',[])[:500]:
+   for key,value in guest.get('config',{}).items():
+    if re.fullmatch(r'virtiofs\d+',key):
+     fields=dict(x.split('=',1) for x in str(value).split(',') if '=' in x)
+     if fields.get('dirid')==share['id']:edge(ident,'vm:'+str(guest['vmid']),'shared folder','Proxmox virtiofs directory mapping')
+ for s in svc.get('services',[])[:200]:
+  ident='service:'+str(s['id']);status='unknown'
+  if valid['services']:
+   status='reachable' if s.get('reachable') else 'offline' if s.get('status') in ['stopped','held'] else 'unknown' if s.get('status') in ('internal','isolated') or s.get('reachable') is None else 'failed'
+  url=s.get('url');url=url if isinstance(url,str) and url.startswith('https://') else None
+  node(ident,s.get('name',s['id']),'service',str(s.get('environment','unassigned')).lower(),status,s.get('reason') or 'No current service probe result.','services',times['services'],url=url)
+  host='vm:'+str(s['vmid']) if s.get('vmid') else 'host:'+physical.get(s.get('address'),('unmapped',))[0]
+  edge(host,ident,'hosts','Service catalog association')
+  if host.startswith('host:') and host in nodes and status=='reachable':nodes[host].update(status='reachable',detail='Management/service listener responds; hardware health is not established.',source='services',observed_at=times['services'])
+ edge('service:quorum01','cluster:daemon','quorum vote','Live qdevice evidence; third vote, not a VM failover service.')
+ for role,host,label in [('forge01', 'forge', 'Forge-01')]:
+  src=role+'_backup';backup=data.get(src,{})
+  backup_state,backup_reason=backup_status(backup,valid[src])
+  node('service:'+role+'-config-backup',label+' configuration backup','service','enterprise',backup_state,backup_reason,src,times[src])
+  placement='Controller is a guest on Forge-01; this copy does not protect against loss of that hypervisor.' if role=='forge01' else 'Encrypted export to controller storage on Forge-01; separate decryption key. Actual system restore remains untested.'
+  edge('host:'+host,'service:'+role+'-config-backup','configuration protection',placement)
+ proton=data.get('proton',{})
+ node('network:proton','Proton egress','network','enterprise',('verified' if proton.get('proton_reachable') and proton.get('tunnel_probe_passed') else 'failed') if valid['proton'] else 'unknown',proton.get('message','No fresh tunnel verification.'),'proton',times['proton'])
+ edge('host:cerberus','network:proton','routing','Established Cerberus Proton deployment')
+ for name in ['usenet-downloader','media-downloader']:edge('network:proton','service:'+name,'required egress','Established fail-closed media policy; not a simulated outage test')
+ mapping={'Downloader service':'usenet-downloader','Radarr':'radarr','Sonarr':'sonarr','Prowlarr':'prowlarr','Plex server':'plex'}
+ for check in media.get('checks',[])[:100]:
+  sid=mapping.get(check.get('name'));ident='service:'+sid if sid else None
+  if ident in nodes and valid['media']:
+   nodes[ident].update(status={'healthy':'verified','warning':'degraded','error':'failed','failed':'failed'}.get(check.get('status'),'unknown'),detail=str(check.get('detail',''))[:500],source='media',observed_at=times['media'])
+  if check.get('status') in ['warning','error','failed'] and valid['media']:
+   cid='media:'+hashlib.sha256(str(check.get('name')).encode()).hexdigest()[:12]
+   incidents.append({'id':cid,'title':check['name'],'status':'failed' if check['status'] in ['error','failed'] else 'degraded','node':ident,'detail':str(check.get('detail',''))[:500],'evidence':'Media delivery collector','observed_at':times['media'],'impact':[],'causality':'Reported check; root cause not established.'})
+ defense=[]
+ declared={'capture':('Argus packet capture','vm:100'),'relay':('RelayX health logging','host:relayx'),'canary':('Detection pipeline canary','vm:100'),'collection':('Defense evidence collection','vm:100')}
+ raw=data.get('defense',{});recent=fresh(times['defense'],720,now)
+ byid={c.get('id'):c for c in raw.get('checks',[])[:8] if isinstance(c,dict)}
+ for ident,(label,target) in declared.items():
+  if ident=='collection' and ident not in byid:continue
+  c=byid.get(ident,{});state=c.get('status','unknown') if recent else 'unknown'
+  if state not in ['passed','failed','degraded','unknown']:state='unknown'
+  detail=str(c.get('detail','No current evidence collected.'))[:500] if recent else 'Current evidence unavailable; old results are not proof of health.'
+  defense.append({'id':ident,'name':label,'status':state,'detail':detail,'observed_at':times['defense'],'max_age_seconds':720})
+  if state in ['failed','degraded']:
+   incidents.append({'id':'defense:'+ident,'title':label,'status':state,'node':target,'detail':detail,'evidence':'Native switch logging and Security Onion evidence','observed_at':times['defense'],'max_age_seconds':720,'impact':[],'causality':'Measured check result; root cause requires investigation.'})
+ cal=data.get('caladan',{})
+ if valid['caladan'] and cal.get('active'):
+  active=next((m for m in cal.get('members',[]) if m.get('name')==cal['active']),{})
+  if active.get('link')=='up' and active.get('speed')=='1000 Mbps':
+   nodes['host:caladan'].update(status='degraded',detail='Management listener reachable; active storage link is the 1 Gb fallback.',source='caladan',observed_at=times['caladan'])
+   incidents.append({'id':'caladan:fallback','title':'Caladan is using its 1 Gb fallback','node':'host:caladan','status':'degraded','detail':'Active interface '+str(cal['active'])+'. The 10 Gb member is not the current active path.','evidence':'Caladan kernel bond state','observed_at':times['caladan'],'impact':[],'causality':'Confirmed link state; downstream performance impact is not measured here.'})
+ # Declared application chain is explicit; these are not claims about packet paths.
+ for a,b in [('prowlarr','radarr'),('prowlarr','sonarr'),('radarr','media-requests'),('sonarr','media-requests')]:edge('service:'+a,'service:'+b,'integration','Configured media automation workflow')
+ adjacency={}
+ for e in edges:adjacency.setdefault(e['from'],set()).add(e['to'])
+ def dependents(ident):
+  seen=set();todo=list(adjacency.get(ident,[]))
+  while todo:
+   x=todo.pop()
+   if x==ident or x in seen:continue
+   seen.add(x);todo.extend(adjacency.get(x,[]))
+  return sorted(seen)
+ for n in nodes.values():n['dependents']=dependents(n['id'])
+ for issue in incidents:issue['impact']=dependents(issue['node']) if issue.get('node') else []
+ # Group failed listeners beneath a failed observed parent, without claiming root cause.
+ failures=[n for n in nodes.values() if n['status']=='failed']
+ roots=[n for n in failures if not any(n['id'] in p['dependents'] for p in failures if p!=n)]
+ for n in roots:
+  if any(i.get('node')==n['id'] for i in incidents):continue
+  incidents.append({'id':'failure:'+n['id'],'title':n['name']+' check failed','node':n['id'],'status':'failed','detail':n['detail'],'evidence':n['source'],'observed_at':n['observed_at'],'impact':n['dependents'],'causality':'Related dependencies grouped; correlation is not proof of root cause.'})
+ checks=list(checks or [])
+ paths=[{'id':'operator','name':'Mac → Wi-Fi / WG1 → Management','status':'failed' if any(c['status']=='failed' for c in checks if c['id'] in ['forge','cerberus','phoenix']) else 'partial','detail':'CTRL checks management listeners only. A Mac/WG1-originated session is required to verify the complete path. No interface, route, firewall or WireGuard settings are modified.','checks':[c['id'] for c in checks if c['id'] in ['forge','cerberus','phoenix']]},
+ {'id':'media','name':'Media acquisition → Proton','status':nodes['network:proton']['status'],'detail':'Uses the existing live tunnel verifier. Kill-switch behavior during a provider outage is not exercised by this collector.','checks':[]},
+ {'id':'isolation','name':'Range / Sandbox → Management denied','status':'unknown','detail':'Requires source-side positive and negative controls. A timeout from CTRL cannot prove segmentation; no lab machine is powered on by this collector.','checks':[]}]
+ for role,label in [('automation','Media VLAN'),('downloader','DMZ downloader')]:
+  pc=media.get(role,{}).get('path_checks',{});ids=[];current=valid['media'] and pc.get('available') and fresh(pc.get('observed_at',0),1100,now)
+  for c in pc.get('checks',[]):
+   cid=role+':'+c['id'];ids.append(cid)
+   state='unknown' if not current else 'passed' if c['expected']=='allow' and c['result']=='connected' else 'failed' if c['expected']=='deny' and c['result']=='connected' else 'consistent' if c['expected']=='deny' and c['result']=='timeout' else 'unknown'
+   proof=correlate(c,data.get('firewall',{}),now) if current and c['expected']=='deny' and c['result']=='timeout' else None
+   if proof:state='verified'
+   checks.append({'id':cid,'name':c['name']+' / expected '+c['expected'],'source':pc.get('source'),'destination':c['destination'],'port':c['port'],'status':state,'detail':c['result']+'; host-network IPv4 probe','observed_at':c['observed_at'],'latency_ms':c['elapsed_ms'],'max_age_seconds':1100,'firewall':proof,'source_port':c.get('source_port')})
+   if proof:checks[-1]['policy']=policy_context(checks[-1],data.get('policy',{}),now)
+  verified=current and pc.get('state')=='consistent' and sum(c['status']=='verified' for c in checks if c['id'] in ids)==5
+  paths.append({'id':'boundary-'+role,'name':label+' → Management isolation','status':'failed' if current and pc.get('state')=='unexpected_access' else 'verified' if verified else 'partial' if current and pc.get('state')=='consistent' else 'unknown','detail':'Recurring source-side IPv4 checks every 15 minutes. DNS is the positive control; management TCP listeners must not connect. Verified checks match an indexed Cerberus inbound block by both addresses, both ports and time. Unmatched timeouts remain partial evidence. Only the five displayed management endpoints are tested. Application UID-specific restrictions and IPv6 are not covered.','checks':ids})
+  if current and pc.get('state')=='unexpected_access':
+   incidents.append({'id':'boundary:'+role,'title':label+' unexpectedly reached administration','status':'failed','node':'vm:'+('531' if role=='automation' else '532'),'detail':'A fixed deny-path test connected. Inspect the matching source/destination policy before changing rules.','evidence':'Source-side connection test','observed_at':pc['observed_at'],'impact':[],'causality':'Connection verified; the rule responsible has not been established.'})
+ recovery=[]
+ for g in inv.get('guests',[])[:500]:
+  if g.get('template') or g.get('status')!='running' or environment(g) in ['range','sandbox'] or str(g.get('name','')).startswith('RESTORE-VERIFY-'):continue
+  archives=[]
+  for store in inv.get('storage',[])[:100]:
+   for volume in store.get('contents',[]):
+    if volume.get('content')=='backup' and volume.get('vmid')==g['vmid']:
+     provider=physical.get(store.get('config',{}).get('server'),('forge',))[0]
+     archives.append({'created_at':volume.get('ctime',0),'storage':store['storage'],'provider':provider,'archive':volume.get('volid'),'available':bool(store.get('active'))})
+  archives.sort(key=lambda a:a['created_at'],reverse=True)
+  records=inv.get('restore_verifications') or [inv.get('restore_verification',{})];verification=next((record for record in records if record.get('source_vmid')==g['vmid']),None)
+  recovery.append({'vmid':g['vmid'],'name':g['name'],'latest':archives[0] if archives else None,'archive_count':len(archives),'providers':sorted({a['provider'] for a in archives}),'source_current':valid['inventory'],'restore_test':verification,'restore_schedule':inv.get('restore_schedule',{}) if inv.get('restore_schedule',{}).get('source_vmid')==g['vmid'] else None,'note':'Backup inventory is not proof of a bootable restore. Shared-folder media is outside VM disk backup coverage.' if g['vmid'] in [529,531,532] else 'Backup inventory is not proof of a bootable restore.'})
+ incidents[0:0]=migration_incidents.incidents(data.get('caladan',{}),now)
+ return {'schema':1,'available':True,'observed_at':now,'interval_seconds':30,'nodes':list(nodes.values()),'edges':edges,'sources':sources,'incidents':incidents,'checks':checks,'defense':defense,'paths':paths,'recovery':recovery,'limits':{'claim':'Evidence model, not a complete security assurance or packet-path trace.','max_nodes':1000,'actions_enabled':False}}
+
+def config_snapshot(model):
+ return {'nodes':{n['id']:{k:n.get(k) for k in ['name','kind','environment','zone','url']} for n in model['nodes']},'edges':sorted((e['from'],e['to'],e['kind']) for e in model['edges'])}
+def changes(old,new,now):
+ if not old:return []
+ rows=[]
+ for ident in sorted(set(old['nodes'])|set(new['nodes'])):
+  before=old['nodes'].get(ident);after=new['nodes'].get(ident)
+  if before==after:continue
+  rows.append({'at':now,'name':(after or before)['name'],'event':'Added to observed inventory' if before is None else 'Absent from observed inventory' if after is None else 'Configuration changed','fields':[k for k in (after or before) if (before or {}).get(k)!=(after or {}).get(k)]})
+ if old.get('edges')!=json.loads(json.dumps(new.get('edges'))):rows.append({'at':now,'name':'Dependencies','event':'Observed associations changed','fields':['relationships']})
+ return rows[:100]
+def atomic(path,value):
+ path.parent.mkdir(parents=True,exist_ok=True);tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(value,separators=(',',':')));tmp.chmod(0o640);tmp.replace(path)
+def main():
+ start=time.monotonic();now=time.time();data={k:read(STATE/f) for k,(f,_) in SOURCES.items()}
+ prior=read(OUT/'current.json');checks=[c for c in prior.get('checks',[]) if c['id'] in {x[0] for x in PROBES}]
+ if not checks or any(not fresh(c.get('observed_at',0),120,now) for c in checks):
+  with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:checks=list(pool.map(probe,PROBES))
+ result=build(data,now,checks)
+ jobfiles=sorted((STATE/'operations/jobs').glob('*.json'),key=lambda p:p.stat().st_mtime,reverse=True)[:60]
+ result['audit_delivery']=summarize(data.get('firewall',{}),[read(p) for p in jobfiles],now)
+ snapshot=config_snapshot(result);old=read(OUT/'snapshot.json')
+ # Do not turn missing/stale producers into invented inventory removals.
+ complete=all(s['status']=='current' for s in result['sources'] if s['id'] in ['inventory','services'])
+ history=prior.get('changes',[])
+ if complete:
+  history=(changes(old,snapshot,now)+history)[:100];atomic(OUT/'snapshot.json',snapshot)
+ result['changes']=[h for h in history if now-h['at']<30*86400]
+ result['intelligence'],baseline=interpret(result,data,read(OUT/'performance-baseline.json'),now)
+ atomic(OUT/'performance-baseline.json',baseline)
+ result['performance']={'build_ms':round((time.monotonic()-start)*1000,1),'collector':'Python standard library; cached inputs; four bounded TCP checks every two minutes','configuration_comparison_current':complete}
+ assert len(json.dumps(result))<500000,'Model exceeded its payload budget'
+ atomic(OUT/'current.json',result)
+ print(json.dumps({'nodes':len(result['nodes']),'edges':len(result['edges']),'incidents':len(result['incidents']),'build_ms':result['performance']['build_ms']}))
+if __name__=='__main__':main()

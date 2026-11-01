@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh Phoenix evidence model every 30 seconds
+[Timer]
+OnBootSec=30s
+OnCalendar=*-*-* *:*:00,30
+AccuracySec=1s
+Unit=daemon-phoenix-model.service
+[Install]
+WantedBy=timers.target

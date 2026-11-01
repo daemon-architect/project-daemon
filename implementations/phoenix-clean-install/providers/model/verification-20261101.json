@@ -1,0 +1,238 @@
+{
+  "source_git_commit": "ed7af2bfdca60c9aa3189251bf576869faaa3ee5",
+  "scope": "Actual fresh Debian installation from the exact reviewed remote Git artifact; no NICs, automatic guest boot disabled. Native acceptance repeated after a graceful test-guest reboot.",
+  "base": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "Trusted TLS and anonymous session contract",
+        "passed": true
+      },
+      {
+        "name": "Anonymous protected read denied",
+        "passed": true
+      },
+      {
+        "name": "Installed protected password login succeeds",
+        "passed": true
+      },
+      {
+        "name": "Session cookie security flags",
+        "passed": true
+      },
+      {
+        "name": "UI and core evidence routes served",
+        "passed": true
+      },
+      {
+        "name": "Missing providers are not reported as available",
+        "passed": true
+      },
+      {
+        "name": "Read-only mutation denied /api/v1/operations",
+        "passed": true
+      },
+      {
+        "name": "Read-only mutation denied /api/v1/media/staging-action",
+        "passed": true
+      },
+      {
+        "name": "Read-only mutation denied /api/v1/tools/run",
+        "passed": true
+      },
+      {
+        "name": "Operational session denied /console",
+        "passed": true
+      },
+      {
+        "name": "Operational session denied /terminal",
+        "passed": true
+      },
+      {
+        "name": "Operational session denied /api/v1/ssh-launcher",
+        "passed": true
+      },
+      {
+        "name": "Unprivileged hardened service identity",
+        "passed": true
+      }
+    ]
+  },
+  "brokers": {
+    "observed_at": 1793500572.4856286,
+    "checks": [
+      {
+        "name": "terminal denies incorrect token",
+        "passed": true
+      },
+      {
+        "name": "terminal accepts identity but denies invalid operation",
+        "passed": true
+      },
+      {
+        "name": "terminal transport process active",
+        "passed": true
+      },
+      {
+        "name": "console denies incorrect token",
+        "passed": true
+      },
+      {
+        "name": "console accepts identity but denies invalid operation",
+        "passed": true
+      },
+      {
+        "name": "console transport process active",
+        "passed": true
+      },
+      {
+        "name": "Staging socket rejects unsupported action",
+        "passed": true
+      },
+      {
+        "name": "Staging socket denies unrelated OS identity",
+        "passed": true
+      },
+      {
+        "name": "No external provider mapping configured",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "scope": "Actual installed loopback brokers and Unix socket: process readiness, token boundaries, invalid-operation denial and OS peer access. No console/terminal session, media action, external provider query or production operation was created."
+  },
+  "model_and_cases": {
+    "observed_at": 1793500681.6604626,
+    "passed": true,
+    "checks": [
+      {
+        "name": "All eight installed source hashes match reviewed Git inputs",
+        "passed": true
+      },
+      {
+        "name": "Dedicated unprivileged model identity and web reader group",
+        "passed": true
+      },
+      {
+        "name": "Native calendar timer enabled with a future deadline",
+        "passed": true
+      },
+      {
+        "name": "Actual API reader can read fresh model without root",
+        "passed": true
+      },
+      {
+        "name": "Eleven absent upstream sources remain explicitly unknown",
+        "passed": true
+      },
+      {
+        "name": "Model grants no operational actions",
+        "passed": true
+      },
+      {
+        "name": "Model output is readable but not writable by web group",
+        "passed": true
+      },
+      {
+        "name": "Actual case post-step is readable and absent evidence stays unverified",
+        "passed": true
+      },
+      {
+        "name": "A later run occurs through the native timer without a manual refresh",
+        "passed": true
+      }
+    ],
+    "scope": "Real installed model and API reader on a NIC-free fresh controller, with missing upstream producers. Not end-to-end producer or operational-action acceptance."
+  },
+  "platform": {
+    "git_commit": "ed7af2bfdca60c9aa3189251bf576869faaa3ee5",
+    "os_release": {
+      "PRETTY_NAME": "\"Debian GNU/Linux 13 (trixie)\"",
+      "VERSION_ID": "\"13\"",
+      "ID": "debian"
+    },
+    "kernel": "6.12.113+deb13-cloud-amd64",
+    "python": "3.13.5",
+    "packages": {
+      "python3-aiohttp": "3.11.16-1+deb13u1",
+      "python3-yaml": "6.0.2-1+b2",
+      "qemu-guest-agent": "1:10.0.13+ds-0+deb13u1"
+    }
+  },
+  "isolation": {
+    "network_interfaces": 0,
+    "onboot": false
+  },
+  "source_integrity": {
+    "source_git_commit": "ed7af2bfdca60c9aa3189251bf576869faaa3ee5",
+    "observed_at": 1793500769.7792475,
+    "source_files_checked": 100,
+    "mismatches": [],
+    "unsafe_source_permissions": [],
+    "console_assets_verified": true
+  },
+  "actual_reboot": {
+    "returned": true,
+    "new_boot_confirmed": true,
+    "units": {
+      "phoenix-api.service": "active",
+      "phoenix-console.service": "active",
+      "phoenix-terminal.service": "active",
+      "phoenix-staging.socket": "active",
+      "daemon-phoenix-model.timer": "active"
+    },
+    "model_age_seconds": 16.94847536087036,
+    "cases_age_seconds": 125.90946555137634,
+    "source_commit": "ed7af2bfdca60c9aa3189251bf576869faaa3ee5",
+    "observed_at": 1793500669.9325354
+  },
+  "browser": {
+    "observed_at": 1793500626.2821794,
+    "views": [
+      {
+        "page": "operations",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "command",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "topology",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "services",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "assets",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "investigations",
+        "read_only_notice": true,
+        "overflow": false
+      }
+    ],
+    "javascript_errors": [],
+    "relay_errors": [],
+    "scope": "Actual installed guest HTTP responses relayed over QEMU guest-agent stdin. Guest has no NICs. Loopback TLS proxy used only for browser QA; native guest TLS was checked separately. No operation submitted."
+  },
+  "cleanup": {
+    "cleanup": "temporary_vm_removed",
+    "seed_material_removed": true,
+    "graceful_only": true,
+    "source_commit": "ed7af2bfdca60c9aa3189251bf576869faaa3ee5"
+  },
+  "limits": [
+    "No upstream production-provider identities or operational sessions were provisioned in this candidate.",
+    "Absent producer inputs remained unknown; no real alert or fixture was inserted to make the rebuilt views look healthy.",
+    "Read-only reconstruction does not establish every operational action or whole-environment restoration."
+  ]
+}

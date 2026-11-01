@@ -1,0 +1,69 @@
+{
+  "files": [
+    {
+      "source_host": "CTRL",
+      "source_path": "/usr/local/sbin/daemon-phoenix-model",
+      "destination": "/usr/local/sbin/daemon-phoenix-model",
+      "sha256": "6ce76acc0608af80f43d3719b91a97c40a656c29ecbbac5e1dcbcd5534a39843",
+      "source_observed": "2026-10-31",
+      "modification": "None; exact deployed source"
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/usr/local/sbin/audit_delivery.py",
+      "destination": "/usr/local/sbin/audit_delivery.py",
+      "sha256": "c871c2d8168f8979e702d33a2179cfcce5ffc41d6cabc1590c81672cb0e032db",
+      "source_observed": "2026-10-31",
+      "modification": "None; exact deployed source"
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/usr/local/sbin/firewall_evidence.py",
+      "destination": "/usr/local/sbin/firewall_evidence.py",
+      "sha256": "711b603b230c241014ce2e90f816652a547904ebb53d020f037e1877772b7fd3",
+      "source_observed": "2026-10-31",
+      "modification": "None; exact deployed source"
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/usr/local/sbin/migration_incidents.py",
+      "destination": "/usr/local/sbin/migration_incidents.py",
+      "sha256": "4e3a70ee80cad29e17ef43661b4674c65d8b2e679923c9d3b3663805862a1ee0",
+      "source_observed": "2026-10-31",
+      "modification": "None; exact deployed source"
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/usr/local/sbin/operations_intelligence.py",
+      "destination": "/usr/local/sbin/operations_intelligence.py",
+      "sha256": "4ee6eca29e10832fb7c6cf7aa7aeff46957eb5466e64418cc467bc47eeef52ee",
+      "source_observed": "2026-10-31",
+      "modification": "None; exact deployed source"
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/usr/local/sbin/policy_context.py",
+      "destination": "/usr/local/sbin/policy_context.py",
+      "sha256": "6b07315d2cd1a9ae2be3727637f973c6ba5da530c758c0cd7cae5e0021050f2a",
+      "source_observed": "2026-10-31",
+      "modification": "None; exact deployed source"
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/usr/local/lib/daemon/hypervisor_backup_view.py",
+      "destination": "/usr/local/lib/daemon/hypervisor_backup_view.py",
+      "sha256": "ec0056dca2521117df7ddd150172616767d65cd9894c8796dd0fc368ebcf37a3",
+      "source_observed": "2026-10-31",
+      "modification": "None; exact deployed source"
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/usr/local/sbin/daemon-phoenix-cases",
+      "destination": "/usr/local/sbin/daemon-phoenix-cases",
+      "sha256": "362f60628370581c8770c8b22d737985fe3c7c9c879c9c670e290f2ab79bd42b",
+      "source_observed": "2026-10-31",
+      "modification": "None; exact deployed source"
+    }
+  ],
+  "scope": "Eight manually reviewed credential-free source files, including actual case-generation post-processing. Populated evidence and configuration are not included."
+}

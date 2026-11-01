@@ -1,0 +1,104 @@
+#!/usr/bin/python3
+"""Bounded security correlation over already collected evidence; no remote queries."""
+import hashlib,json,pathlib,time,ipaddress
+from datetime import datetime
+STATE=pathlib.Path('/opt/daemon/state/phoenix');OUT=pathlib.Path('/var/lib/phoenix-model')
+def read(p):
+ try:
+  if p.stat().st_size>8*1024**2:raise ValueError()
+  return json.loads(p.read_text())
+ except (OSError,ValueError):return {}
+def stamp(x):
+ try:return float(x) if isinstance(x,(int,float)) else datetime.fromisoformat(str(x).replace('Z','+00:00')).timestamp()
+ except (ValueError,TypeError):return 0
+
+def ip(x):
+ try:return str(ipaddress.ip_address(x))
+ except ValueError:return ''
+def port(x):
+ try:v=int(x);return v if 0<=v<=65535 else None
+ except (TypeError,ValueError):return None
+def text(x,n=300):return str(x or '')[:n]
+def ident(value):return hashlib.sha256(value.encode()).hexdigest()[:24]
+def event(raw,key,kind='alert',family='suricata'):
+ p=raw.get('phoenix_telemetry',{});source=raw.get('source',{});dest=raw.get('destination',{});net=raw.get('network',{});rule=raw.get('rule',{})
+ return {'id':ident(str(key)),'kind':kind,'family':family,'time':stamp(raw.get('@timestamp') or p.get('event_time')),'source':ip(source.get('ip') or p.get('source_ip')),'destination':ip(dest.get('ip') or p.get('destination_ip')),'source_port':port(source.get('port') or p.get('source_port')),'destination_port':port(dest.get('port') or p.get('destination_port')),'transport':text(net.get('transport') or p.get('transport'),10),'community_id':text(net.get('community_id') or p.get('community_id'),100),'title':text(rule.get('name') or p.get('summary') or raw.get('event',{}).get('dataset')),'action':text(rule.get('action') or p.get('action') or p.get('outcome'),80),'severity':raw.get('event',{}).get('severity'),'dns_name':text(p.get('dns_name'),253),'resolved_addresses':[ip(x) for x in p.get('resolved_addresses',[])[:20] if ip(x)]}
+def wazuh(raw):
+ d=raw.get('data',{});rule=raw.get('rule',{});agent=raw.get('agent',{})
+ family='cerberus via Wazuh' if d.get('srcip') and 'pf' in str(raw.get('decoder',{}).get('name','')) else 'Wazuh endpoint'
+ return {'id':ident('wazuh:'+str(raw.get('id'))),'kind':'alert','family':family,'time':stamp(raw.get('timestamp')),'source':ip(d.get('srcip') or agent.get('ip')),'destination':ip(d.get('dstip')),'source_port':port(d.get('srcport')),'destination_port':port(d.get('dstport')),'transport':text(d.get('protocol'),10),'community_id':'','title':text(rule.get('description')),'action':text(d.get('action'),80),'severity':rule.get('level'),'dns_name':'','resolved_addresses':[]}
+def tuple_key(e):return (e['source'],e['destination'],e['source_port'],e['destination_port'],e['transport'])
+def matching_context(alert,record):
+ delta=abs(alert['time']-record['time'])
+ if alert['community_id'] and alert['community_id']==record['community_id'] and delta<=900:return 'Same community ID within 15 minutes'
+ if all([alert['source'],alert['destination'],alert['source_port'],alert['destination_port'],alert['transport']]) and tuple_key(alert)==tuple_key(record) and delta<=60:return 'Same five-tuple within 60 seconds'
+ if record['kind']=='dns' and record['source']==alert['source'] and alert['destination'] in record['resolved_addresses'] and -5<=alert['time']-record['time']<=300:return 'Same client resolved the destination within five minutes; context, not proof of causality'
+ return None
+
+def build(deep,coverage,wazuh_data,inventory,pipeline,now):
+ alerts=[];context=[];seen=set()
+ for key,value in list(deep.get('events',{}).items())[:500]:
+  e=event(value.get('original',{}),key)
+  if e['time'] and e['source']:alerts.append(e)
+ for row in wazuh_data.get('alerts',[])[:200]:
+  e=wazuh(row)
+  if e['time'] and e['source']:alerts.append(e)
+ buckets=coverage.get('aggregations',{}).get('telemetry_samples',{}).get('buckets',{})
+ for name in ['connections','dns','dns_responses','firewall']:
+  for hit in (buckets.get(name,{}).get('recent',{}).get('hits',{}).get('hits',[])+(coverage.get('aggregations',{}).get('cerberus',{}).get('recent',{}).get('hits',{}).get('hits',[]) if name=='firewall' else []))[:200]:
+   raw=hit.get('_source',{});key=str(hit.get('_index'))+':'+str(hit.get('_id'));e=event(raw,key,'dns' if name.startswith('dns') else name,'Zeek' if name!='firewall' else 'Cerberus')
+   if e['id'] not in seen and e['time']:seen.add(e['id']);context.append(e)
+ # Audit context requires the exact source port and test time. Address alone is insufficient.
+ probes=[r for host in ['automation','downloader'] for r in pipeline.get(host,{}).get('path_checks',{}).get('checks',[])]
+ addresses={}
+ for g in inventory.get('guests',[])[:500]:
+  for address in g.get('addresses',[])+g.get('configured_addresses',[]):
+   if ip(address):addresses[ip(address)]=text(g.get('name'),100)
+ addresses.update({'192.168.80.1':'Cerberus','192.168.80.2':'RelayX','192.168.80.10':'Forge-01','192.168.80.11':'Arrakis','192.168.80.13':'Caladan'})
+ groups={};dedup=set()
+ for a in alerts:
+  if a['id'] in dedup or not 0<=now-a['time']<=86400:continue
+  dedup.add(a['id']);key=(a['source'],a['destination'],int(a['time']//900));cid=ident('|'.join(map(str,key)))
+  case=groups.setdefault(cid,{'id':cid,'source':a['source'],'destination':a['destination'],'source_name':addresses.get(a['source'],a['source']),'destination_name':addresses.get(a['destination'],a['destination'] or 'No destination recorded'),'first_seen':a['time'],'last_seen':a['time'],'alerts':[],'context':[],'priority':'review','families':set(),'titles':set(),'ports':set(),'probe_matches':0})
+  case['alerts'].append(a);case['first_seen']=min(case['first_seen'],a['time']);case['last_seen']=max(case['last_seen'],a['time']);case['families'].add(a['family']);case['titles'].add(a['title'])
+  if a['destination_port']:case['ports'].add(a['destination_port'])
+  if isinstance(a['severity'],(float,int)) and (a['family']=='suricata' and a['severity']==1 or a['family']!='suricata' and a['severity']>=12):case['priority']='high'
+  matches=[r for r in probes if a['source_port'] is not None and a['source']==r.get('source') and a['destination']==r.get('destination') and a['source_port']==r.get('source_port') and a['destination_port']==r.get('port') and abs(a['time']-r.get('observed_at',0))<=10]
+  if matches:a['operational_context']='Exact tuple and time match a scheduled isolation probe; this annotation does not dismiss the alert.';case['probe_matches']+=1
+ context_by_flow={};context_by_tuple={};dns_by_client={}
+ for e in context:
+  if e['community_id']:context_by_flow.setdefault(e['community_id'],[]).append(e)
+  context_by_tuple.setdefault(tuple_key(e),[]).append(e)
+  if e['kind']=='dns':dns_by_client.setdefault(e['source'],[]).append(e)
+ cases=[]
+ for c in groups.values():
+  linked={}
+  for a in c['alerts']:
+   candidates=context_by_flow.get(a['community_id'],[])+context_by_tuple.get(tuple_key(a),[])+dns_by_client.get(a['source'],[])
+   for e in candidates:
+    reason=matching_context(a,e)
+    if reason:linked[e['id']]={**e,'match_reason':reason}
+  c['alert_count']=len(c['alerts']);c['context_count']=len(linked);c['families']=sorted(c['families']);c['titles']=sorted(c['titles'])[:10];c['ports']=sorted(c['ports']);c['context']=sorted(linked.values(),key=lambda e:e['time'])[-100:];c['alerts']=sorted(c['alerts'],key=lambda e:e['time'])[-100:]
+  zones={'192.168.80.':'enterprise','192.168.20.':'enterprise','192.168.60.':'range','192.168.160.':'sandbox','192.168.70.':'dmz'}
+  c['environments']=sorted({env for prefix,env in zones.items() for address in [c['source'],c['destination']] if address.startswith(prefix)})
+  c['interpretation']='Grouped by source, destination and 15-minute window. Forwarded records may duplicate evidence; multiple collectors do not establish independent corroboration or compromise.'
+  c['next_steps']=['Review the alert and its observed action.','Use exact-flow evidence where present; DNS associations provide context only.','Compare endpoint activity and authorized operations before containment.']
+  cases.append(c)
+ cases.sort(key=lambda c:(c['priority']=='high',c['last_seen']),reverse=True)
+ source_info=[]
+ for name,data in [('Security Onion alert evidence',deep),('Network telemetry sample',coverage),('Wazuh',wazuh_data)]:
+  at=stamp(data.get('observed_at'));source_info.append({'name':name,'observed_at':at,'current':bool(data.get('available') is not False and at and -5<=now-at<600)})
+ return {'available':True,'observed_at':now,'sources':source_info,'cases':cases[:200],'total_groups_in_sample':len(cases),'alert_observations':sum(c['alert_count'] for c in cases),'context_sample':len(context),'limits':'Latest bounded collector samples, up to 24 hours old; not an exhaustive search. Up to 200 groups; up to 100 alert and 100 context observations per detail. Raw log messages and payloads excluded.'}
+
+def main():
+ now=time.time();old=read(OUT/'cases.json')
+ if 0<=now-old.get('observed_at',0)<120 and read(OUT/'ioc-results.json').get('observed_at',0)<=old.get('observed_at',0):return
+ start=time.monotonic();d=build(read(STATE/'argus-deep-current.json'),read(STATE/'feed-coverage-current.json'),read(STATE/'infrastructure-security-current.json'),read(STATE/'inventory-current.json'),read(STATE/'media-pipeline-current.json'),now);d['build_ms']=round((time.monotonic()-start)*1000,1)
+ investigations=read(OUT/'ioc-results.json').get('results',{})
+ for case in d['cases']:
+  if case['id'] in investigations:case['investigation']=investigations[case['id']]
+
+ assert len(json.dumps(d))<4*1024**2,'Case data budget exceeded'
+ p=OUT/'cases.json';tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(d,separators=(',',':')));tmp.chmod(0o640);tmp.replace(p)
+ print(json.dumps({'case_groups':len(d['cases']),'sampled_alerts':d['alert_observations'],'build_ms':d['build_ms']}))
+if __name__=='__main__':main()
