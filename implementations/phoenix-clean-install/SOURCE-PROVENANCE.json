@@ -551,12 +551,12 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix/api/infrastructure_inventory.py",
-      "source_sha256": "dadbb6b8ec956df403b9c8411b344e341331fdb36139f36d4b39295fbf227a37",
+      "source_sha256": "d32de409fdf22e330e5c459d179fb2f6bbf58b4c80d90ee43206379572be80b1",
       "export_path": "payload/opt/daemon/phoenix/api/infrastructure_inventory.py",
-      "export_sha256": "dadbb6b8ec956df403b9c8411b344e341331fdb36139f36d4b39295fbf227a37",
+      "export_sha256": "d32de409fdf22e330e5c459d179fb2f6bbf58b4c80d90ee43206379572be80b1",
       "normalization": null,
-      "updated_at": "2026-11-01T00:30:10.607886+00:00",
-      "change": "Native four-profile recovery inventory and current schedule wording; deployed after the dated first Git-source acceptance."
+      "updated_at": "2026-11-01T03:44:19.315654+00:00",
+      "change": "Dedicated unprivileged inventory RPC; immutable pinned identity and bounded fixed reader; retained snapshot on failure."
     },
     {
       "source_host": "CTRL",
@@ -741,6 +741,16 @@
       "export_path": "payload/opt/daemon/phoenix/web/terminal.html",
       "export_sha256": "0758b6cc84685ad72b85e66d9c46d3aec4209782abc64322054d21554b914a25",
       "normalization": null
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/inventory_transport.py",
+      "source_sha256": "e95b203816b69093a512ebb3eb10ea1d15bac62a304728d814b168101a8ef4fc",
+      "export_path": "payload/opt/daemon/phoenix/api/inventory_transport.py",
+      "export_sha256": "e95b203816b69093a512ebb3eb10ea1d15bac62a304728d814b168101a8ef4fc",
+      "normalization": null,
+      "updated_at": "2026-11-01T03:44:19.315654+00:00",
+      "change": "Dedicated unprivileged inventory RPC; immutable pinned identity and bounded fixed reader; retained snapshot on failure."
     }
   ],
   "runtime_configuration_collected": false

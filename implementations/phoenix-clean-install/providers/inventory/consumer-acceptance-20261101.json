@@ -1,0 +1,30 @@
+{
+  "observed_at": 1793504806.5652454,
+  "later_autonomous_cycle_verified": true,
+  "inventory_current": true,
+  "guest_count": 41,
+  "restore_records": 4,
+  "network_topology_present": true,
+  "unit": {
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "User": "phoenix-inventory",
+    "Group": "phoenix-web"
+  },
+  "guardian_rows": [
+    {
+      "name": "functional",
+      "state": "healthy"
+    },
+    {
+      "name": "restore_assurance",
+      "state": "healthy"
+    },
+    {
+      "name": "inventory",
+      "state": "healthy"
+    }
+  ],
+  "legacy_path_preserved": true,
+  "model_observed_at": 1793504791.126031
+}

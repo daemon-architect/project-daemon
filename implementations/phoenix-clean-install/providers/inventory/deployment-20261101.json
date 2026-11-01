@@ -1,0 +1,35 @@
+{
+  "deployed": true,
+  "observed_at": 1793504540.6818619,
+  "native_process_context": {
+    "effective_uid": 996,
+    "effective_gid": 989,
+    "dedicated_secret_group": true,
+    "capabilities_empty": true,
+    "no_new_privileges": true
+  },
+  "inventory_current": true,
+  "guest_count": 41,
+  "restore_records": 4,
+  "web_reader": {
+    "current": true,
+    "guests": 41
+  },
+  "web_cannot_read_key_or_config": true,
+  "legacy_consumer_link_preserved": true,
+  "egress_policy_control": {
+    "configured_peer_reachable": true,
+    "non_peer_connection_failed": true,
+    "failure_category": "TimeoutError",
+    "same_non_peer_reachable_outside_policy_before_and_after": true,
+    "scope": "Separate transient process with the exact peer IP policy; failure is not a packet-level rule trace."
+  },
+  "timer_unchanged": true,
+  "api_restart_required": false,
+  "global_network_policy_changed": false,
+  "source_sha256": {
+    "/opt/daemon/phoenix/api/infrastructure_inventory.py": "d32de409fdf22e330e5c459d179fb2f6bbf58b4c80d90ee43206379572be80b1",
+    "/opt/daemon/phoenix/api/inventory_transport.py": "e95b203816b69093a512ebb3eb10ea1d15bac62a304728d814b168101a8ef4fc"
+  },
+  "policy_sha256": "113d9e52dfc198a14523a54228d2e00b4cfe5a73493098cd0b3bacc8c4fa66e8"
+}

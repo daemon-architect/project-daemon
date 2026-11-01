@@ -1,0 +1,25 @@
+{
+  "observed_at": 1793502874.99386,
+  "success": true,
+  "encrypted": true,
+  "decryption_verified": true,
+  "archive_integrity_verified": true,
+  "coverage_schema": "daemon.hypervisor-config-coverage.v3",
+  "current_input_coverage_verified": true,
+  "network_includes_verified": true,
+  "shared_modules_verified": true,
+  "fixed_readers_verified": true,
+  "fixed_reader_count": 1,
+  "unit_dropin_directories_verified": 2,
+  "archive_member_count": 226,
+  "system_restore_tested": false,
+  "bytes": 143499,
+  "sha256": "742065838c5042bbbc0d2d1b66fbec7ea516a121716e7527b74b957ed4c9480b",
+  "retention_copies": 5,
+  "retained_encrypted_copies": 5,
+  "native_service": {
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ActiveState": "inactive"
+  }
+}

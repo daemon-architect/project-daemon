@@ -469,3 +469,6 @@ The following links are generated from repository files. Consult each component 
 ## Publisher-file verification — 31 October
 
 [Source, native daily worker/units, exact prerequisites/deployment/rollback, 72 tests and real native/UI acceptance](../implementations/monitoring/publisher-provenance/README.md). This verifies exact installed versions against digest- and antivirus-checked publisher archives without installing or running them. It reuses existing UID egress protection, observer/API and Phoenix R69.7. The source and runbook distinguish reference absence, current-CVE assessment and historical change authorization.
+
+
+The [unprivileged inventory rebuild](../implementations/phoenix-clean-install/providers/inventory/README.md) includes the exact fixed reader, controller transport, protected credential provisioning, native service and timer, staging/activation commands, negative controls and rollback. Its [encrypted backup dependency](../implementations/phoenix-clean-install/providers/inventory/config-backup/README.md) contains the planner, validator, exporter, client and schedule rather than only a coverage narrative.

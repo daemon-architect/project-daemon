@@ -1,0 +1,8 @@
+[Unit]
+Description=Daily Forge-01 configuration backup; retain five copies
+[Timer]
+OnCalendar=*-*-* 03:25:00
+RandomizedDelaySec=900
+Persistent=true
+[Install]
+WantedBy=timers.target
