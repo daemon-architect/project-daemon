@@ -104,4 +104,6 @@ Fresh-candidate rollback disables only this provider's timer, waits for its curr
 
 ## Verification status
 
-Prepared implementation: 38 focused functional/transport/policy/upgrade tests and actual in-memory 32-check preflight passed. Fresh exact-Git installation, actual candidate reboot/cleanup, live guarded upgrade, later natural cycles and deployed UI acceptance are pending their dated receipts. Earlier functional receipts retain their original production scope; this source revision does not claim full environment reconstruction or sustained unattended acceptance.
+Prepared implementation: 39 focused functional/transport/policy/upgrade tests and actual in-memory 32-check preflight passed. Fresh exact-Git installation, actual candidate reboot/cleanup, live guarded upgrade, later natural cycles and deployed UI acceptance are pending their dated receipts. Earlier functional receipts retain their original production scope; this source revision does not claim full environment reconstruction or sustained unattended acceptance.
+
+The first staged build did not exercise a configured write; subsequent live verification caught the legacy 0644 writer mode. The corrected worker writes 0640, with a real-write regression. [Isolated configured verification](verify_configured_isolated.py) now exercises the installed activation and actual negative observations with candidate-only keys before and after boot. It refuses a NIC or non-read-only deployment; no production credential or synthetic passing health is used. Final dated acceptance remains pending.

@@ -101,5 +101,5 @@ def main():
   except BlockingIOError:return
   try:value=evaluate(receipt(CONFIG,65536))
   except Exception as error:value={'schema_version':1,'available':False,'observed_at':time.time(),'state':'unavailable','checks':[],'error_type':type(error).__name__,'scope':'Collector failed before completing its configured checks.'}
-  tmp=OUTPUT.with_suffix('.functional-pending');tmp.write_text(json.dumps(value,indent=2));tmp.chmod(0o644);tmp.replace(OUTPUT);print(json.dumps({'state':value['state'],'checks':len(value['checks'])}))
+  tmp=OUTPUT.with_suffix('.functional-pending');tmp.write_text(json.dumps(value,indent=2));tmp.chmod(0o640);tmp.replace(OUTPUT);print(json.dumps({'state':value['state'],'checks':len(value['checks'])}))
 if __name__=='__main__':main()

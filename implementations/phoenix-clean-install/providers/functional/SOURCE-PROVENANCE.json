@@ -4,7 +4,7 @@
       "canonical": "implementations/monitoring/functional-assurance/functional_assurance.py",
       "file": "functional_assurance.py",
       "destination": "/usr/local/sbin/daemon-functional-assurance",
-      "sha256": "b1da449d0b4119f35694497f399671aec3c228d49e3474d503cb34b4f01f3b52"
+      "sha256": "49bcc39faceaf3ee595f9a4fd06b579b6d02a22145f03f3a9971d64babc38db2"
     },
     {
       "canonical": "implementations/monitoring/functional-assurance/functional_probe.py",

@@ -47,4 +47,9 @@ class FunctionalContracts(unittest.TestCase):
    return {'available':True,'observed_at':time.time(),'checks':[{'id':'plex','name':'Plex','state':'pass'}]}
   with patch.object(a.functional_transport,'collect',side_effect=collect):
    rows=a.media_checks({'media_targets':targets});self.assertEqual([r['state'] for r in rows],['unavailable','pass'])
+ def test_real_writer_keeps_observation_group_readable_without_world_read(self):
+  with tempfile.TemporaryDirectory() as directory:
+   root=pathlib.Path(directory);output=root/'current.json';value={'available':True,'observed_at':1000,'state':'healthy','checks':[]}
+   with patch.object(a,'PRIVATE',root),patch.object(a,'OUTPUT',output),patch.object(a,'receipt',return_value={}),patch.object(a,'evaluate',return_value=value),patch('builtins.print'):a.main()
+   self.assertEqual(output.stat().st_mode&0o777,0o640);self.assertEqual(json.loads(output.read_text()),value)
 if __name__=='__main__':unittest.main()
