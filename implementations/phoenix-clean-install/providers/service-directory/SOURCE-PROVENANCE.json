@@ -1,0 +1,13 @@
+{
+  "observed_at": 1793506375.5699065,
+  "files": [
+    {
+      "source_host": "CTRL",
+      "source_path": "/usr/local/sbin/daemon-service-directory",
+      "destination": "/usr/local/sbin/daemon-service-directory",
+      "sha256": "462945553f553a8958ff392dc6fbc2e9bbf5feffd1501ca65c601acb420c3f87",
+      "modification": "Exact deployed freshness fix; optional protected environment paths used only by the fresh template."
+    }
+  ],
+  "catalog": "Complete noncredential schema and current internal site example; substitute addresses, DNS, IDs and operator metadata before using another site. No runtime health snapshot is included."
+}

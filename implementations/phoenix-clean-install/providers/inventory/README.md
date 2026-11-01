@@ -86,3 +86,10 @@ To activate that staged installation later, complete the controller/hypervisor p
 
 
 The [exact-Git cold build](verification-clean-20261101.json) passed 39 native checks, 101 installed source hashes, pinned assets and six real browser workspaces. A real graceful reboot returned the API, local brokers, model/case generation and inventory timer automatically. Native acceptance repeated on fresh postboot evidence; the guest and credential seed were removed. The unconfigured inventory stayed unavailable and no production identity entered the candidate. The live RPC and deployed UI receipts above provide different, explicitly separated proof.
+
+
+## Recover the protected collector identity
+
+The normal controller VM backup must include `/etc/daemon/phoenix-inventory`, `/var/lib/phoenix-inventory/private`, the dedicated account/group and the effective native service policy. The [post-provisioning controller checkpoint](controller-checkpoint-20261101.json) completed under the existing snapshot/zstd policy and retained five copies. Key material is inside protected backup storage and is never in this repository. Its actual restore has a separate acceptance gate.
+
+After the native restore harness proves exact ownership, no hypervisor NICs, automatic boot disabled and the intended current CTRL backup, run `verify_restored_identity.py` **inside that owned copy**. It validates protected transport ownership/schema, compares the private/public pair locally without returning either key, verifies the dedicated account, checks web credential denial, consumer-path continuity and native peer-only policy. It never connects to the provider. The helper alone does not establish VM identity, backup freshness, boot or cleanup; those are the harness’s responsibility. Stop on any false result.

@@ -1,0 +1,19 @@
+{
+  "deployed": true,
+  "observed_at": 1793506329.2441447,
+  "service_count": 34,
+  "same_configured_identity_set": true,
+  "inventory_current": true,
+  "web_can_read": true,
+  "timer_unchanged": true,
+  "timer": {
+    "NextElapseUSecRealtime": "Sun 2026-11-01 00:14:00 EDT",
+    "ActiveState": "active",
+    "UnitFileState": "enabled"
+  },
+  "source_sha256": "462945553f553a8958ff392dc6fbc2e9bbf5feffd1501ca65c601acb420c3f87",
+  "production_identity_unchanged": true,
+  "public_file_mode_preserved": true,
+  "application_restart": false,
+  "global_network_policy_changed": false
+}

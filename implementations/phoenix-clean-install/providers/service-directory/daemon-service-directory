@@ -1,0 +1,89 @@
+#!/usr/bin/python3
+"""Bounded, credential-free checks of the explicit service catalog only."""
+import concurrent.futures,datetime,json,pathlib,socket,ssl,time,urllib.request,urllib.error,urllib.parse,os
+STATE=pathlib.Path('/opt/daemon/state/phoenix')
+CATALOG=pathlib.Path(os.environ.get('PHOENIX_SERVICE_CATALOG',str(STATE/'services-catalog.json')))
+OUTPUT=pathlib.Path(os.environ.get('PHOENIX_SERVICE_OUTPUT',str(STATE/'services-current.json')))
+st=CATALOG.lstat()
+if CATALOG.is_symlink() or st.st_uid!=0 or st.st_mode&0o022 or st.st_size>256*1024:raise ValueError('Service catalog is not a protected input')
+catalog=json.loads(CATALOG.read_text());now=time.time()
+if not isinstance(catalog,dict) or not isinstance(catalog.get('services'),list) or not catalog['services'] or len(catalog['services'])>100:raise ValueError('A bounded nonempty service catalog is required')
+def read(name):
+ try:return json.loads((STATE/name).read_text())
+ except (OSError,ValueError):return {}
+inv=read('inventory-current.json')
+def observed_epoch(value):
+ if isinstance(value,(int,float)):return float(value)
+ if isinstance(value,str):
+  try:return datetime.datetime.fromisoformat(value.replace('Z','+00:00')).timestamp()
+  except ValueError:return 0.0
+ return 0.0
+def current_inventory(value,at):
+ if value.get('available') is not True or value.get('status')!='current' or value.get('error'):return False
+ observed=observed_epoch(value.get('observed_at'))
+ return bool(observed and -5<=at-observed<=180)
+fresh=current_inventory(inv,now)
+guests={int(g['vmid']):g for g in inv.get('guests',[]) if g.get('vmid') is not None}
+media=read('media-automation-current.json')
+ctx=ssl.create_default_context();root=pathlib.Path('/etc/daemon/pki/phoenix/root-ca.crt')
+if root.exists():ctx.load_verify_locations(cafile=str(root))
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+ def redirect_request(self,*args):return None
+opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect(),urllib.request.HTTPSHandler(context=ctx))
+def check(spec):
+ r=dict(spec);r.update(observed_at=now,reachable=None,tls_verified=None);g=guests.get(spec.get('vmid'));r['host_state']=g.get('status','unknown') if g and fresh else 'unknown' if spec.get('vmid') is not None else 'external appliance'
+ if g and fresh:r['host']=g.get('name') or r['host']
+ held=spec.get('hold')
+ if spec.get('gate')=='media_portal' and media.get('available') and now-media.get('observed_at',0)<600 and media.get('portal_ready'):held=None
+ if held:
+  r.update(status='held',status_label=held,reason=spec['purpose'],openable=False)
+  if spec.get('id')=='scanner':
+   try:
+    p=STATE/'scanner-current.json'
+    if p.stat().st_size>2*1024*1024:raise ValueError('Review oversized')
+    review=json.loads(p.read_text());counts=review.get('severity_match_counts',{});hits=[]
+    for image in review.get('images',[])[:50]:
+     if image.get('malware',{}).get('malware_detected'):
+      hits.extend(str(image.get('name','Image'))+': '+str(sig)[:200] for sig in image.get('malware_signatures',[])[:5])
+    r['scanner_review']={'reviewed_at':review.get('review_updated_at'),'images_reviewed':review.get('images_reviewed'),'critical':counts.get('Critical'),'high':counts.get('High'),'unique_ids':review.get('unique_vulnerability_ids'),'antivirus_matches':hits[:10]}
+    r['reason']='Scanner disabled pending assessment of recorded scanner-image vulnerabilities and antivirus findings; this is not a failed target scan.'
+    r['details']='Historical image review; see the dated review evidence. Package matches may repeat across images, and the recorded tool signature is not proof of active compromise. Scanner services and target scans remain disabled.'
+    assessment=read('scanner-assessment.json')
+    expected={str(i.get('name')):i.get('digest') for i in review.get('images',[])}
+    if (assessment.get('review_updated_at')==review.get('review_updated_at') and assessment.get('image_digests')==expected and expected):
+     r['reason']=str(assessment.get('reason') or r['reason'])[:600]
+     r['details']=str(assessment.get('details') or r['details'])[:3000]
+
+   except (OSError,ValueError,TypeError):r['reason']='Scanner held for image security review; review evidence is unavailable. No scan readiness is assumed.'
+  return r
+ if fresh and g and (g.get('template') or g.get('status')!='running'):r.update(status='stopped',status_label='Host off',reason='Start this host through its normal machine controls when needed.',openable=False);return r
+ if spec.get('access')=='MON local only' and spec.get('address') in ('127.0.0.1','::1'):
+  r.update(status='internal',status_label='MON local only',reason='This service binds to MON loopback by design and is not probed from Phoenix.',openable=False)
+  return r
+ if spec.get('environment')=='Sandbox':
+  r.update(status='isolated',status_label='Sandbox path',reason='Phoenix has no direct route into this compartment. Use the authorized Sandbox path; service health is assessed separately.',openable=bool(spec.get('url')))
+  return r
+ r['openable']=bool(spec.get('url'))
+ try:
+  with socket.create_connection((spec['address'],int(spec['port'])),timeout=1.5):pass
+  r.update(reachable=True,status='reachable',status_label='Reachable',reason='TCP listener reached from Phoenix; not a full application test.')
+ except OSError:r.update(reachable=False,status='unreachable',status_label='Not reached',reason='Not reachable from Phoenix; your authorized VPN path may differ.');return r
+ if not spec.get('url') or urllib.parse.urlsplit(spec['url']).scheme not in ['http','https']:return r
+ try:
+  req=urllib.request.Request(spec['url'],method='GET',headers={'User-Agent':'Phoenix-Service-Directory/1'})
+  with opener.open(req,timeout=2.5) as response:code=response.status
+ except urllib.error.HTTPError as e:code=e.code
+ except (ssl.SSLError,urllib.error.URLError) as e:
+  why=e.reason if isinstance(e,urllib.error.URLError) else e
+  if isinstance(why,ssl.SSLError):r.update(status='tls-unverified',status_label='TLS trust unverified',reason='TCP reached, but this collector could not verify the certificate chain and hostname.')
+  else:r.update(reason='TCP reached; HTTP response not confirmed.')
+  return r
+ except (OSError,TimeoutError):r.update(reason='TCP reached; HTTP response timed out.');return r
+ r['http_status']=code;r['tls_verified']=spec['url'].startswith('https://')
+ if code in [401,403]:r.update(status_label='Sign-in required' if code==401 else 'Access restricted',reason='HTTP '+str(code)+' from the service; no credentials supplied.')
+ elif code>=500:r.update(status='degraded',status_label='Needs attention',reason='Service returned HTTP '+str(code)+'.')
+ else:r.update(reason='HTTP '+str(code)+' received; application sign-in and use remain separate.')
+ return r
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:services=list(pool.map(check,catalog['services']))
+result={'available':True,'observed_at':now,'services':services,'inventory_current':fresh,'probe_scope':'Configured endpoints only, from Phoenix; no credentials or broad port scans','secrets_included':False};target=OUTPUT;temp=target.with_name(target.name+'.'+str(os.getpid())+'.tmp');temp.write_text(json.dumps(result,indent=2));temp.chmod(0o644 if target==STATE/'services-current.json' else 0o640);temp.replace(target)
+print(json.dumps({'service_count':len(services),'reachable':sum(s['reachable'] is True for s in services),'held':sum(s['status']=='held' for s in services),'off':sum(s['status']=='stopped' for s in services),'observed_at':now}))
