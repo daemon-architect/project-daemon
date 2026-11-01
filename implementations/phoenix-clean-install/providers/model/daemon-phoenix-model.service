@@ -1,0 +1,35 @@
+[Unit]
+Description=Phoenix evidence model, read-only fresh-controller provider
+After=network-online.target
+[Service]
+Type=oneshot
+User=phoenix-model
+Group=phoenix-web
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-phoenix-model
+StateDirectory=phoenix-model
+StateDirectoryMode=0750
+UMask=0027
+TimeoutStartSec=20
+MemoryMax=96M
+CPUQuota=10%
+Nice=10
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/phoenix-model
+InaccessiblePaths=-/opt/daemon/secrets -/opt/daemon/phoenix/auth.json -/opt/daemon/phoenix/broker-auth
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=192.168.80.1/32
+IPAddressAllow=192.168.80.10/32
+IPAddressAllow=192.168.80.23/32
+IPAddressAllow=192.168.70.26/32

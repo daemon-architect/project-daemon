@@ -81,6 +81,10 @@ Then verify the real installed service: trusted hostname/TLS, successful configu
 
 This installer targets a fresh host and refuses an existing installation. Keep the existing production controller intact until acceptance. If the candidate fails, stop its API, preserve a bounded nonsecret failure receipt and remove only the owned candidate VM after a graceful stop. Do not apply fresh-host cleanup instructions to an established production controller. Production overlays require their own code/unit/configuration checkpoint and coherent rollback.
 
+## Reconstruct the data providers
+
+[Evidence model: exact source, fresh service identity, native schedule and upstream contracts](providers/model/README.md). The model is a separate installation after the base and local brokers; upstream producers and operational-provider acceptance remain separate.
+
 ## Current verification limits
 
 The [exact Git-sourced installation](verification-git-current.json) passed 13 native base checks, nine local broker checks and six real browser workspaces. All 92 installed source files matched the remote Git package; vendor assets and root-owned source permissions passed. The temporary guest and its credential-bearing seed were removed gracefully. The receipt identifies the exact current tested source commit, including the reconciled recovery inventory. External production providers, historical NAS-data recovery and every operational action are separate tests. See the dated receipts; do not promote this package to complete whole-environment rebuildability on the strength of a healthy web page.

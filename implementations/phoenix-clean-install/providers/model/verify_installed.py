@@ -1,0 +1,22 @@
+#!/usr/bin/python3
+"""Native checks for a fresh model with intentionally unprovisioned inputs."""
+import hashlib,json,os,pathlib,pwd,subprocess,time
+B=pathlib.Path(__file__).resolve().parent
+def props(unit):
+ raw=subprocess.check_output(['systemctl','show',unit,'-p','ActiveState','-p','UnitFileState','-p','NextElapseUSecRealtime','-p','User','-p','Group'],text=True)
+ return dict(x.split('=',1) for x in raw.splitlines() if '=' in x)
+def main():
+ rows=[]
+ def check(name,ok):rows.append({'name':name,'passed':bool(ok)})
+ manifest=json.loads((B/'SOURCE-PROVENANCE.json').read_text())['files'];check('All seven installed source hashes match reviewed Git inputs',all(hashlib.sha256(pathlib.Path(r['destination']).read_bytes()).hexdigest()==r['sha256'] and pathlib.Path(r['destination']).stat().st_uid==0 and not pathlib.Path(r['destination']).stat().st_mode&0o022 for r in manifest))
+ unit=props('daemon-phoenix-model.service');timer=props('daemon-phoenix-model.timer');check('Dedicated unprivileged model identity and web reader group',unit['User']=='phoenix-model' and unit['Group']=='phoenix-web' and pwd.getpwnam('phoenix-model').pw_uid>0)
+ next_at=float(subprocess.check_output(['date','--date',timer['NextElapseUSecRealtime'],'+%s'],text=True));check('Native calendar timer enabled with a future deadline',timer['ActiveState']=='active' and timer['UnitFileState']=='enabled' and next_at>time.time())
+ script="import json,sys,time;sys.path.insert(0,'/opt/daemon/phoenix/api');import environment_api;v=environment_api.payload();print(json.dumps({'available':v['available'],'stale':v['stale'],'sources':v['sources'],'actions_enabled':v['limits']['actions_enabled'],'observed_at':v['observed_at']}))";p=subprocess.run(['runuser','-u','phoenix-web','--','python3','-B','-c',script],capture_output=True,text=True,check=True,timeout=20);data=json.loads(p.stdout);check('Actual API reader can read fresh model without root',data['available'] is True and data['stale'] is False);check('Eleven absent upstream sources remain explicitly unknown',len(data['sources'])==11 and all(x['status']=='unknown' for x in data['sources']));check('Model grants no operational actions',data['actions_enabled'] is False)
+ state=pathlib.Path('/var/lib/phoenix-model');check('Model output is readable but not writable by web group',state.stat().st_uid==pwd.getpwnam('phoenix-model').pw_uid and state.stat().st_mode&0o777==0o750 and (state/'current.json').stat().st_mode&0o777==0o640)
+ old=data['observed_at'];deadline=time.monotonic()+70
+ while time.monotonic()<deadline:
+  if json.loads((state/'current.json').read_text()).get('observed_at',0)>old:break
+  time.sleep(1)
+ check('A later run occurs through the native timer without a manual refresh',json.loads((state/'current.json').read_text()).get('observed_at',0)>old)
+ print(json.dumps({'observed_at':time.time(),'passed':all(x['passed'] for x in rows),'checks':rows,'scope':'Real installed model and API reader on a NIC-free fresh controller, with missing upstream producers. Not end-to-end producer or operational-action acceptance.'}));assert all(x['passed'] for x in rows)
+if __name__=='__main__':main()
