@@ -87,7 +87,7 @@ This installer targets a fresh host and refuses an existing installation. Keep t
 
 ## Current verification limits
 
-The [exact Git-sourced installation](verification-git-current.json) passed 13 native base checks, nine local broker checks and six real browser workspaces. All 92 installed source files matched the remote Git package; vendor assets and root-owned source permissions passed. The temporary guest and its credential-bearing seed were removed gracefully. The receipt identifies the exact current tested source commit, including the reconciled recovery inventory. External production providers, historical NAS-data recovery and every operational action are separate tests. See the dated receipts; do not promote this package to complete whole-environment rebuildability on the strength of a healthy web page.
+The [model-inclusive exact-Git installation](providers/model/verification-20261101.json) passed 31 native base/broker/model checks and six real browser workspaces. All 100 installed core/model source files matched Git; vendor assets and root-owned source permissions passed. A graceful reboot proved automatic service return without manual starts, with acceptance repeated on the new boot. The temporary guest and its credential-bearing seed were removed. The receipt identifies the exact tested source commit. The [earlier base-only receipt](verification-git-current.json) retains its original date and commit. External production providers, historical NAS-data recovery and every operational action are separate tests. See the dated receipts; do not promote this package to complete whole-environment rebuildability on the strength of a healthy web page.
 
 ## Verify the installed candidate
 

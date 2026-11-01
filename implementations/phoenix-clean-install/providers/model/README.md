@@ -47,7 +47,7 @@ Four source-defined management TCP probes run at most once every two minutes. Th
 
 ## Acceptance, failure and rollback
 
-At publication time, the nine evidence-contract tests pass; fresh native installation remains pending until a dated receipt is added. No operational provider acceptance is claimed. Production's current model is a separate observed deployment.
+The [exact-Git cold installation](verification-20261101.json) passed 31 native base/broker/model checks and six real browser workspaces. All 100 core/model source files and pinned console assets matched Git. A real graceful reboot proved automatic API, broker, model and case recovery without manual starts; the acceptance checks passed again on the new boot. The owned guest and its credential-bearing seed were removed. Nine focused model/correlation tests also pass. Production's current model and upstream operational-provider acceptance remain separate.
 
 Stop on a source digest mismatch, inaccessible source snapshot, output unreadable by the web identity, missing/frozen timer deadline or any missing source reported as current. Keep read-only mode until each upstream producer and operational authority has its own acceptance. Do not copy populated state, keys or credentials from a running controller into Git to fill a missing reconstruction input.
 
