@@ -1,0 +1,38 @@
+import pathlib,json,time,subprocess,os
+p=pathlib.Path('/opt/daemon/state/phoenix/caladan-network-current.json')
+try:
+ r=subprocess.run(['ssh','-F','/dev/null','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile=/opt/daemon/secrets/caladan-network-known-hosts','-o','HostKeyAlias=192.168.80.103','-o','IdentitiesOnly=yes','-o','ConnectTimeout=5','-i','/opt/daemon/secrets/caladan-network-observer','truenas_admin@192.168.80.13'],capture_output=True,text=True,timeout=12)
+ assert r.returncode==0 and len(r.stdout)<16384
+ d=json.loads(r.stdout);assert d.get('available') and isinstance(d.get('members'),list)
+ try:previous=json.loads(p.read_text()).get('migration',{})
+ except Exception:previous={}
+ m=d.get('migration',{})
+ if m.get('available') and m.get('task_state')=='RUNNING' and m.get('recovery_phase')!='production_recovery':
+  import cumulative_progress
+  try:
+   cfg=json.loads(pathlib.Path('/opt/daemon/state/phoenix/migration-progress-config.json').read_text())
+   source_code=pathlib.Path('/usr/local/sbin/cumulative_progress.py').read_text()+"\nprint(json.dumps(sender_sample("+repr(cfg['target'])+")))"
+   result=subprocess.run(['ssh','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=5','root@'+cfg['source_host'],'python3 -'],input=source_code,capture_output=True,text=True,timeout=10)
+   sample=json.loads(result.stdout) if result.returncode==0 else {'available':False}
+   cumulative_progress.enrich(m,previous,cfg,sample)
+  except Exception:
+   m['cumulative_progress']={'available':False,'reason':'Cumulative stream observation unavailable'}
+   m['progress']={k:v for k,v in m.get('progress',{}).items() if k not in ['bytes_sent','bytes_total']}
+
+ if m.get('available'):
+  changed=m.get('tasks')!=previous.get('tasks') or m.get('progress')!=previous.get('progress') or m.get('task_state')!=previous.get('task_state')
+  m['last_progress_at']=time.time() if changed else previous.get('last_progress_at',time.time())
+
+except Exception:
+ try:d=json.loads(p.read_text())
+ except Exception:d={}
+ d.update(available=False,reason='Caladan link observation unavailable; retained values are not current.')
+
+try:
+ r=subprocess.run(['ssh','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=5','root@192.168.80.11','python3 -'],input="import pathlib,json,time\np=pathlib.Path('/var/lib/daemon/arrakis-local-encryption/current.json')\nd=json.loads(p.read_text())\nallowed=['state','phase','observed_at','started_at','completed','total','current_root','dataset_index','written_stream_bytes','current_allocation_bytes','production_paths_changed','cutover_approved','finished_at','stopped_at','error_type']\nr={k:d[k] for k in allowed if k in d};r.update(available=True,checked_at=time.time());q=pathlib.Path('/var/lib/daemon/arrakis-local-encryption/acceptance-watcher.json')\nif q.exists():\n a=json.loads(q.read_text());r['acceptance_state']=a.get('state');r['acceptance_observed_at']=a.get('observed_at')\nprint(json.dumps(r))\n",capture_output=True,text=True,timeout=10)
+ assert r.returncode==0
+ d['local_encryption_copy']=json.loads(r.stdout)
+except Exception:
+ d['local_encryption_copy']={'available':False,'checked_at':time.time()}
+
+d['attempted_at']=time.time();t=p.with_suffix('.tmp');t.write_text(json.dumps(d));t.chmod(0o640);os.replace(t,p)

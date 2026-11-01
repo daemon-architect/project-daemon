@@ -32,3 +32,8 @@ The previous checker required scheduled PASS while native jobs were copying, the
 [Deployment and rollback commands](SCHEDULE-REPAIR.md) · [Sanitized live and browser evidence](verification-scheduled-window-20261101.json) · [Exact observer adapter](migration_status.py) · [Phoenix source](../phoenix-clean-install/payload/opt/daemon/phoenix-next/web/command.js)
 
 Phoenix R69.11 displays the recovery state, expected snapshot, active/completed jobs, missing count, deadline and failure category under **Source status → Caladan link observation**. The obsolete claim that original unencrypted datasets remain has been removed. Native metadata acceptance, application restore acceptance and historical evidence remain separate.
+
+
+## Production progress follow-up — 1 November 2026
+
+[Actual phase-aware observer/collector, dependency, execution-path tests, deployment and rollback](native-progress/README.md) remove the old migration estimator from current recovery. The batch finished without interruption. [Native and metadata acceptance](native-progress/verification-20261101.json) is separately dated and does not claim application restore readiness.
