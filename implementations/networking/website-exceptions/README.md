@@ -4,7 +4,7 @@
 
 Approved websites can use the ISP path when a shared VPN exit interferes with access. The existing Wi-Fi-only IPv4 TCP/UDP 443 rule selects the bounded external destination table before the normal Proton rule. Management/WireGuard access, other networks, NAT and the media fail-closed path are outside this exception.
 
-On 1 November, Infinite Campus and observed vendor login hosts were added. Current answers were verified in the live table and a later automatic refresh passed without a DNS or firewall restart. No user login, account change or authentication bypass was performed. School-specific names and client traffic remain local. [Actual acceptance](verification-20261101.json).
+On 1 November, approved websites and their observed login hosts were added. Current answers were verified in the live table and a later automatic refresh passed without a DNS or firewall restart. No user login, account change or authentication bypass was performed. Actual website identities and client traffic remain local. [Actual acceptance](verification-20261101.json).
 
 ## Source and prerequisites
 
@@ -14,7 +14,7 @@ The worker needs the existing OPNsense Python 3 runtime, `dns.resolver`, `pfctl`
 
 ## Add an approved site
 
-Prepare a root-only JSON hostname list outside Git, using [the example](hosts.example.json). Include the actual district login hostname when applicable; the public vendor home page and district portal can use different hosts. Supply the exact hostname, not a URL, wildcard, IP or credential. Preserve all existing approved entries.
+Prepare a root-only JSON hostname list outside Git, using [the example](hosts.example.json). Include the actual login hostname when applicable; a website home page and login portal can use different hosts. Supply the exact hostname, not a URL, wildcard, IP or credential. Preserve all existing approved entries.
 
 ```sh
 sha256 -q /usr/local/sbin/daemon-website-exceptions-refresh
@@ -36,3 +36,7 @@ Existing established sessions can retain their earlier route. Close and reopen t
 To roll back, checkpoint current approved inputs, wait for the existing refresh lock, verify the exact deployed worker digest, and restore the matching worker/cache/address files with prior ownership and modes. Replace only this external table from its checkpointed address file, then verify the original rule and the next scheduled refresh. No whole-configuration restore or broad state flush is needed.
 
 The portable hostname helper has four source-input tests; its exact CLI entry point has not yet been executed on production. The live bounded change and later native refresh are verified separately in the dated receipt.
+
+## Destination privacy
+
+Website choices are protected local input. Publish the shared mechanism and explicit placeholders, never actual approved websites, domains, identifying branch/PR text or screenshots. See [publication rules and historical-source limits](PRIVACY.md).
