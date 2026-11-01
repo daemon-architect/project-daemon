@@ -102,8 +102,25 @@ For an existing-install rollback, let the current service finish, stop only its 
 
 Fresh-candidate rollback disables only this provider's timer, waits for its current service, verifies all owned source/unit/link paths and retains the failure receipt before removing the owned candidate through its independent cleanup lifecycle. It is not permission to delete production state.
 
-## Verification status
+## Dated acceptance
 
-Prepared implementation: 39 focused functional/transport/policy/upgrade tests and actual in-memory 32-check preflight passed. Fresh exact-Git installation, actual candidate reboot/cleanup, live guarded upgrade, later natural cycles and deployed UI acceptance are pending their dated receipts. Earlier functional receipts retain their original production scope; this source revision does not claim full environment reconstruction or sustained unattended acceptance.
+[Corrected exact-Git lifecycle](verification-clean-20261101.json) passed 88 native checks, all 103 application and three functional source hashes, actual configured activation, real reboot, natural configured postboot writes, six workspaces plus Networks, and graceful owned guest/seed removal. Configured probes used generated candidate-only keys and unreachable fixture peers; every failure remained visible. Base/unconfigured and post-activation checks are explicitly dated as different phases.
 
-The first staged build did not exercise a configured write; subsequent live verification caught the legacy 0644 writer mode. The corrected worker writes 0640, with a real-write regression. [Isolated configured verification](verify_configured_isolated.py) now exercises the installed activation and actual negative observations with candidate-only keys before and after boot. It refuses a NIC or non-read-only deployment; no production credential or synthetic passing health is used. Final dated acceptance remains pending.
+[Production acceptance](verification-deployed-20261101.json) passed the unchanged 32-check cohort under the explicit pinned transport, native sandbox/peer policy, a later natural cycle, root/web-group 0640 output, web credential denial, the independent guardian and actual desktop/mobile evidence. A non-peer was reachable before and after but refused inside the native policy; no SSH authentication was attempted in that negative control. [Reviewed live images](SCREENSHOTS.md).
+
+The first unconfigured build did not exercise a configured write. Later live verification caught the old 0644 writer mode; it was corrected and protected by a real-write regression. [Configured isolated verification](verify_configured_isolated.py) now exercises real activation and generated output before/after boot and refuses a NIC or non-read-only deployment. Forty-two focused tests, canonical equality and both repository documentation checks pass. No application/API restart, new key/authorization or native cadence change was needed.
+
+Fresh authenticated upstream activation, full operational-provider authority, whole-environment rebuilding and sustained unattended operation are still separate acceptance work. These component results do not establish a complete environment rebuild or clear security findings.
+
+## Restoring the first transport checkpoint
+
+The online controller checkpoint completed before the writer-mode correction. Its five-copy retention and native completion are verified; exact archive source bytes and a new full restore were not tested. If restoring that first revision, deploy the reviewed corrected source through [the narrow roll-forward command](upgrade_writer_mode.py), then wait for the next native cycle and run `verify_live.py`:
+
+```sh
+sudo python3 -B upgrade_writer_mode.py
+sudo python3 -B verify_live.py --not-before '<ACTUAL_ROLL_FORWARD_EPOCH_SECONDS>'
+```
+
+The command accepts only the known first worker digest or an already-current source, touches only its source and generated file mode, and preserves timestamps, keys, configuration and application state. Unknown source stops the change. This avoids treating an earlier VM checkpoint as containing later source changes.
+
+For an independent online checkpoint, use a unique native oneshot and `systemd-run --no-block` with the existing reviewed `vzdump` snapshot/zstd/five-copy/64 MiB/s policy. Observe the native unit until `Result=success`, `ExecMainStatus=0`, `SubState=exited` and `MainPID=0`; then inspect the actual newest archive/retention metadata before stopping only that finished oneshot. A waiting CLI timeout is not proof of job failure; inspect before any retry.
