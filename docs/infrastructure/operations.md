@@ -13,11 +13,11 @@ For OS and application patching, see the [system-update register](system-updates
 
 | Owner | Job / purpose | Recorded cadence | Gates, outcome and scope |
 |---|---|---|---|
-| RelayX | `daemon-relayx-health` | Every five minutes | Link/counter/resource observations; in-memory baseline resets on boot; Observer v2 discovers configured Ethernet bond members; fourteen ports and all six Caladan/Forge-02 members accepted through indexing and Phoenix; [source, units and runbook](../../implementations/relayx-health/README.md) |
+| RelayX | `daemon-relayx-health` | Every five minutes | Link/counter/resource observations; in-memory baseline resets on boot; Observer v2 discovers configured Ethernet bond members; read the current configured-member receipts rather than treating provisioning-era port counts as live topology; [source, units and runbook](../../implementations/relayx-health/README.md) |
 | CTRL | `daemon-defense-health.timer` | Every five minutes; canary once per hour | Indexed canary correlation, switch receipt freshness and sensor capture-drop deltas |
 | Enterprise Linux endpoints | `daemon-coverage-guard.timer` | Five minutes, up to sixty seconds jitter | Identity-bound Wazuh checks; limited repairs; thirty-minute cooldown; maximum three daily attempts; maintenance holds |
 | CTRL | `daemon-enterprise-vulnerability-monitor.timer` | Daily 05:15, up to fifteen minutes jitter | Fresh scanner database, valid package enumeration, bounded sequential assessment and thirty-day results retention |
-| Forge | `daemon-restore-verification.timer` | Daily eligibility at 13:15 plus jitter; MON test due after thirty days | Resource/task gates, isolated NIC-free boot, local service checks and ownership-checked cleanup; no boot catch-up |
+| Forge | `daemon-enterprise-restore.timer` and `daemon-enterprise-restore-guard.timer` | Rotation eligibility at 00:15 Eastern daily; independent expiry guard every minute | Four-profile weekly rotation, resource/task admission, NIC-free acceptance and ownership-checked cleanup; [observer contract and rollback](../../implementations/restore-schedule-contract/README.md) |
 | Caladan | Disk health and maintenance | Provisioning: health every fifteen minutes; weekly short tests; monthly extended tests; weekly scrub policy | Native task state and actual drive/controller support must be checked; provisioning schedule is historical |
 | Caladan | Dataset snapshots | Provisioned hourly/daily/weekly/monthly tiers; later workload-specific retention | Media, backups and expiring archives have distinct policies; snapshots can retain logically deleted data |
 | Caladan / migration | Transfer safety guard | Every minute | Pool, capacity and transfer safety; dashboard failures; does not authorize cutover |
@@ -78,3 +78,7 @@ Related: [Infrastructure index](README.md) · [Security services](security.md) �
 ## Keep observation running during maintenance
 
 Use the [collector autonomy runbook](../../implementations/monitoring/collector-autonomy/README.md) for the current registry, producer deadlines, guardian supervision, independent MON checks, update readiness and rollback. Do not re-enable obsolete dated recovery writers or erase real integrity findings. The existing watchdog/exporter are reused; no new VM or listener is needed.
+
+## Restore observer contract — 1 November 2026
+
+The retired monthly timer is intentionally disabled. The separate controller registry must require the current rotation and independent guard instead; [bounded reconciliation and acceptance](../../implementations/restore-schedule-contract/README.md) preserve every other requirement and keep integrity findings distinct from workflow failures. No native restore schedule, executor or baseline is changed.

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "target": "FORGE-01",
+  "retired_required_timer": "daemon-restore-verification.timer",
+  "required_current_timers": [
+    "daemon-enterprise-restore.timer",
+    "daemon-enterprise-restore-guard.timer"
+  ],
+  "native_schedule_changes_permitted": false,
+  "integrity_baseline_changes_permitted": false,
+  "other_target_and_service_requirements_preserved": true
+}
