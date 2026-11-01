@@ -1,0 +1,22 @@
+"""Read-only observer for an independently owned, bounded isolated restore."""
+import json,pathlib,subprocess,time
+ROOT=pathlib.Path('/var/lib/daemon/enterprise-restore-assurance');started=time.time();target=ROOT/'inventory-identity-recovery-current.json'
+expected_public=EXPECTED_PUBLIC_IDENTITY
+probe_source=PROBE_SOURCE
+probe="import json;namespace={'__name__':'isolated_identity_probe'};exec(compile("+repr(probe_source)+",'reviewed_identity_probe','exec'),namespace);print(json.dumps(namespace['verify']("+repr(expected_public)+")))"
+result={'passed':False,'observed_at':started,'scope':'Current identity comparison in the owned NIC-free CTRL backup copy; no key material returned.'}
+while time.time()-started<4500:
+ try:
+  report=json.loads((ROOT/'active.json').read_text());owned_run=report.get('profile')=='ctrl' and report.get('source_vmid')==523 and report.get('started_at',0)>=started-10 and report.get('backup_created_at',0)>=MINIMUM_BACKUP_CREATED_AT
+  if owned_run and report.get('state') in ['booting','application_checks']:
+   cfg=json.loads(subprocess.check_output(['pvesh','get','/nodes/forge-01/qemu/9910/config','--output-format','json'],text=True,timeout=10));assert cfg.get('name')==report['test_name'] and cfg.get('description')=='enterprise-restore-assurance:'+report['run_id'] and not any(k.startswith('net') for k in cfg) and not int(cfg.get('onboot',0));q=subprocess.run(['qm','guest','exec','9910','--timeout','20','--','python3','-c',probe],capture_output=True,text=True,timeout=30)
+   if q.returncode==0:
+    response=json.loads(q.stdout)
+    if response.get('exitcode')==0 and not response.get('out-truncated'):
+     data=json.loads(response['out-data']);passed=data.get('key_material_returned') is False and all(value is True for key,value in data.items() if key!='key_material_returned');result.update(observed_at=time.time(),passed=passed,checks=data,backup_created_at=report['backup_created_at'],run_id=report['run_id'],network_interfaces=0,onboot=False);break
+    elif response.get('exitcode') is not None:
+     stderr=response.get('err-data','');result.update(observed_at=time.time(),reason='Identity probe exited unsuccessfully',guest_exit=response['exitcode'],error_categories=[x for x in ['FileNotFoundError','PermissionError','ValueError','KeyError','CalledProcessError','ModuleNotFoundError','SyntaxError'] if x in stderr]);break
+  if owned_run and report.get('finished_at'):result.update(observed_at=time.time(),reason='Owned restore finished before identity observation');break
+ except Exception as e:result['last_error_category']=type(e).__name__
+ time.sleep(2)
+tmp=target.with_suffix('.pending');tmp.write_text(json.dumps(result));tmp.chmod(0o600);tmp.replace(target)

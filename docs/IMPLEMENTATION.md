@@ -480,3 +480,8 @@ The [unprivileged inventory rebuild](../implementations/phoenix-clean-install/pr
 ## Recovery-window evidence repair
 
 [Actual rolling verifier, transactional installer, tests, observer adapter and commands](../implementations/rolling-recovery-retention/README.md) distinguish scheduled copying from failed recovery acceptance and retain explicit restore limits. The current Phoenix R69.11 source and provenance are in the clean-install package.
+
+
+## Atlas definitions and identity recovery — R69.12
+
+[Exact site schema, installer, renderer/build, tests and deployed views](../implementations/phoenix-clean-install/providers/network-definitions/README.md) · [Current protected-identity restore, publisher correlation, installation and rollback](../implementations/enterprise-runtime-acceptance/rotating-restores/IDENTITY-RECOVERY.md) · [Verified platform/resource inventory and collectors](../implementations/platform-inventory/README.md). Configuration, actual observation, protected-backup recovery and fresh-source installation have separate evidence; complete reconstruction remains in progress.

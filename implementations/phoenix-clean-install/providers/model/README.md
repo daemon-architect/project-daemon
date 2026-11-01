@@ -55,3 +55,6 @@ For rollback on the **new candidate only**, stop/disable `daemon-phoenix-model.t
 
 
 The verifier now waits at most five seconds for an elapsed calendar tick to roll forward; it still rejects disabled/frozen timers and requires a later real automatic run. Three regression tests cover those transitions. A candidate whose service provider has been deliberately configured uses `python3 verify_installed.py --expected-current-source services`; every other source must remain unknown. The [service-inclusive acceptance](../service-directory/verification-clean-20261101.json) retains the original rejected verifier result and identifies the corrected verifier source separately from installed application source. No production schedule was changed.
+
+
+The 1 November Atlas build exposed another real calendar transition: the native timer has an empty next-deadline field while its service is in `start-post`, even while model evidence advances. The read-only verifier now waits at most twelve seconds through an empty/due deadline; it still requires an active enabled timer, a real future deadline and a later actual automatic model run. Disabled/frozen/empty-forever deadlines fail. No deployed model schedule changed. The original rejection and subsequent corrected verifier acceptance are identified separately from the installed application revision.

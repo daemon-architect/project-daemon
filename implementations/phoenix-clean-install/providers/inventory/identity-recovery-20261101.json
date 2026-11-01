@@ -1,0 +1,34 @@
+{
+  "observed_at": 1793542969.9056997,
+  "restore": {
+    "profile": "ctrl",
+    "source_vmid": 523,
+    "state": "verified",
+    "started_at": 1793541875.6744108,
+    "backup_created_at": 1793505593,
+    "cleanup": "temporary_vm_removed",
+    "verified_at": 1793542599.2361677,
+    "finished_at": 1793542614.4697518,
+    "network_disconnected": true,
+    "onboot_disabled": true
+  },
+  "identity_recovery": {
+    "passed": true,
+    "observed_at": 1793542592.1740348,
+    "scope": "Current identity comparison in the owned NIC-free CTRL backup copy; no key material returned.",
+    "checks": {
+      "transport_configuration_valid": true,
+      "key_pair_matches": true,
+      "dedicated_non_login_identity": true,
+      "web_cannot_read_identity": true,
+      "consumer_link_preserved": true,
+      "dedicated_policy_restored": true,
+      "public_identity_matches_current": true,
+      "key_material_returned": false
+    },
+    "backup_created_at": 1793505593,
+    "network_interfaces": 0,
+    "onboot": false
+  },
+  "test_guest_present": false
+}

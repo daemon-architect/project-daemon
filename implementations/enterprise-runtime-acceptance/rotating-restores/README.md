@@ -80,3 +80,6 @@ A nonzero Wazuh status is not sufficient to reject its restored manager: the sou
 MON uses Grafana's actual configuration: bind address, port, HTTP/HTTPS, subpath, certificate DNS and trust root. Its HTTPS-only management listener must not be tested with a hardcoded loopback HTTP URL. The corrected source preflight passed with certificate verification. The first MON run had already loaded the old check; it was removed and retried with a fixed source copy. Do not apply a verifier update during a running test and then assume that process loaded it. Keep code updates between tests or explicitly record the fixed source used by that attempt.
 
 [Current deployed panel evidence](SCREENSHOTS.md) · [Actual VM shutdown dependency](shutdown/README.md). The JSON receipt is dated commissioning evidence, not a substitute for current Phoenix/native status.
+
+
+[Current controller identity recovery](IDENTITY-RECOVERY.md) adds exact native-run/backup correlation, corrected service-context key-pair checks, protected current-backup acceptance, publisher source, installation/rollback and real Phoenix desktop/mobile detail. The existing native rotation and expiry remain responsible for ownership, application checks and cleanup.

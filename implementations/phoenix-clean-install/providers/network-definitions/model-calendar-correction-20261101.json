@@ -1,0 +1,75 @@
+{
+  "scope": "First native model acceptance for exact installed application revision; retained before correction.",
+  "source_git_commit": "172b9356e9be3f76215220c5c1e7e93025b8d3cd",
+  "result": {
+    "passed": false,
+    "categories": [
+      "AssertionError"
+    ],
+    "receipt": {
+      "observed_at": 1793544002.1304672,
+      "passed": false,
+      "checks": [
+        {
+          "name": "All eight installed source hashes match reviewed Git inputs",
+          "passed": true
+        },
+        {
+          "name": "Dedicated unprivileged model identity and web reader group",
+          "passed": true
+        },
+        {
+          "name": "Native calendar timer enabled with a future deadline",
+          "passed": false
+        },
+        {
+          "name": "Actual API reader can read fresh model without root",
+          "passed": true
+        },
+        {
+          "name": "Upstream states match the explicitly configured source set",
+          "passed": true
+        },
+        {
+          "name": "Model grants no operational actions",
+          "passed": true
+        },
+        {
+          "name": "Model output is readable but not writable by web group",
+          "passed": true
+        },
+        {
+          "name": "Actual case post-step is readable and absent evidence stays unverified",
+          "passed": true
+        },
+        {
+          "name": "A later run occurs through the native timer without a manual refresh",
+          "passed": true
+        }
+      ],
+      "scope": "Real installed model and API reader on a NIC-free fresh controller, with missing upstream producers. Not end-to-end producer or operational-action acceptance."
+    }
+  },
+  "diagnosis": {
+    "now": 1793544061.7800493,
+    "units": {
+      "daemon-phoenix-model.timer": {
+        "NextElapseUSecRealtime": "",
+        "LastTriggerUSec": "Sun 2026-11-01 14:41:00 UTC",
+        "Result": "success",
+        "ActiveState": "active",
+        "SubState": "running",
+        "UnitFileState": "enabled"
+      },
+      "daemon-phoenix-model.service": {
+        "Result": "success",
+        "ActiveState": "activating",
+        "SubState": "start-post",
+        "UnitFileState": "static"
+      }
+    },
+    "model_observed_at": 1793544061.4874146
+  },
+  "correction": "Bounded twelve-second sampler allows an empty deadline only while waiting for an active enabled timer to advance; future deadline and later native output are still required. No installed timer/application change.",
+  "verifier_source_sha256": "6b01ac2e02d60956d188919e4202619805db9708b61089c4a251b30ed3e268fb"
+}

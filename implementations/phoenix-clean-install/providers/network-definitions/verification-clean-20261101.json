@@ -1,0 +1,651 @@
+{
+  "observed_at": 1793544685.5050504,
+  "source_git_commit": "172b9356e9be3f76215220c5c1e7e93025b8d3cd",
+  "source_git_archive_sha256": "ab8b7ae1019202bd40b54e525aaa6bb5a457521be0a5afa19dfd2db8c633ce42",
+  "scope": "Fresh exact-Git Debian installation with no NIC and automatic boot disabled. Static site configuration and genuine configured-negative service observations are distinct from live production providers. A real graceful candidate reboot returned native services and new model/case/service evidence; source integrity and real browser acceptance passed before owned cleanup.",
+  "native_check_count": 61,
+  "base": {
+    "observed_at": 1793544351.8553698,
+    "checks": [
+      {
+        "name": "Trusted TLS and anonymous session contract",
+        "passed": true
+      },
+      {
+        "name": "Anonymous protected read denied",
+        "passed": true
+      },
+      {
+        "name": "Installed protected password login succeeds",
+        "passed": true
+      },
+      {
+        "name": "Session cookie security flags",
+        "passed": true
+      },
+      {
+        "name": "UI and core evidence routes served",
+        "passed": true
+      },
+      {
+        "name": "Missing providers are not reported as available",
+        "passed": true
+      },
+      {
+        "name": "Read-only mutation denied /api/v1/operations",
+        "passed": true
+      },
+      {
+        "name": "Read-only mutation denied /api/v1/media/staging-action",
+        "passed": true
+      },
+      {
+        "name": "Read-only mutation denied /api/v1/tools/run",
+        "passed": true
+      },
+      {
+        "name": "Operational session denied /console",
+        "passed": true
+      },
+      {
+        "name": "Operational session denied /terminal",
+        "passed": true
+      },
+      {
+        "name": "Operational session denied /api/v1/ssh-launcher",
+        "passed": true
+      },
+      {
+        "name": "Unprivileged hardened service identity",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "routes": [
+      {
+        "path": "/",
+        "http_status": 200,
+        "response_bytes": 10620
+      },
+      {
+        "path": "/next/command.js",
+        "http_status": 200,
+        "response_bytes": 290192
+      },
+      {
+        "path": "/next/command.css",
+        "http_status": 200,
+        "response_bytes": 70428
+      },
+      {
+        "path": "/next/api.js",
+        "http_status": 200,
+        "response_bytes": 4914
+      },
+      {
+        "path": "/next/assurance.js",
+        "http_status": 200,
+        "response_bytes": 8081
+      },
+      {
+        "path": "/next/assurance.css",
+        "http_status": 200,
+        "response_bytes": 1449
+      },
+      {
+        "path": "/next/environment.js",
+        "http_status": 200,
+        "response_bytes": 52333
+      },
+      {
+        "path": "/next/environment.css",
+        "http_status": 200,
+        "response_bytes": 7405
+      },
+      {
+        "path": "/next/investigation.js",
+        "http_status": 200,
+        "response_bytes": 6857
+      },
+      {
+        "path": "/api/v1/session",
+        "http_status": 200,
+        "response_bytes": 95
+      },
+      {
+        "path": "/api/v1/inventory",
+        "http_status": 200,
+        "response_bytes": 1881,
+        "unconfigured_is_unavailable": true
+      },
+      {
+        "path": "/api/v1/services",
+        "http_status": 200,
+        "response_bytes": 23463
+      },
+      {
+        "path": "/api/v1/operations",
+        "http_status": 200,
+        "response_bytes": 2073
+      },
+      {
+        "path": "/api/v1/environment",
+        "http_status": 200,
+        "response_bytes": 52698
+      },
+      {
+        "path": "/api/v1/functional-health",
+        "http_status": 200,
+        "response_bytes": 58,
+        "unconfigured_is_unavailable": true
+      },
+      {
+        "path": "/api/v1/restore-assurance",
+        "http_status": 200,
+        "response_bytes": 58,
+        "unconfigured_is_unavailable": true
+      },
+      {
+        "path": "/api/v1/reminders",
+        "http_status": 200,
+        "response_bytes": 45
+      },
+      {
+        "path": "/api/v1/security/improvements",
+        "http_status": 200,
+        "response_bytes": 19
+      },
+      {
+        "path": "/api/v1/updates/internet",
+        "http_status": 404,
+        "response_bytes": 102
+      },
+      {
+        "path": "/api/v1/tools",
+        "http_status": 200,
+        "response_bytes": 2938
+      },
+      {
+        "path": "/api/v1/soc/coverage",
+        "http_status": 200,
+        "response_bytes": 14
+      },
+      {
+        "path": "/api/v1/media/pipeline",
+        "http_status": 200,
+        "response_bytes": 32
+      }
+    ],
+    "source_hashes": {
+      "phoenix/api/request_intake.py": "5a305bac5db0028e98e0de250ebf84e3b813c1ab53c445fc41f8e08cddfaac9c",
+      "phoenix/api/lab_recovery.py": "c05eb3de86b457d577bac4180b21d5d20bd60c7f36601c8ae1a667980ec40d40",
+      "phoenix/api/staging_broker.py": "cc416cbb1ce1754c40bde66532e86b78ed3faa050cd89538c076f6edec84b5b7",
+      "phoenix/api/exercise_api.py": "8d252caf5180fa3b81f7341a02d828298ce84442627261043f6f78b87bec9c9b",
+      "phoenix/api/staging_action.py": "e4e2a33e866c6cd422ce210cda227d6548b7ba12902cc77484c6b715b2bc1618",
+      "phoenix/api/environment_api.py": "dd28df6f2ce8c3da85d0dd843576485964aeaf46deccce3d4bac3545bb1c134a",
+      "phoenix/api/infrastructure_inventory.py": "d32de409fdf22e330e5c459d179fb2f6bbf58b4c80d90ee43206379572be80b1",
+      "phoenix/api/operations.py": "0b00758cc89bdc082ba668f069e1ea6deb8ad0c0391add5fa04fbef3e7820e5e",
+      "phoenix/api/evidence_time.py": "e8808c5cbcfb3cd17d86ae6700997d040426e68205e0c9a57fb04ff817796828",
+      "phoenix/api/secure_transport.py": "92551deb10211d76a93d4321dd0bae0cd22bbde322f061000104c1cd2378d1f2",
+      "phoenix/api/argus_read.py": "f5cc814c959d87706abe01c62b6835c287767e89655a3ca049f86147723b15b5",
+      "phoenix/api/encrypted_cleanup_action.py": "9f2004aa6048b0cb60f0066e205ab31c5318c9acf4236bed9a9d4f8a4864d4f8",
+      "phoenix/api/delivery_check_action.py": "ab5dfafcd969c601f145dcd88c0ab084ca69b3c3aac36d3ffb1d73533ad2e692",
+      "phoenix/api/guest_console.py": "51eb69be216050dd92c4ecd69a0dd9f38ad59304ee9ad868ef77ab87b211b705",
+      "phoenix/api/traffic.py": "29e1754d127c2a4ab299d57a731cbd9f0fc3f4eab49ff94a25a5628487a896cb",
+      "phoenix/api/proton_profile.py": "d86605df16df986e37f16948ad7ff63126c8849bf92774fc4cc4722359306602",
+      "phoenix/api/broker_auth.py": "9f3d551af1f1c6c42ea4b2bb9e92e60e64adec1affbec13f15999e221a0c1cf3",
+      "phoenix/api/operation_audit.py": "d8e2145b15e16b75f90b28652fc8ce34ae4055658ecacbf0109cc29fb68b9298",
+      "phoenix/api/server.py": "b46bcd9059900e6f115680b0ed188f8676a2592fac68f0cce36b36b11e6a0d93",
+      "phoenix/api/soc_api.py": "562f4ad07f795cc8803b35b6d6e147d5884ef569c51f1963808095f52f40b425",
+      "phoenix/api/session_auth.py": "5d5f7afd4b8b09ca468040c59cf902dacd1e909180fb49613fd1f1ba5588970f",
+      "phoenix/api/tools_api.py": "476eb488b8da149d329c2a0591a4464fc6c841fde244e9c588c47a2e5882d129",
+      "phoenix/api/site_bindings.py": "0d9c324ee42ce9926868f066b52e6542b2b5e55304cf42a6b336ed3d87a1939b",
+      "phoenix/api/inventory_transport.py": "e95b203816b69093a512ebb3eb10ea1d15bac62a304728d814b168101a8ef4fc",
+      "phoenix/api/proton_location.py": "dcd4458a330dd5d20275a2246520e0ed330d2b115ab1fac958bf69b48a6f7e00",
+      "phoenix/api/guest_terminal.py": "5427acb548b98f7e483f6197ceac387d3cc845341196a130241a3a4786a8f43e",
+      "phoenix/api/reminders.py": "7184fc1be956137cacaf876edc8b1dcb325c725fccd2fc23d6c26d0f84e9f984",
+      "phoenix/api/shodan_lookup.py": "d17d6344a05d1b11cf4e994c088bb301b6bba5661248a472cac5cabcdc796e01",
+      "phoenix/api/proton_api.py": "69ec3f3c580d9b2f181470224829504c46d4763c7c1cc3810e512460f2a30f8e",
+      "phoenix/api/alert_details.py": "fde3527aebc100bfbd81d03bdc64df96dd6c413eb3b8a185507fac47aedbbefd",
+      "phoenix/api/staging_client.py": "9f671afbd020c9cf763792d667a34b57347191562788c32473606946858285e8"
+    },
+    "scope": "Fresh Debian 13 VM, no NICs; installed source/UI, generated protected session material, configured-password login, trusted local test TLS, unavailable-provider behavior and denied operations. Production providers, brokers and whole-environment reconstruction remain separate."
+  },
+  "brokers": {
+    "observed_at": 1793544353.6027305,
+    "checks": [
+      {
+        "name": "terminal denies incorrect token",
+        "passed": true
+      },
+      {
+        "name": "terminal accepts identity but denies invalid operation",
+        "passed": true
+      },
+      {
+        "name": "terminal transport process active",
+        "passed": true
+      },
+      {
+        "name": "console denies incorrect token",
+        "passed": true
+      },
+      {
+        "name": "console accepts identity but denies invalid operation",
+        "passed": true
+      },
+      {
+        "name": "console transport process active",
+        "passed": true
+      },
+      {
+        "name": "Staging socket rejects unsupported action",
+        "passed": true
+      },
+      {
+        "name": "Staging socket denies unrelated OS identity",
+        "passed": true
+      },
+      {
+        "name": "No external provider mapping configured",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "scope": "Actual installed loopback brokers and Unix socket: process readiness, token boundaries, invalid-operation denial and OS peer access. No console/terminal session, media action, external provider query or production operation was created."
+  },
+  "model_and_cases": {
+    "observed_at": 1793544391.8474522,
+    "passed": true,
+    "checks": [
+      {
+        "name": "All eight installed source hashes match reviewed Git inputs",
+        "passed": true
+      },
+      {
+        "name": "Dedicated unprivileged model identity and web reader group",
+        "passed": true
+      },
+      {
+        "name": "Native calendar timer enabled with a future deadline",
+        "passed": true
+      },
+      {
+        "name": "Actual API reader can read fresh model without root",
+        "passed": true
+      },
+      {
+        "name": "Upstream states match the explicitly configured source set",
+        "passed": true
+      },
+      {
+        "name": "Model grants no operational actions",
+        "passed": true
+      },
+      {
+        "name": "Model output is readable but not writable by web group",
+        "passed": true
+      },
+      {
+        "name": "Actual case post-step is readable and absent evidence stays unverified",
+        "passed": true
+      },
+      {
+        "name": "A later run occurs through the native timer without a manual refresh",
+        "passed": true
+      }
+    ],
+    "scope": "Real installed model and API reader on a NIC-free fresh controller, with missing upstream producers. Not end-to-end producer or operational-action acceptance.",
+    "verifier_source_sha256": "6b01ac2e02d60956d188919e4202619805db9708b61089c4a251b30ed3e268fb",
+    "verifier_scope": "Read-only verifier correction executed in memory. Installed application sources remain the exact identified Git revision."
+  },
+  "unconfigured_inventory": {
+    "observed_at": 1793544358.7016804,
+    "scope": "Fresh unconfigured provider plumbing, not an authenticated production RPC test.",
+    "passed": true,
+    "checks": [
+      {
+        "name": "Dedicated non-login inventory identity",
+        "passed": true
+      },
+      {
+        "name": "Nonroot process policy without capabilities",
+        "passed": true
+      },
+      {
+        "name": "Only owned output directory is writable",
+        "passed": true
+      },
+      {
+        "name": "Native timer enabled and active",
+        "passed": true
+      },
+      {
+        "name": "No production identity provisioned",
+        "passed": true
+      },
+      {
+        "name": "Legacy consumer resolves to dedicated output",
+        "passed": true
+      },
+      {
+        "name": "Missing provider remains unavailable to actual web reader",
+        "passed": true
+      },
+      {
+        "name": "Condition prevents unconfigured collection",
+        "passed": true
+      }
+    ]
+  },
+  "unconfigured_directory_preboot": {
+    "observed_at": 1793544007.9830747,
+    "passed": true,
+    "checks": [
+      {
+        "name": "Installed source matches exact reviewed Git",
+        "passed": true
+      },
+      {
+        "name": "Dedicated non-login identity",
+        "passed": true
+      },
+      {
+        "name": "Native unprivileged policy without capabilities",
+        "passed": true
+      },
+      {
+        "name": "Only owned output directory is writable",
+        "passed": true
+      },
+      {
+        "name": "Native calendar timer enabled and active",
+        "passed": true
+      },
+      {
+        "name": "No production catalog or egress peer configured",
+        "passed": true
+      },
+      {
+        "name": "Actual web reader sees unavailable data with preserved path",
+        "passed": true
+      },
+      {
+        "name": "Unit condition prevents unconfigured probes",
+        "passed": true
+      }
+    ],
+    "scope": "Fresh unconfigured source, identity, unit, timer and consumer boundaries. No endpoint discovery, application session or production probe."
+  },
+  "configured_directory_activation_preboot": {
+    "observed_at": 1793544163.6050358,
+    "passed": true,
+    "checks": [
+      {
+        "name": "Public activation uses exact staged service and current catalog",
+        "passed": true
+      },
+      {
+        "name": "Actual observer wrote a new post-activation observation",
+        "passed": true
+      },
+      {
+        "name": "Dedicated native identity owns the atomically written output",
+        "passed": true
+      },
+      {
+        "name": "No configured endpoint is falsely reported reachable",
+        "passed": true
+      },
+      {
+        "name": "Absent inventory does not label guests running",
+        "passed": true
+      },
+      {
+        "name": "Sandbox and held entries remain explicitly scoped",
+        "passed": true
+      },
+      {
+        "name": "Actual web identity can read the resulting snapshot",
+        "passed": true
+      },
+      {
+        "name": "Native configured process completed successfully without root",
+        "passed": true
+      }
+    ],
+    "state_counts": {
+      "unreachable": 29,
+      "internal": 1,
+      "held": 1,
+      "isolated": 3
+    },
+    "service_count": 34,
+    "network_interfaces": 0,
+    "scope": "Real configured service code and public site-example catalog on an isolated NIC-free candidate. Negative connectivity, not production application or DNS acceptance."
+  },
+  "configured_directory_postboot": {
+    "observed_at": 1793544364.7677357,
+    "passed": true,
+    "checks": [
+      {
+        "name": "Configured catalog still equals reviewed Git",
+        "passed": true
+      },
+      {
+        "name": "Native directory produced fresh postboot evidence",
+        "passed": true
+      },
+      {
+        "name": "Dedicated identity owns protected output",
+        "passed": true
+      },
+      {
+        "name": "No endpoint falsely reachable after boot",
+        "passed": true
+      },
+      {
+        "name": "No observed guest state fabricated",
+        "passed": true
+      },
+      {
+        "name": "Held and isolated entries preserved",
+        "passed": true
+      },
+      {
+        "name": "Web account can read real output",
+        "passed": true
+      },
+      {
+        "name": "Native postboot unit completes without root",
+        "passed": true
+      }
+    ],
+    "state_counts": {
+      "unreachable": 29,
+      "internal": 1,
+      "held": 1,
+      "isolated": 3
+    },
+    "service_count": 34,
+    "source_commit": "172b9356e9be3f76215220c5c1e7e93025b8d3cd",
+    "scope": "Actual configured native observer after candidate boot; no manual collection or reactivation. NIC-free negative connectivity acceptance."
+  },
+  "atlas_definition_preboot": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "Five explicit site definitions",
+        "passed": true
+      },
+      {
+        "name": "Definition has no observation clock",
+        "passed": true
+      },
+      {
+        "name": "Installed definition equals exact Git example",
+        "passed": true
+      },
+      {
+        "name": "Web can read root-owned immutable metadata",
+        "passed": true
+      },
+      {
+        "name": "No false current inventory",
+        "passed": true
+      },
+      {
+        "name": "Unconfigured inventory still supplies the configured definition",
+        "passed": true
+      }
+    ],
+    "observed_at": 1793544011.0331628,
+    "definition_sha256": "ecd7b987963dc944e1bb03726b8d1608f49b14bab6763bccd0d3aae8a48acdc6",
+    "source_commit": "172b9356e9be3f76215220c5c1e7e93025b8d3cd",
+    "network_changes": false,
+    "service_restarted": false
+  },
+  "atlas_definition_postboot": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "Five explicit site definitions",
+        "passed": true
+      },
+      {
+        "name": "Definition has no observation clock",
+        "passed": true
+      },
+      {
+        "name": "Installed definition equals exact Git example",
+        "passed": true
+      },
+      {
+        "name": "Web can read root-owned immutable metadata",
+        "passed": true
+      },
+      {
+        "name": "No false current inventory",
+        "passed": true
+      },
+      {
+        "name": "Unconfigured inventory still supplies the configured definition",
+        "passed": true
+      }
+    ],
+    "observed_at": 1793544361.834634,
+    "definition_sha256": "ecd7b987963dc944e1bb03726b8d1608f49b14bab6763bccd0d3aae8a48acdc6",
+    "source_commit": "172b9356e9be3f76215220c5c1e7e93025b8d3cd",
+    "network_changes": false,
+    "service_restarted": false
+  },
+  "platform": {
+    "git_commit": "172b9356e9be3f76215220c5c1e7e93025b8d3cd",
+    "os_release": {
+      "PRETTY_NAME": "\"Debian GNU/Linux 13 (trixie)\"",
+      "VERSION_ID": "\"13\"",
+      "ID": "debian"
+    },
+    "kernel": "6.12.113+deb13-cloud-amd64",
+    "python": "3.13.5",
+    "packages": {
+      "python3-aiohttp": "3.11.16-1+deb13u1",
+      "python3-yaml": "6.0.2-1+b2",
+      "qemu-guest-agent": "1:10.0.13+ds-0+deb13u1"
+    }
+  },
+  "isolation": {
+    "network_interfaces": 0,
+    "onboot": false
+  },
+  "source_integrity": {
+    "source_git_commit": "172b9356e9be3f76215220c5c1e7e93025b8d3cd",
+    "observed_at": 1793544393.993979,
+    "source_files_checked": 102,
+    "mismatches": [],
+    "unsafe_source_permissions": [],
+    "console_assets_verified": true
+  },
+  "actual_reboot": {
+    "returned": true,
+    "new_boot_confirmed": true,
+    "units": {
+      "phoenix-api.service": "active",
+      "phoenix-console.service": "active",
+      "phoenix-terminal.service": "active",
+      "phoenix-staging.socket": "active",
+      "daemon-phoenix-model.timer": "active",
+      "phoenix-inventory.timer": "active",
+      "daemon-service-directory.timer": "active"
+    },
+    "model_age_seconds": 14.790587902069092,
+    "cases_age_seconds": 13.600473403930664,
+    "source_commit": "172b9356e9be3f76215220c5c1e7e93025b8d3cd",
+    "observed_at": 1793544349.5574038
+  },
+  "browser": {
+    "observed_at": 1793544577.568392,
+    "views": [
+      {
+        "page": "operations",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "command",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "topology",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "services",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "assets",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "investigations",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "topology-configured-definition",
+        "configured_segments": 5,
+        "no_observed_inventory": true,
+        "overflow": false,
+        "read_only_notice": true
+      }
+    ],
+    "javascript_errors": [],
+    "relay_errors": [],
+    "closed_browser_requests": [
+      {
+        "path": "/api/v1/inventory",
+        "category": "BrokenPipeError"
+      }
+    ],
+    "scope": "Actual installed guest HTTP responses relayed over QEMU guest-agent stdin. Guest has no NICs. Loopback TLS proxy used only for browser QA; native guest TLS was checked separately. No operation submitted."
+  },
+  "cleanup": {
+    "cleanup": "temporary_vm_removed",
+    "seed_material_removed": true,
+    "graceful_only": true,
+    "source_commit": "172b9356e9be3f76215220c5c1e7e93025b8d3cd",
+    "verified_at": 1793544631.9499128
+  },
+  "model_verifier_correction": "First exact-build verifier rejected an empty systemd next-deadline during real start-post. The corrected read-only verifier was tested and executed in memory; its exact source hash appears in the model receipt. Installed application sources remained the exact source_git_commit above. Original rejection/diagnosis remain separately published. No deployed timer changed.",
+  "limits": [
+    "No production SSH identity or network attachment entered this candidate.",
+    "Actual negative endpoint results do not prove production routing, DNS, upstream ingestion, TLS services or client playback.",
+    "Current-backup protected-identity recovery is a separate actual isolated restore receipt, not a fresh credential provision on this candidate.",
+    "Other input producers, operational authority reconstruction, sustained unattended operation and whole-environment rebuild remain in progress."
+  ]
+}

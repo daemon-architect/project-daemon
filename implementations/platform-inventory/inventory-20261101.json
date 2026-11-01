@@ -1,0 +1,813 @@
+{
+  "schema": "daemon.platform-inventory.v1",
+  "assembled_at": 1793543362.0740128,
+  "resource_observed_at": 1793541467.0674171,
+  "physical": {
+    "forge": {
+      "os": {
+        "PRETTY_NAME": "\"Debian GNU/Linux 13 (trixie)\"",
+        "VERSION_ID": "\"13\"",
+        "ID": "debian"
+      },
+      "kernel": "7.0.14-25-pve",
+      "virtualization_version": "pve-manager/9.2.24/66bc407c6d90a67a (running kernel: 7.0.14-25-pve)",
+      "hardware": {
+        "sys_vendor": "Dell Inc.",
+        "product_name": "PowerEdge R630"
+      },
+      "cpuinfo": {
+        "cores": 28,
+        "cpus": 56,
+        "model": "Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz",
+        "sockets": 2
+      },
+      "reported_memory_bytes": 270340571136,
+      "observed_at": 1793541467.0674171
+    },
+    "arrakis": {
+      "version": "25.10.7",
+      "system_product": "PowerEdge R730xd",
+      "model": "Intel(R) Xeon(R) CPU E5-2698 v3 @ 2.30GHz",
+      "cores": 64,
+      "physical_cores": 32,
+      "physmem": 270356312064,
+      "available": true,
+      "kernel": "6.12.105-production+truenas",
+      "observed_at": 1793511105.860859
+    },
+    "caladan": {
+      "version": "25.10.7",
+      "system_product": null,
+      "model": "Intel(R) Xeon(R) CPU E5-2630 0 @ 2.30GHz",
+      "cores": 24,
+      "physical_cores": 12,
+      "physmem": 139335827456,
+      "available": true,
+      "kernel": "6.12.105-production+truenas",
+      "observed_at": 1793511106.7889466
+    },
+    "cerberus": {
+      "observed_at": 1793541501,
+      "os": "OPNsense",
+      "version": "OPNsense 26.7.6_3 (amd64)",
+      "kernel": "15.1-RELEASE-p4",
+      "architecture": "amd64",
+      "cpu_model": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+      "logical_cpus": 8,
+      "reported_memory_bytes": 34200326144,
+      "read_only": true
+    },
+    "relayx": {
+      "version": "7.24.2 (stable)",
+      "board-name": "CRS354-48P-4S+2Q+",
+      "architecture-name": "mipsbe",
+      "cpu": "MIPS 24Kc V7.4",
+      "cpu-count": 1,
+      "cpu-frequency": 650,
+      "total-memory": 67108864,
+      "total-hdd-space": 16777216,
+      "read_only": true,
+      "observed_at": 1793509550.865326,
+      "timestamp_precision": "Local export completion time; no original device observation timestamp was returned."
+    }
+  },
+  "guests": [
+    {
+      "vmid": 100,
+      "name": "ARGUS-01",
+      "observed_state": "running",
+      "platform": {
+        "cores": 8,
+        "sockets": 2,
+        "memory": "64096",
+        "balloon": 0,
+        "cpu": "host",
+        "machine": "q35",
+        "bios": "ovmf",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0;ide2",
+        "onboot": 1,
+        "startup": "order=30,up=15,down=60",
+        "ostype": "l26"
+      },
+      "disks": [
+        {
+          "bus": "efidisk0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "4M",
+            "efitype": "4m",
+            "pre-enrolled-keys": "0"
+          }
+        },
+        {
+          "bus": "scsi0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "500G",
+            "discard": "on",
+            "ssd": "1",
+            "iothread": "1"
+          }
+        }
+      ],
+      "external_dependencies": {
+        "hardware_passthrough_present": false,
+        "custom_execution_present": false,
+        "shared_folder_count": 0
+      },
+      "role": "Security Onion network and host security visibility",
+      "vcpus": 16,
+      "memory_mib": 64096,
+      "os": {
+        "pretty-name": "Oracle Linux Server 9.8",
+        "version-id": "9.8",
+        "kernel-release": "6.12.0-207.111.5.6.el9uek.x86_64",
+        "machine": "x86_64"
+      },
+      "root_filesystem": [
+        {
+          "type": "xfs"
+        }
+      ],
+      "os_evidence": "Authenticated read-only SSH; guest-agent policy unchanged.",
+      "os_observed_at": 1793508992.0558605
+    },
+    {
+      "vmid": 501,
+      "name": "DAEMON-CA-ISSUING",
+      "observed_state": "running",
+      "platform": {
+        "cores": 2,
+        "sockets": 1,
+        "memory": "2048",
+        "balloon": 0,
+        "cpu": "host",
+        "machine": "q35",
+        "bios": "ovmf",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0;ide2",
+        "onboot": 1,
+        "startup": "order=5,up=10,down=60",
+        "ostype": "l26"
+      },
+      "disks": [
+        {
+          "bus": "efidisk0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "4M",
+            "efitype": "4m",
+            "pre-enrolled-keys": "0"
+          }
+        },
+        {
+          "bus": "scsi0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "32G",
+            "discard": "on",
+            "ssd": "1",
+            "iothread": "1"
+          }
+        }
+      ],
+      "external_dependencies": {
+        "hardware_passthrough_present": false,
+        "custom_execution_present": false,
+        "shared_folder_count": 0
+      },
+      "role": "Issuing PKI",
+      "vcpus": 2,
+      "memory_mib": 2048,
+      "os": {
+        "pretty-name": "Debian GNU/Linux 13 (trixie)",
+        "version-id": "13",
+        "kernel-release": "6.12.113+deb13-amd64",
+        "machine": "x86_64"
+      },
+      "root_filesystem": [
+        {
+          "type": "ext4"
+        }
+      ],
+      "os_evidence": "Authenticated read-only SSH; guest-agent policy unchanged.",
+      "os_observed_at": 1793508992.2270336
+    },
+    {
+      "vmid": 521,
+      "name": "DAEMON-LOG-01",
+      "observed_state": "running",
+      "platform": {
+        "cores": 2,
+        "sockets": 1,
+        "memory": "2048",
+        "balloon": 0,
+        "cpu": "host",
+        "machine": "q35",
+        "bios": "ovmf",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0;ide2",
+        "onboot": 1,
+        "startup": "order=15,up=10,down=60",
+        "ostype": "l26"
+      },
+      "disks": [
+        {
+          "bus": "efidisk0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "4M",
+            "efitype": "4m"
+          }
+        },
+        {
+          "bus": "scsi0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "32G",
+            "discard": "on",
+            "ssd": "1",
+            "iothread": "1"
+          }
+        }
+      ],
+      "external_dependencies": {
+        "hardware_passthrough_present": false,
+        "custom_execution_present": false,
+        "shared_folder_count": 0
+      },
+      "role": "Central log collection",
+      "vcpus": 2,
+      "memory_mib": 2048,
+      "os": {
+        "pretty-name": "Debian GNU/Linux 13 (trixie)",
+        "version-id": "13",
+        "kernel-release": "6.12.113+deb13-amd64",
+        "machine": "x86_64"
+      },
+      "root_filesystem": [
+        {
+          "type": "ext4"
+        }
+      ],
+      "os_evidence": "Authenticated read-only SSH; guest-agent policy unchanged.",
+      "os_observed_at": 1793508992.9748485
+    },
+    {
+      "vmid": 522,
+      "name": "DAEMON-MON-1",
+      "observed_state": "running",
+      "platform": {
+        "cores": 2,
+        "memory": "4096",
+        "balloon": 0,
+        "cpu": "host",
+        "machine": "q35",
+        "bios": "ovmf",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0;ide2",
+        "onboot": 1,
+        "startup": "order=20,up=10,down=60"
+      },
+      "disks": [
+        {
+          "bus": "efidisk0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "4M",
+            "efitype": "4m",
+            "pre-enrolled-keys": "0"
+          }
+        },
+        {
+          "bus": "scsi0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "32G",
+            "discard": "on",
+            "ssd": "1",
+            "iothread": "1"
+          }
+        }
+      ],
+      "external_dependencies": {
+        "hardware_passthrough_present": false,
+        "custom_execution_present": false,
+        "shared_folder_count": 0
+      },
+      "role": "Monitoring and scheduled supervision",
+      "vcpus": 2,
+      "memory_mib": 4096,
+      "os": {
+        "id": "debian",
+        "name": "Debian GNU/Linux",
+        "version": "13 (trixie)",
+        "version-id": "13",
+        "pretty-name": "Debian GNU/Linux 13 (trixie)",
+        "kernel-release": "6.12.113+deb13-amd64",
+        "kernel-version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15)",
+        "machine": "x86_64"
+      },
+      "root_filesystem": [
+        {
+          "type": "ext4",
+          "total-bytes": 29283807232,
+          "used-bytes": 14617677824
+        }
+      ],
+      "os_evidence": "current guest-agent read-only query",
+      "os_observed_at": 1793508764.2124054
+    },
+    {
+      "vmid": 523,
+      "name": "DAEMON-CTRL-01",
+      "observed_state": "running",
+      "platform": {
+        "cores": 4,
+        "sockets": 1,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "machine": "q35",
+        "bios": "ovmf",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi1",
+        "onboot": 1,
+        "startup": "order=10,up=10,down=60",
+        "ostype": "l26"
+      },
+      "disks": [
+        {
+          "bus": "efidisk0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "4M",
+            "efitype": "4m",
+            "pre-enrolled-keys": "0"
+          }
+        },
+        {
+          "bus": "scsi1",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "64G",
+            "discard": "on",
+            "ssd": "1",
+            "iothread": "1"
+          }
+        }
+      ],
+      "external_dependencies": {
+        "hardware_passthrough_present": false,
+        "custom_execution_present": false,
+        "shared_folder_count": 0
+      },
+      "role": "Phoenix controller and evidence consumers",
+      "vcpus": 4,
+      "memory_mib": 8192,
+      "os": {
+        "id": "debian",
+        "name": "Debian GNU/Linux",
+        "version": "13 (trixie)",
+        "version-id": "13",
+        "pretty-name": "Debian GNU/Linux 13 (trixie)",
+        "kernel-release": "6.12.113+deb13-amd64",
+        "kernel-version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15)",
+        "machine": "x86_64"
+      },
+      "root_filesystem": [
+        {
+          "type": "ext4",
+          "total-bytes": 55975923712,
+          "used-bytes": 28331253760
+        }
+      ],
+      "os_evidence": "current guest-agent read-only query",
+      "os_observed_at": 1793508764.2124054
+    },
+    {
+      "vmid": 525,
+      "name": "DAEMON-WAZUH-01",
+      "observed_state": "running",
+      "platform": {
+        "cores": 4,
+        "sockets": 1,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 1,
+        "startup": "order=25,up=10,down=60",
+        "ostype": "l26"
+      },
+      "disks": [
+        {
+          "bus": "scsi0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "60G",
+            "discard": "on",
+            "iothread": "1"
+          }
+        }
+      ],
+      "external_dependencies": {
+        "hardware_passthrough_present": false,
+        "custom_execution_present": false,
+        "shared_folder_count": 0
+      },
+      "role": "Enterprise Wazuh manager/indexer/dashboard",
+      "vcpus": 4,
+      "memory_mib": 8192,
+      "os": {
+        "id": "rocky",
+        "name": "Rocky Linux",
+        "version": "9.8 (Blue Onyx)",
+        "version-id": "9.8",
+        "pretty-name": "Rocky Linux 9.8 (Blue Onyx)",
+        "kernel-release": "5.14.0-687.54.1.el9_8.x86_64",
+        "kernel-version": "#1 SMP PREEMPT_DYNAMIC Fri Oct 2 17:26:36 UTC 2026",
+        "machine": "x86_64"
+      },
+      "root_filesystem": [
+        {
+          "type": "xfs",
+          "total-bytes": 63200800768,
+          "used-bytes": 29361672192
+        }
+      ],
+      "os_evidence": "current guest-agent read-only query",
+      "os_observed_at": 1793508764.2124054
+    },
+    {
+      "vmid": 529,
+      "name": "PLEX-01",
+      "observed_state": "running",
+      "platform": {
+        "cores": 16,
+        "sockets": 1,
+        "memory": "16384",
+        "balloon": 0,
+        "cpu": "host",
+        "machine": "q35",
+        "bios": "ovmf",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 1,
+        "startup": "order=50,up=60,down=60",
+        "ostype": "l26"
+      },
+      "disks": [
+        {
+          "bus": "efidisk0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "4M",
+            "efitype": "4m",
+            "pre-enrolled-keys": "1"
+          }
+        },
+        {
+          "bus": "scsi0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "80G",
+            "discard": "on",
+            "iothread": "1"
+          }
+        },
+        {
+          "bus": "scsi1",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "256G",
+            "discard": "on",
+            "iothread": "1"
+          }
+        },
+        {
+          "bus": "tpmstate0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "4M"
+          }
+        }
+      ],
+      "external_dependencies": {
+        "hardware_passthrough_present": false,
+        "custom_execution_present": true,
+        "shared_folder_count": 1
+      },
+      "role": "Plex playback and library indexing",
+      "vcpus": 16,
+      "memory_mib": 16384,
+      "os": {
+        "id": "rocky",
+        "name": "Rocky Linux",
+        "version": "10.2 (Red Quartz)",
+        "version-id": "10.2",
+        "pretty-name": "Rocky Linux 10.2 (Red Quartz)",
+        "kernel-release": "6.12.0-211.69.1.el10_2.x86_64",
+        "kernel-version": "#1 SMP PREEMPT_DYNAMIC Wed Oct 28 13:33:24 UTC 2026",
+        "machine": "x86_64"
+      },
+      "root_filesystem": [
+        {
+          "type": "xfs",
+          "total-bytes": 84165107712,
+          "used-bytes": 8581558272
+        }
+      ],
+      "os_evidence": "current guest-agent read-only query",
+      "os_observed_at": 1793508764.2124054
+    },
+    {
+      "vmid": 531,
+      "name": "MEDIA-OPS-01",
+      "observed_state": "running",
+      "platform": {
+        "cores": 4,
+        "sockets": 1,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "machine": "q35",
+        "bios": "ovmf",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 1,
+        "startup": "order=55,up=45,down=45",
+        "ostype": "l26"
+      },
+      "disks": [
+        {
+          "bus": "efidisk0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "4M",
+            "efitype": "4m",
+            "pre-enrolled-keys": "1"
+          }
+        },
+        {
+          "bus": "scsi0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "80G",
+            "discard": "on",
+            "iothread": "1"
+          }
+        },
+        {
+          "bus": "scsi1",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "128G",
+            "discard": "on",
+            "iothread": "1"
+          }
+        },
+        {
+          "bus": "tpmstate0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "4M"
+          }
+        }
+      ],
+      "external_dependencies": {
+        "hardware_passthrough_present": false,
+        "custom_execution_present": true,
+        "shared_folder_count": 2
+      },
+      "role": "Media requests and acquisition orchestration",
+      "vcpus": 4,
+      "memory_mib": 8192,
+      "os": {
+        "id": "rocky",
+        "name": "Rocky Linux",
+        "version": "10.2 (Red Quartz)",
+        "version-id": "10.2",
+        "pretty-name": "Rocky Linux 10.2 (Red Quartz)",
+        "kernel-release": "6.12.0-211.69.1.el10_2.x86_64",
+        "kernel-version": "#1 SMP PREEMPT_DYNAMIC Wed Oct 28 13:33:24 UTC 2026",
+        "machine": "x86_64"
+      },
+      "root_filesystem": [
+        {
+          "type": "xfs",
+          "total-bytes": 84165107712,
+          "used-bytes": 43526139904
+        }
+      ],
+      "os_evidence": "current guest-agent read-only query",
+      "os_observed_at": 1793508764.2124054
+    },
+    {
+      "vmid": 532,
+      "name": "MEDIA-DOWNLOAD-01",
+      "observed_state": "running",
+      "platform": {
+        "cores": 4,
+        "sockets": 1,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "machine": "q35",
+        "bios": "ovmf",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 1,
+        "startup": "order=56,up=45,down=45",
+        "ostype": "l26"
+      },
+      "disks": [
+        {
+          "bus": "efidisk0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "4M",
+            "efitype": "4m",
+            "pre-enrolled-keys": "1"
+          }
+        },
+        {
+          "bus": "scsi0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "80G",
+            "discard": "on",
+            "iothread": "1"
+          }
+        },
+        {
+          "bus": "scsi1",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "128G",
+            "discard": "on",
+            "iothread": "1"
+          }
+        },
+        {
+          "bus": "tpmstate0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "4M"
+          }
+        }
+      ],
+      "external_dependencies": {
+        "hardware_passthrough_present": false,
+        "custom_execution_present": true,
+        "shared_folder_count": 1
+      },
+      "role": "VPN-restricted media download staging and checks",
+      "vcpus": 4,
+      "memory_mib": 8192,
+      "os": {
+        "id": "rocky",
+        "name": "Rocky Linux",
+        "version": "10.2 (Red Quartz)",
+        "version-id": "10.2",
+        "pretty-name": "Rocky Linux 10.2 (Red Quartz)",
+        "kernel-release": "6.12.0-211.69.1.el10_2.x86_64",
+        "kernel-version": "#1 SMP PREEMPT_DYNAMIC Wed Oct 28 13:33:24 UTC 2026",
+        "machine": "x86_64"
+      },
+      "root_filesystem": [
+        {
+          "type": "xfs",
+          "total-bytes": 84165107712,
+          "used-bytes": 10436206592
+        }
+      ],
+      "os_evidence": "current guest-agent read-only query",
+      "os_observed_at": 1793508764.2124054
+    },
+    {
+      "vmid": 540,
+      "name": "daemon-ops-01",
+      "observed_state": "running",
+      "platform": {
+        "cores": 2,
+        "memory": "4096",
+        "balloon": 0,
+        "cpu": "host",
+        "scsihw": "virtio-scsi-pci",
+        "boot": "order=scsi0",
+        "onboot": 1,
+        "ostype": "l26"
+      },
+      "disks": [
+        {
+          "bus": "scsi0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "32G"
+          }
+        }
+      ],
+      "external_dependencies": {
+        "hardware_passthrough_present": false,
+        "custom_execution_present": false,
+        "shared_folder_count": 0
+      },
+      "role": "Authorized operations workspace",
+      "vcpus": 2,
+      "memory_mib": 4096,
+      "os": {
+        "id": "debian",
+        "name": "Debian GNU/Linux",
+        "version": "13 (trixie)",
+        "version-id": "13",
+        "pretty-name": "Debian GNU/Linux 13 (trixie)",
+        "kernel-release": "6.12.113+deb13-cloud-amd64",
+        "kernel-version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15)",
+        "machine": "x86_64"
+      },
+      "root_filesystem": [
+        {
+          "type": "ext4",
+          "total-bytes": 32186810368,
+          "used-bytes": 13315481600
+        }
+      ],
+      "os_evidence": "current guest-agent read-only query",
+      "os_observed_at": 1793508764.2124054
+    },
+    {
+      "vmid": 541,
+      "name": "DAEMON-GIT-01",
+      "observed_state": "running",
+      "platform": {
+        "cores": 4,
+        "memory": "8192",
+        "balloon": 0,
+        "cpu": "host",
+        "machine": "q35",
+        "bios": "ovmf",
+        "scsihw": "virtio-scsi-single",
+        "boot": "order=scsi0",
+        "onboot": 1,
+        "startup": "order=60,up=30,down=60",
+        "ostype": "l26"
+      },
+      "disks": [
+        {
+          "bus": "efidisk0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "4M",
+            "efitype": "4m",
+            "pre-enrolled-keys": "1"
+          }
+        },
+        {
+          "bus": "scsi0",
+          "storage": "local-lvm",
+          "settings": {
+            "size": "128G",
+            "discard": "on",
+            "ssd": "1",
+            "iothread": "1"
+          }
+        }
+      ],
+      "external_dependencies": {
+        "hardware_passthrough_present": false,
+        "custom_execution_present": false,
+        "shared_folder_count": 0
+      },
+      "role": "Private Git engineering and publication workspace",
+      "vcpus": 4,
+      "memory_mib": 8192,
+      "os": {
+        "id": "debian",
+        "name": "Debian GNU/Linux",
+        "version": "13 (trixie)",
+        "version-id": "13",
+        "pretty-name": "Debian GNU/Linux 13 (trixie)",
+        "kernel-release": "6.12.113+deb13-cloud-amd64",
+        "kernel-version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15)",
+        "machine": "x86_64"
+      },
+      "root_filesystem": [
+        {
+          "type": "ext4",
+          "total-bytes": 129521520640,
+          "used-bytes": 7300075520
+        }
+      ],
+      "os_evidence": "current guest-agent read-only query",
+      "os_observed_at": 1793508764.2124054
+    }
+  ],
+  "missing": [
+    "Caladan chassis model: system.info and DMI product_name returned no value; no chassis inferred.",
+    "This inventory records installed versions and allocation, not full role installation, application versions, live performance or a whole-environment rebuild."
+  ],
+  "scope": "Read-only allowlisted PVE, guest-agent, existing authenticated SSH, TrueNAS middleware and RouterOS queries. No credentials, notes, device serials, volume paths or external addresses."
+}

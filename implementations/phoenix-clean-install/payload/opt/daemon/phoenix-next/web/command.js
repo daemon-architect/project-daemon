@@ -1,4 +1,4 @@
-import {functionalPanel,restorePanel,assuranceDetail} from './assurance.js?v=R69.10';
+import {functionalPanel,restorePanel,assuranceDetail} from './assurance.js?v=R69.12';
 function nativeIntegrityValidation(v){
  if(v?.available!==true)return '<p>Native integrity validation is unavailable; no clean result is inferred.</p>';
  const c=v.categories,m=v.metadata,checks=Array.isArray(v.checks)?v.checks:[];
@@ -129,6 +129,36 @@ function diagnosticHTML(key,d={},focus=''){
 }
 
 import {endpoints,request,freshness,SessionExpired,safeURL,pageDataStatus} from "./api.js?v=assurance-R69.10";
+// BEGIN GENERATED NETWORK CONTEXT 9453e4fe7e1f3700c6b238cefcbd9440831c662741923017e68ab6c9193bde0d
+const {networkContextHTML}=(()=>{
+// Configured segments are not live connectivity or firewall-policy evidence.
+const escape=v=>String(v??'Not recorded').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const legacyScope={20:'enterprise',80:'enterprise',60:'range',160:'sandbox',70:'dmz'};
+function networkSegments(configuration,scope='all',guests=[]){
+ if(configuration?.schema!=='daemon.network-topology.v1'||!Array.isArray(configuration.zones))return [];
+ const inventory=Array.isArray(guests)?guests:[];
+ return configuration.zones.filter(z=>z&&Number.isInteger(z.vlan)&&z.vlan>0&&z.vlan<4095&&(scope==='all'||String(z.environment||legacyScope[z.vlan]||'').toLowerCase()===scope)).map(z=>({...z,members:inventory.filter(g=>g&&!g.template&&Number.isInteger(g.vmid)&&(Array.isArray(g.interfaces)?g.interfaces:[]).some(n=>n&&n.bridge===z.bridge&&(Number(n.vlan)===z.vlan||z.host_only===true&&n.vlan==null)))}));
+}
+function networkContextHTML(configuration,scope,guests,{current=false,observed='Not observed'}={}){
+ const segments=networkSegments(configuration,scope,guests),names={all:'All environments',enterprise:'Enterprise',range:'Range',sandbox:'Sandbox',dmz:'DMZ'};
+ let html='<span class="eyebrow">NETWORK DEFINITIONS</span><h2>'+escape(names[scope]||scope)+'</h2><p>Configured networks and guest attachments. These definitions do not prove packet forwarding or effective firewall permissions.</p><p class="count">Inventory '+escape(current?'observed '+observed:'unavailable or stale; member power states are unverified')+'</p>';
+ if(!segments.length)return html+'<p class="empty">No network definition is configured for this selection.</p>';
+ for(const z of segments){
+  html+='<details class="prose network-definition" data-configured-vlan="'+z.vlan+'"><summary>'+escape(z.name)+' · VLAN '+z.vlan+' · '+z.members.length+' guest attachments</summary><p>'+escape(z.purpose)+'</p>';
+  for(const [label,value] of [['Subnet',z.subnet],['Forge bridge',z.bridge],['Routing model',z.host_only===true?'Host-only definition; no gateway configured':z.host_only===false?'Routed definition; effective access needs policy evidence':'Not configured']])html+='<div class="event-fact"><strong>'+label+'</strong><p>'+escape(value)+'</p></div>';
+  for(const asset of (Array.isArray(z.assets)?z.assets:[]).slice(0,32)){
+   html+='<p><strong>'+escape(asset.name)+'</strong> · '+escape(asset.role)+'</p>';
+   const link=asset.configured_link;
+   if(link)html+='<p class="count">Configured link: '+escape(link.mode)+' · '+escape(link.member_count)+' × '+escape(link.member_rate_mbps)+' Mb/s. Current negotiation requires separate link evidence.</p>';
+   if(asset.link_evidence==='caladan-network-current.json')html+='<button data-source="caladanNetwork">Inspect current Caladan links ↗</button>';
+  }
+  html+='<h3>Attached guests</h3>'+(z.members.length?z.members.map(g=>'<p><button class="linkbutton" data-machine="'+g.vmid+'">'+escape(g.name)+'</button> · '+escape(current?g.status:'Unverified')+'</p>').join(''):'<p>No matching guest attachments in the loaded inventory.</p>')+'</details>';
+ }
+ return html;
+}
+return {networkContextHTML};
+})();
+// END GENERATED NETWORK CONTEXT
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const count=n=>Number.isFinite(Number(n))?Number(n).toLocaleString():"—";
@@ -186,7 +216,7 @@ function sampleChart(){
  const bins=Array(12).fill(0),now=Date.now();for(const {t} of sampledTelemetry()){const age=now-Date.parse(t.event_time);if(age>=0&&age<3600000)bins[11-Math.floor(age/300000)]++}
  const max=Math.max(1,...bins);return '<div class="sample-chart" aria-label="Loaded telemetry samples in twelve five-minute buckets">'+bins.map((n,i)=>'<span title="'+n+' sampled events" style="height:'+Math.max(3,n/max*38)+'px"><i>'+n+'</i></span>').join("")+'</div><span class="count">Loaded sample · last 60 minutes · not total traffic</span>';
 }
-function mapControls(){return '<div class="map-controls"><div class="map-layer-switch" role="group" aria-label="Map evidence layer">'+Object.entries({topology:"Topology",connections:"Connections",detections:"Detections",services:"Services"}).map(([id,label])=>'<button data-map-layer="'+id+'" aria-pressed="'+(state.mapLayer===id)+'">'+label+'</button>').join("")+'</div><div class="map-options"><input id="map-search" type="search" placeholder="Locate an asset…" aria-label="Locate a mapped asset" value="'+esc(state.mapSearch)+'"><button id="map-power" aria-pressed="'+state.mapOnlyRunning+'">'+(state.mapOnlyRunning?'Online only':'All power states')+'</button><button id="map-labels" aria-pressed="'+state.mapLabels+'">Labels</button><button id="map-pause" aria-pressed="'+state.refreshPaused+'">'+(state.refreshPaused?'Resume updates':'Pause updates')+'</button><button id="map-fullscreen">Expand map</button></div></div>'}
+function mapControls(){return '<div class="map-controls"><div class="map-layer-switch" role="group" aria-label="Map evidence layer">'+Object.entries({topology:"Topology",connections:"Connections",detections:"Detections",services:"Services"}).map(([id,label])=>'<button data-map-layer="'+id+'" aria-pressed="'+(state.mapLayer===id)+'">'+label+'</button>').join("")+'</div><div class="map-options"><input id="map-search" type="search" placeholder="Locate an asset…" aria-label="Locate a mapped asset" value="'+esc(state.mapSearch)+'"><button id="map-power" aria-pressed="'+state.mapOnlyRunning+'">'+(state.mapOnlyRunning?'Online only':'All power states')+'</button><button id="map-labels" aria-pressed="'+state.mapLabels+'">Labels</button><button id="map-pause" aria-pressed="'+state.refreshPaused+'">'+(state.refreshPaused?'Resume updates':'Pause updates')+'</button><button id="map-fullscreen">Expand map</button><button id="map-network-definitions">Networks</button></div></div>'}
 
 function atlasNameLines(name,width){
  const canvas=atlasNameLines.canvas||(atlasNameLines.canvas=document.createElement('canvas')),ctx=canvas.getContext('2d');ctx.font='500 14px system-ui';
@@ -788,8 +818,8 @@ function inspect(){
  if(state.selected?.kind==="pending"){const doc=state.cache.enterprise?.documents?.enterprise_record||"",section=doc.split(/\n(?=## )/).find(p=>/^## Current pending queue/.test(p));$("#inspector").innerHTML='<span class="eyebrow">PENDING WORK</span><div class="prose">'+prose(section||"No current queue supplied")+'</div>';return;}
 
  if(state.selected?.kind==="zone"){
- const vlan={enterprise:80,range:60,sandbox:160,dmz:70}[state.selected.id],z=state.cache.inventory?.network_topology?.zones?.find(x=>Number(x.vlan)===vlan),gs=machines().filter(g=>group(g).includes(state.selected.id));
- $("#inspector").innerHTML='<span class="eyebrow">ENVIRONMENT CONTEXT</span><h2>'+esc(environments[state.selected.id])+'</h2><p>'+esc(z?.purpose||"No network description is available")+'</p>'+[["Subnet",z?.subnet],["Forge bridge",z?.bridge],["Configured VLAN",z?.vlan],["Routing model",z?.host_only===true?"Host-only; no external routing configured":z?.host_only===false?"Routed segment; firewall policy determines access":"Unverified"]].map(([k,v])=>'<div class="event-fact"><span class="eyebrow">'+k+'</span><p>'+esc(v??"Not recorded")+'</p></div>').join("")+'<h3 style="margin-top:22px">Named members</h3>'+gs.map(g=>'<p><button class="linkbutton" data-machine="'+g.vmid+'">'+esc(g.name)+'</button> · '+esc(g.status)+'</p>').join("")+'<p><a href="/tools/?network='+encodeURIComponent(state.selected.id)+'">Inspect network members ↗</a></p><p class="count">Membership describes attachment, not permission to reach another network.</p>';return;
+ const inventory=state.cache.inventory||{},current=!state.failures.has('inventory')&&inventory.status==='current'&&freshness(inventory,180).kind==='good';
+ $("#inspector").innerHTML=networkContextHTML(inventory.network_topology,state.selected.id,machines(),{current,observed:clock(inventory.observed_at)});return;
  }
  if(state.selected?.kind==="job"){
  const j=state.cache.operations?.jobs?.find(x=>String(x.id)===state.selected.id);if(!j){$("#inspector").innerHTML=empty("This operation is no longer in the loaded history.");return;}
@@ -1321,7 +1351,7 @@ function command(){return commandWithoutUpdateSummary();}
 
 const queueStatuses={open:'Backlog',next:'Next',in_progress:'In progress',deferred:'Deferred',completed:'Completed',cancelled:'Cancelled'};
 let queueFilter='active',queuePage=0;
-const PHOENIX_UI_VERSION='R69.11';
+const PHOENIX_UI_VERSION='R69.12';
 function phoenixReleaseLine(snapshot){
  let text='<p class="count">Phoenix Version '+esc(PHOENIX_UI_VERSION);
  if(snapshot&&typeof snapshot.version==='string'){
@@ -1455,4 +1485,6 @@ function hypervisorUpdateView(){
 const updatesBeforeHypervisors=updatesView;
 updatesView=function(){return hypervisorUpdateView()+updatesBeforeHypervisors();};
 
-document.addEventListener('click',event=>{const button=event.target.closest('[data-functional-group],[data-restore-profile]');if(!button)return;const functional=button.hasAttribute('data-functional-group');evidenceReturnFocus=button;evidencePopover.innerHTML='<button type="button" data-evidence-close aria-label="Close evidence">Close ×</button>'+assuranceDetail(functional?'functional':'restore',functional?button.dataset.functionalGroup:button.dataset.restoreProfile,functional?state.cache.functional:state.cache.restoreAssurance,{esc,clock});evidencePopover.showModal();});
+document.addEventListener('click',event=>{const button=event.target.closest('[data-functional-group],[data-restore-profile]');if(!button)return;const functional=button.hasAttribute('data-functional-group');evidenceReturnFocus=button;evidencePopover.innerHTML='<button type="button" data-evidence-close aria-label="Close evidence">Close ×</button>'+assuranceDetail(functional?'functional':'restore',functional?button.dataset.functionalGroup:button.dataset.restoreProfile,functional?state.cache.functional:state.cache.restoreAssurance,{esc,clock,fresh:(d,max)=>freshness(d,max).kind==='good'});evidencePopover.showModal();});
+
+document.addEventListener("click",e=>{if(e.target.closest("#map-network-definitions")){state.selected={kind:"zone",id:state.scope};inspect();}});

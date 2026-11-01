@@ -1,0 +1,30 @@
+{
+  "observed_at": 1793543806.0585957,
+  "sources": {
+    "restore": {
+      "available": true,
+      "state": "healthy",
+      "observed_at": 1793543701.265349,
+      "native_result_values": [
+        "success",
+        "0"
+      ],
+      "timer_has_deadline": true,
+      "timer_active": true,
+      "identity_state": "verified"
+    },
+    "functional": {
+      "available": true,
+      "state": "healthy",
+      "observed_at": 1793543762.8577344,
+      "native_result_values": [
+        "success",
+        "0"
+      ],
+      "timer_has_deadline": true,
+      "timer_active": true,
+      "checks": 32,
+      "nonpass": []
+    }
+  }
+}
