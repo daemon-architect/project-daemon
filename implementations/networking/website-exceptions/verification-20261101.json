@@ -1,0 +1,29 @@
+{
+  "observed_at": 1793561304.7676532,
+  "applied": true,
+  "public_site": "infinitecampus.com",
+  "approved_vendor_hosts": 4,
+  "all_approved_current_ipv4_answers_in_active_table": true,
+  "alias_entries": 154,
+  "fresh_dns": true,
+  "dns_errors": 0,
+  "worker_sha256": "ae580693085e53e7e518ad006c5bf8d34636644c97868c10f855b4d1013d728d",
+  "root_owned_worker_mode_preserved": true,
+  "effective_existing_wifi_https_isp_rule_verified": true,
+  "ipv4_wifi_https_only": true,
+  "configuration_and_active_firewall_rules_unchanged": true,
+  "wireguard_nat_media_controls_unchanged": true,
+  "firewall_or_dns_service_restarted": false,
+  "next_natural_refresh_pending": false,
+  "natural_refresh": {
+    "observed_at": 1793561536,
+    "worker_sha256": "ae580693085e53e7e518ad006c5bf8d34636644c97868c10f855b4d1013d728d",
+    "scheduled_refresh_observed_at": 1793561520.4650006,
+    "dns_errors": 0,
+    "fresh_dns": true,
+    "address_count": 156,
+    "later_natural_refresh_verified": true
+  },
+  "client_authentication_tested": false,
+  "normalization": "District-specific hostnames remain protected local inputs; this receipt contains counts only."
+}

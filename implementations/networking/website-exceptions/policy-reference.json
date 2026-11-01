@@ -1,0 +1,26 @@
+{
+  "observed_at": 1793561304.7676532,
+  "alias": {
+    "name": "WIFI_WEBSITE_EXCEPTIONS",
+    "type": "external"
+  },
+  "rule": {
+    "description": "Wi-Fi | Website Exceptions | HTTPS via ISP",
+    "enabled": "1",
+    "interface": "opt1",
+    "source_net": "opt1",
+    "ipprotocol": "inet",
+    "destination_net": "WIFI_WEBSITE_EXCEPTIONS",
+    "destination_port": "443",
+    "protocol": "TCP/UDP",
+    "gateway": "1_ISP",
+    "sequence": "648"
+  },
+  "following_proton_rule_sequence": "649",
+  "native_refresh": {
+    "interval_seconds": 60,
+    "cache_seconds": 3600,
+    "max_public_ipv4_addresses": 256
+  },
+  "configuration_is_not_a_complete_firewall_export": true
+}
