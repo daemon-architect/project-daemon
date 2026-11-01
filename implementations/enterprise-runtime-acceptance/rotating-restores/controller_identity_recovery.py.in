@@ -1,0 +1,30 @@
+"""Read-only current-reference and owned-copy identity checks; never return keys."""
+import json,re,time
+PROBE_SOURCE=PROBE_SOURCE_LITERAL
+CHECKS=('transport_configuration_valid','key_pair_matches','dedicated_non_login_identity','web_cannot_read_identity','consumer_link_preserved','dedicated_policy_restored','public_identity_matches_current')
+REFERENCE_SCRIPT="import pathlib,json,hashlib,sys;sys.path.insert(0,'/opt/daemon/phoenix/api');from inventory_transport import load_config;c=load_config();p=pathlib.Path(c['identity_file']+'.pub');print(json.dumps({'digest':hashlib.sha256(' '.join(p.read_text().split()[:2]).encode()).hexdigest()}))"
+class IdentityRefused(RuntimeError):pass
+
+def decode(value,maximum=16384):
+ if not isinstance(value,dict) or value.get('exitcode')!=0 or value.get('out-truncated') or not isinstance(value.get('out-data'),str) or len(value['out-data'])>maximum:raise IdentityRefused('Local identity inspection response invalid')
+ try:return json.loads(value['out-data'])
+ except (ValueError,TypeError):raise IdentityRefused('Local identity inspection response invalid') from None
+
+def current_reference(command,profile):
+ if profile.get('id')!='ctrl' or profile.get('source_vmid')!=523 or profile.get('inspection_transport','qga')!='qga':raise IdentityRefused('Unexpected controller source identity')
+ value=decode(json.loads(command(['qm','guest','exec','523','--timeout','20','--','python3','-c',REFERENCE_SCRIPT],30)),1024)
+ if not isinstance(value,dict) or set(value)!={'digest'} or not isinstance(value['digest'],str) or not re.fullmatch('[0-9a-f]{64}',value['digest']):raise IdentityRefused('Current public identity reference unavailable')
+ return value['digest']
+
+def guest_script(reference):
+ if not isinstance(reference,str) or not re.fullmatch('[0-9a-f]{64}',reference):raise IdentityRefused('Invalid current public identity reference')
+ return "import json;namespace={'__name__':'isolated_identity_probe'};exec(compile("+repr(PROBE_SOURCE)+",'reviewed_identity_probe','exec'),namespace);print(json.dumps(namespace['verify']("+repr(reference)+")))"
+
+def owned_isolated(config,cfg,report):
+ return cfg.get('test_vmid')==9910 and report.get('profile')=='ctrl' and report.get('source_vmid')==523 and bool(report.get('run_id')) and config.get('name')==report.get('test_name') and config.get('description')=='enterprise-restore-assurance:'+report['run_id'] and not any(k.startswith('net') for k in config) and str(config.get('onboot',0))=='0'
+
+def receipt(data,report,observed_at):
+ if not isinstance(data,dict) or set(data)!=set(CHECKS)|{'key_material_returned'} or any(type(data.get(k)) is not bool for k in CHECKS) or data.get('key_material_returned') is not False:raise IdentityRefused('Incomplete protected identity result')
+ if not report.get('run_id') or report.get('profile')!='ctrl' or report.get('source_vmid')!=523 or report.get('network_disconnected') is not True or report.get('onboot_disabled') is not True:raise IdentityRefused('Identity result lacks isolated native ownership')
+ if not isinstance(observed_at,(int,float)) or not report.get('started_at',float('inf'))<=observed_at<=report.get('deadline',0):raise IdentityRefused('Identity result outside native lease')
+ return {'passed':all(data[k] for k in CHECKS),'observed_at':observed_at,'scope':'Current identity comparison inside the native owned NIC-free CTRL restore; no key material returned.','checks':{**{k:data[k] for k in CHECKS},'key_material_returned':False},'backup_created_at':report['backup_created_at'],'run_id':report['run_id'],'network_interfaces':0,'onboot':False,'native_rotation_integrated':True}

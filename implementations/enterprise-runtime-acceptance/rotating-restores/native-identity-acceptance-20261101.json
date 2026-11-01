@@ -1,0 +1,144 @@
+{
+  "scope": "Actual full native CTRL restore using the identity-integrated rotating worker. No detached observer was launched. Production source remained running; ownership, NIC absence, disabled auto-boot, native application acceptance, seven identity checks, independent expiry and graceful owned-copy cleanup passed.",
+  "deployment": {
+    "deployed": true,
+    "observed_at": 1793545260.396638,
+    "worker_sha256": "9126efdc94c1af52ca66e3b334fcf38f50f47dc0118581177faefedf3a9fc8bb",
+    "helper_sha256": "0ae8454cfa43a27d1f09186a6796cff0b548f875659748a741aeae089f45eed6",
+    "current_source_reference_available": true,
+    "key_material_or_reference_returned": false,
+    "existing_rotation_and_expiry_healthy": true,
+    "new_timer": false,
+    "worker_schedule_changed": false,
+    "backup_selection_includes_worker_and_shared_modules": true,
+    "checkpoint": "native-identity-rotation-1793545260288221213",
+    "actual_new_native_restore_accepted": false
+  },
+  "native_result": {
+    "observed_at": 1793546210.636565,
+    "restore": {
+      "profile": "ctrl",
+      "state": "verified",
+      "started_at": 1793545370.2796922,
+      "backup_created_at": 1793505593,
+      "cleanup": "temporary_vm_removed",
+      "verified_at": 1793546100.894927,
+      "finished_at": 1793546120.7289486,
+      "network_disconnected": true,
+      "onboot_disabled": true
+    },
+    "owned_test_present": false,
+    "exact_test_owner": null,
+    "test_isolation": null,
+    "identity_for_current_run": true,
+    "identity": {
+      "passed": true,
+      "observed_at": 1793546100.894272,
+      "checks": {
+        "transport_configuration_valid": true,
+        "key_pair_matches": true,
+        "dedicated_non_login_identity": true,
+        "web_cannot_read_identity": true,
+        "consumer_link_preserved": true,
+        "dedicated_policy_restored": true,
+        "public_identity_matches_current": true,
+        "key_material_returned": false
+      },
+      "native_rotation_integrated": true
+    },
+    "independent_automation_healthy": true,
+    "source_guest_running": true
+  },
+  "request": {
+    "requested": true,
+    "requested_at": 1793545370.1803813,
+    "unit": "daemon-native-identity-acceptance-20261101.service",
+    "separate_observer_started": false,
+    "original_guest_restarted": false,
+    "independent_expiry_verified": true,
+    "worker_sha256": "9126efdc94c1af52ca66e3b334fcf38f50f47dc0118581177faefedf3a9fc8bb"
+  },
+  "encrypted_archive": {
+    "observed_at": 1793545352.8079305,
+    "backup_observed_at": 1793545311.8730025,
+    "encrypted": true,
+    "decryption_verified": true,
+    "archive_integrity_verified": true,
+    "current_input_coverage_verified": true,
+    "new_worker_and_helper_exact": {
+      "usr/local/sbin/daemon-enterprise-restore-assurance": true,
+      "usr/local/lib/daemon/controller_identity_recovery.py": true
+    },
+    "retention_copies": 5,
+    "archive_material_returned": false,
+    "full_host_restore_tested": false
+  },
+  "manual_entry_preflight": {
+    "source_and_backup_preflight": true,
+    "creates_test_guest": false,
+    "native_admission_and_isolated_acceptance_proven": false
+  },
+  "native_tests": 53,
+  "limits": [
+    "The date-floor wrapper preflight created no guest; full acceptance invoked the same native worker directly.",
+    "Live remote authentication, a host archive restore, complete producer/operational reconstruction and sustained whole-environment acceptance remain separate.",
+    "The original standalone observer and its earlier receipt remain historical; the native worker and existing publisher now own current identity verification."
+  ],
+  "scheduled_publisher": {
+    "observed_at": 1793546404.9558637,
+    "publisher_observed_at": 1793546400.7393801,
+    "state": "healthy",
+    "fresh": true,
+    "new_native_identity_accepted": true,
+    "last_test_verified_at": 1793546100.894927,
+    "identity_observed_at": 1793546100.894272,
+    "native_identity_check_visible": true,
+    "checks": {
+      "transport_configuration_valid": true,
+      "key_pair_matches": true,
+      "dedicated_non_login_identity": true,
+      "web_cannot_read_identity": true,
+      "consumer_link_preserved": true,
+      "dedicated_policy_restored": true,
+      "public_identity_matches_current": true
+    },
+    "key_material_returned": false
+  },
+  "deployed_ui": {
+    "observed_at": 1793546434.5867705,
+    "passed": true,
+    "views": [
+      {
+        "width": 1440,
+        "route": "#operations",
+        "controller_restore_verified": true,
+        "identity_checks_displayed": 7,
+        "functional_groups_rendered": 3,
+        "scope_limit_visible": true,
+        "overflow": false,
+        "javascript_error_count": 0,
+        "image": "native-controller-identity-desktop.png"
+      },
+      {
+        "width": 390,
+        "route": "#operations",
+        "controller_restore_verified": true,
+        "identity_checks_displayed": 7,
+        "functional_groups_rendered": 3,
+        "scope_limit_visible": true,
+        "overflow": false,
+        "javascript_error_count": 0,
+        "image": "native-controller-identity-mobile.png"
+      }
+    ],
+    "scope": "Actual deployed read-only Operations and controller restore detail. GET/login only; no operational request."
+  },
+  "functional_followup": {
+    "observed_at": 1793546101.8813999,
+    "age_seconds": 161,
+    "state": "healthy",
+    "checks": 32,
+    "failed_checks": []
+  },
+  "native_duration_seconds": 750
+}

@@ -143,3 +143,8 @@ The [service-directory implementation](../implementations/phoenix-clean-install/
 ## 1 November: topology configuration and controller identity recovery
 
 [Atlas definitions](../implementations/phoenix-clean-install/providers/network-definitions/README.md) now show all five configured segments and actual NIC membership. Current inventory is distinct from static intended links. Desktop/mobile details passed without overflow or JavaScript errors. [Current CTRL identity recovery](../implementations/enterprise-runtime-acceptance/rotating-restores/IDENTITY-RECOVERY.md) passed the post-provisioning backup restore, native application checks, seven identity checks and owned-copy removal. Phoenix displays the correlated evidence. [Platform inventory](../implementations/platform-inventory/README.md) supplies dated OS, kernel, hardware, allocation and read-only command inputs. Complete producer/operational reconstruction, sustained unattended operation and a whole-environment rebuild remain in progress.
+
+
+## Recurring controller identity checks
+
+[Native identity integration](../implementations/enterprise-runtime-acceptance/rotating-restores/NATIVE-IDENTITY.md) moves the comparison into every CTRL restore so future rotations do not depend on a detached observer. The source/encrypted archive and [full native acceptance](../implementations/enterprise-runtime-acceptance/rotating-restores/native-identity-acceptance-20261101.json) passed. Application and seven identity checks, owned-copy removal, natural publisher cycle and real desktop/mobile details all passed without restarting the source guest. Other profiles and native schedules remain unchanged.

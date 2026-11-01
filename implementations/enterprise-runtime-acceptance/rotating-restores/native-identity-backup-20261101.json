@@ -1,0 +1,15 @@
+{
+  "observed_at": 1793545352.8079305,
+  "backup_observed_at": 1793545311.8730025,
+  "encrypted": true,
+  "decryption_verified": true,
+  "archive_integrity_verified": true,
+  "current_input_coverage_verified": true,
+  "new_worker_and_helper_exact": {
+    "usr/local/sbin/daemon-enterprise-restore-assurance": true,
+    "usr/local/lib/daemon/controller_identity_recovery.py": true
+  },
+  "retention_copies": 5,
+  "archive_material_returned": false,
+  "full_host_restore_tested": false
+}

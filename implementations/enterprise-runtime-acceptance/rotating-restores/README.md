@@ -26,14 +26,14 @@ On the approved Forge host, edit the example with the actual backup store, local
 install -d -m 0700 /var/lib/daemon/enterprise-restore-assurance
 install -m 0755 enterprise_restore.py /usr/local/sbin/daemon-enterprise-restore-assurance
 install -d -m 0755 /usr/local/lib/daemon
-install -m 0644 serial_restore_probe.py local_service_probes.py /usr/local/lib/daemon/
+install -m 0644 serial_restore_probe.py local_service_probes.py controller_identity_recovery.py /usr/local/lib/daemon/
 install -m 0600 configuration.example.json /etc/daemon/enterprise-restore-assurance.json
 install -m 0644 daemon-enterprise-restore*.service daemon-enterprise-restore*.timer /etc/systemd/system/
 systemd-analyze verify daemon-enterprise-restore.service daemon-enterprise-restore.timer daemon-enterprise-restore-guard.service daemon-enterprise-restore-guard.timer
 systemctl daemon-reload
 systemctl enable --now daemon-enterprise-restore-guard.timer
 systemctl start daemon-enterprise-restore-guard.service
-python3 -m unittest -v test_enterprise_restore.py test_serial_restore_probe.py test_local_service_probes.py
+python3 -m unittest discover -s . -p 'test_*.py' -v
 python3 /usr/local/sbin/daemon-enterprise-restore-assurance status
 python3 /usr/local/sbin/daemon-enterprise-restore-assurance run log
 ```
@@ -83,3 +83,6 @@ MON uses Grafana's actual configuration: bind address, port, HTTP/HTTPS, subpath
 
 
 [Current controller identity recovery](IDENTITY-RECOVERY.md) adds exact native-run/backup correlation, corrected service-context key-pair checks, protected current-backup acceptance, publisher source, installation/rollback and real Phoenix desktop/mobile detail. The existing native rotation and expiry remain responsible for ownership, application checks and cleanup.
+
+
+[Native controller identity integration](NATIVE-IDENTITY.md) adds the current-reference comparison and seven protected checks directly to every CTRL run. Other profiles, bandwidth, source/backup gates, rotation, independent expiry and graceful cleanup remain unchanged. Install the new helper with the worker and use the guarded upgrader for an established host. [Actual full native acceptance](native-identity-acceptance-20261101.json) passed local application/seven identity checks, owned-copy removal, automatic publication and deployed desktop/mobile details; the source guest remained running.

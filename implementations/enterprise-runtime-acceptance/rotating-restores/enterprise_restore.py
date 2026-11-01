@@ -154,6 +154,23 @@ def automation_health(now):
  rotation=timer_contract('daemon-enterprise-restore.timer',now);expiry=timer_contract('daemon-enterprise-restore-guard.timer',now);heartbeat=read(ROOT/'guard-heartbeat.json',{});age=now-heartbeat.get('observed_at',0);recent=0<=age<=180 and heartbeat.get('cleanup_attention') is False
  healthy=recent and all(x.get(k) is True for x in [rotation,expiry] for k in ['enabled','active','future_deadline'])
  return {'healthy':healthy,'rotation':rotation,'expiry_guard':expiry,'guard_recent':recent,'guard_checked_at':heartbeat.get('observed_at')}
+def controller_reference(profile):
+ if profile.get('id')!='ctrl':return None
+ from controller_identity_recovery import current_reference,IdentityRefused
+ try:return current_reference(cmd,profile)
+ except (IdentityRefused,ValueError,KeyError):raise Refused('Current controller identity reference unavailable; no restore started') from None
+
+def verify_controller_identity(cfg,report,profile,reference):
+ if profile.get('id')!='ctrl':return
+ from controller_identity_recovery import guest_script,owned_isolated,receipt,IdentityRefused
+ config=get(cfg,'/qemu/'+str(cfg['test_vmid'])+'/config')
+ if not owned(config,report) or not isolation(config) or not owned_disks(config,cfg) or not owned_isolated(config,cfg,report):raise Refused('Controller identity inspection lacks exact isolated ownership')
+ try:
+  data=inspect_guest(cfg,report,profile,guest_script(reference),45);value=receipt(data,report,time.time())
+ except (IdentityRefused,ValueError,KeyError):raise Refused('Protected controller identity checks could not complete') from None
+ save(ROOT/'inventory-identity-recovery-current.json',value);report.setdefault('checks',[]).append({'name':'Current protected management identity in isolated copy','passed':value['passed']})
+ if not value['passed']:raise Refused('Recovered controller identity does not match current protected state')
+
 def run(cfg,profile_id):
  profile=next(x for x in cfg['profiles'] if x['id']==profile_id);now=time.time();report={'run_id':uuid.uuid4().hex,'profile':profile_id,'source_vmid':profile['source_vmid'],'test_vmid':cfg['test_vmid'],'test_name':'VERIFY-'+profile_id.upper(),'started_at':now,'deadline':min(now+5400,next_maintenance(now)-1800),'state':'preflight','cleanup':'not_needed','network_disconnected':False,'onboot_disabled':False};created=False
  if profile.get('inspection_transport','qga')=='serial':
@@ -181,7 +198,7 @@ def run(cfg,profile_id):
  if not backups:raise Refused('No source backup')
  backup=max(backups,key=lambda x:x.get('ctime',0))
  if not 0<=now-backup['ctime']<=48*3600:raise Refused('Source backup is older than 48 hours')
- settings=validate_backup_settings(cmd(['pvesm','extractconfig',backup['volid']],30));report.update(backup_created_at=backup['ctime'],backup=backup['volid'],state='restoring',cleanup='pending');save(ROOT/'active.json',report)
+ settings=validate_backup_settings(cmd(['pvesm','extractconfig',backup['volid']],30));identity_reference=controller_reference(profile);report.update(backup_created_at=backup['ctime'],backup=backup['volid'],state='restoring',cleanup='pending');save(ROOT/'active.json',report)
  args=['pvesh','create','/nodes/'+cfg['node']+'/qemu','--vmid',str(cfg['test_vmid']),'--archive',backup['volid'],'--storage',cfg['restore_storage'],'--unique','1','--start','0','--onboot','0','--name',report['test_name'],'--description','enterprise-restore-assurance:'+report['run_id'],'--bwlimit',str(bandwidth),'--output-format','json']
  for k in settings:
   if re.fullmatch(r'net\d+',k):args+=['--'+k,'virtio,link_down=1']
@@ -243,6 +260,7 @@ def run(cfg,profile_id):
    except Exception as error:report['check_error']=type(error).__name__
    time.sleep(10)
   else:raise Refused('Restored application acceptance did not pass')
+  verify_controller_identity(cfg,report,profile,identity_reference)
   report.update(state='verified',verified_at=time.time(),inspection_transport=profile.get('inspection_transport','qga'),scope='Backup restored to local storage and booted with no NICs. Source service addresses are provided on loopback solely for local bind/startup guards. Restored local application readiness checked through the configured local inspection transport. Production routing, upstream ingestion, NAS-data restoration and clean installation remain separate.')
  except Exception as error:report.update(last_phase=report.get('state'),state='failed',error_type=type(error).__name__,failure_reason=str(error) if isinstance(error,Refused) else 'Isolated verification could not complete; inspect the protected local receipt')
  finally:
