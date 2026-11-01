@@ -155,3 +155,8 @@ Security coverage → Unattended operation → Boot and storage recovery shows e
 ## Recovery evidence — R69.11
 
 [Schedule-aware metadata verifier](../../implementations/rolling-recovery-retention/README.md) publishes the expected snapshot, active/completed jobs, deadline and failure category to **Source status → Caladan link observation**. No data or replication schedule changed. Live desktop/mobile acceptance is separate from the historical clean-install acceptance; complete provider reconstruction remains in progress.
+
+
+## Atlas definitions and identity recovery — R69.12
+
+[Exact site schema, installer, renderer/build, tests and deployed views](../../implementations/phoenix-clean-install/providers/network-definitions/README.md) · [Current protected-identity restore, publisher correlation, installation and rollback](../../implementations/enterprise-runtime-acceptance/rotating-restores/IDENTITY-RECOVERY.md) · [Verified platform/resource inventory and collectors](../../implementations/platform-inventory/README.md). Configuration, actual observation, protected-backup recovery and fresh-source installation have separate evidence; complete reconstruction remains in progress.

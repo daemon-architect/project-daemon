@@ -1,0 +1,25 @@
+{
+  "observed_at": 1793542786.2037392,
+  "collector_observed_at": 1793542706.1796212,
+  "state": "healthy",
+  "controller_current": true,
+  "identity_recovery": {
+    "available": true,
+    "state": "verified",
+    "reason": "Current identity and protected configuration verified in the accepted isolated copy.",
+    "checks": {
+      "transport_configuration_valid": true,
+      "key_pair_matches": true,
+      "dedicated_non_login_identity": true,
+      "web_cannot_read_identity": true,
+      "consumer_link_preserved": true,
+      "dedicated_policy_restored": true,
+      "public_identity_matches_current": true
+    },
+    "scope": "Read-only identity checks in an owned network-isolated copy; no live remote authentication or full rebuild is implied.",
+    "observed_at": 1793542592.1740348,
+    "backup_created_at": 1793505593,
+    "key_material_returned": false
+  },
+  "active": null
+}

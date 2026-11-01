@@ -1,0 +1,10 @@
+{
+  "observed_at": 1793543362.0701084,
+  "initial_result": "Application restore passed; identity observation failed because root ssh-keygen rejected a legitimately group-readable service key.",
+  "correction": "Run local public-key derivation as the existing dedicated inventory service identity. Key permissions and access policy unchanged. The second actual current-backup restore passed all seven identity checks and native application/cleanup gates.",
+  "checks": "test_identity_probe.py contains six focused regression tests.",
+  "limits": [
+    "A recovered matching key is not a live authentication or whole-environment rebuild test.",
+    "The reusable launcher replaces the observed minimum-backup date and fixed transient unit names with explicit parameters; its complete generalized replay is not yet accepted."
+  ]
+}

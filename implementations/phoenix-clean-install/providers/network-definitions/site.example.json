@@ -1,0 +1,75 @@
+{
+  "schema": "daemon.network-topology.v1",
+  "zones": [
+    {
+      "name": "Infrastructure",
+      "bridge": "vmbr0",
+      "vlan": 80,
+      "subnet": "192.168.80.0/24",
+      "host_only": false,
+      "purpose": "Management for Forge, storage, Phoenix, monitoring, logs and PKI. Application services also use VLAN20.",
+      "assets": [
+        {
+          "id": "caladan",
+          "name": "CALADAN",
+          "address": "192.168.80.13",
+          "environment": "Enterprise",
+          "role": "Infrastructure storage",
+          "storage_provisioned": true,
+          "storage_role": "Enterprise backups, Range baselines and media",
+          "layout": "RAIDZ3",
+          "configured_link": {
+            "mode": "802.3ad",
+            "member_count": 4,
+            "member_rate_mbps": 1000
+          },
+          "link_evidence": "caladan-network-current.json"
+        }
+      ],
+      "environment": "Enterprise"
+    },
+    {
+      "name": "Services",
+      "environment": "Enterprise",
+      "bridge": "vmbr0",
+      "vlan": 20,
+      "subnet": "192.168.20.0/24",
+      "host_only": false,
+      "purpose": "Plex playback and media request/automation services."
+    },
+    {
+      "name": "Range",
+      "bridge": "vmbr0",
+      "vlan": 60,
+      "subnet": "192.168.60.0/24",
+      "host_only": false,
+      "purpose": "Training clients, servers, directory services and approved scanning.",
+      "environment": "Range"
+    },
+    {
+      "name": "Sandbox",
+      "bridge": "vmbr2",
+      "vlan": 160,
+      "subnet": "192.168.160.0/24",
+      "host_only": true,
+      "gateway": null,
+      "purpose": "Host-only targets and separate Sandbox monitoring. Kali also has a Range interface.",
+      "environment": "Sandbox"
+    },
+    {
+      "name": "DMZ",
+      "bridge": "vmbr0",
+      "vlan": 70,
+      "subnet": "192.168.70.0/24",
+      "host_only": false,
+      "purpose": "Perimeter workloads and guarded media acquisition services.",
+      "environment": "DMZ"
+    }
+  ],
+  "capture_feed": {
+    "bridge": "vmbr1",
+    "name": "Packet capture feed",
+    "guest_ip": null
+  },
+  "configuration_kind": "site_definition"
+}

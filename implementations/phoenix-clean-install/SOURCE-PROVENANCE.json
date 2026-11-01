@@ -1,6 +1,6 @@
 {
-  "observed_at": 1793491176.0452404,
-  "ui_version": "R69.11",
+  "observed_at": 1793543362.0757158,
+  "ui_version": "R69.12",
   "files": [
     {
       "source_host": "CTRL",
@@ -159,10 +159,11 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/command.js",
-      "source_sha256": "88b202e19b8292b87f6241af9c496dffda8de9480d19be917a7eb452ce85c59e",
+      "source_sha256": "a3249f112ad7b849459c03a496e4d22e5811e00ca346d227e766b6a4c94df979",
       "export_path": "payload/opt/daemon/phoenix-next/web/command.js",
-      "export_sha256": "88b202e19b8292b87f6241af9c496dffda8de9480d19be917a7eb452ce85c59e",
-      "normalization": "None; recovery-evidence patch deployed 2026-11-01"
+      "export_sha256": "a3249f112ad7b849459c03a496e4d22e5811e00ca346d227e766b6a4c94df979",
+      "normalization": null,
+      "updated_at": "2026-11-01T14:29:22.077118+00:00"
     },
     {
       "source_host": "CTRL",
@@ -207,10 +208,11 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/assurance.js",
-      "source_sha256": "21938d66714b1b5a7e4e829486ca8c96ae83e83a138b43d9edc7b5f90d69d1d2",
+      "source_sha256": "931eb4a3d1037ebabf095c7cab42375f91c5c17af8c8671fd09ec4ad86583257",
       "export_path": "payload/opt/daemon/phoenix-next/web/assurance.js",
-      "export_sha256": "21938d66714b1b5a7e4e829486ca8c96ae83e83a138b43d9edc7b5f90d69d1d2",
-      "normalization": null
+      "export_sha256": "931eb4a3d1037ebabf095c7cab42375f91c5c17af8c8671fd09ec4ad86583257",
+      "normalization": null,
+      "updated_at": "2026-11-01T14:29:22.077352+00:00"
     },
     {
       "source_host": "CTRL",
@@ -239,10 +241,11 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/index.html",
-      "source_sha256": "66aafa096f8fe98b80fa081f3c1e01469ab184b685d309ce2109d8abe4df8b36",
+      "source_sha256": "ead9655b50637f10e6bbaede1254d3f57d5cf6fc053ae39d5ba674b4e7ec8dfa",
       "export_path": "payload/opt/daemon/phoenix-next/web/index.html",
-      "export_sha256": "66aafa096f8fe98b80fa081f3c1e01469ab184b685d309ce2109d8abe4df8b36",
-      "normalization": "None; recovery-evidence patch deployed 2026-11-01"
+      "export_sha256": "ead9655b50637f10e6bbaede1254d3f57d5cf6fc053ae39d5ba674b4e7ec8dfa",
+      "normalization": null,
+      "updated_at": "2026-11-01T14:29:22.077519+00:00"
     },
     {
       "source_host": "CTRL",

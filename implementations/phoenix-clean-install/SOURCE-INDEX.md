@@ -101,3 +101,10 @@ The [inventory provider](providers/inventory/README.md) connects the core `infra
 
 
 [Configured service observations](providers/service-directory/README.md) connect the exact collector and catalog to the Services API, Atlas and model. The package includes the actual two-minute calendar, protected catalog/output schema, dedicated fresh-host identity and separate configured/unconfigured acceptance.
+
+
+## R69.12 configuration and recovery inputs
+
+- [Network definitions](providers/network-definitions/README.md): strict site schema/atomic installer, actual configuration example, pure renderer and exact embedded build verification.
+- [Protected identity recovery](../enterprise-runtime-acceptance/rotating-restores/IDENTITY-RECOVERY.md): actual corrected probe, bounded observer template/launcher, publisher correlation, native installation and rollback.
+- [Platform inventory](../platform-inventory/README.md): verified OS/kernel/resource allocation and fixed read-only collectors; role-rebuild gaps remain explicit.

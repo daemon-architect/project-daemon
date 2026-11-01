@@ -1,0 +1,29 @@
+{
+  "observed_at": 1793543265.8738098,
+  "passed": true,
+  "views": [
+    {
+      "width": 1440,
+      "route": "#operations",
+      "controller_restore_verified": true,
+      "identity_checks_displayed": 7,
+      "functional_groups_rendered": 3,
+      "scope_limit_visible": true,
+      "overflow": false,
+      "javascript_error_count": 0,
+      "image": "controller-identity-recovery-desktop.png"
+    },
+    {
+      "width": 390,
+      "route": "#operations",
+      "controller_restore_verified": true,
+      "identity_checks_displayed": 7,
+      "functional_groups_rendered": 3,
+      "scope_limit_visible": true,
+      "overflow": false,
+      "javascript_error_count": 0,
+      "image": "controller-identity-recovery-mobile.png"
+    }
+  ],
+  "scope": "Actual deployed read-only Operations and controller restore detail. GET/login only; no operational request."
+}

@@ -1,0 +1,72 @@
+{
+  "atlas-network-context-contracts-local.json": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "Enterprise includes Management and Services",
+        "passed": true
+      },
+      {
+        "name": "Services guests are not assigned to Management",
+        "passed": true
+      },
+      {
+        "name": "Dual-interface training guest appears in both attached networks",
+        "passed": true
+      },
+      {
+        "name": "DMZ remains a separate configured segment",
+        "passed": true
+      },
+      {
+        "name": "All view retains all five segments",
+        "passed": true
+      },
+      {
+        "name": "Stale inventory cannot claim a running member",
+        "passed": true
+      },
+      {
+        "name": "Configured labels cannot inject markup",
+        "passed": true
+      },
+      {
+        "name": "Configured link remains separate from live negotiation",
+        "passed": true
+      },
+      {
+        "name": "Malformed source shape degrades to an empty definition view",
+        "passed": true
+      },
+      {
+        "name": "Malformed guest rows are ignored",
+        "passed": true
+      }
+    ],
+    "observed_at": 1793541268.980946,
+    "scope": "Actual JavaScript module in Chromium; isolated fixtures, no HTTP requests or operational actions."
+  },
+  "identity-render-contracts-local.json": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "Verified identity facts are accessible in the restore detail",
+        "passed": true
+      },
+      {
+        "name": "Failed identity cannot leave a verified profile label",
+        "passed": true
+      },
+      {
+        "name": "Stale identity proof remains historical",
+        "passed": true
+      },
+      {
+        "name": "Functional service checks remain independent of identity recovery",
+        "passed": true
+      }
+    ],
+    "observed_at": 1793542752.6601052,
+    "scope": "Actual JavaScript module in Chromium; isolated fixtures, no HTTP requests or operational actions."
+  }
+}

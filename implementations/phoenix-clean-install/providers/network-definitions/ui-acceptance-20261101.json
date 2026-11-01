@@ -1,0 +1,68 @@
+{
+  "observed_at": 1793542445.7649796,
+  "views": [
+    {
+      "width": 1440,
+      "version_visible": true,
+      "route": "#topology",
+      "all_segments": 5,
+      "scopes": [
+        {
+          "scope": "enterprise",
+          "configured_segments": 2
+        },
+        {
+          "scope": "range",
+          "configured_segments": 1
+        },
+        {
+          "scope": "sandbox",
+          "configured_segments": 1
+        },
+        {
+          "scope": "dmz",
+          "configured_segments": 1
+        }
+      ],
+      "services_members_correct": true,
+      "open_details_survive_polling": true,
+      "configuration_limit_visible": true,
+      "inventory_source_visible": true,
+      "overflow": false,
+      "javascript_error_count": 0,
+      "image": "atlas-network-definitions-desktop.png"
+    },
+    {
+      "width": 390,
+      "version_visible": true,
+      "route": "#topology",
+      "all_segments": 5,
+      "scopes": [
+        {
+          "scope": "enterprise",
+          "configured_segments": 2
+        },
+        {
+          "scope": "range",
+          "configured_segments": 1
+        },
+        {
+          "scope": "sandbox",
+          "configured_segments": 1
+        },
+        {
+          "scope": "dmz",
+          "configured_segments": 1
+        }
+      ],
+      "services_members_correct": true,
+      "open_details_survive_polling": true,
+      "configuration_limit_visible": true,
+      "inventory_source_visible": true,
+      "overflow": false,
+      "javascript_error_count": 0,
+      "image": "atlas-network-definitions-mobile.png"
+    }
+  ],
+  "scope": "Actual deployed Atlas configured-network inspector, real inventory and live polling. GET/login only. Images are inspector-only, not the overview or media."
+}
