@@ -12,6 +12,9 @@ def collect():
    task=next(x for x in rows if x['id']==2);pool=c.call('pool.query',[['name','=','caladan']])[0]
    ds=c.call('pool.dataset.query',[['id','=','caladan/enterprise/arrakis-recovery']])[0]
    state=task['state'];progress=state.get('progress') or {}
+   production=len(rows)==8 and all(len(x.get('source_datasets',[]))==1 and x['source_datasets'][0].startswith('Datastore00/encrypted/') for x in rows)
+   out['recovery_phase']='production_recovery' if production else 'historical_or_unverified'
+   out['progress_scope']='native current recovery task' if production else 'historical migration estimate'
    states=[x['state'].get('state','UNKNOWN') for x in rows]
    overall='ERROR' if any(x in ['ERROR','FAILED','ABORTED','HOLD'] for x in states) else 'RUNNING' if 'RUNNING' in states else 'FINISHED' if all(x=='FINISHED' for x in states) else 'WAITING'
    out['tasks']=[{'id':x['id'],'name':x['name'],'state':x['state'].get('state','UNKNOWN'),'progress':{k:v for k,v in (x['state'].get('progress') or {}).items() if k in ['dataset','snapshot','bytes_sent','bytes_total','snapshots_sent','snapshots_total']}} for x in rows]

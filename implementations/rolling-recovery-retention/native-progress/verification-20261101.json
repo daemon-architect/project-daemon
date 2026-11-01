@@ -1,0 +1,64 @@
+{
+  "scope": "Natural scheduled recovery completion and current snapshot metadata acceptance after the observer repair; not content/application restore acceptance.",
+  "observed": {
+    "observed_at": 1793512324.4997478,
+    "collector_available": true,
+    "collector_observed_at": 1793512299.5231125,
+    "recovery_phase": "production_recovery",
+    "native_task_state": "FINISHED",
+    "progress_scope": "native current recovery task",
+    "native_counters": {},
+    "historical_estimator_applied": false,
+    "last_progress_at": 1793512014.2586577,
+    "model_observed_at": 1793512320.3401113,
+    "migration_incidents": [],
+    "verification": {
+      "state": "RECOVERY_METADATA_VERIFIED",
+      "observed_at": 1793512205.1506395,
+      "scheduled_recovery": {
+        "state": "PASS",
+        "observed_at": 1793512205.150357,
+        "expected_snapshot": "auto-2026-11-01_00-00",
+        "expected_datasets": 13,
+        "missing_snapshots": 0,
+        "issues": [],
+        "active_tasks": 0,
+        "completed_tasks": 8,
+        "expected_tasks": 8,
+        "window_active": false,
+        "completion_deadline_local": "2026-11-01T01:50:00-04:00",
+        "scope": "Native scheduled task completion and expected midnight snapshot presence; not file-content or application restore verification."
+      },
+      "verification_mode": "rolling_source_guid_v3",
+      "scope": "Current scheduled source/destination snapshot GUIDs, filesystem properties, encryption, readonly and resume-state checks; immutable historical manifest retained for property baseline. Not file-content or application restore verification. Content and isolated restore acceptance remain separate."
+    },
+    "metadata_summary": {
+      "groups": 8,
+      "passing_groups": 8,
+      "expected_snapshots": 13,
+      "missing_snapshots": 0,
+      "mismatched_snapshot_guids": 0,
+      "property_issues": []
+    }
+  },
+  "deployed_observer": {
+    "deployed": true,
+    "sha256": "c1b3adcd7ed0b836f3ec04fdae873363bc4d334ff1205dd55c336fd8a578fb85",
+    "observed_at": 1793512052.9308813
+  },
+  "deployed_controller": {
+    "deployed": true,
+    "sha256": "34b9a1905fb1a1f10b6ae15e407293232ea9face53a12ead9949522db47cfbea",
+    "observed_at": 1793512053.5434847,
+    "schedule_unchanged": true,
+    "replication_restarted": false,
+    "source_probe_skipped_for_production": true
+  },
+  "execution_path_tests": 4,
+  "limits": [
+    "The transfer finished before the post-patch production observation. Active native counter preservation is covered by execution-path tests, not claimed as observed on this batch.",
+    "No restart, synthetic copy, retention change or data change was performed.",
+    "A separate isolated application restore remains necessary."
+  ],
+  "source_installer_tests": 3
+}
