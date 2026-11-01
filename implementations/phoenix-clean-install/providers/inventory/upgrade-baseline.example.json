@@ -1,0 +1,7 @@
+{
+  "infrastructure_inventory.py": "<REVIEWED_PRIOR_SOURCE_SHA256>",
+  "restore_projection.py": null,
+  "server.py": "<REVIEWED_PRIOR_SOURCE_SHA256>",
+  "monitoring_contracts.py": "<REVIEWED_PRIOR_SOURCE_SHA256>",
+  "coverage_freshness.py": "<REVIEWED_PRIOR_SOURCE_SHA256>"
+}

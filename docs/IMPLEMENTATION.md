@@ -1,6 +1,6 @@
 # Build & operate
 
-> **31 October — Phoenix R69.10 implementation:** [Fresh Debian controller: source, templates, commands and acceptance](../implementations/phoenix-clean-install/README.md). [Recurring functional checks](../implementations/monitoring/functional-assurance/README.md) and [rotating isolated restores](../implementations/enterprise-runtime-acceptance/rotating-restores/README.md) have separate scope and verification. The exact Git-sourced read-only installation, 22 native base/broker checks and six-workspace browser test passed. All four isolated restore profiles and cleanup passed; their weekly rotation is enabled. Remaining model/input producers and operational-provider reconstruction are still in progress. The operator cancelled the November 1 04:00 Eastern / 09:00 UTC restart before execution. The native timer is disabled/inactive with no next run; no replacement is scheduled. Host kernel activation and the installation hold remain pending separately authorized maintenance.
+> **Current implementation — 1 November 2026, Phoenix R69.12:** [Fresh Debian controller source, configuration templates and commands](../implementations/phoenix-clean-install/README.md). The [restricted recovery feed](../implementations/phoenix-clean-install/providers/inventory/RESTORE.md) passed 68 isolated native checks, all 103 application source hashes, actual candidate reboot, browser views and cleanup. Production natural cycles, restricted authority, encrypted configuration inputs, 32 functional checks and desktop/mobile details passed separately. Remaining upstream producers, operational-provider authority, whole-environment reconstruction and sustained unattended acceptance remain in progress. Host kernel activation and the installation hold retain their existing maintenance gates.
 
 
 [Home](../README.md) · [Network](showcase/network-map.md) · [Systems](infrastructure/README.md) · [Services](showcase/network-capabilities.md) · [Status](CURRENT-STATUS.md)
@@ -15,7 +15,7 @@
 | 1. Inventory and access | [Platform inventory](inventory/README.md), [network connections](showcase/network-map-reference.md) | Confirm hardware, interfaces and protected management access before changes. |
 | 2. Compute and storage | [Forge](infrastructure/forge.md), [storage](infrastructure/storage.md), [current observer scope](../implementations/monitoring/collector-autonomy/README.md) | Follow per-component preconditions; cluster membership does not enable HA. |
 | 3. Trust and monitoring | [Certificates and security services](infrastructure/security.md), [log delivery](../implementations/enterprise-delivery-proof/README.md) | Verify identities and actual delivery, not just running processes. |
-| 4. Phoenix | [Implementation](infrastructure/phoenix.md), [startup reconstruction](../implementations/phoenix-startup-recovery/README.md) | Clean bootstrap/configuration separation remains incomplete. |
+| 4. Phoenix | [Implementation](infrastructure/phoenix.md), [startup reconstruction](../implementations/phoenix-startup-recovery/README.md) | Read-only base/model/inventory/services reconstruction has dated acceptance; upstream producers and operational authority remain separate. |
 | 5. Workloads | [Range](showcase/range.md), [services](showcase/network-capabilities.md) | Use workload-specific deployment and reset checks. |
 | 6. Operations and recovery | [Runbooks](runbooks/README.md), [unattended workflows](../implementations/monitoring/unattended-workflows/README.md) | Test bounded failures and isolated restores before claiming unattended recovery. |
 
@@ -488,3 +488,8 @@ The [unprivileged inventory rebuild](../implementations/phoenix-clean-install/pr
 
 
 [Recurring CTRL identity acceptance](../implementations/enterprise-runtime-acceptance/rotating-restores/NATIVE-IDENTITY.md): exact generated helper/probe build, guarded native upgrade, source/current-copy boundaries, original lifecycle preservation, fourteen new tests, encrypted archive coverage, commands and rollback. The linked dated full native receipt confirms application/seven identity checks, owned-copy cleanup, normal automatic publication and deployed desktop/mobile detail acceptance.
+
+
+## Restricted recovery observation provider
+
+[Exact source, fresh build, trust boundaries, expiry checks, migration and rollback](../implementations/phoenix-clean-install/providers/inventory/RESTORE.md) consolidate recovery status into the existing restricted inventory RPC and minute cadence. The duplicate general-management SSH publisher is now disabled after verified dedicated output. [Production acceptance](../implementations/phoenix-clean-install/providers/inventory/verification-recovery-deployed-20261101.json) and [exact-Git isolated acceptance](../implementations/phoenix-clean-install/providers/inventory/verification-recovery-clean-20261101.json) passed their separate gates. Remaining producer/action reconstruction and whole-environment acceptance are still in progress.

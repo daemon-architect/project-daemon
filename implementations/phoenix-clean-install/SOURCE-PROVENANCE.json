@@ -1,5 +1,5 @@
 {
-  "observed_at": 1793543362.0757158,
+  "observed_at": 1793548972.6267743,
   "ui_version": "R69.12",
   "files": [
     {
@@ -554,12 +554,14 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix/api/infrastructure_inventory.py",
-      "source_sha256": "d32de409fdf22e330e5c459d179fb2f6bbf58b4c80d90ee43206379572be80b1",
+      "source_sha256": "758dac10cb09275d9bd6638bc8c22203eb62bb361f8066fd75e69bf2862ae9f2",
       "export_path": "payload/opt/daemon/phoenix/api/infrastructure_inventory.py",
-      "export_sha256": "d32de409fdf22e330e5c459d179fb2f6bbf58b4c80d90ee43206379572be80b1",
+      "export_sha256": "758dac10cb09275d9bd6638bc8c22203eb62bb361f8066fd75e69bf2862ae9f2",
       "normalization": null,
       "updated_at": "2026-11-01T03:44:19.315654+00:00",
-      "change": "Dedicated unprivileged inventory RPC; immutable pinned identity and bounded fixed reader; retained snapshot on failure."
+      "change": "Restricted inventory-backed recovery observation; no additional management authority.",
+      "deployment_state": "deployed_and_verified",
+      "verified_at": 1793551546.5230057
     },
     {
       "source_host": "CTRL",
@@ -604,10 +606,13 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix/api/server.py",
-      "source_sha256": "b46bcd9059900e6f115680b0ed188f8676a2592fac68f0cce36b36b11e6a0d93",
+      "source_sha256": "88057804d62ef9656350455573a6bc35e8793275cb0974f410b903ace44800f0",
       "export_path": "payload/opt/daemon/phoenix/api/server.py",
-      "export_sha256": "b46bcd9059900e6f115680b0ed188f8676a2592fac68f0cce36b36b11e6a0d93",
-      "normalization": null
+      "export_sha256": "88057804d62ef9656350455573a6bc35e8793275cb0974f410b903ace44800f0",
+      "normalization": null,
+      "deployment_state": "deployed_and_verified",
+      "verified_at": 1793551546.5230057,
+      "change": "Restricted inventory-backed recovery observation; no additional management authority."
     },
     {
       "source_host": "CTRL",
@@ -754,8 +759,20 @@
       "normalization": null,
       "updated_at": "2026-11-01T03:44:19.315654+00:00",
       "change": "Dedicated unprivileged inventory RPC; immutable pinned identity and bounded fixed reader; retained snapshot on failure."
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/restore_projection.py",
+      "source_sha256": "0a54b83a6137c9533a37fd01023128882376fa98292ad6450b07a5e41e6e94ed",
+      "export_path": "payload/opt/daemon/phoenix/api/restore_projection.py",
+      "export_sha256": "0a54b83a6137c9533a37fd01023128882376fa98292ad6450b07a5e41e6e94ed",
+      "normalization": null,
+      "deployment_state": "deployed_and_verified",
+      "verified_at": 1793551546.5230057,
+      "change": "Restricted inventory-backed recovery observation; no additional management authority."
     }
   ],
   "runtime_configuration_collected": false,
-  "updated_at": 1793510835.6227624
+  "updated_at": 1793551546.5230057,
+  "recovery_provider_acceptance": "providers/inventory/verification-recovery-deployed-20261101.json"
 }

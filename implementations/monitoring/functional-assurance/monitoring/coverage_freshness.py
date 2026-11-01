@@ -62,6 +62,15 @@ def supervision_row(data, now):
  if not issues and data.get('state')!='healthy':issues.append({'source':'supervisor','reason':'Guardian supervision reports an unresolved scheduling or recovery condition'})
  return {'name':SUPERVISION_NAME,'unit':'phoenix-watchdog','observed_at':epoch(data.get('observed_at')),'max_age_seconds':180,'issues':issues,'state':'healthy' if not issues else 'attention','action':'none' if not issues else 'Inspect watchdog supervision; application and baseline actions are outside its scope'}
 
+def producer_attempts(history,targets,unit,now):
+ # Several views may share one collector; all use its combined recovery budget.
+ values=set()
+ for name,_,producer,_,_ in targets:
+  if producer!=unit:continue
+  for stamp in history.get(name,[]):
+   if type(stamp) in [int,float] and math.isfinite(stamp) and 0<=now-stamp<86400:values.add(stamp)
+ return sorted(values)
+
 def main():
  PRIVATE.mkdir(parents=True,exist_ok=True,mode=0o700)
  with (PRIVATE/'lock').open('a') as lock:
@@ -91,11 +100,12 @@ def main():
    if name=='automation' and not issues and workflow_result['workflow_healthy'] and workflow_result['security_finding_count']:
     row.update(state='findings',finding_count=workflow_result['security_finding_count'],action='Current schedules and service checks; '+str(workflow_result['security_finding_count'])+' security findings remain under review; baseline unchanged')
    attempts=history.get(name,[]);attempts=[t for t in attempts if 0<=now-t<86400];history[name]=attempts
+   shared_attempts=producer_attempts(history,TARGETS,unit,now)
    if outcome_attention and not any(x['source']!='functional_result' for x in issues):
     row['action']='Fresh result needs review; no application restart, restore or baseline action submitted'
    elif workflow_attention and not any(x['source']!='workflows' for x in issues):
     row['action']='Fresh inspection reports findings; no service restart or baseline acceptance attempted'
-   elif issues and not paused and permitted(attempts,now):
+   elif issues and not paused and permitted(shared_attempts,now):
     _,running=command(['systemctl','is-active',unit+'.service'])
     if running in ['active','activating','reloading']:row['action']='collector already running; no restart'
     else:

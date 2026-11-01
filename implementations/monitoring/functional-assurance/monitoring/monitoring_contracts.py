@@ -1,7 +1,7 @@
 """Shared collector contracts for recovery and independent metrics consumers."""
 TARGETS = [
     ('functional', 'functional-health-current.json', 'daemon-functional-assurance', 360, []),
-    ('restore_assurance', 'restore-assurance-current.json', 'daemon-restore-assurance-publisher', 900, []),
+    ('restore_assurance', 'restore-assurance-current.json', 'phoenix-inventory', 180, []),
     ('hypervisor_updates', 'hypervisor-updates-current.json', 'daemon-hypervisor-update-observer', 900, []),
     ('witness', 'quorum01-current.json', 'daemon-quorum01-observer', 180, [('coverage_guard', 720)]),
     ('wazuh', 'infrastructure-security-current.json', 'phoenix-cerberus-observer', 180, [('endpoint_coverage', 180), ('coverage_health', 180), ('index_coverage', 600)]),

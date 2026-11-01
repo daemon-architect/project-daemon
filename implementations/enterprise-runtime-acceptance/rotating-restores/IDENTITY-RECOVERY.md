@@ -10,29 +10,11 @@ The current post-provisioning CTRL backup on encrypted Caladan storage was resto
 
 The first probe incorrectly invoked `ssh-keygen` as root against a correctly group-readable service key. The corrected probe runs derivation as `phoenix-inventory`, retaining the existing access policy. The original rejection was preserved locally and the current-backup restore was repeated successfully. The UI verification also exposed missing freshness context in its click handler; the real deployed modal and independent functional panel now pass. No broad credential or source-access exception was added.
 
-## Publisher installation and prerequisites
+## Current publication path
 
-Use the accepted Debian 13 controller and existing native restore worker/units on Forge. Python 3, OpenSSH, the already authorized pinned root management transport and a root-only configuration are required. This publisher uses that existing management identity; it is **not** the limited inventory RPC key. Keep that authority separate from the web process. Review this prerequisite locally rather than copying a root SSH identity into Git or a clean test guest.
+The [restricted inventory feed](../../phoenix-clean-install/providers/inventory/RESTORE.md) is the active reconstruction path. It carries this native identity proof through the existing source-restricted forced command, dedicated collector and minute schedule; the web reader has no SSH identity. The independent monitoring registry follows that same producer and the API applies a three-minute freshness limit.
 
-For a fresh accepted controller with the fixed management transport already provisioned, run from this directory as root:
-
-```sh
-install -d -m 0755 /usr/local/lib/daemon
-install -m 0644 restore_identity_status.py /usr/local/lib/daemon/restore_identity_status.py
-install -m 0755 restore_publisher.py /usr/local/sbin/daemon-restore-assurance-publisher
-install -d -m 0755 /etc/daemon
-install -m 0600 publisher.example.json /etc/daemon/restore-assurance-publisher.json
-# Set the actual private Forge host locally in the root-only file.
-install -m 0644 daemon-restore-assurance-publisher.service daemon-restore-assurance-publisher.timer /etc/systemd/system/
-systemctl daemon-reload
-systemctl enable --now daemon-restore-assurance-publisher.timer
-systemctl start daemon-restore-assurance-publisher.service
-systemctl show daemon-restore-assurance-publisher.service -p Result -p ExecMainStatus
-```
-
-Checkpoint an existing publisher, helper, units and permissions before applying the coherent update. The production deployment changed only the existing publisher/helper and UI sources; its five-minute timer, native restore worker and remote authority were retained. A later automatic cycle must advance the real status file. Read `/opt/daemon/state/phoenix/restore-assurance-current.json` using a bounded allowlist, then inspect Operate → Isolated restore verification → CTRL.
-
-The wrapper reads only native curated status plus three fixed, bounded protected receipt files. `restore_identity_status.py` requires the exact native run and backup point, timestamps inside the accepted run, successful application result, disconnected network, disabled auto-boot and completed owned-copy removal. It forwards only seven named booleans and dated scope. Wrong, stale, missing or incomplete identity evidence cannot leave a current verified CTRL label. Failure of the transport makes the whole status explicitly unavailable; no synthetic success is generated.
+The earlier standalone five-minute root SSH publisher and its source/config/unit templates are retained as historical rollback inputs. Do not install or enable it alongside the current provider. Earlier acceptance above remains a dated fact; new production and isolated-source acceptance have their own receipts.
 
 ## Repeat the owned-copy identity test
 
