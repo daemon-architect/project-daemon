@@ -485,3 +485,6 @@ The [unprivileged inventory rebuild](../implementations/phoenix-clean-install/pr
 ## Atlas definitions and identity recovery — R69.12
 
 [Exact site schema, installer, renderer/build, tests and deployed views](../implementations/phoenix-clean-install/providers/network-definitions/README.md) · [Current protected-identity restore, publisher correlation, installation and rollback](../implementations/enterprise-runtime-acceptance/rotating-restores/IDENTITY-RECOVERY.md) · [Verified platform/resource inventory and collectors](../implementations/platform-inventory/README.md). Configuration, actual observation, protected-backup recovery and fresh-source installation have separate evidence; complete reconstruction remains in progress.
+
+
+[Recurring CTRL identity acceptance](../implementations/enterprise-runtime-acceptance/rotating-restores/NATIVE-IDENTITY.md): exact generated helper/probe build, guarded native upgrade, source/current-copy boundaries, original lifecycle preservation, fourteen new tests, encrypted archive coverage, commands and rollback. The linked dated full native receipt confirms application/seven identity checks, owned-copy cleanup, normal automatic publication and deployed desktop/mobile detail acceptance.

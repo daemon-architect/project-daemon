@@ -1,0 +1,14 @@
+{
+  "deployed": true,
+  "observed_at": 1793545260.396638,
+  "worker_sha256": "9126efdc94c1af52ca66e3b334fcf38f50f47dc0118581177faefedf3a9fc8bb",
+  "helper_sha256": "0ae8454cfa43a27d1f09186a6796cff0b548f875659748a741aeae089f45eed6",
+  "current_source_reference_available": true,
+  "key_material_or_reference_returned": false,
+  "existing_rotation_and_expiry_healthy": true,
+  "new_timer": false,
+  "worker_schedule_changed": false,
+  "backup_selection_includes_worker_and_shared_modules": true,
+  "checkpoint": "native-identity-rotation-1793545260288221213",
+  "actual_new_native_restore_accepted": false
+}
