@@ -1,6 +1,6 @@
 # Version-matched Phoenix source
 
-Primary API and interface: R69.10. Worker files are recovered deployed implementations; copying a worker does not configure its external providers or enable its schedule. Runtime state, identities, private configuration, databases and keys are supplied separately.
+Primary interface: R69.12. API/provider source revisions are identified by Git and exact provenance. Worker files are recovered deployed implementations; copying a worker does not configure its external providers or enable its schedule. Runtime state, identities, private configuration, databases and keys are supplied separately.
 
 | Source | Purpose |
 |---|---|
@@ -108,3 +108,6 @@ The [inventory provider](providers/inventory/README.md) connects the core `infra
 - [Network definitions](providers/network-definitions/README.md): strict site schema/atomic installer, actual configuration example, pure renderer and exact embedded build verification.
 - [Protected identity recovery](../enterprise-runtime-acceptance/rotating-restores/IDENTITY-RECOVERY.md): actual corrected probe, bounded observer template/launcher, publisher correlation, native installation and rollback.
 - [Platform inventory](../platform-inventory/README.md): verified OS/kernel/resource allocation and fixed read-only collectors; role-rebuild gaps remain explicit.
+
+
+[`restore_projection.py`](payload/opt/daemon/phoenix/api/restore_projection.py) is the pure fixed-field recovery projection and identity correlation used by the fixed reader and local collector. [Build, trust boundaries and operations](providers/inventory/RESTORE.md).

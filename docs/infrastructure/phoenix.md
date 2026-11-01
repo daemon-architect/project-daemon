@@ -160,3 +160,8 @@ Security coverage → Unattended operation → Boot and storage recovery shows e
 ## Atlas definitions and identity recovery — R69.12
 
 [Exact site schema, installer, renderer/build, tests and deployed views](../../implementations/phoenix-clean-install/providers/network-definitions/README.md) · [Current protected-identity restore, publisher correlation, installation and rollback](../../implementations/enterprise-runtime-acceptance/rotating-restores/IDENTITY-RECOVERY.md) · [Verified platform/resource inventory and collectors](../../implementations/platform-inventory/README.md). Configuration, actual observation, protected-backup recovery and fresh-source installation have separate evidence; complete reconstruction remains in progress.
+
+
+## Restricted recovery observation provider
+
+[Exact source, fresh build, trust boundaries, expiry checks, migration and rollback](../../implementations/phoenix-clean-install/providers/inventory/RESTORE.md) consolidate recovery status into the existing restricted inventory RPC and minute cadence. The duplicate general-management SSH publisher is retired only after the new actual output passes. Production migration and new isolated Git acceptance are pending their dated receipts; no full environment rebuild is claimed.

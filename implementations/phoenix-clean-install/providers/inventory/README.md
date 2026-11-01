@@ -101,3 +101,6 @@ The [current protected checkpoint](identity-recovery-20261101.json) passed actua
 
 
 [Native rotating identity acceptance](../../../enterprise-runtime-acceptance/rotating-restores/NATIVE-IDENTITY.md) now integrates current-reference and all seven protected checks into the existing CTRL restore worker. The one-shot observer template is historical; the current manual entry point delegates to the same native lifecycle. The [full new native acceptance](../../../enterprise-runtime-acceptance/rotating-restores/native-identity-acceptance-20261101.json) passed application/seven identity checks, owned-copy cleanup, automatic publication and actual desktop/mobile views. Current source and encrypted archive coverage passed separately.
+
+
+[Restricted recovery-status reconstruction](RESTORE.md) reuses this same fixed RPC, identity, minute cadence and local output directory. The optional bounded envelope preserves inventory compatibility; missing/error/stale recovery stays unavailable. Fresh installation stages both consumer paths without a separate root SSH publisher. Actual production migration and fresh acceptance remain separate gates.

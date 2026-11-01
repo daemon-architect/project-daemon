@@ -42,14 +42,9 @@ Commission each configured profile explicitly. Require a new `verified` result, 
 
 On CTRL, after its pinned root SSH management path is provisioned:
 
-```sh
-install -m 0755 restore_publisher.py /usr/local/sbin/daemon-restore-assurance-publisher
-install -m 0600 publisher.example.json /etc/daemon/restore-assurance-publisher.json
-install -m 0644 daemon-restore-assurance-publisher.service daemon-restore-assurance-publisher.timer /etc/systemd/system/
-systemctl daemon-reload
-systemctl enable --now daemon-restore-assurance-publisher.timer
-systemctl start daemon-restore-assurance-publisher.service
-```
+The active recovery view is now reconstructed by the [restricted inventory provider](../../phoenix-clean-install/providers/inventory/RESTORE.md). Do not enable the retained standalone publisher timer on a new installation. Its source/unit/config templates are historical rollback inputs for the earlier five-minute deployment. Native Forge restore/expiry schedules are separate and remain installed as documented above.
+
+
 
 The publisher refreshes Phoenix every five minutes and retains the actual test dates separately from the status-collection time. It exports no raw VM configuration, backup notes, task logs or credentials. Jobs & recovery opens per-profile scope and local checks. The independent monitoring registry watches its 15-minute freshness bound and current acceptance state.
 
@@ -86,3 +81,6 @@ MON uses Grafana's actual configuration: bind address, port, HTTP/HTTPS, subpath
 
 
 [Native controller identity integration](NATIVE-IDENTITY.md) adds the current-reference comparison and seven protected checks directly to every CTRL run. Other profiles, bandwidth, source/backup gates, rotation, independent expiry and graceful cleanup remain unchanged. Install the new helper with the worker and use the guarded upgrader for an established host. [Actual full native acceptance](native-identity-acceptance-20261101.json) passed local application/seven identity checks, owned-copy removal, automatic publication and deployed desktop/mobile details; the source guest remained running.
+
+
+[Current view producer and migration](../../phoenix-clean-install/providers/inventory/RESTORE.md) retire the duplicate controller SSH publisher and keep the existing native tests/identity/cleanup unchanged. Earlier dated publisher receipts retain their original scope.

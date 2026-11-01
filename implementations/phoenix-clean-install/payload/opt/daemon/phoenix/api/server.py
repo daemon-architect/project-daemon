@@ -1408,7 +1408,7 @@ class Handler(BaseHTTPRequestHandler):
             import time
             name='functional-health-current.json' if operation_path.endswith('functional-health') else 'restore-assurance-current.json'
             data=read_json(PHOENIX_STATE / name,{'available':False,'checks':[],'profiles':[]})
-            data['stale']=observation_stale(data,360 if name.startswith('functional') else 900,time.time())
+            data['stale']=observation_stale(data,360 if name.startswith('functional') else 180,time.time())
             self.send_json(data)
             return
         if operation_path == '/api/v1/environment':

@@ -148,3 +148,8 @@ The [service-directory implementation](../implementations/phoenix-clean-install/
 ## Recurring controller identity checks
 
 [Native identity integration](../implementations/enterprise-runtime-acceptance/rotating-restores/NATIVE-IDENTITY.md) moves the comparison into every CTRL restore so future rotations do not depend on a detached observer. The source/encrypted archive and [full native acceptance](../implementations/enterprise-runtime-acceptance/rotating-restores/native-identity-acceptance-20261101.json) passed. Application and seven identity checks, owned-copy removal, natural publisher cycle and real desktop/mobile details all passed without restarting the source guest. Other profiles and native schedules remain unchanged.
+
+
+## Restricted recovery observation provider
+
+[Exact source, fresh build, trust boundaries, expiry checks, migration and rollback](../implementations/phoenix-clean-install/providers/inventory/RESTORE.md) consolidate recovery status into the existing restricted inventory RPC and minute cadence. The duplicate general-management SSH publisher is retired only after the new actual output passes. Production migration and new isolated Git acceptance are pending their dated receipts; no full environment rebuild is claimed.

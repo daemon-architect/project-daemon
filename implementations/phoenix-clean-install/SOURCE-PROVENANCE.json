@@ -1,5 +1,5 @@
 {
-  "observed_at": 1793543362.0757158,
+  "observed_at": 1793548972.6267743,
   "ui_version": "R69.12",
   "files": [
     {
@@ -556,10 +556,11 @@
       "source_path": "/opt/daemon/phoenix/api/infrastructure_inventory.py",
       "source_sha256": "d32de409fdf22e330e5c459d179fb2f6bbf58b4c80d90ee43206379572be80b1",
       "export_path": "payload/opt/daemon/phoenix/api/infrastructure_inventory.py",
-      "export_sha256": "d32de409fdf22e330e5c459d179fb2f6bbf58b4c80d90ee43206379572be80b1",
-      "normalization": null,
+      "export_sha256": "758dac10cb09275d9bd6638bc8c22203eb62bb361f8066fd75e69bf2862ae9f2",
+      "normalization": "Prepared restricted recovery-provider candidate; production deployment pending.",
       "updated_at": "2026-11-01T03:44:19.315654+00:00",
-      "change": "Dedicated unprivileged inventory RPC; immutable pinned identity and bounded fixed reader; retained snapshot on failure."
+      "change": "Dedicated unprivileged inventory RPC; immutable pinned identity and bounded fixed reader; retained snapshot on failure.",
+      "deployment_state": "prepared"
     },
     {
       "source_host": "CTRL",
@@ -606,8 +607,9 @@
       "source_path": "/opt/daemon/phoenix/api/server.py",
       "source_sha256": "b46bcd9059900e6f115680b0ed188f8676a2592fac68f0cce36b36b11e6a0d93",
       "export_path": "payload/opt/daemon/phoenix/api/server.py",
-      "export_sha256": "b46bcd9059900e6f115680b0ed188f8676a2592fac68f0cce36b36b11e6a0d93",
-      "normalization": null
+      "export_sha256": "88057804d62ef9656350455573a6bc35e8793275cb0974f410b903ace44800f0",
+      "normalization": "Prepared restricted recovery-provider candidate; production deployment pending.",
+      "deployment_state": "prepared"
     },
     {
       "source_host": "CTRL",
@@ -754,6 +756,15 @@
       "normalization": null,
       "updated_at": "2026-11-01T03:44:19.315654+00:00",
       "change": "Dedicated unprivileged inventory RPC; immutable pinned identity and bounded fixed reader; retained snapshot on failure."
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix/api/restore_projection.py",
+      "source_sha256": null,
+      "export_path": "payload/opt/daemon/phoenix/api/restore_projection.py",
+      "export_sha256": "0a54b83a6137c9533a37fd01023128882376fa98292ad6450b07a5e41e6e94ed",
+      "normalization": "Prepared canonical pure projection; no production source yet.",
+      "deployment_state": "prepared"
     }
   ],
   "runtime_configuration_collected": false,

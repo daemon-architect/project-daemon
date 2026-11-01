@@ -488,3 +488,8 @@ The [unprivileged inventory rebuild](../implementations/phoenix-clean-install/pr
 
 
 [Recurring CTRL identity acceptance](../implementations/enterprise-runtime-acceptance/rotating-restores/NATIVE-IDENTITY.md): exact generated helper/probe build, guarded native upgrade, source/current-copy boundaries, original lifecycle preservation, fourteen new tests, encrypted archive coverage, commands and rollback. The linked dated full native receipt confirms application/seven identity checks, owned-copy cleanup, normal automatic publication and deployed desktop/mobile detail acceptance.
+
+
+## Restricted recovery observation provider
+
+[Exact source, fresh build, trust boundaries, expiry checks, migration and rollback](../implementations/phoenix-clean-install/providers/inventory/RESTORE.md) consolidate recovery status into the existing restricted inventory RPC and minute cadence. The duplicate general-management SSH publisher is retired only after the new actual output passes. Production migration and new isolated Git acceptance are pending their dated receipts; no full environment rebuild is claimed.
