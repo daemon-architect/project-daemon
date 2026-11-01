@@ -44,6 +44,30 @@ Checkpoint the API/collector/projection/fixed-reader sources, effective units, m
 
 Install the matched API source and monitoring registry, reload the API to load its three-minute bound and the control exporter to load its source registry. This may briefly reconnect Phoenix clients; it changes no password/session material, network, VM state or other application. Source-file installation is not enough: require a later automatic inventory cycle, the expected future deadline, independent watcher health, the actual API, operator details and old timer disabled with no running publisher.
 
+## Guarded migration commands
+
+Use the [fixed reader upgrader](upgrade_reader.py) locally on Forge root through the established administrative access path. Review both source digests first; this command never changes the key authorization:
+
+```sh
+python3 upgrade_reader.py --source reader.py \
+  --expected-current-sha256 '<REVIEWED_CURRENT_READER_SHA256>' \
+  --source-sha256 '<REVIEWED_NEW_READER_SHA256>'
+```
+
+It validates the old/new byte hashes, captures both read-only results internally, requires the same guest identity set and a valid new recovery envelope, then checkpoints and atomically replaces only the fixed reader with its prior owner/mode. Unknown source or a concurrent reader change before atomic replacement stops the operation without overwriting the other change.
+
+On CTRL, copy [the baseline template](upgrade-baseline.example.json) into a protected local file and fill only the five expected **source-code** hashes. Leave the new projection's prior digest null. Build a source-only bundle from the reviewed immutable Git commit:
+
+```sh
+python3 build_upgrade_bundle.py --repository /root/project-daemon \
+  --commit '<REVIEWED_FULL_GIT_COMMIT>' \
+  --baseline /root/protected-provision/recovery-baseline.json \
+  --output /root/protected-provision/recovery-source-bundle.json
+python3 upgrade_controller.py --bundle /root/protected-provision/recovery-source-bundle.json
+```
+
+The [controller upgrader](upgrade_controller.py) has a fixed five-file write set. It waits for the existing collector and guard to finish naturally, checkpoints source/old consumer data, produces real dedicated output before switching the link, and disables only the duplicate publisher timer. It holds the existing guard lock during cutover to prevent an old registry from re-enabling the retired source. API/metrics reloads retain the existing configuration and credentials. A bounded fifteen-second trusted HTTPS readiness wait allows normal socket startup; it stops and rolls back on a persistent failure. Protected-input metadata is checked without reading credential/private-key contents. Concurrent source drift stops writes or rollback rather than overwriting another administrator's work. These are existing-role upgrade tools, separate from the fresh installer.
+
 ## Acceptance and failure controls
 
 Unit tests cover cohort/clock/identity/isolation, malformed and unknown fields, active work, legacy missing extension, transport failure retention and no freshening of old health. `build_reader.py` checks exact script equality and canonical projection embedding. On the real provider, require the fixed command to replace a caller-supplied command and continue denying forwarding.
@@ -54,9 +78,20 @@ The [isolated API verifier](verify_recovery_api_isolated.py) requires an owned N
 python3 verify_recovery_api_isolated.py --password-file /root/protected-test-password
 ```
 
-This uses explicit test fixtures; it is not a production recovery or health result. Fresh installed/unconfigured checks, actual graceful candidate reboot, source hashes, real browser views and cleanup require their own dated acceptance. Production migration and exact-Git clean acceptance are pending until their receipts are published.
+This uses explicit test fixtures; it is not a production recovery or health result. Fresh installed/unconfigured checks, actual graceful candidate reboot, source hashes, real browser views and cleanup require their own dated acceptance. [Exact-Git clean acceptance](verification-recovery-clean-20261101.json) passed 68 native checks, all 103 runtime hashes, actual graceful candidate reboot, six workspaces plus Networks and owned guest/seed removal. [Production migration](verification-recovery-deployed-20261101.json) passed later natural cycles, restricted RPC controls, the independent guardian, all 32 functional checks, exact encrypted-archive input coverage and actual desktop/mobile details. [Reviewed captures](SCREENSHOTS-RECOVERY.md) preserve the visible outcome. The initial verifier error and readiness rollback are retained with their corrections; no production result comes from candidate fixtures.
 
 Stop on a changed protected identity, wrong cohort, unexpected source/disk/power change, widened authority, unavailable current proof, unsafe link/permissions, stale deadlines or output that claims health without its source. No service/VM should be restarted to hide a failed recovery check.
+
+## Repeatable post-migration verification
+
+After a later natural timer cycle and guardian refresh, run the [read-only verifier](verify_upgrade.py) on CTRL with the same reviewed source bundle and the real cutover epoch:
+
+```sh
+python3 verify_upgrade.py --bundle /root/protected-provision/recovery-source-bundle.json \
+  --not-before '<ACTUAL_CUTOVER_EPOCH_SECONDS>'
+```
+
+This reads protected inputs only through the existing dedicated service identity, verifies source/consumer permissions and hashes, tests forced-command and forwarding denial, checks the actual trusted session endpoint, and requires fresh guardian/functional results. It returns counts and booleans, never raw inventory or key material; it does not start a collector or alter state. An early run can fail until the native timer and guardian publish their later observations. Do not manufacture timestamps or manually refresh to bypass that requirement.
 
 ## Rollback
 

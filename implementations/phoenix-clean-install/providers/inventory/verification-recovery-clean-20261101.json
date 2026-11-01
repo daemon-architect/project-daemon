@@ -1,0 +1,510 @@
+{
+  "observed_at": 1793551626.9650364,
+  "source_git_commit": "6337c9941e5ac5499ab260bc79dee3ffe1485b1b",
+  "source_archive_sha256": "febcde0438c34df6434f04799bcc3f103926f134bc3e59b29a08171ed0896b68",
+  "passed": true,
+  "native_check_count": 68,
+  "platform": {
+    "git_commit": "6337c9941e5ac5499ab260bc79dee3ffe1485b1b",
+    "os_release": {
+      "PRETTY_NAME": "\"Debian GNU/Linux 13 (trixie)\"",
+      "VERSION_ID": "\"13\"",
+      "ID": "debian"
+    },
+    "kernel": "6.12.113+deb13-cloud-amd64",
+    "python": "3.13.5",
+    "packages": {
+      "python3-aiohttp": "3.11.16-1+deb13u1",
+      "python3-yaml": "6.0.2-1+b2",
+      "qemu-guest-agent": "1:10.0.13+ds-0+deb13u1"
+    }
+  },
+  "isolation": {
+    "network_interfaces": 0,
+    "onboot": false
+  },
+  "acceptance": {
+    "base": {
+      "observed_at": 1793550576.9699829,
+      "checks": [
+        {
+          "name": "Trusted TLS and anonymous session contract",
+          "passed": true
+        },
+        {
+          "name": "Anonymous protected read denied",
+          "passed": true
+        },
+        {
+          "name": "Installed protected password login succeeds",
+          "passed": true
+        },
+        {
+          "name": "Session cookie security flags",
+          "passed": true
+        },
+        {
+          "name": "UI and core evidence routes served",
+          "passed": true
+        },
+        {
+          "name": "Missing providers are not reported as available",
+          "passed": true
+        },
+        {
+          "name": "Read-only mutation denied /api/v1/operations",
+          "passed": true
+        },
+        {
+          "name": "Read-only mutation denied /api/v1/media/staging-action",
+          "passed": true
+        },
+        {
+          "name": "Read-only mutation denied /api/v1/tools/run",
+          "passed": true
+        },
+        {
+          "name": "Operational session denied /console",
+          "passed": true
+        },
+        {
+          "name": "Operational session denied /terminal",
+          "passed": true
+        },
+        {
+          "name": "Operational session denied /api/v1/ssh-launcher",
+          "passed": true
+        },
+        {
+          "name": "Unprivileged hardened service identity",
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    "brokers": {
+      "observed_at": 1793550578.7375183,
+      "checks": [
+        {
+          "name": "terminal denies incorrect token",
+          "passed": true
+        },
+        {
+          "name": "terminal accepts identity but denies invalid operation",
+          "passed": true
+        },
+        {
+          "name": "terminal transport process active",
+          "passed": true
+        },
+        {
+          "name": "console denies incorrect token",
+          "passed": true
+        },
+        {
+          "name": "console accepts identity but denies invalid operation",
+          "passed": true
+        },
+        {
+          "name": "console transport process active",
+          "passed": true
+        },
+        {
+          "name": "Staging socket rejects unsupported action",
+          "passed": true
+        },
+        {
+          "name": "Staging socket denies unrelated OS identity",
+          "passed": true
+        },
+        {
+          "name": "No external provider mapping configured",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "scope": "Actual installed loopback brokers and Unix socket: process readiness, token boundaries, invalid-operation denial and OS peer access. No console/terminal session, media action, external provider query or production operation was created."
+    },
+    "model": {
+      "observed_at": 1793550601.6939855,
+      "passed": true,
+      "checks": [
+        {
+          "name": "All eight installed source hashes match reviewed Git inputs",
+          "passed": true
+        },
+        {
+          "name": "Dedicated unprivileged model identity and web reader group",
+          "passed": true
+        },
+        {
+          "name": "Native calendar timer enabled with a future deadline",
+          "passed": true
+        },
+        {
+          "name": "Actual API reader can read fresh model without root",
+          "passed": true
+        },
+        {
+          "name": "Upstream states match the explicitly configured source set",
+          "passed": true
+        },
+        {
+          "name": "Model grants no operational actions",
+          "passed": true
+        },
+        {
+          "name": "Model output is readable but not writable by web group",
+          "passed": true
+        },
+        {
+          "name": "Actual case post-step is readable and absent evidence stays unverified",
+          "passed": true
+        },
+        {
+          "name": "A later run occurs through the native timer without a manual refresh",
+          "passed": true
+        }
+      ],
+      "scope": "Real installed model and API reader on a NIC-free fresh controller, with missing upstream producers. Not end-to-end producer or operational-action acceptance."
+    },
+    "inventory": {
+      "observed_at": 1793550584.026289,
+      "scope": "Fresh unconfigured provider plumbing, not an authenticated production RPC test.",
+      "passed": true,
+      "checks": [
+        {
+          "name": "Dedicated non-login inventory identity",
+          "passed": true
+        },
+        {
+          "name": "Nonroot process policy without capabilities",
+          "passed": true
+        },
+        {
+          "name": "Only owned output directory is writable",
+          "passed": true
+        },
+        {
+          "name": "Native timer enabled and active",
+          "passed": true
+        },
+        {
+          "name": "No production identity provisioned",
+          "passed": true
+        },
+        {
+          "name": "Legacy consumer resolves to dedicated output",
+          "passed": true
+        },
+        {
+          "name": "Missing provider remains unavailable to actual web reader",
+          "passed": true
+        },
+        {
+          "name": "Condition prevents unconfigured collection",
+          "passed": true
+        },
+        {
+          "name": "Recovery consumer resolves to the same dedicated provider",
+          "passed": true
+        },
+        {
+          "name": "Unconfigured recovery state is honest",
+          "passed": true
+        },
+        {
+          "name": "Recovery output is service-owned and web-readable",
+          "passed": true
+        },
+        {
+          "name": "No separate root SSH publisher installed",
+          "passed": true
+        }
+      ]
+    },
+    "service_unconfigured": {
+      "observed_at": 1793550257.9868877,
+      "passed": true,
+      "checks": [
+        {
+          "name": "Installed source matches exact reviewed Git",
+          "passed": true
+        },
+        {
+          "name": "Dedicated non-login identity",
+          "passed": true
+        },
+        {
+          "name": "Native unprivileged policy without capabilities",
+          "passed": true
+        },
+        {
+          "name": "Only owned output directory is writable",
+          "passed": true
+        },
+        {
+          "name": "Native calendar timer enabled and active",
+          "passed": true
+        },
+        {
+          "name": "No production catalog or egress peer configured",
+          "passed": true
+        },
+        {
+          "name": "Actual web reader sees unavailable data with preserved path",
+          "passed": true
+        },
+        {
+          "name": "Unit condition prevents unconfigured probes",
+          "passed": true
+        }
+      ],
+      "scope": "Fresh unconfigured source, identity, unit, timer and consumer boundaries. No endpoint discovery, application session or production probe."
+    },
+    "service_configured": {
+      "observed_at": 1793550264.4738657,
+      "passed": true,
+      "checks": [
+        {
+          "name": "Public activation uses exact staged service and current catalog",
+          "passed": true
+        },
+        {
+          "name": "Actual observer wrote a new post-activation observation",
+          "passed": true
+        },
+        {
+          "name": "Dedicated native identity owns the atomically written output",
+          "passed": true
+        },
+        {
+          "name": "No configured endpoint is falsely reported reachable",
+          "passed": true
+        },
+        {
+          "name": "Absent inventory does not label guests running",
+          "passed": true
+        },
+        {
+          "name": "Sandbox and held entries remain explicitly scoped",
+          "passed": true
+        },
+        {
+          "name": "Actual web identity can read the resulting snapshot",
+          "passed": true
+        },
+        {
+          "name": "Native configured process completed successfully without root",
+          "passed": true
+        }
+      ],
+      "state_counts": {
+        "unreachable": 29,
+        "internal": 1,
+        "held": 1,
+        "isolated": 3
+      },
+      "service_count": 34,
+      "network_interfaces": 0,
+      "scope": "Real configured service code and public site-example catalog on an isolated NIC-free candidate. Negative connectivity, not production application or DNS acceptance."
+    },
+    "network_definition": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "Five explicit site definitions",
+          "passed": true
+        },
+        {
+          "name": "Definition has no observation clock",
+          "passed": true
+        },
+        {
+          "name": "Installed definition equals exact Git example",
+          "passed": true
+        },
+        {
+          "name": "Web can read root-owned immutable metadata",
+          "passed": true
+        },
+        {
+          "name": "No false current inventory",
+          "passed": true
+        },
+        {
+          "name": "Unconfigured inventory still supplies the configured definition",
+          "passed": true
+        }
+      ],
+      "observed_at": 1793550261.0431924,
+      "definition_sha256": "ecd7b987963dc944e1bb03726b8d1608f49b14bab6763bccd0d3aae8a48acdc6",
+      "source_commit": "6337c9941e5ac5499ab260bc79dee3ffe1485b1b",
+      "network_changes": false,
+      "service_restarted": false
+    },
+    "https_expiry": {
+      "observed_at": 1793550587.2286456,
+      "passed": true,
+      "checks": [
+        {
+          "name": "Recovery evidence expires at the actual three-minute API bound",
+          "passed": true
+        },
+        {
+          "name": "Current producer-time evidence remains current",
+          "passed": true
+        },
+        {
+          "name": "Test telemetry restored exactly with original protections",
+          "passed": true
+        }
+      ],
+      "scope": "Actual installed candidate HTTPS/API expiry contract using temporary fixture telemetry only. No NIC, production provider, operation or restore-readiness result. Original unavailable telemetry restored exactly.",
+      "verifier_source_sha256": "20b7fe9fda32af550ed4c11d25676513b6b2532ddc9d66fa9033e44376860deb",
+      "verifier_correction": "Read-only test client uses the existing required operation header and admin username; installed application sources unchanged."
+    }
+  },
+  "exact_sources": {
+    "source_git_commit": "6337c9941e5ac5499ab260bc79dee3ffe1485b1b",
+    "observed_at": 1793550604.5314305,
+    "source_files_checked": 103,
+    "mismatches": [],
+    "unsafe_source_permissions": [],
+    "console_assets_verified": true
+  },
+  "actual_reboot": {
+    "returned": true,
+    "new_boot_confirmed": true,
+    "units": {
+      "phoenix-api.service": "active",
+      "phoenix-console.service": "active",
+      "phoenix-terminal.service": "active",
+      "phoenix-staging.socket": "active",
+      "daemon-phoenix-model.timer": "active",
+      "phoenix-inventory.timer": "active",
+      "daemon-service-directory.timer": "active"
+    },
+    "model_age_seconds": 1.4417314529418945,
+    "cases_age_seconds": 30.412004470825195,
+    "source_commit": "6337c9941e5ac5499ab260bc79dee3ffe1485b1b",
+    "observed_at": 1793550573.837232
+  },
+  "native_postboot_service": {
+    "observed_at": 1793550592.547567,
+    "passed": true,
+    "checks": [
+      {
+        "name": "Configured catalog still equals reviewed Git",
+        "passed": true
+      },
+      {
+        "name": "Native directory produced fresh postboot evidence",
+        "passed": true
+      },
+      {
+        "name": "Dedicated identity owns protected output",
+        "passed": true
+      },
+      {
+        "name": "No endpoint falsely reachable after boot",
+        "passed": true
+      },
+      {
+        "name": "No observed guest state fabricated",
+        "passed": true
+      },
+      {
+        "name": "Held and isolated entries preserved",
+        "passed": true
+      },
+      {
+        "name": "Web account can read real output",
+        "passed": true
+      },
+      {
+        "name": "Native postboot unit completes without root",
+        "passed": true
+      }
+    ],
+    "state_counts": {
+      "unreachable": 29,
+      "internal": 1,
+      "held": 1,
+      "isolated": 3
+    },
+    "service_count": 34,
+    "source_commit": "6337c9941e5ac5499ab260bc79dee3ffe1485b1b",
+    "scope": "Actual configured native observer after candidate boot; no manual collection or reactivation. NIC-free negative connectivity acceptance."
+  },
+  "browser": {
+    "observed_at": 1793550745.530261,
+    "views": [
+      {
+        "page": "operations",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "command",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "topology",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "services",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "assets",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "investigations",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "topology-configured-definition",
+        "configured_segments": 5,
+        "no_observed_inventory": true,
+        "overflow": false,
+        "read_only_notice": true
+      }
+    ],
+    "javascript_errors": [],
+    "relay_errors": [],
+    "closed_browser_requests": [],
+    "scope": "Actual installed guest HTTP responses relayed over QEMU guest-agent stdin. Guest has no NICs. Loopback TLS proxy used only for browser QA; native guest TLS was checked separately. No operation submitted."
+  },
+  "cleanup": {
+    "cleanup": "temporary_vm_removed",
+    "seed_material_removed": true,
+    "graceful_only": true,
+    "source_commit": "6337c9941e5ac5499ab260bc79dee3ffe1485b1b",
+    "verified_at": 1793550849.9797814
+  },
+  "verifier_correction": {
+    "initial_rejection": {
+      "passed": false,
+      "verifier_error_categories": [
+        "HTTPError"
+      ],
+      "receipt": null
+    },
+    "reason": "The isolated test client initially omitted the existing required operation header and admin username. Only that read-only verifier was corrected and executed in memory; all 103 installed application files remained the recorded Git revision.",
+    "corrected_verifier_sha256": "20b7fe9fda32af550ed4c11d25676513b6b2532ddc9d66fa9033e44376860deb"
+  },
+  "limits": [
+    "This is a fresh NIC-free read-only controller acceptance; no production credentials or external operation authority were provisioned.",
+    "Configured service observations prove honest negative connectivity, not production application access.",
+    "HTTPS expiry checks used temporary candidate telemetry, restored with exact original bytes and ownership.",
+    "Remaining upstream producers, operation providers and whole-environment rebuilding have separate acceptance."
+  ]
+}

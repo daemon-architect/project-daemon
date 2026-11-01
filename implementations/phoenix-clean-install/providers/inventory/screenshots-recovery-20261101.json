@@ -1,0 +1,22 @@
+{
+  "images": [
+    {
+      "file": "images/restricted-recovery-identity-desktop.png",
+      "sha256": "ee3615e133d1e4260ca91ea3f478360ffaab37d59015370d542dd972d445a51b",
+      "pixels_reviewed": true,
+      "metadata_reviewed": true,
+      "captured_at": 1793551438.7793806,
+      "route": "#operations",
+      "caption": "Actual production CTRL recovery detail after restricted inventory cutover. Four native local checks and seven current protected-identity checks are shown; source VM remained running. This modal does not claim remote authentication or whole-environment rebuilding."
+    },
+    {
+      "file": "images/restricted-recovery-identity-mobile.png",
+      "sha256": "3c277aef2ac0d2311970508660c7d389bdd38c2f6354b00609ee36354a5ee0d0",
+      "pixels_reviewed": true,
+      "metadata_reviewed": true,
+      "captured_at": 1793551438.7793806,
+      "route": "#operations",
+      "caption": "Actual production CTRL recovery detail after restricted inventory cutover. Four native local checks and seven current protected-identity checks are shown; source VM remained running. This modal does not claim remote authentication or whole-environment rebuilding."
+    }
+  ]
+}

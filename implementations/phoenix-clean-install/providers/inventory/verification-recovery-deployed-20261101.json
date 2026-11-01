@@ -1,0 +1,186 @@
+{
+  "observed_at": 1793551626.965688,
+  "passed": true,
+  "application_source_git_commit": "6337c9941e5ac5499ab260bc79dee3ffe1485b1b",
+  "reader_upgrade": {
+    "deployed": true,
+    "observed_at": 1793550938.4644732,
+    "source_sha256": "29d57e1a9b437c11059c4727a665c57d23dc72c2a87387d5fcf6c9baaaab1366",
+    "guest_identity_set_preserved": true,
+    "guests": 41,
+    "restore_profiles": 4,
+    "identity_checks": 7,
+    "rpc_contract_unchanged": true,
+    "authorized_key_or_authority_changed": false,
+    "checkpoint": "restricted-restore-reader-1793550938455359604"
+  },
+  "controller_upgrade": {
+    "deployed": true,
+    "observed_at": 1793551305.5530202,
+    "current": true,
+    "profiles": 4,
+    "guests": 41,
+    "identity_checks": 7,
+    "dedicated_source_and_consumer_link": true,
+    "old_publisher_timer_disabled": true,
+    "protected_input_metadata_unchanged": true,
+    "private_material_read_by_upgrade": false,
+    "native_restore_worker_or_schedule_changed": false,
+    "new_recurring_unit": false,
+    "checkpoint": "restricted-recovery-controller-1793551270963069571",
+    "sources": {
+      "/opt/daemon/phoenix/api/infrastructure_inventory.py": "758dac10cb09275d9bd6638bc8c22203eb62bb361f8066fd75e69bf2862ae9f2",
+      "/opt/daemon/phoenix/api/restore_projection.py": "0a54b83a6137c9533a37fd01023128882376fa98292ad6450b07a5e41e6e94ed",
+      "/opt/daemon/phoenix/api/server.py": "88057804d62ef9656350455573a6bc35e8793275cb0974f410b903ace44800f0",
+      "/usr/local/lib/daemon/monitoring_contracts.py": "f84ec563c8c443afd38033853d451dd3e2256befbc7ade9b6f6fd176b9101bf4",
+      "/usr/local/sbin/daemon-coverage-freshness": "bfc99608d451e4f84f029c2e87e55983ba46ce4a5bc3512e43b0a7b2265f9728"
+    }
+  },
+  "automatic_producer": {
+    "observed_at": 1793551546.5230057,
+    "passed": true,
+    "later_automatic_cycle": true,
+    "inventory_observed_at": 1793551484.264936,
+    "recovery_observed_at": 1793551478.6953986,
+    "current_profiles": 4,
+    "controller_identity_checks": 7,
+    "guest_count": 41,
+    "functional_checks": 32,
+    "functional_checks_passed": true,
+    "trusted_session_https": 200,
+    "guardian_matches_producer": true,
+    "retired_publisher_disabled": true,
+    "consumer_and_source_hashes_verified": true,
+    "restricted_authority": {
+      "caller_command_replaced": true,
+      "forwarding_denied": true,
+      "contract": 1
+    },
+    "private_material_returned": false,
+    "operations_triggered": false
+  },
+  "earlier_automatic_cycle": {
+    "observed_at": 1793551423.8024635,
+    "inventory_observed_at": 1793551364.113622,
+    "recovery_observed_at": 1793551358.7278585,
+    "later_automatic_cycle": true
+  },
+  "independent_guardian": [
+    {
+      "name": "functional",
+      "unit": "daemon-functional-assurance",
+      "state": "healthy",
+      "max_age_seconds": 360,
+      "action": "none"
+    },
+    {
+      "name": "restore_assurance",
+      "unit": "phoenix-inventory",
+      "state": "healthy",
+      "max_age_seconds": 180,
+      "action": "none"
+    },
+    {
+      "name": "inventory",
+      "unit": "phoenix-inventory",
+      "state": "healthy",
+      "max_age_seconds": 240,
+      "action": "none"
+    }
+  ],
+  "native_recovery_followup": {
+    "observed_at": 1793551425.3882434,
+    "fixed_reader_exact": true,
+    "native_recovery_automation_healthy": true,
+    "source_guest_running": true,
+    "temporary_candidates_present": {
+      "9910": false,
+      "9911": false
+    },
+    "native_worker_sha256": "9126efdc94c1af52ca66e3b334fcf38f50f47dc0118581177faefedf3a9fc8bb",
+    "native_identity_helper_sha256": "0ae8454cfa43a27d1f09186a6796cff0b548f875659748a741aeae089f45eed6"
+  },
+  "encrypted_config_archive": {
+    "observed_at": 1793551439.6168585,
+    "backup_observed_at": 1793551438.2511752,
+    "encrypted": true,
+    "decryption_verified": true,
+    "archive_integrity_verified": true,
+    "current_input_coverage_verified": true,
+    "current_reader_worker_helper_exact": {
+      "usr/local/libexec/daemon-phoenix-inventory-reader": true,
+      "usr/local/sbin/daemon-enterprise-restore-assurance": true,
+      "usr/local/lib/daemon/controller_identity_recovery.py": true
+    },
+    "retention_copies": 5,
+    "archive_material_returned": false,
+    "full_host_restore_tested": false
+  },
+  "deployed_ui": {
+    "observed_at": 1793551438.7793806,
+    "passed": true,
+    "views": [
+      {
+        "width": 1440,
+        "route": "#operations",
+        "controller_restore_verified": true,
+        "identity_checks_displayed": 7,
+        "actual_api_producer": "restricted_inventory_rpc",
+        "actual_api_state": "healthy",
+        "functional_groups_rendered": 3,
+        "scope_limit_visible": true,
+        "overflow": false,
+        "javascript_error_count": 0,
+        "image": "restricted-recovery-identity-desktop.png"
+      },
+      {
+        "width": 390,
+        "route": "#operations",
+        "controller_restore_verified": true,
+        "identity_checks_displayed": 7,
+        "actual_api_producer": "restricted_inventory_rpc",
+        "actual_api_state": "healthy",
+        "functional_groups_rendered": 3,
+        "scope_limit_visible": true,
+        "overflow": false,
+        "javascript_error_count": 0,
+        "image": "restricted-recovery-identity-mobile.png"
+      }
+    ],
+    "scope": "Actual deployed read-only Operations and controller restore detail. GET/login only; no operational request."
+  },
+  "first_attempt": {
+    "failed": true,
+    "reason": "Immediate HTTPS probe ran before the API socket was ready. The guarded migration restored prior sources, timers and consumer file; the actual old API then returned trusted HTTPS 200.",
+    "rollback_verified": {
+      "observed_at": 1793551079.7012727,
+      "source_sha256": {
+        "/opt/daemon/phoenix/api/infrastructure_inventory.py": "d32de409fdf22e330e5c459d179fb2f6bbf58b4c80d90ee43206379572be80b1",
+        "/opt/daemon/phoenix/api/server.py": "b46bcd9059900e6f115680b0ed188f8676a2592fac68f0cce36b36b11e6a0d93",
+        "/usr/local/lib/daemon/monitoring_contracts.py": "b9f20dcd6adbccb7d1e98cb15d3c07a373f9fb775179ae08c4182c64beb5acfd",
+        "/usr/local/sbin/daemon-coverage-freshness": "8e9c1432435bec4427b4a2e8f146d67a1137966028e7f45579f9534b6a875bd4"
+      },
+      "projection_present": false,
+      "recovery_consumer_is_symlink": false,
+      "recovery_state": "healthy",
+      "dedicated_output_retained": true,
+      "units": {
+        "phoenix-api.service": "active",
+        "daemon-control-exporter.service": "active",
+        "phoenix-inventory.timer": "active",
+        "daemon-restore-assurance-publisher.timer": "active"
+      },
+      "trusted_session_http": 200
+    },
+    "failed_derived_output_preserved": {
+      "own_retained_output_preserved_in_checkpoint": true,
+      "removed_only_own_inactive_producer_output": true,
+      "credentials_and_previous_consumer_unchanged": true
+    },
+    "correction": "Bounded 15-second trusted HTTPS readiness wait, covered by startup/deadline tests. The complete guarded migration then succeeded."
+  },
+  "limits": [
+    "This changes recovery-status observation, not the native restore policy, VM networks, credentials or isolation.",
+    "No complete host restore, end-to-end client management recovery, remaining input-producer rebuild or sustained unattended acceptance is claimed."
+  ]
+}
