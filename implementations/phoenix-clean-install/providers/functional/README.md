@@ -1,0 +1,107 @@
+# Functional observation from a clean controller
+
+[Controller build](../../README.md) · [Canonical worker and tests](../../../monitoring/functional-assurance/README.md) · [Recovery feed](../inventory/RESTORE.md)
+
+This provider checks real DNS sets, trusted HTTPS response contracts, six application APIs, ten source-correlated Security Onion deliveries and the configured Wazuh agent/global-index observations. It does not submit a media request, download, import, playback, service restart or remediation. The current complete cohort is 32 checks. A missing host does not discard other observations.
+
+The worker no longer imports the general workflow observer. Its separate transport specifies the existing protected SSH identity, previously verified host pins and exactly three application roles. Ambient SSH configuration, agents, forwarding and unpinned hosts are disabled. Remote code is only the root-owned canonical probe and its enumerated role. Results must match that role's application IDs, current clock and complete authenticated proof; unknown API fields and bodies are discarded.
+
+The existing management key remains an administrative credential on its authorized hosts. This migration constrains the collector's use of that key; it does not turn the key into a server-enforced read-only identity. No key value, SSH authorization or application configuration is changed. Stronger server-enforced role separation is a distinct migration, not an outcome claimed here.
+
+## Inputs, authority and dependencies
+
+| Input | Required state |
+|---|---|
+| Fresh controller | Accepted Debian 13 / Python 3.13 read-only base; `phoenix-web` group; OpenSSH client and `getent` |
+| Worker sources | The three files in [source manifest](SOURCE-PROVENANCE.json); canonical copies under `implementations/monitoring/functional-assurance` |
+| Site configuration | [Complete 32-check template](configuration.example.json), with every site address and example DNS name replaced |
+| Application transport | [Explicit schema](transport.example.json), root-only key/pin paths, three unique existing media roles and private management addresses |
+| Host trust | Existing verified entries for all three peers in the root-owned pin file; no trust-on-first-use or automatic key acceptance |
+| Protected SSH identity | Supplied separately, root-only, already authorized on the three media hosts; never copied into Git |
+| Local security evidence | Root-owned bounded files at the two fixed receipt paths in the configuration; missing or stale data remains unavailable |
+| Trust root | The configured public CA certificate; private issuing/server keys are not inputs |
+| Consumers | Stable `/opt/daemon/state/phoenix/functional-health-current.json` link to `/var/lib/phoenix-functional/current.json` |
+| Schedule and supervision | Existing three-minute timer and `functional` guardian contract, six-minute expiry |
+
+The service retains its existing root observation role to read root-only local evidence and the already authorized management credential. It has an empty capability set, read-only system/home, hidden unrelated credential/observer paths and only one writable state directory. Native egress is deny-all plus explicit private DNS, HTTPS and application peers. The web process can read the result but cannot read the configuration or key, write the output, change the source or trigger a probe through this provider.
+
+## Fresh installation
+
+From a complete reviewed Git checkout, check canonical equality before copying the kit:
+
+```sh
+cd implementations/phoenix-clean-install/providers/functional
+python3 -B build_payload.py
+python3 -B -m unittest discover -s ../../../monitoring/functional-assurance -p 'test_*.py' -v
+python3 -B -m unittest discover -s . -p 'test_*.py' -v
+sudo python3 -B install.py --unconfigured
+sudo python3 -B verify_installed.py
+```
+
+Unconfigured staging provisions no mapping or key, permits no network egress and has no healthy observation clock. Native conditions prevent probes. It preserves the real consumer path and exposes unavailable data to the actual web identity. Existing files, units, consumer links and state are refused; this is not an existing-install overlay.
+
+Prepare the site inputs outside the repository using the published platform/network inventory and certificate names. Replace all `<...>` values and `example.invalid` names. Keep both input JSON files root-owned mode 0600 in a root-owned directory; keep the private SSH identity root-only and the verified host-pin file root-owned and not writable by others. Supply the trust certificate and upstream producers separately. The full template preserves all current check IDs, security sources and three media roles; reducing that scope is a policy change, not an installation shortcut.
+
+Activate only the exact staged provider:
+
+```sh
+sudo python3 -B activate.py \
+  --configuration /root/protected-provision/functional-configuration.json \
+  --transport /root/protected-provision/functional-transport.json \
+  --resolver '<PRIVATE_DNS_RESOLVER_IPV4>'
+```
+
+Or install directly on a fresh base using the same arguments to `install.py` without `--unconfigured`. Activation validates the explicit source/role/peer configuration and host pins before writing it. A successful process with `state: attention` is not a healthy environment: inspect every failed/unavailable result. On an execution failure, activation restores deny-all staging and the exact original unavailable output, preserving failed inputs in a root-only checkpoint.
+
+## Existing controller migration
+
+Use this route only for the original registered direct-SSH media cohort and reviewed worker/probe/unit/timer sources. The guarded upgrade preserves the existing timer, site configuration, trust certificate, SSH key and pins. It requires the same actual 32-check cohort to pass before switching the consumer link. It briefly holds the existing guardian lock, lets the current collector finish and reloads only its own native policy. It does not restart Phoenix or any application.
+
+```sh
+sudo install -d -m 0700 /root/protected-provision
+sudo python3 -B prepare_existing_transport.py \
+  --identity-file '<EXISTING_ROOT_ONLY_MANAGEMENT_KEY_PATH>' \
+  --known-hosts-file '<EXISTING_VERIFIED_PIN_FILE_PATH>' \
+  --resolver '<PRIVATE_DNS_RESOLVER_IPV4>' \
+  --output /root/protected-provision/functional-candidate.json
+sha256sum /usr/local/sbin/daemon-functional-assurance \
+  /usr/local/lib/daemon/functional_probe.py \
+  /etc/systemd/system/daemon-functional-assurance.service \
+  /etc/systemd/system/daemon-functional-assurance.timer
+```
+
+Put those four reviewed **source** hashes in [the baseline template](upgrade-baseline.example.json), in the matching worker/probe/unit/timer fields, and save it outside Git. Confirm no concurrent source change or unexpected existing functional state before proceeding:
+
+```sh
+sudo python3 -B upgrade_existing.py \
+  --baseline /root/protected-provision/functional-source-baseline.json \
+  --transport-candidate /root/protected-provision/functional-candidate.json
+```
+
+The root-only checkpoint retains old source/unit/consumer data. Source drift stops writes or rollback rather than overwriting another administrator's files. A failed native probe cannot become a fresh passing result. The old general observer and its configuration remain intact for their own existing jobs; the functional service cannot load them after cutover.
+
+## Acceptance and routine operation
+
+After a later natural three-minute cycle and guardian refresh, run:
+
+```sh
+sudo python3 -B verify_live.py --not-before '<ACTUAL_CUTOVER_EPOCH_SECONDS>'
+systemctl show daemon-functional-assurance.service --property=Result,ExecMainStatus
+systemctl list-timers --all daemon-functional-assurance.timer
+```
+
+The verifier does not refresh a collector. It requires exact installed sources, current native ownership/policy, the real complete 32-check cohort, a later observation, web credential denial and the independent guardian. Verify `/api/v1/functional-health` and actual Phoenix Operate desktop/mobile details separately. Test restoration, source-to-index delivery, application state and full reconstruction within their own stated scopes; do not infer them from a running process.
+
+The worker reports application versions and narrowly selected readiness fields, never credentials, raw catalogues, media titles or queue entries. Security Onion requires matching source markers and complete recent queries. A 120-second indexing grace remains pending. Wazuh global index activity is not independent per-agent delivery proof. Resolver tests originate on CTRL; they do not prove another client's path or playback performance.
+
+## Failure and rollback
+
+Stop on changed source/key/pin ownership, host-key failure, changed cohort, wrong trust root, unexpected result fields, stale timestamps, a missing future timer deadline or an incomplete guardian result. Do not replace a pin or add an ambient key fallback to make a failed probe pass.
+
+For an existing-install rollback, let the current service finish, stop only its timer, verify the installed three-source/unit hashes and restore the matching root-only checkpoint's worker, probe, unit and original consumer file with its exact owner/mode. Remove only this upgrade's exact new transport module/policy/configuration after checking their expected hashes. Preserve failed derived state inside the checkpoint. Reload systemd, restore the unchanged enabled timer and verify an actual new observation through the old path. Do not copy a historical observation and assign it a new time. Never remove or rotate the existing management key, change application state, accept integrity baselines or alter an unrelated collector.
+
+Fresh-candidate rollback disables only this provider's timer, waits for its current service, verifies all owned source/unit/link paths and retains the failure receipt before removing the owned candidate through its independent cleanup lifecycle. It is not permission to delete production state.
+
+## Verification status
+
+Prepared implementation: 38 focused functional/transport/policy/upgrade tests and actual in-memory 32-check preflight passed. Fresh exact-Git installation, actual candidate reboot/cleanup, live guarded upgrade, later natural cycles and deployed UI acceptance are pending their dated receipts. Earlier functional receipts retain their original production scope; this source revision does not claim full environment reconstruction or sustained unattended acceptance.

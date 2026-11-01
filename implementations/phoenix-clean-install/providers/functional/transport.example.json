@@ -1,0 +1,22 @@
+{
+  "schema": "daemon.phoenix.functional-transport.v1",
+  "identity_file": "/root/protected-provision/<MANAGEMENT_IDENTITY_FILE>",
+  "known_hosts_file": "/root/protected-provision/<VERIFIED_HOST_PINS_FILE>",
+  "targets": [
+    {
+      "name": "MEDIA-OPS-01",
+      "role": "media_ops",
+      "address": "<LAN_IPV4_FOR_MEDIA_OPS>"
+    },
+    {
+      "name": "PLEX-01",
+      "role": "plex",
+      "address": "<LAN_IPV4_FOR_PLEX>"
+    },
+    {
+      "name": "MEDIA-DOWNLOAD-01",
+      "role": "download",
+      "address": "<LAN_IPV4_FOR_DOWNLOAD>"
+    }
+  ]
+}

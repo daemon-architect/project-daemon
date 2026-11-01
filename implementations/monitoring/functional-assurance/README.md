@@ -4,26 +4,9 @@
 
 The repeating check verifies configured DNS sets, trusted HTTPS response contracts, real local application APIs, correlated Security Onion source markers, current Wazuh collector/drop counters and recent global index activity. It submits no media requests, downloads, imports or playback. A failed host does not discard other hosts' results.
 
-On CTRL, the existing autonomy observer supplies the approved host transports. Its protected target configuration and pinned identities must already exist. Install the source and unit files after filling the explicit local configuration placeholders:
+The [fresh and existing-controller installer](../../phoenix-clean-install/providers/functional/README.md) now provides matched canonical sources, explicit pinned transport, configuration templates, native policy, acceptance and rollback. The worker no longer imports the general workflow observer. Existing administrative SSH authority is retained and explicitly documented; no server-enforced read-only-key claim is made.
 
-```sh
-install -d -m 0700 /var/lib/daemon/functional-assurance
-install -m 0755 functional_assurance.py /usr/local/sbin/daemon-functional-assurance
-install -D -m 0644 functional_probe.py /usr/local/lib/daemon/functional_probe.py
-install -m 0600 configuration.example.json /etc/daemon/functional-assurance.json
-# Edit the protected local configuration before starting the service.
-install -m 0644 daemon-functional-assurance.service daemon-functional-assurance.timer /etc/systemd/system/
-systemd-analyze verify daemon-functional-assurance.service daemon-functional-assurance.timer
-systemctl daemon-reload
-systemctl enable --now daemon-functional-assurance.timer
-systemctl start daemon-functional-assurance.service
-install -m 0644 monitoring/monitoring_contracts.py /usr/local/lib/daemon/monitoring_contracts.py
-install -m 0755 monitoring/coverage_freshness.py /usr/local/sbin/daemon-coverage-freshness
-systemctl restart daemon-control-exporter.service
-systemctl start daemon-coverage-freshness.service
-systemctl show daemon-functional-assurance.service --property=Result,ExecMainStatus
-python3 -m unittest -v test_functional.py
-```
+The functional service writes only its dedicated state directory. Its stable Phoenix consumer links to that output. Native egress permits only explicitly configured private peers. Unconfigured reconstruction has no mapping, no key, deny-all egress and no synthetic healthy observation.
 
 The native timer runs every three minutes. Phoenix reads `functional-health-current.json` and invalidates it after six minutes; the existing independent monitoring registry supervises both its schedule and fresh failing results. Recovery refreshes the read-only collector only. It never restarts an application or clears integrity findings.
 

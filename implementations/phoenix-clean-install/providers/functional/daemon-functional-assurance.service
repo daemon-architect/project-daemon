@@ -1,0 +1,28 @@
+[Unit]
+Description=Read-only Enterprise functional assurance
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/daemon/functional-assurance.json
+ConditionPathExists=/etc/daemon/functional-transport.json
+[Service]
+Type=oneshot
+User=root
+Group=phoenix-web
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-functional-assurance
+TimeoutStartSec=180s
+UMask=0027
+Nice=10
+CPUQuota=25%
+MemoryMax=192M
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectProc=invisible
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/phoenix-functional
+InaccessiblePaths=-/usr/local/sbin/daemon-autonomy-observer -/etc/daemon/autonomy-targets.json -/opt/daemon/secrets -/opt/daemon/phoenix/auth.json -/opt/daemon/phoenix/broker-auth -/var/lib/phoenix-inventory/private -/etc/shadow -/etc/gshadow -/run/systemd/private -/run/dbus

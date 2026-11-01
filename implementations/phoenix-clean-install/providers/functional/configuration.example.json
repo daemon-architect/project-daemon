@@ -1,0 +1,170 @@
+{
+  "root_ca": "/etc/daemon/pki/phoenix/root-ca.crt",
+  "dns": [
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "hostname": "phoenix.example.invalid",
+      "expected_ipv4": [
+        "<LAN_IPV4_FOR_PHOENIX_1>"
+      ]
+    },
+    {
+      "id": "forge",
+      "name": "Forge",
+      "hostname": "forge.example.invalid",
+      "expected_ipv4": [
+        "<LAN_IPV4_FOR_FORGE_1>"
+      ]
+    },
+    {
+      "id": "arrakis",
+      "name": "Arrakis",
+      "hostname": "arrakis.example.invalid",
+      "expected_ipv4": [
+        "<LAN_IPV4_FOR_ARRAKIS_1>"
+      ]
+    },
+    {
+      "id": "caladan",
+      "name": "Caladan",
+      "hostname": "caladan.example.invalid",
+      "expected_ipv4": [
+        "<LAN_IPV4_FOR_CALADAN_1>"
+      ]
+    },
+    {
+      "id": "ca",
+      "name": "Issuing CA",
+      "hostname": "ca.example.invalid",
+      "expected_ipv4": [
+        "<LAN_IPV4_FOR_CA_1>"
+      ]
+    },
+    {
+      "id": "media",
+      "name": "Media operations",
+      "hostname": "media.example.invalid",
+      "expected_ipv4": [
+        "<LAN_IPV4_FOR_MEDIA_1>"
+      ]
+    },
+    {
+      "id": "plex",
+      "name": "Plex",
+      "hostname": "plex.example.invalid",
+      "expected_ipv4": [
+        "<LAN_IPV4_FOR_PLEX_1>"
+      ]
+    },
+    {
+      "id": "download",
+      "name": "Media downloader",
+      "hostname": "download.example.invalid",
+      "expected_ipv4": [
+        "<LAN_IPV4_FOR_DOWNLOAD_1>"
+      ]
+    }
+  ],
+  "https": [
+    {
+      "id": "phoenix",
+      "name": "Phoenix session contract",
+      "url": "https://phoenix.example.invalid:9400/api/v1/session",
+      "json_field": "authenticated",
+      "json_type": "boolean"
+    },
+    {
+      "id": "ca",
+      "name": "Issuing CA health contract",
+      "url": "https://ca.example.invalid:9000/health",
+      "json_field": "status",
+      "json_value": "ok"
+    },
+    {
+      "id": "forge",
+      "name": "Forge management HTTPS",
+      "url": "https://forge.example.invalid:8006/",
+      "accepted_status": [
+        200
+      ]
+    },
+    {
+      "id": "arrakis",
+      "name": "Arrakis management HTTPS",
+      "url": "https://arrakis.example.invalid/",
+      "accepted_status": [
+        200,
+        302,
+        303,
+        307
+      ]
+    },
+    {
+      "id": "caladan",
+      "name": "Caladan management HTTPS",
+      "url": "https://caladan.example.invalid/",
+      "accepted_status": [
+        200,
+        302,
+        303,
+        307
+      ]
+    },
+    {
+      "id": "requests",
+      "name": "Media requests HTTPS",
+      "url": "https://media.example.invalid/requests/",
+      "accepted_status": [
+        200,
+        302,
+        303,
+        307
+      ]
+    }
+  ],
+  "receipts": {
+    "delivery": "/opt/daemon/state/phoenix/coverage-remediation-current.json",
+    "wazuh": "/opt/daemon/state/phoenix/infrastructure-security-current.json"
+  },
+  "delivery_hosts": [
+    "CTRL-01",
+    "DAEMON-LOG-01",
+    "DAEMON-MON-01",
+    "DAEMON-CA-ISSUING",
+    "FORGE-01",
+    "PLEX-01",
+    "MEDIA-OPS-01",
+    "MEDIA-DOWNLOAD-01",
+    "DAEMON-OPS-01",
+    "DAEMON-GIT-01"
+  ],
+  "wazuh_agent_names": [
+    "DAEMON-WAZUH-01",
+    "CERBERUS",
+    "PLEX-01",
+    "FORGE-01",
+    "CTRL-01",
+    "DAEMON-LOG-01",
+    "DAEMON-MON-01",
+    "DAEMON-CA-ISSUING",
+    "MEDIA-OPS-01",
+    "MEDIA-DOWNLOAD-01",
+    "DAEMON-OPS-01",
+    "DAEMON-GIT-01"
+  ],
+  "media_targets": [
+    {
+      "name": "MEDIA-OPS-01",
+      "role": "media_ops"
+    },
+    {
+      "name": "PLEX-01",
+      "role": "plex"
+    },
+    {
+      "name": "MEDIA-DOWNLOAD-01",
+      "role": "download"
+    }
+  ]
+}

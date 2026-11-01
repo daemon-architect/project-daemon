@@ -120,3 +120,5 @@ The [recovery-evidence patch](../rolling-recovery-retention/README.md) adds sche
 
 
 [Recovery view producer](providers/inventory/RESTORE.md): complete source projection, fixed-reader integration, fresh staging/activation, native checks, source-error behavior and rollback now reuse the restricted inventory feed. Core source is 94 files (103 with model/service runtime). [Exact-Git clean acceptance](providers/inventory/verification-recovery-clean-20261101.json) passed 68 native checks, real candidate reboot, browser views and cleanup; [deployed acceptance](providers/inventory/verification-recovery-deployed-20261101.json) passed later natural cycles, source/authority boundaries, backup inputs, all 32 functional checks and desktop/mobile details.
+
+[Functional producer reconstruction](providers/functional/README.md) adds matched canonical runtime, explicit identity/pin transport, independent configuration templates, fresh unavailable staging and guarded existing-role migration. Current source is prepared pending its dated clean/deployed acceptance.

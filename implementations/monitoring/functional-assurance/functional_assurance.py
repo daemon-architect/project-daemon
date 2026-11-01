@@ -1,9 +1,12 @@
 #!/usr/bin/python3
 """Recurring read-only functional checks with bounded, credential-free receipts."""
-import concurrent.futures,fcntl,json,math,os,pathlib,runpy,socket,ssl,subprocess,time,urllib.error,urllib.request
+import sys
+sys.path.insert(0,'/usr/local/lib/daemon')
+import functional_transport
+import concurrent.futures,fcntl,json,math,os,pathlib,socket,ssl,subprocess,time,urllib.error,urllib.request
 CONFIG=pathlib.Path('/etc/daemon/functional-assurance.json')
-OUTPUT=pathlib.Path('/opt/daemon/state/phoenix/functional-health-current.json')
-PRIVATE=pathlib.Path('/var/lib/daemon/functional-assurance')
+OUTPUT=pathlib.Path('/var/lib/phoenix-functional/current.json')
+PRIVATE=pathlib.Path('/var/lib/phoenix-functional')
 LIB=pathlib.Path('/usr/local/lib/daemon/functional_probe.py')
 def fresh(value,now,maximum):
  stamp=value.get('observed_at');return value.get('available') is True and type(stamp) in [int,float] and math.isfinite(stamp) and 0<=now-stamp<=maximum
@@ -73,11 +76,9 @@ def https_check(item,ca):
  except Exception as error:return row('https-'+item['id'],item['name'],'fail','Trusted HTTPS or the expected response contract failed.',error_type=type(error).__name__,duration_ms=round((time.monotonic()-began)*1000))
 
 def media_checks(cfg):
- try:ns=runpy.run_path('/usr/local/sbin/daemon-autonomy-observer',run_name='functional_read_only');targets={x['name']:x for x in receipt('/etc/daemon/autonomy-targets.json')};source=LIB.read_text()
- except Exception as error:return [row('app-'+t['role'],t['name']+' applications','unavailable','Protected application-probe prerequisites unavailable.',error_type=type(error).__name__) for t in cfg['media_targets']]
  def one(target):
   try:
-   code="import json\nnamespace={'__name__':'functional_guest_probe'}\nexec(compile("+repr(source)+",'functional_probe.py','exec'),namespace)\nprint(json.dumps(namespace['main']("+repr(target['role'])+")))";value=ns['collect'](targets[target['name']],code)
+   value=functional_transport.collect(target)
    if not fresh(value,time.time(),120) or not isinstance(value.get('checks'),list) or not value['checks']:raise ValueError('Invalid guest receipt')
    return [{**x,'host':target['name']} for x in value['checks']]
   except Exception as error:return [row('app-'+target['role'],target['name']+' applications','unavailable','Read-only application probe unavailable; other hosts remain independently checked.',error_type=type(error).__name__)]
@@ -91,7 +92,7 @@ def evaluate(cfg):
   try:value=receipt(cfg['receipts'][name]);checks.extend(fn(value,now,*args))
   except Exception as error:checks.append(row(name,name.title()+' evidence','unavailable','Protected source receipt unavailable or invalid.',error_type=type(error).__name__))
  checks.extend(media_checks(cfg));states=[x['state'] for x in checks];state='attention' if any(x in ['fail','unavailable'] for x in states) else 'checking' if 'pending' in states else 'healthy'
- return {'schema_version':1,'available':True,'observed_at':time.time(),'state':state,'cadence_seconds':180,'checks':checks,'scope':'Configured Enterprise DNS, trusted HTTPS, authenticated application readiness, source-correlated Security Onion delivery, Wazuh collector health and recent global index activity.','limits':['Resolver checks originate on CTRL; external client connectivity is separate.','No content request, download, import or playback was initiated.','Security Onion has per-source markers; Wazuh global index activity is not a per-agent delivery marker.','Functional readiness does not clear integrity findings or prove a malware-free system.']}
+ return {'schema_version':1,'available':True,'observed_at':time.time(),'state':state,'cadence_seconds':180,'application_transport':'explicit_pinned_ssh','checks':checks,'scope':'Configured Enterprise DNS, trusted HTTPS, authenticated application readiness, source-correlated Security Onion delivery, Wazuh collector health and recent global index activity.','limits':['Resolver checks originate on CTRL; external client connectivity is separate.','No content request, download, import or playback was initiated.','Security Onion has per-source markers; Wazuh global index activity is not a per-agent delivery marker.','Functional readiness does not clear integrity findings or prove a malware-free system.']}
 
 def main():
  PRIVATE.mkdir(mode=0o700,parents=True,exist_ok=True)
