@@ -1,0 +1,102 @@
+{
+  "scope": "Observed native repeated-hour scheduler behavior, protected verifier source/pin update and bounded regression tests.",
+  "scheduler_observation": {
+    "observed_at": 1793512817.4149432,
+    "task_states": [
+      {
+        "id": 2,
+        "state": "FINISHED",
+        "job_state": "SUCCESS",
+        "time_started": {
+          "$date": 1793512800000
+        }
+      },
+      {
+        "id": 3,
+        "state": "FINISHED",
+        "job_state": "SUCCESS",
+        "time_started": {
+          "$date": 1793509500000
+        }
+      },
+      {
+        "id": 4,
+        "state": "FINISHED",
+        "job_state": "SUCCESS",
+        "time_started": {
+          "$date": 1793509805000
+        }
+      },
+      {
+        "id": 5,
+        "state": "FINISHED",
+        "job_state": "SUCCESS",
+        "time_started": {
+          "$date": 1793510100000
+        }
+      },
+      {
+        "id": 6,
+        "state": "FINISHED",
+        "job_state": "SUCCESS",
+        "time_started": {
+          "$date": 1793510400000
+        }
+      },
+      {
+        "id": 7,
+        "state": "FINISHED",
+        "job_state": "SUCCESS",
+        "time_started": {
+          "$date": 1793510700000
+        }
+      },
+      {
+        "id": 8,
+        "state": "FINISHED",
+        "job_state": "SUCCESS",
+        "time_started": {
+          "$date": 1793511000000
+        }
+      },
+      {
+        "id": 9,
+        "state": "FINISHED",
+        "job_state": "SUCCESS",
+        "time_started": {
+          "$date": 1793511300000
+        }
+      }
+    ]
+  },
+  "deployment": {
+    "deployed": true,
+    "observed_at": 1793512933.6576028,
+    "before_sha256": "eb0e1ceaf4daabb0a23e2ae6f974b9089193127096151137bc375ed6908fd9bf",
+    "sha256": "b13105abd893976e9be98b1e5f9f9367f38cd6eaf608fbadd4b4ad144a9b141c",
+    "cron_enabled": true,
+    "cron_schedule_unchanged": true,
+    "snapshot_or_replication_changes": false,
+    "state": "RECOVERY_METADATA_VERIFIED",
+    "verification_mode": "rolling_source_guid_v3",
+    "scheduled_recovery": {
+      "state": "PASS",
+      "observed_at": 1793512933.6354458,
+      "expected_snapshot": "auto-2026-11-01_00-00",
+      "expected_datasets": 13,
+      "missing_snapshots": 0,
+      "issues": [],
+      "active_tasks": 0,
+      "completed_tasks": 8,
+      "expected_tasks": 8,
+      "window_active": true,
+      "completion_deadline_local": "2026-11-01T01:50:00-05:00",
+      "scope": "Native scheduled task completion and expected midnight snapshot presence; not file-content or application restore verification."
+    },
+    "cutover_approved": false,
+    "dataset_group_count": 8
+  },
+  "focused_tests": 26,
+  "data_changes": false,
+  "application_restore_readiness_claimed": false
+}

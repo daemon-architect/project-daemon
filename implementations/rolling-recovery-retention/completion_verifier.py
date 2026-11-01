@@ -20,8 +20,9 @@ def scheduled_check(tasks,snapshots,relative_datasets,now):
  missing=sum(TARGET+n+'@'+snapshot not in snapshots for n in relative_datasets)
  # Tasks are staggered 01:00 through 01:35. The existing acceptance deadline is 01:50.
  # A newer active copy must not erase evidence for the last completed midnight window.
- window_start=deadline.replace(hour=1,minute=0)
- in_window=window_start.timestamp()<=now<deadline.timestamp()
+ active_deadline=deadline.replace(fold=local.fold)
+ window_start=active_deadline.replace(hour=1,minute=0)
+ in_window=window_start.timestamp()<=now<active_deadline.timestamp()
  issues=[];active=0;completed=0
  for task in tasks:
   if not task.get('enabled') or not task.get('auto'):issues.append('schedule_disabled');continue
@@ -33,12 +34,18 @@ def scheduled_check(tasks,snapshots,relative_datasets,now):
   if native in ['ERROR','FAILED','ABORTED','HOLD']:
    issues.append('scheduled_task_failed');continue
   if native in ['RUNNING','WAITING']:
-   if in_window and midnight.timestamp()+3600<=stamp<=now+60:active+=1
+   started=(task.get('job') or {}).get('time_started')
+   if isinstance(started,dict):started_at=started.get('$date',0)/1000
+   elif hasattr(started,'timestamp'):started_at=started.timestamp()
+   else:started_at=0
+   # During the repeated hour require a new native job; a carried-over first run is overdue.
+   fresh_fold=not local.fold or window_start.timestamp()<=started_at<=now+60
+   if in_window and fresh_fold and midnight.timestamp()+3600<=stamp<=now+60:active+=1
    else:issues.append('scheduled_task_overdue_or_unverified')
   elif native=='FINISHED' and midnight.timestamp()+3600<=stamp<=now+60:completed+=1
   else:issues.append('scheduled_task_not_completed')
  state='FAIL' if missing or issues else 'IN_PROGRESS' if active else 'PASS'
- return {'state':state,'observed_at':now,'expected_snapshot':snapshot,'expected_datasets':len(relative_datasets),'missing_snapshots':missing,'issues':sorted(set(issues)),'active_tasks':active,'completed_tasks':completed,'expected_tasks':len(tasks),'window_active':in_window,'completion_deadline_local':deadline.isoformat(),'scope':'Native scheduled task completion and expected midnight snapshot presence; not file-content or application restore verification.'}
+ return {'state':state,'observed_at':now,'expected_snapshot':snapshot,'expected_datasets':len(relative_datasets),'missing_snapshots':missing,'issues':sorted(set(issues)),'active_tasks':active,'completed_tasks':completed,'expected_tasks':len(tasks),'window_active':in_window,'completion_deadline_local':active_deadline.isoformat(),'scope':'Native scheduled task completion and expected midnight snapshot presence; not file-content or application restore verification.'}
 
 def rolling_expected(properties, source_snapshots, snapshot):
  expected={}

@@ -134,3 +134,8 @@ The [service-directory implementation](../implementations/phoenix-clean-install/
 ## Arrakis recovery verification — 1 November UTC
 
 [Exact checker, tests, deployment and rollback](../implementations/rolling-recovery-retention/README.md) correct a false CHECK_FAILED during legitimate nightly copies. The later natural check passed current-day metadata acceptance: all eight jobs finished and all thirteen expected midnight snapshot GUIDs matched, with zero missing snapshots or property issues. [Native progress follow-up and dated evidence](../implementations/rolling-recovery-retention/native-progress/README.md) remove the obsolete migration estimator from production recovery. Earlier IN_PROGRESS evidence remains dated. No data or replication policy changed; application restore readiness is separate.
+
+
+### Repeated-hour recovery schedule
+
+[Observed TrueNAS rerun, current checker, tests and guarded deployment](../implementations/rolling-recovery-retention/verification-clock-change-20261101.json): a freshly started job in the repeated November hour has its own bounded window, while a job carried over from the first hour remains overdue. Current midnight metadata acceptance remains PASS; no data, retention or replication cadence changed.

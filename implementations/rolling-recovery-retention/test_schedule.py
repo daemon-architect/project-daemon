@@ -32,7 +32,13 @@ class ScheduleTests(unittest.TestCase):
  def test_json_datetime_supported(self):
   t,s,n,now=fixture();t[0]['state']['datetime']={'$date':int(t[0]['state']['datetime'].timestamp()*1000)};self.assertEqual(v.scheduled_check(t,s,n,now)['state'],'PASS')
  def test_fall_back_does_not_revert_snapshot_day(self):
-  t,s,n,_=fixture();r=v.scheduled_check(t,s,n,at(minute=10,fold=1));self.assertEqual(r['expected_snapshot'],'auto-2026-11-01_00-00');self.assertFalse(r['window_active']);self.assertEqual(r['state'],'FAIL')
+  t,s,n,_=fixture();r=v.scheduled_check(t,s,n,at(minute=10,fold=1));self.assertEqual(r['expected_snapshot'],'auto-2026-11-01_00-00');self.assertTrue(r['window_active']);self.assertEqual(r['state'],'FAIL')
+ def test_repeated_hour_accepts_only_a_fresh_native_job(self):
+  t,s,n,_=fixture();s={v.TARGET+'unit@auto-2026-11-01_00-00':'2'};t[0]['state'].update(state='RUNNING',datetime=datetime.fromtimestamp(at(minute=5,fold=1),TZ));t[0]['job']={'time_started':{'$date':int(at(minute=5,fold=1)*1000)}};r=v.scheduled_check(t,s,n,at(minute=10,fold=1));self.assertEqual(r['state'],'IN_PROGRESS');self.assertTrue(r['completion_deadline_local'].endswith('-05:00'));self.assertEqual(r['expected_snapshot'],'auto-2026-11-01_00-00')
+ def test_first_hour_carried_job_remains_overdue(self):
+  t,s,n,_=fixture();s={v.TARGET+'unit@auto-2026-11-01_00-00':'2'};t[0]['state'].update(state='RUNNING',datetime=datetime.fromtimestamp(at(minute=5,fold=1),TZ));t[0]['job']={'time_started':{'$date':int(at(minute=5,fold=0)*1000)}};self.assertEqual(v.scheduled_check(t,s,n,at(minute=10,fold=1))['state'],'FAIL')
+ def test_repeated_hour_missing_job_start_is_not_accepted(self):
+  t,s,n,_=fixture();s={v.TARGET+'unit@auto-2026-11-01_00-00':'2'};t[0]['state'].update(state='RUNNING',datetime=datetime.fromtimestamp(at(minute=5,fold=1),TZ));self.assertEqual(v.scheduled_check(t,s,n,at(minute=10,fold=1))['state'],'FAIL')
  def test_collect_waiting_returns_evidence_not_assertion(self):self.collect_gate('IN_PROGRESS','WAITING_FOR_TRANSFER')
  def test_collect_schedule_failure_returns_evidence(self):self.collect_gate('FAIL','FAIL')
  def collect_gate(self,schedule_state,expected):
