@@ -35,6 +35,16 @@ class RestoreContracts(unittest.TestCase):
   source=inspect.getsource(r.cleanup);self.assertNotIn("'stop'",source);self.assertNotIn('--forceStop',source);self.assertNotIn('--skiplock',source)
  def test_all_guest_probes_are_valid_python(self):
   for profile in ['ctrl','log','mon','wazuh']:compile(r.guest_script(profile,'test-marker'),'probe','exec')
+class WazuhReadinessContracts(unittest.TestCase):
+ def evaluate(self,missing=None):
+  import contextlib,io,socket,types
+  required=['wazuh-modulesd','wazuh-monitord','wazuh-logcollector','wazuh-remoted','wazuh-syscheckd','wazuh-analysisd','wazuh-execd','wazuh-db','wazuh-apid'];output='\n'.join(x+' is running...' for x in required if x!=missing)+'\nwazuh-clusterd not running...'
+  def command(argv,**kwargs):return types.SimpleNamespace(returncode=1,stdout=output) if argv[0]=='/var/ossec/bin/wazuh-control' else types.SimpleNamespace(returncode=0,stdout='active')
+  stream=io.StringIO()
+  with patch.object(r.subprocess,'run',side_effect=command),patch.object(socket,'create_connection'),contextlib.redirect_stdout(stream):exec(compile(r.guest_script('wazuh','test-marker'),'restored-wazuh-probe','exec'),{})
+  return json.loads(stream.getvalue())
+ def test_disabled_optional_daemon_exit_one_does_not_fail_required_readiness(self):self.assertTrue(self.evaluate()['passed'])
+ def test_missing_required_analysis_process_still_fails(self):self.assertFalse(self.evaluate('wazuh-analysisd')['passed'])
 class AutomationContracts(unittest.TestCase):
  def test_disabled_execution_requires_explicit_serial_transport(self):
   info={'supported_commands':[{'name':'guest-ping','enabled':True},{'name':'guest-exec','enabled':False},{'name':'guest-exec-status','enabled':False}]}

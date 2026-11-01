@@ -1,0 +1,246 @@
+{
+  "native": {
+    "rotation_enabled": true,
+    "legacy_monthly_timer_retired": true,
+    "original_receipts_preserved": true,
+    "no_extra_restore_admitted": true,
+    "state": "healthy",
+    "automation": {
+      "healthy": true,
+      "rotation": {
+        "enabled": true,
+        "active": true,
+        "future_deadline": true,
+        "next_at": 1793506500.0
+      },
+      "expiry_guard": {
+        "enabled": true,
+        "active": true,
+        "future_deadline": true,
+        "next_at": 1793497380.0
+      },
+      "guard_recent": true,
+      "guard_checked_at": 1793497336.1011543
+    },
+    "profiles": [
+      {
+        "id": "ctrl",
+        "name": "CTRL / Phoenix",
+        "source_vmid": 523,
+        "last_test": {
+          "state": "verified",
+          "cleanup": "temporary_vm_removed",
+          "verified_at": 1793491207.3825152,
+          "duration_seconds": 1350,
+          "backup_created_at": 1793433728,
+          "network_disconnected": true,
+          "onboot_disabled": true,
+          "checks": [
+            {
+              "name": "Restored operating system readable",
+              "passed": true
+            },
+            {
+              "name": "Phoenix API active",
+              "passed": true
+            },
+            {
+              "name": "Phoenix trusted TLS and session response",
+              "passed": true
+            }
+          ],
+          "scope": "Backup restored to local storage and booted with no NICs. Source service addresses are provided on loopback solely for local bind/startup guards. Restored local application readiness checked through the guest agent. Production routing, upstream ingestion, NAS-data restoration and clean installation remain separate.",
+          "loopback_binding_provided": true
+        },
+        "current": true
+      },
+      {
+        "id": "log",
+        "name": "LOG / logging relay",
+        "source_vmid": 521,
+        "last_test": {
+          "state": "verified",
+          "cleanup": "temporary_vm_removed",
+          "verified_at": 1793489857.6569781,
+          "duration_seconds": 613,
+          "backup_created_at": 1793433495,
+          "network_disconnected": true,
+          "onboot_disabled": true,
+          "checks": [
+            {
+              "name": "Restored operating system readable",
+              "passed": true
+            },
+            {
+              "name": "Rsyslog active",
+              "passed": true
+            },
+            {
+              "name": "System journal active",
+              "passed": true
+            },
+            {
+              "name": "Restored Rsyslog configuration valid",
+              "passed": true
+            },
+            {
+              "name": "New local log marker retrievable",
+              "passed": true
+            },
+            {
+              "name": "New marker written by restored Rsyslog",
+              "passed": true
+            }
+          ],
+          "scope": "Backup restored to local storage and booted with no NICs. Source service addresses are provided on loopback solely for local bind/startup guards. Restored local application readiness checked through the guest agent. Production routing, upstream ingestion, NAS-data restoration and clean installation remain separate.",
+          "loopback_binding_provided": true
+        },
+        "current": true
+      },
+      {
+        "id": "wazuh",
+        "name": "Wazuh manager / indexer",
+        "source_vmid": 525,
+        "last_test": {
+          "state": "verified",
+          "cleanup": "temporary_vm_removed",
+          "verified_at": 1793494612.617437,
+          "duration_seconds": 1484,
+          "backup_created_at": 1793484795,
+          "network_disconnected": true,
+          "onboot_disabled": true,
+          "checks": [
+            {
+              "name": "Restored operating system readable",
+              "passed": true
+            },
+            {
+              "name": "wazuh-manager.service",
+              "passed": true
+            },
+            {
+              "name": "wazuh-indexer.service",
+              "passed": true
+            },
+            {
+              "name": "wazuh-dashboard.service",
+              "passed": true
+            },
+            {
+              "name": "Wazuh required manager component processes",
+              "passed": true
+            },
+            {
+              "name": "Manager API socket",
+              "passed": true
+            },
+            {
+              "name": "Indexer socket",
+              "passed": true
+            },
+            {
+              "name": "Dashboard socket",
+              "passed": true
+            }
+          ],
+          "scope": "The same native-backup copy was restored and booted with no NICs; all required manager processes, service states and local API sockets passed through its protected serial console. Optional daemons remain disabled. The original exit-code predicate failure is retained; this acceptance uses the independently dated named-process check. Cleanup completed through the original graceful worker. Production network delivery and historical NAS-data restoration remain separate.",
+          "loopback_binding_provided": true,
+          "inspection_transport": "serial"
+        },
+        "current": true
+      },
+      {
+        "id": "mon",
+        "name": "MON / monitoring",
+        "source_vmid": 522,
+        "last_test": {
+          "state": "verified",
+          "cleanup": "temporary_vm_removed",
+          "verified_at": 1793496956.4754174,
+          "duration_seconds": 546,
+          "backup_created_at": 1793433606,
+          "network_disconnected": true,
+          "onboot_disabled": true,
+          "checks": [
+            {
+              "name": "Restored operating system readable",
+              "passed": true
+            },
+            {
+              "name": "grafana-server.service",
+              "passed": true
+            },
+            {
+              "name": "prometheus.service",
+              "passed": true
+            },
+            {
+              "name": "alertmanager.service",
+              "passed": true
+            },
+            {
+              "name": "Prometheus ready response",
+              "passed": true
+            },
+            {
+              "name": "Grafana health response",
+              "passed": true
+            }
+          ],
+          "scope": "Backup restored to local storage and booted with no NICs. Source service addresses are provided on loopback solely for local bind/startup guards. Restored local application readiness checked through the configured local inspection transport. Production routing, upstream ingestion, NAS-data restoration and clean installation remain separate.",
+          "loopback_binding_provided": true,
+          "inspection_transport": "qga"
+        },
+        "current": true
+      }
+    ],
+    "shutdown_consumer_updated": true,
+    "worker_sha256": "b48906a57e05ebe4268dc71b771fb00cd050135ff0a9508dd6938b8ceb9986e8",
+    "shutdown_sha256": "1e67b6b565039e18bb988b808b672d720b875a381de623f1ae737253eb471804",
+    "observed_at": 1793497337.5348508
+  },
+  "deployed_ui": {
+    "observed_at": 1793497978.0365071,
+    "views": [
+      {
+        "width": 1440,
+        "profiles_verified": 4,
+        "automation_verified": true,
+        "serial_scope_visible": true,
+        "original_failure_retained_visible": true,
+        "actual_local_checks_visible": true,
+        "overflow": false,
+        "escape_closes": true,
+        "javascript_errors": []
+      },
+      {
+        "width": 390,
+        "profiles_verified": 4,
+        "automation_verified": true,
+        "serial_scope_visible": true,
+        "original_failure_retained_visible": true,
+        "actual_local_checks_visible": true,
+        "overflow": false,
+        "escape_closes": true,
+        "javascript_errors": []
+      }
+    ],
+    "images": [
+      "restore-four-profile-desktop.png",
+      "restore-four-profile-mobile.png"
+    ],
+    "scope": "Actual deployed Phoenix, GET/login only; four dated isolated acceptances and current native schedule/guard status. Browser trust bypass only for automation; trusted native TLS separately tested."
+  },
+  "live_functional_and_restore_summary": {
+    "restore_state": "healthy",
+    "restore_profiles_current": 4,
+    "restore_automation_healthy": true,
+    "functional_state": "healthy",
+    "functional_checks": 32,
+    "functional_check_states": {
+      "pass": 32
+    },
+    "observed_at": 1793497610.9294083
+  },
+  "scope": "Dated real backup-copy boot/application acceptance and graceful owned-copy cleanup; native schedule/expiry supervision. External historical NAS-data recovery and whole-environment reconstruction remain separate."
+}

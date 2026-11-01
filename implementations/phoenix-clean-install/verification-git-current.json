@@ -1,0 +1,294 @@
+{
+  "source_git_commit": "405a5e0003677ce328abbf053c6d32f537fcc9e9",
+  "observed_at": 1793494187.5820725,
+  "scope": "Actual fresh installation from the reviewed remote Git artifact in a NIC-free Debian guest; read-only API/UI and installed loopback broker boundaries.",
+  "native_base": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "Trusted TLS and anonymous session contract",
+        "passed": true
+      },
+      {
+        "name": "Anonymous protected read denied",
+        "passed": true
+      },
+      {
+        "name": "Installed protected password login succeeds",
+        "passed": true
+      },
+      {
+        "name": "Session cookie security flags",
+        "passed": true
+      },
+      {
+        "name": "UI and core evidence routes served",
+        "passed": true
+      },
+      {
+        "name": "Missing providers are not reported as available",
+        "passed": true
+      },
+      {
+        "name": "Read-only mutation denied /api/v1/operations",
+        "passed": true
+      },
+      {
+        "name": "Read-only mutation denied /api/v1/media/staging-action",
+        "passed": true
+      },
+      {
+        "name": "Read-only mutation denied /api/v1/tools/run",
+        "passed": true
+      },
+      {
+        "name": "Operational session denied /console",
+        "passed": true
+      },
+      {
+        "name": "Operational session denied /terminal",
+        "passed": true
+      },
+      {
+        "name": "Operational session denied /api/v1/ssh-launcher",
+        "passed": true
+      },
+      {
+        "name": "Unprivileged hardened service identity",
+        "passed": true
+      }
+    ],
+    "routes": [
+      {
+        "path": "/",
+        "http_status": 200,
+        "response_bytes": 10139
+      },
+      {
+        "path": "/next/command.js",
+        "http_status": 200,
+        "response_bytes": 286376
+      },
+      {
+        "path": "/next/command.css",
+        "http_status": 200,
+        "response_bytes": 70428
+      },
+      {
+        "path": "/next/api.js",
+        "http_status": 200,
+        "response_bytes": 4914
+      },
+      {
+        "path": "/next/assurance.js",
+        "http_status": 200,
+        "response_bytes": 6429
+      },
+      {
+        "path": "/next/assurance.css",
+        "http_status": 200,
+        "response_bytes": 1449
+      },
+      {
+        "path": "/next/environment.js",
+        "http_status": 200,
+        "response_bytes": 52333
+      },
+      {
+        "path": "/next/environment.css",
+        "http_status": 200,
+        "response_bytes": 7405
+      },
+      {
+        "path": "/next/investigation.js",
+        "http_status": 200,
+        "response_bytes": 6857
+      },
+      {
+        "path": "/api/v1/session",
+        "http_status": 200,
+        "response_bytes": 95
+      },
+      {
+        "path": "/api/v1/inventory",
+        "http_status": 200,
+        "response_bytes": 300,
+        "unconfigured_is_unavailable": true
+      },
+      {
+        "path": "/api/v1/services",
+        "http_status": 200,
+        "response_bytes": 32
+      },
+      {
+        "path": "/api/v1/operations",
+        "http_status": 200,
+        "response_bytes": 2073
+      },
+      {
+        "path": "/api/v1/environment",
+        "http_status": 200,
+        "response_bytes": 137
+      },
+      {
+        "path": "/api/v1/functional-health",
+        "http_status": 200,
+        "response_bytes": 58,
+        "unconfigured_is_unavailable": true
+      },
+      {
+        "path": "/api/v1/restore-assurance",
+        "http_status": 200,
+        "response_bytes": 58,
+        "unconfigured_is_unavailable": true
+      },
+      {
+        "path": "/api/v1/reminders",
+        "http_status": 200,
+        "response_bytes": 45
+      },
+      {
+        "path": "/api/v1/security/improvements",
+        "http_status": 200,
+        "response_bytes": 19
+      },
+      {
+        "path": "/api/v1/updates/internet",
+        "http_status": 404,
+        "response_bytes": 102
+      },
+      {
+        "path": "/api/v1/tools",
+        "http_status": 200,
+        "response_bytes": 2938
+      },
+      {
+        "path": "/api/v1/soc/coverage",
+        "http_status": 200,
+        "response_bytes": 14
+      },
+      {
+        "path": "/api/v1/media/pipeline",
+        "http_status": 200,
+        "response_bytes": 32
+      }
+    ]
+  },
+  "loopback_brokers": {
+    "observed_at": 1793494182.882428,
+    "checks": [
+      {
+        "name": "terminal denies incorrect token",
+        "passed": true
+      },
+      {
+        "name": "terminal accepts identity but denies invalid operation",
+        "passed": true
+      },
+      {
+        "name": "terminal transport process active",
+        "passed": true
+      },
+      {
+        "name": "console denies incorrect token",
+        "passed": true
+      },
+      {
+        "name": "console accepts identity but denies invalid operation",
+        "passed": true
+      },
+      {
+        "name": "console transport process active",
+        "passed": true
+      },
+      {
+        "name": "Staging socket rejects unsupported action",
+        "passed": true
+      },
+      {
+        "name": "Staging socket denies unrelated OS identity",
+        "passed": true
+      },
+      {
+        "name": "No external provider mapping configured",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "scope": "Actual installed loopback brokers and Unix socket: process readiness, token boundaries, invalid-operation denial and OS peer access. No console/terminal session, media action, external provider query or production operation was created."
+  },
+  "platform": {
+    "git_commit": "405a5e0003677ce328abbf053c6d32f537fcc9e9",
+    "os_release": {
+      "PRETTY_NAME": "\"Debian GNU/Linux 13 (trixie)\"",
+      "VERSION_ID": "\"13\"",
+      "ID": "debian"
+    },
+    "kernel": "6.12.113+deb13-cloud-amd64",
+    "python": "3.13.5",
+    "packages": {
+      "python3-aiohttp": "3.11.16-1+deb13u1",
+      "python3-yaml": "6.0.2-1+b2",
+      "qemu-guest-agent": "1:10.0.13+ds-0+deb13u1"
+    }
+  },
+  "isolation": {
+    "network_interfaces": 0,
+    "onboot": false
+  },
+  "source_integrity": {
+    "source_files_checked": 92,
+    "mismatches": [],
+    "unsafe_source_permissions": [],
+    "console_assets_verified": true
+  },
+  "browser": {
+    "observed_at": 1793494298.5720053,
+    "views": [
+      {
+        "page": "operations",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "command",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "topology",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "services",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "assets",
+        "read_only_notice": true,
+        "overflow": false
+      },
+      {
+        "page": "investigations",
+        "read_only_notice": true,
+        "overflow": false
+      }
+    ],
+    "javascript_errors": [],
+    "relay_errors": [],
+    "scope": "Actual installed guest HTTP responses relayed over QEMU guest-agent stdin. Guest has no NICs. Loopback TLS proxy used only for browser QA; native guest TLS was checked separately. No operation submitted."
+  },
+  "cleanup": {
+    "cleanup": "temporary_vm_removed",
+    "seed_material_removed": true,
+    "graceful_only": true
+  },
+  "limits": [
+    "No production provider identity or operational session was provisioned in this candidate.",
+    "The model builder, remaining collectors and operational provider reconstruction are still in progress.",
+    "The unimplemented noncore probe route returned 404; it is not evidence about an implemented feature.",
+    "No isolated whole-environment or seven-day unattended acceptance is claimed."
+  ]
+}

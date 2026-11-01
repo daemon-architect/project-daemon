@@ -17,7 +17,7 @@ systemctl is-active phoenix-console.service phoenix-terminal.service phoenix-sta
 
 Root owns source, tokens and provider configuration. The web identity can read only its service tokens, while SSH identities remain in the protected broker context. HTTP listeners bind only loopback. The Unix socket uses mode 0660 for root/the web group and verifies the connecting process UID independently.
 
-Before enabling a provider, verify wrong-token denial, valid-token/invalid-operation rejection, unrelated OS-identity denial at the socket and no unintended outbound query. The source includes explicit payload bounds, current-host acceptance, live guest-name/owner checks and strict SSH host verification. The [fresh-host transport test](verification-git-source.json) passed nine actual checks. That result does not establish a real guest console or arbitrary operational-action acceptance.
+Before enabling a provider, verify wrong-token denial, valid-token/invalid-operation rejection, unrelated OS-identity denial at the socket and no unintended outbound query. The source includes explicit payload bounds, current-host acceptance, live guest-name/owner checks and strict SSH host verification. The [fresh-host transport test](verification-git-current.json) passed nine actual checks. That result does not establish a real guest console or arbitrary operational-action acceptance.
 
 Copy the edited approved node map from `templates/console-nodes.example.json` only after the provider identity and strict host-key pin are provisioned. Keep the API read-only until actual bounded console/terminal session checks, result/audit ownership and the intended operation workers pass. Extra execution workers in `payload` are source inputs, not automatically enabled authority.
 

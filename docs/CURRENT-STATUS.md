@@ -1,6 +1,6 @@
 # Status
 
-Documentation updated **31 October 2026 UTC / Eastern**; earlier results retain their original dates. This page summarizes acceptance; it is not a live service monitor.
+Documentation updated **31 October 2026 Eastern / 1 November UTC**; earlier results retain their original dates. This page summarizes acceptance; it is not a live service monitor.
 
 [Home](../README.md) · [Network](showcase/network-map.md) · [Systems](infrastructure/README.md) · [Services](showcase/network-capabilities.md) · [Build & operate](IMPLEMENTATION.md)
 
@@ -13,8 +13,8 @@ The current workflow observer covers 12 registered Enterprise Linux hosts. The p
 ## Functional and recovery acceptance — 31 October
 
 - [Functional checks](../implementations/monitoring/functional-assurance/README.md): deployed every three minutes, with real application API reads, trusted HTTPS, DNS and indexed-delivery evidence. Phoenix has desktop/mobile drilldowns; independent supervision now includes 21 source contracts. Pending indexing is not reported as a new pass.
-- [Isolated recovery](../implementations/enterprise-runtime-acceptance/rotating-restores/README.md): LOG, CTRL, Wazuh and MON commissioning is underway. The first LOG copy booted and was removed safely; its address-bind prerequisite is now supplied on loopback for the disconnected test. Recurring restore execution remains disabled until the revised real tests and cleanup pass.
-- [Fresh Phoenix source installation](../implementations/phoenix-clean-install/README.md): actual source/UI installation and native authorization/TLS tests passed on a fresh NIC-free Debian guest. Six browser workspaces loaded without JavaScript errors or overflow. The final version-matched Git package, broker acceptance and external-provider reconstruction are not yet complete.
+- [Isolated recovery](../implementations/enterprise-runtime-acceptance/rotating-restores/README.md): LOG, CTRL, Wazuh and MON passed actual isolated boot/application checks and owned-copy cleanup. Daily eligibility for weekly rotation is enabled; native expiry heartbeat/future deadlines pass and the old MON-only timer is retired. Original failed commissioning receipts remain preserved with their corrections.
+- [Fresh Phoenix source installation](../implementations/phoenix-clean-install/README.md): the exact reviewed Git source passed a fresh NIC-free Debian installation, 13 native base checks, nine local broker checks, six browser workspaces and all 92 source/asset integrity checks. The owned guest and seed were removed. Model/input producers and operational-provider reconstruction remain in progress.
 
 ## Accepted work and remaining limits
 

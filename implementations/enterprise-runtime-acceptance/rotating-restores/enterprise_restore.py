@@ -58,7 +58,7 @@ def inspect_guest(cfg,report,profile,script,timeout=60):
  return qga(cfg,report,script,timeout)
 def guest_script(profile,marker):
  # Values are fixed profile identifiers and a random nonsensitive test marker.
- return '''import json,subprocess,pathlib,urllib.request,urllib.error,ssl,socket,time
+ script='''import json,subprocess,pathlib,urllib.request,urllib.error,ssl,socket,time
 checks=[]
 def check(name,ok):checks.append({'name':name,'passed':bool(ok)})
 def active(name):return subprocess.run(['systemctl','is-active',name],capture_output=True,text=True,timeout=10).stdout.strip()=='active'
@@ -98,7 +98,7 @@ elif profile=='mon':
  check('Prometheus ready response',http('http://127.0.0.1:9090/-/ready',[200]));check('Grafana health response',http('http://127.0.0.1:3000/api/health',[200]))
 elif profile=='wazuh':
  for unit in ['wazuh-manager.service','wazuh-indexer.service','wazuh-dashboard.service']:check(unit,active(unit))
- q=subprocess.run(['/var/ossec/bin/wazuh-control','status'],capture_output=True,text=True,timeout=15);lines=[x for x in q.stdout.splitlines() if ' is running' in x];check('Wazuh manager component processes',q.returncode==0 and len(lines)>=8)
+ q=subprocess.run(['/var/ossec/bin/wazuh-control','status'],capture_output=True,text=True,timeout=15);required=['wazuh-modulesd','wazuh-monitord','wazuh-logcollector','wazuh-remoted','wazuh-syscheckd','wazuh-analysisd','wazuh-execd','wazuh-db','wazuh-apid'];running={line.split()[0] for line in q.stdout.splitlines() if ' is running' in line};check('Wazuh required manager component processes',q.returncode in [0,1] and set(required)<=running)
  # Socket readiness is reported separately from trusted HTTPS and authenticated APIs.
  for port,name in [(55000,'Manager API socket'),(9200,'Indexer socket'),(443,'Dashboard socket')]:
   try:
@@ -106,6 +106,12 @@ elif profile=='wazuh':
   except Exception:ok=False
   check(name,ok)
 print(json.dumps({'checks':checks,'passed':all(x['passed'] for x in checks)}))'''
+ if profile=='mon':
+  import inspect
+  from local_service_probes import grafana_health
+  script=script.replace("http('http://127.0.0.1:3000/api/health',[200])",'grafana_health()')
+  return inspect.getsource(grafana_health)+'\n'+script
+ return script
 def cleanup(cfg,report):
  vmid=str(cfg['test_vmid']);task=report.get('task');base='/qemu/'+vmid
  if task:
