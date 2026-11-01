@@ -1,6 +1,6 @@
 # Forge — compute and recovery
 
-> **31 October current state:** Forge-01 is the active virtualization host, with normal single-node quorum (one expected and one present vote). Eleven Enterprise guests are running. The earlier maintenance attempt restored its guests but did not reboot Forge; the cached cluster-status gate is repaired. A staged infrastructure restart is armed for **1 November, 04:00 Eastern**. [Current source, readiness and postboot acceptance procedure](../../implementations/maintenance/staged-enterprise-restart/README.md). This scheduled operation has not yet passed boot acceptance.
+> **31 October current state:** Forge-01 is the active virtualization host, with normal single-node quorum (one expected and one present vote). Eleven Enterprise guests are running. The earlier maintenance attempt restored its guests but did not reboot Forge; the cached cluster-status gate is repaired. The staged **1 November, 04:00 Eastern** restart was cancelled before execution; no replacement is scheduled. [Current source, readiness and postboot acceptance procedure](../../implementations/maintenance/staged-enterprise-restart/README.md). The timer is disabled/inactive; no boot acceptance is claimed.
 
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
@@ -68,6 +68,6 @@ Before a NAS outage, identify active guest disks, external mounts, backup tasks 
 
 The October 31 preflight verifies single-node quorum: one expected vote, one present vote, no active qdevice and no configured HA resource. There is no automatic guest failover. NAS availability and guest/application startup remain separate dependencies; quorum alone does not establish either.
 
-The [native staged restart](../../implementations/maintenance/staged-enterprise-restart/README.md) preserves the original running cohort, uses graceful-only stops and leaves installation held on abort. Its independent boot verifier checks actual mounts, kernels, service state and fresh workflow evidence. The scheduled November 1 result and isolated whole-environment reconstruction remain pending.
+The [native staged restart](../../implementations/maintenance/staged-enterprise-restart/README.md) preserves the original running cohort, uses graceful-only stops and leaves installation held on abort. Its independent boot verifier checks actual mounts, kernels, service state and fresh workflow evidence. The November 1 schedule is cancelled; actual full restart and isolated whole-environment reconstruction remain unaccepted.
 
 Related: [Infrastructure index](README.md) · [Storage dependencies](storage.md) · [Operating schedule](operations.md)

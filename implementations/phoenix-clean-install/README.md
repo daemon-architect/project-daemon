@@ -109,3 +109,8 @@ The base URL must match a name on the candidate certificate. The isolated test u
 
 
 The [service-inclusive Git build](providers/service-directory/verification-clean-20261101.json) passed 55 native checks, 102 installed application hashes, pinned assets and six browser workspaces. Native startup was verified through an actual graceful reboot; actual configured service code generated honest negative observations in the NIC-free candidate. The guest and seed were removed. Earlier receipts retain their original 22/31/39-check scopes. Complete upstream and operational reconstruction remains in progress.
+
+
+## Current source — R69.11
+
+The [recovery-evidence patch](../rolling-recovery-retention/README.md) adds schedule-aware snapshot/job details and removes obsolete original-plaintext wording. Its dated live desktop/mobile and unit acceptance are separate from the retained R69.10 exact-Git cold-build receipts above. This source has not acquired a new whole-environment rebuild claim from the UI patch.

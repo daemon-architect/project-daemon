@@ -10,10 +10,10 @@ def incidents(caladan,now):
   return [issue('unavailable','Arrakis backup monitoring unavailable','Native migration status could not be read. Inspect the Caladan replication task.')]
  out=[];state=m.get('task_state','UNKNOWN')
  if state in ['ERROR','FAILED','ABORTED','HOLD']:
-  out.append(issue('job','Arrakis recovery copy needs attention','Native replication reports '+state+'. Originals are preserved; inspect the failed task before retrying.'))
+  out.append(issue('job','Arrakis recovery copy needs attention','Native replication reports '+state+'. Inspect the failed task and available recovery copies before retrying.'))
  elif state not in ['RUNNING','FINISHED','WAITING']:
-  out.append(issue('state','Arrakis recovery copy is not running','Native task state: '+state+'. Verify why the migration stopped.'))
- if not m.get('pool_healthy'):out.append(issue('pool','Caladan backup storage is unhealthy','Pool health is not ONLINE/healthy. The migration safety guard should stop the copy.'))
+  out.append(issue('state','Arrakis recovery copy is not running','Native task state: '+state+'. Inspect the configured recovery job and its latest evidence.'))
+ if not m.get('pool_healthy'):out.append(issue('pool','Caladan backup storage is unhealthy','Pool health is not ONLINE/healthy. Inspect the native recovery guard before allowing another copy.'))
  if m.get('destination_available_bytes',0)<2*1024**4:out.append(issue('space','Arrakis backup space is below its safety limit','Less than 2 TiB remains within the recovery staging quota.'))
  if not m.get('encrypted') or m.get('locked'):out.append(issue('encryption','Encrypted backup destination unavailable','Destination encryption is unavailable or locked.'))
  g=m.get('guard',{})
@@ -26,5 +26,5 @@ def incidents(caladan,now):
   scheduled=v.get('scheduled_recovery') or {}
   if scheduled.get('state')=='FAIL':out.append(issue('scheduled-recovery','Daily Arrakis recovery verification failed','Expected midnight recovery snapshots or completed scheduled jobs are missing. Inspect task history and recovery capacity.'))
   if v.get('state') in ['FAIL','CHECK_FAILED','unavailable'] or now-v.get('observed_at',0)>600:
-   out.append(issue('verification','Arrakis recovery verification needs attention','Metadata verification is '+str(v.get('state','unknown'))+'. Inspect recovery snapshot and dataset evidence; this check does not establish restore readiness.'))
+   out.append(issue('verification','Arrakis recovery verification needs attention','Metadata verification is '+str(v.get('state','unknown'))+'. '+('Check error: '+str(v['error_type'])+'. ' if v.get('error_type') else '')+'Inspect recovery snapshot and dataset evidence; this check does not establish restore readiness.'))
  return out

@@ -1,0 +1,93 @@
+{
+  "scope": "Schedule-aware metadata checker and actual deployed Phoenix evidence, not data/content restore acceptance.",
+  "deployment": {
+    "deployed": true,
+    "observed_at": 1793511068.5199673,
+    "before_sha256": "5f511e9d97ec651734a4e6e22629368ad2774dbe1bf6b6c15b0e3f6a72be9996",
+    "sha256": "eb0e1ceaf4daabb0a23e2ae6f974b9089193127096151137bc375ed6908fd9bf",
+    "cron_enabled": true,
+    "cron_schedule_unchanged": true,
+    "snapshot_or_replication_changes": false,
+    "state": "WAITING_FOR_TRANSFER",
+    "verification_mode": "rolling_source_guid_v3",
+    "scheduled_recovery": {
+      "state": "IN_PROGRESS",
+      "observed_at": 1793511068.497838,
+      "expected_snapshot": "auto-2026-10-31_00-00",
+      "expected_datasets": 13,
+      "missing_snapshots": 0,
+      "issues": [],
+      "active_tasks": 1,
+      "completed_tasks": 7,
+      "expected_tasks": 8,
+      "window_active": true,
+      "completion_deadline_local": "2026-11-01T01:50:00-04:00",
+      "scope": "Native scheduled task completion and expected midnight snapshot presence; not file-content or application restore verification."
+    },
+    "cutover_approved": false,
+    "dataset_group_count": 8
+  },
+  "later_automatic_verifier_observed_at": 1793511302.8803375,
+  "later_automatic_cycle_verified": true,
+  "current_schedule": {
+    "state": "IN_PROGRESS",
+    "observed_at": 1793511302.876071,
+    "expected_snapshot": "auto-2026-10-31_00-00",
+    "expected_datasets": 13,
+    "missing_snapshots": 0,
+    "issues": [],
+    "active_tasks": 2,
+    "completed_tasks": 6,
+    "expected_tasks": 8,
+    "window_active": true,
+    "completion_deadline_local": "2026-11-01T01:50:00-04:00",
+    "scope": "Native scheduled task completion and expected midnight snapshot presence; not file-content or application restore verification."
+  },
+  "migration_incidents": [],
+  "ui": {
+    "observed_at": 1793510819.4798257,
+    "views": [
+      {
+        "width": 1440,
+        "ui_version_visible": true,
+        "false_recovery_failure_banner_absent": true,
+        "recovery_metadata_state_visible": true,
+        "schedule_state_visible": true,
+        "active_and_completed_counts_visible": true,
+        "snapshot_and_deadline_visible": true,
+        "restore_limit_visible": true,
+        "obsolete_original_data_assurance_absent": true,
+        "api_verification_state": "WAITING_FOR_TRANSFER",
+        "api_schedule_state": "IN_PROGRESS",
+        "overflow": false,
+        "javascript_error_count": 0
+      },
+      {
+        "width": 390,
+        "ui_version_visible": true,
+        "false_recovery_failure_banner_absent": true,
+        "recovery_metadata_state_visible": true,
+        "schedule_state_visible": true,
+        "active_and_completed_counts_visible": true,
+        "snapshot_and_deadline_visible": true,
+        "restore_limit_visible": true,
+        "obsolete_original_data_assurance_absent": true,
+        "api_verification_state": "WAITING_FOR_TRANSFER",
+        "api_schedule_state": "IN_PROGRESS",
+        "overflow": false,
+        "javascript_error_count": 0
+      }
+    ],
+    "scope": "Actual deployed desktop/mobile Overview and Caladan source evidence; GET/login only, no operations or runtime screenshots."
+  },
+  "tests": {
+    "passed": 23,
+    "scope": "13 schedule/gate, 4 GUID, 6 installer transaction tests"
+  },
+  "limits": [
+    "The transfer window was active at the dated observation.",
+    "Current-window GUID/property acceptance remains pending natural completion.",
+    "No new whole-environment or clean-NAS rebuild was performed.",
+    "Native replication data, retention, schedules and protected access were unchanged."
+  ]
+}

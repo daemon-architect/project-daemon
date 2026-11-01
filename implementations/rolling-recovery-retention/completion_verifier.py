@@ -13,19 +13,32 @@ def scheduled_check(tasks,snapshots,relative_datasets,now):
  tz=ZoneInfo('America/New_York');local=datetime.fromtimestamp(now,tz)
  first=datetime(2026,10,21,1,50,tzinfo=tz)
  if local<first:return {'state':'WAITING_FIRST_WINDOW','first_due_at':first.isoformat(),'observed_at':now}
- day=local.date() if (local.hour,local.minute)>=(1,50) else (local-timedelta(days=1)).date()
+ deadline=datetime.combine(local.date(),datetime.min.time(),tzinfo=tz).replace(hour=1,minute=50,fold=0)
+ day=local.date() if now>=deadline.timestamp() else (local-timedelta(days=1)).date()
  midnight=datetime.combine(day,datetime.min.time(),tzinfo=tz)
  snapshot='auto-'+midnight.strftime('%Y-%m-%d_%H-%M')
  missing=sum(TARGET+n+'@'+snapshot not in snapshots for n in relative_datasets)
- issues=[]
+ # Tasks are staggered 01:00 through 01:35. The existing acceptance deadline is 01:50.
+ # A newer active copy must not erase evidence for the last completed midnight window.
+ window_start=deadline.replace(hour=1,minute=0)
+ in_window=window_start.timestamp()<=now<deadline.timestamp()
+ issues=[];active=0;completed=0
  for task in tasks:
   if not task.get('enabled') or not task.get('auto'):issues.append('schedule_disabled');continue
-  date=task['state'].get('datetime')
+  state=task.get('state') or {};native=state.get('state')
+  date=state.get('datetime')
   if isinstance(date,dict):stamp=date.get('$date',0)/1000
   elif hasattr(date,'timestamp'):stamp=date.timestamp()
   else:stamp=0
-  if task['state'].get('state')!='FINISHED' or stamp<midnight.timestamp()+3600:issues.append('scheduled_task_not_completed')
- return {'state':'PASS' if not missing and not issues else 'FAIL','observed_at':now,'expected_snapshot':snapshot,'expected_datasets':len(relative_datasets),'missing_snapshots':missing,'issues':sorted(set(issues)),'scope':'Native scheduled task completion and expected midnight snapshot presence; not file-content or application restore verification.'}
+  if native in ['ERROR','FAILED','ABORTED','HOLD']:
+   issues.append('scheduled_task_failed');continue
+  if native in ['RUNNING','WAITING']:
+   if in_window and midnight.timestamp()+3600<=stamp<=now+60:active+=1
+   else:issues.append('scheduled_task_overdue_or_unverified')
+  elif native=='FINISHED' and midnight.timestamp()+3600<=stamp<=now+60:completed+=1
+  else:issues.append('scheduled_task_not_completed')
+ state='FAIL' if missing or issues else 'IN_PROGRESS' if active else 'PASS'
+ return {'state':state,'observed_at':now,'expected_snapshot':snapshot,'expected_datasets':len(relative_datasets),'missing_snapshots':missing,'issues':sorted(set(issues)),'active_tasks':active,'completed_tasks':completed,'expected_tasks':len(tasks),'window_active':in_window,'completion_deadline_local':deadline.isoformat(),'scope':'Native scheduled task completion and expected midnight snapshot presence; not file-content or application restore verification.'}
 
 def rolling_expected(properties, source_snapshots, snapshot):
  expected={}
@@ -50,10 +63,18 @@ def collect():
  properties={}
  for line in run('zfs','get','-H','-p','-r','-t','filesystem,volume','-o','name,property,value',','.join(PROPS+['encryption','keystatus','readonly','receive_resume_token']),TARGET.rstrip('/')).splitlines():
   n,k,v=line.split('\t');properties.setdefault(n,{})[k]=('present' if v!='-' else 'absent') if k=='receive_resume_token' else v
+ # Validate unchanged source/destination contracts even when acceptance waits for copying.
+ for task in tasks:
+  assert len(task['source_datasets'])==1,'Expected one source per recovery task'
+  src=task['source_datasets'][0];assert src.startswith('Datastore00/')
+  relative=src.removeprefix('Datastore00/encrypted/') if src.startswith('Datastore00/encrypted/') else src.removeprefix('Datastore00/')
+  assert task['target_dataset']==TARGET+relative,'Unexpected recovery destination'
  rows=[];production=all(t['source_datasets'][0].startswith('Datastore00/encrypted/') for t in tasks)
  scheduled=scheduled_check(tasks,snapshots,[n.removeprefix('Datastore00/') for n in source['properties']],time.time()) if production else None
  if production:
-  assert scheduled and scheduled['state']=='PASS','Current scheduled recovery is not accepted'
+  if scheduled['state']!='PASS':
+   rows=[{'dataset':t['source_datasets'][0].removeprefix('Datastore00/encrypted/'),'state':'WAITING_FOR_TRANSFER' if t['state'].get('state') in ['RUNNING','WAITING'] else 'NOT_CHECKED_SCHEDULE_GATE'} for t in tasks]
+   return {'observed_at':time.time(),'state':'WAITING_FOR_TRANSFER' if scheduled['state']=='IN_PROGRESS' else 'FAIL','phase':'production_recovery','verification_mode':'rolling_source_guid_v3','scheduled_recovery':scheduled,'datasets':rows,'cutover_approved':False,'reason_code':'scheduled_transfer_in_progress' if scheduled['state']=='IN_PROGRESS' else 'scheduled_recovery_gate_failed','scope':'Schedule and expected snapshot presence inspected. Source/destination GUID and property acceptance are deferred until scheduled jobs finish; not restore readiness.'}
   import logging
   logging.disable(logging.CRITICAL)
   from zettarepl.transport.create import create_transport
@@ -92,7 +113,7 @@ def collect():
  state='FAIL' if any(x['state'] in ['FAIL','TRANSFER_FAILED'] for x in rows) else 'READY_FOR_CONTENT_VERIFICATION' if all(x['state']=='PASS' for x in rows) else 'WAITING_FOR_TRANSFER'
  if production and state=='READY_FOR_CONTENT_VERIFICATION':state='RECOVERY_METADATA_VERIFIED'
  scheduled=scheduled_check(tasks,snapshots,[n.removeprefix('Datastore00/') for n in source['properties']],time.time()) if production else None
- return {'scheduled_recovery':scheduled,'observed_at':time.time(),'phase':'production_recovery' if production else 'migration','verification_mode':'rolling_source_guid_v2' if production else 'historical_baseline','baseline_snapshot':scheduled['expected_snapshot'] if production else source['migration_snapshot'],'state':state,'datasets':rows,'cutover_approved':False,'scope':'Current scheduled source/destination snapshot GUIDs, filesystem properties, encryption, readonly and resume-state checks; immutable historical manifest retained for property baseline. Not file-content or application restore verification. Content and isolated restore acceptance remain separate.'}
+ return {'scheduled_recovery':scheduled,'observed_at':time.time(),'phase':'production_recovery' if production else 'migration','verification_mode':'rolling_source_guid_v3' if production else 'historical_baseline','baseline_snapshot':scheduled['expected_snapshot'] if production else source['migration_snapshot'],'state':state,'datasets':rows,'cutover_approved':False,'scope':'Current scheduled source/destination snapshot GUIDs, filesystem properties, encryption, readonly and resume-state checks; immutable historical manifest retained for property baseline. Not file-content or application restore verification. Content and isolated restore acceptance remain separate.'}
 def main():
  try:r=collect()
  except Exception as e:r={'observed_at':time.time(),'state':'CHECK_FAILED','error_type':type(e).__name__,'cutover_approved':False}
