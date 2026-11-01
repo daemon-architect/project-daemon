@@ -472,3 +472,6 @@ The following links are generated from repository files. Consult each component 
 
 
 The [unprivileged inventory rebuild](../implementations/phoenix-clean-install/providers/inventory/README.md) includes the exact fixed reader, controller transport, protected credential provisioning, native service and timer, staging/activation commands, negative controls and rollback. Its [encrypted backup dependency](../implementations/phoenix-clean-install/providers/inventory/config-backup/README.md) contains the planner, validator, exporter, client and schedule rather than only a coverage narrative.
+
+
+[Service-directory build inputs](../implementations/phoenix-clean-install/providers/service-directory/README.md) include the deployed observer, full catalog schema, immutable configuration, fresh non-root native unit, peer policy, protected activation, failure tests and rollback. Each target’s listener/TLS/HTTP result remains separate from its static purpose or application workflow.

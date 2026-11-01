@@ -106,3 +106,6 @@ The base URL must match a name on the candidate certificate. The isolated test u
 
 
 [Service-directory reconstruction](providers/service-directory/README.md) supplies the actual bounded endpoint observer, complete nonsecret catalog schema, native schedule, fresh unprivileged installation/activation, strict peer policy, tests and rollback. Static setup-era descriptions were reconciled without changing service targets or access policy; stale inventory cannot present a retained guest state as current.
+
+
+The [service-inclusive Git build](providers/service-directory/verification-clean-20261101.json) passed 55 native checks, 102 installed application hashes, pinned assets and six browser workspaces. Native startup was verified through an actual graceful reboot; actual configured service code generated honest negative observations in the NIC-free candidate. The guest and seed were removed. Earlier receipts retain their original 22/31/39-check scopes. Complete upstream and operational reconstruction remains in progress.

@@ -147,3 +147,6 @@ Security coverage → Unattended operation → Boot and storage recovery shows e
 
 
 [Inventory reconstruction and authority](../../implementations/phoenix-clean-install/providers/inventory/README.md): the web reader has no SSH credentials; a separate unprivileged native collector reaches only the fixed hypervisor provider. The consumer path, observation timestamp, failure retention, restore records and topology remain coherent. Dated deployed Atlas, native timer, forced-command/forwarding and encrypted backup checks are linked with exact source and installation inputs.
+
+
+[Services: source, configuration and rebuild](../../implementations/phoenix-clean-install/providers/service-directory/README.md). Current guest identity requires fresh inventory; retained stale data stays unknown. Ten old setup descriptions were corrected without changing endpoints, firewall rules, scope or holds. The fresh provider uses a dedicated identity and explicit endpoint/DNS peers; deployed production identity remains unchanged.
