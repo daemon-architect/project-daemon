@@ -1,5 +1,7 @@
 # Build, operate and recover
 
+**Current cancellation — 1 November 2026:** The operator cancelled the November 1 04:00 Eastern / 09:00 UTC restart before execution. The native timer is disabled/inactive with no next run; no replacement is scheduled. Host kernel activation and the installation hold remain pending separately authorized maintenance.
+
 [Component](README.md) · [Sources](source/) · [Units](units/) · [Readiness receipt](acceptance-20261031.json)
 
 ## Prerequisites and order
@@ -92,11 +94,12 @@ install -m 0644 units/daemon-environment-restart-20261101.service /etc/systemd/s
 install -m 0644 units/daemon-environment-restart-20261101.timer /etc/systemd/system/
 systemd-analyze verify /etc/systemd/system/daemon-environment-restart-20261101.service /etc/systemd/system/daemon-environment-restart-20261101.timer
 systemctl daemon-reload
-systemctl enable --now daemon-environment-restart-20261101.timer
+# Cancelled: do not enable this dated timer without new explicit authorization.
+systemctl disable --now daemon-environment-restart-20261101.timer
 systemctl show daemon-environment-restart-20261101.timer -p ActiveState -p SubState -p NextElapseUSecRealtime -p TimersCalendar
 ```
 
-Expected live next deadline: `Sun 2026-11-01 04:00:00 EST`, equivalent to `09:00 UTC`. Expected state: active/waiting. Do not run the service manually as a preview: its normal entry point performs the authorized operation.
+Current expected state: disabled and inactive, with an empty `NextElapseUSecRealtime`. The former `Sun 2026-11-01 04:00:00 EST` / `09:00 UTC` deadline is cancelled. Do not run the service manually or re-enable the dated timer. The retained source and units are historical rebuild inputs and require a newly authorized plan and window before reuse.
 
 ## Apply the preboot repairs separately
 

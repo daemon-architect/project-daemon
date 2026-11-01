@@ -2,11 +2,11 @@
 
 The October 31 maintenance attempt stopped after the guests had shut down because its final gate read cached cluster status. The guests were restored. Forge stayed on its previous kernel, and the installation hold remained. This component replaces that gate with the node's live QEMU inventory and preserves the hold on every abort.
 
-A separate native timer is armed for **November 1, 2026, 04:00 America/New_York / 09:00 UTC**. The daylight-saving transition is accounted for. **This is a scheduled operation, not a successful reboot result.**
+The operator **cancelled November 1, 2026, 04:00 America/New_York / 09:00 UTC** before execution. The native timer is disabled and inactive, its next run is empty, and the reboot service never started. No replacement is scheduled. Source and dated readiness below remain historical implementation evidence. Host kernel activation and the installation hold remain pending separately authorized maintenance.
 
 [Deployment, commands and rollback](RUNBOOK.md) · [Dated readiness receipt](acceptance-20261031.json) · [Source](source/) · [Native units](units/) · [Current status](../../../docs/CURRENT-STATUS.md)
 
-## What runs
+## What the retained coordinator would run under new authorization
 
 1. The coordinator checks its reviewed source hashes, the execution window, original eleven-guest cohort, native boot prerequisites, protected management access and NAS automatic-unlock metadata.
 2. It holds installations, pauses owned backup schedules, gracefully shuts down nine guests and unmounts Forge's network filesystems. CTRL and daemon-ops remain available to coordinate the physical restart.
@@ -43,4 +43,4 @@ The three media guests now run the expected installed kernel; only Forge host ac
 | [plan.example.json](plan.example.json) | Non-secret coordinator schema; protected identity paths and site values must be supplied separately |
 | [kernel-plan.example.json](kernel-plan.example.json) | Native Forge transaction schema |
 
-These are dated component build and operation inputs for the existing Enterprise platform. The fixed guest IDs, required media kernel and transaction paths must be reconciled before reuse elsewhere. Existing storage, trust, service workers and protected credentials are prerequisites. A clean whole-environment rebuild and the scheduled reboot acceptance remain unfinished.
+These are dated component build and operation inputs for the existing Enterprise platform. The fixed guest IDs, required media kernel and transaction paths must be reconciled before reuse elsewhere. Existing storage, trust, service workers and protected credentials are prerequisites. A clean whole-environment rebuild and actual full restart acceptance remain unfinished; the cancelled schedule is not a future authorization.

@@ -28,9 +28,9 @@
       "source_host": "CTRL",
       "source_path": "/usr/local/sbin/migration_incidents.py",
       "destination": "/usr/local/sbin/migration_incidents.py",
-      "sha256": "4e3a70ee80cad29e17ef43661b4674c65d8b2e679923c9d3b3663805862a1ee0",
-      "source_observed": "2026-10-31",
-      "modification": "None; exact deployed source"
+      "sha256": "1a749f5ce38ad218c7f29c12c63e1965d60b5a60ee874031654acc526a02eb50",
+      "source_observed": "2026-11-01",
+      "modification": "Recovery error category and current recovery wording"
     },
     {
       "source_host": "CTRL",

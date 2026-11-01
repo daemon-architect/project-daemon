@@ -74,7 +74,7 @@ function migrationFailureBanner(){
  const issues=(model.incidents||[]).filter(i=>String(i.id).startsWith('migration:'));
  if(!issues.length&&!stale)return '';
  const rows=stale?[{title:'Arrakis backup monitoring is stale',detail:'Current backup health cannot be confirmed. Open Operate to inspect the evidence.'}]:issues;
- return '<section role="alert" aria-live="assertive" style="border:1px solid #ed8b83;border-left:4px solid #ed8b83;padding:16px 20px;margin:0 0 18px;background:#2a151b;border-radius:8px"><strong style="color:#ffb9b1">Arrakis recovery copy — attention required</strong>'+rows.slice(0,6).map(i=>'<p style="margin:8px 0"><b>'+esc(i.title)+'</b><br>'+esc(i.detail)+'</p>').join('')+'<small>Open Operate → Checks needing attention for evidence. Original Arrakis data remains in place.</small></section>';
+ return '<section role="alert" aria-live="assertive" style="border:1px solid #ed8b83;border-left:4px solid #ed8b83;padding:16px 20px;margin:0 0 18px;background:#2a151b;border-radius:8px"><strong style="color:#ffb9b1">Arrakis recovery copy — attention required</strong>'+rows.slice(0,6).map(i=>'<p style="margin:8px 0"><b>'+esc(i.title)+'</b><br>'+esc(i.detail)+'</p>').join('')+'<small>Open Operate → Checks needing attention for evidence. Metadata checks do not establish restore readiness.</small></section>';
 }
 
 // Explicit, bounded evidence fields only. Never render arbitrary source objects.
@@ -108,6 +108,11 @@ function diagnosticHTML(key,d={},focus=''){
   add('Indexing state',d.automatic_indexing?.state);add('Pending libraries',d.automatic_indexing?.pending_libraries);add('Indexing finding',d.automatic_indexing?.reason);add('Trusted HTTPS',diagnosticYes(d.trusted_tls));add('Media mount verified',diagnosticYes(d.media_mount_verified));add('Backup success',diagnosticYes(d.backup?.success));add('Restore verified',diagnosticYes(d.backup?.restore_verified));
  }else if(key==='caladanNetwork'){
   add('Bond mode',d.mode);add('Transmit hash',d.hash_policy);add('Active storage interface',d.active); for(const m of (d.members||[]).slice(0,8))add(m.name,[m.link,m.speed,d.mode==='802.3ad'?(m.distributing?'LACP collecting / distributing':'Not distributing'):m.name===d.active?'Active member':'Standby member'].filter(Boolean).join(' · '));
+  const v=d.migration?.verification||{},schedule=v.scheduled_recovery||{};
+  add('Recovery metadata check',v.state?.replaceAll('_',' '));add('Verification observed',v.observed_at?clock(v.observed_at):undefined);add('Scheduled recovery',schedule.state?.replaceAll('_',' '));add('Active recovery jobs',schedule.active_tasks);add('Completed recovery jobs',schedule.completed_tasks);add('Expected recovery datasets',schedule.expected_datasets);add('Missing expected snapshots',schedule.missing_snapshots);add('Expected snapshot',schedule.expected_snapshot);add('Completion deadline',schedule.completion_deadline_local);add('Verification reason',v.reason_code?.replaceAll('_',' '));add('Check error category',v.error_type);
+  for(const issue of (schedule.issues||[]).slice(0,8))add('Schedule finding',String(issue).replaceAll('_',' '));
+  for(const row of (v.datasets||[]).slice(0,16))add('Recovery group · '+row.dataset,String(row.state||'Not reported').replaceAll('_',' '));
+  if(v.state)notes.push(v.scope||'Metadata evidence is separate from file-content and application restore acceptance.');
   notes.push('Caladan uses four onboard 1 Gb members. The observed bond mode and LACP negotiation determine which links can carry traffic; a single connection remains limited to one member.');
  }else if(key==='plex'){
   add('Session collection available',diagnosticYes(d.sessions_available));add('Reported sessions',d.sessions_total_reported);add('Stream bandwidth (bits/second)',d.estimated_playback_bandwidth_bps);add('Metrics delivery verified',diagnosticYes(d.metrics_delivery_verified));add('Collector finding',d.ip_note);
@@ -1316,7 +1321,7 @@ function command(){return commandWithoutUpdateSummary();}
 
 const queueStatuses={open:'Backlog',next:'Next',in_progress:'In progress',deferred:'Deferred',completed:'Completed',cancelled:'Cancelled'};
 let queueFilter='active',queuePage=0;
-const PHOENIX_UI_VERSION='R69.10';
+const PHOENIX_UI_VERSION='R69.11';
 function phoenixReleaseLine(snapshot){
  let text='<p class="count">Phoenix Version '+esc(PHOENIX_UI_VERSION);
  if(snapshot&&typeof snapshot.version==='string'){

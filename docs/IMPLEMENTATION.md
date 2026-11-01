@@ -1,6 +1,6 @@
 # Build & operate
 
-> **31 October — Phoenix R69.10 implementation:** [Fresh Debian controller: source, templates, commands and acceptance](../implementations/phoenix-clean-install/README.md). [Recurring functional checks](../implementations/monitoring/functional-assurance/README.md) and [rotating isolated restores](../implementations/enterprise-runtime-acceptance/rotating-restores/README.md) have separate scope and verification. The exact Git-sourced read-only installation, 22 native base/broker checks and six-workspace browser test passed. All four isolated restore profiles and cleanup passed; their weekly rotation is enabled. Remaining model/input producers and operational-provider reconstruction are still in progress. The armed November 1 04:00 Eastern restart is unchanged.
+> **31 October — Phoenix R69.10 implementation:** [Fresh Debian controller: source, templates, commands and acceptance](../implementations/phoenix-clean-install/README.md). [Recurring functional checks](../implementations/monitoring/functional-assurance/README.md) and [rotating isolated restores](../implementations/enterprise-runtime-acceptance/rotating-restores/README.md) have separate scope and verification. The exact Git-sourced read-only installation, 22 native base/broker checks and six-workspace browser test passed. All four isolated restore profiles and cleanup passed; their weekly rotation is enabled. Remaining model/input producers and operational-provider reconstruction are still in progress. The operator cancelled the November 1 04:00 Eastern / 09:00 UTC restart before execution. The native timer is disabled/inactive with no next run; no replacement is scheduled. Host kernel activation and the installation hold remain pending separately authorized maintenance.
 
 
 [Home](../README.md) · [Network](showcase/network-map.md) · [Systems](infrastructure/README.md) · [Services](showcase/network-capabilities.md) · [Status](CURRENT-STATUS.md)
@@ -41,7 +41,7 @@ This is a reading and dependency order, not a whole-lab installer. [Source catal
 
 ## Staged reboot and persistent readiness — October 31
 
-[Standalone coordinator and pinned transport, native Forge worker, actual repair sources/units, 36 tests, platform prerequisites, configuration schemas and exact deployment/rollback](../implementations/maintenance/staged-enterprise-restart/README.md). Wazuh startup and seven security schedules are repaired; dated integrity findings survive loss of failed-unit history. The November 1, 04:00 Eastern operation is armed; native verification will run after boot. Its execution/acceptance remains pending. This component has existing storage/trust/application dependencies; it does not establish a clean whole-lab rebuild.
+[Standalone coordinator and pinned transport, native Forge worker, actual repair sources/units, 36 tests, platform prerequisites, configuration schemas and exact deployment/rollback](../implementations/maintenance/staged-enterprise-restart/README.md). Wazuh startup and seven security schedules are repaired; dated integrity findings survive loss of failed-unit history. The operator cancelled the November 1 04:00 Eastern / 09:00 UTC restart before execution. The native timer is disabled/inactive with no next run; no replacement is scheduled. Host kernel activation and the installation hold remain pending separately authorized maintenance. No postboot result is claimed. This component has existing storage/trust/application dependencies; it does not establish a clean whole-lab rebuild.
 
 ## Dated implementation references
 
@@ -475,3 +475,8 @@ The [unprivileged inventory rebuild](../implementations/phoenix-clean-install/pr
 
 
 [Service-directory build inputs](../implementations/phoenix-clean-install/providers/service-directory/README.md) include the deployed observer, full catalog schema, immutable configuration, fresh non-root native unit, peer policy, protected activation, failure tests and rollback. Each target’s listener/TLS/HTTP result remains separate from its static purpose or application workflow.
+
+
+## Recovery-window evidence repair
+
+[Actual rolling verifier, transactional installer, tests, observer adapter and commands](../implementations/rolling-recovery-retention/README.md) distinguish scheduled copying from failed recovery acceptance and retain explicit restore limits. The current Phoenix R69.11 source and provenance are in the clean-install package.

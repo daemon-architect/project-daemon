@@ -1,6 +1,6 @@
 {
   "observed_at": 1793491176.0452404,
-  "ui_version": "R69.10",
+  "ui_version": "R69.11",
   "files": [
     {
       "source_host": "CTRL",
@@ -159,10 +159,10 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/command.js",
-      "source_sha256": "4efc2348205350f254d51ee333465c5347a0cc4b2cae3d7f8662fe7e3f1bb5b6",
+      "source_sha256": "88b202e19b8292b87f6241af9c496dffda8de9480d19be917a7eb452ce85c59e",
       "export_path": "payload/opt/daemon/phoenix-next/web/command.js",
-      "export_sha256": "4efc2348205350f254d51ee333465c5347a0cc4b2cae3d7f8662fe7e3f1bb5b6",
-      "normalization": null
+      "export_sha256": "88b202e19b8292b87f6241af9c496dffda8de9480d19be917a7eb452ce85c59e",
+      "normalization": "None; recovery-evidence patch deployed 2026-11-01"
     },
     {
       "source_host": "CTRL",
@@ -239,10 +239,10 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/index.html",
-      "source_sha256": "00fe16bf181c22da9346a0747d52452c330227df8554129f8d9d2f9838b16e83",
+      "source_sha256": "66aafa096f8fe98b80fa081f3c1e01469ab184b685d309ce2109d8abe4df8b36",
       "export_path": "payload/opt/daemon/phoenix-next/web/index.html",
-      "export_sha256": "00fe16bf181c22da9346a0747d52452c330227df8554129f8d9d2f9838b16e83",
-      "normalization": null
+      "export_sha256": "66aafa096f8fe98b80fa081f3c1e01469ab184b685d309ce2109d8abe4df8b36",
+      "normalization": "None; recovery-evidence patch deployed 2026-11-01"
     },
     {
       "source_host": "CTRL",
@@ -753,5 +753,6 @@
       "change": "Dedicated unprivileged inventory RPC; immutable pinned identity and bounded fixed reader; retained snapshot on failure."
     }
   ],
-  "runtime_configuration_collected": false
+  "runtime_configuration_collected": false,
+  "updated_at": 1793510835.6227624
 }

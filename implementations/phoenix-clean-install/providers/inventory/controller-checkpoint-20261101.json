@@ -20,5 +20,15 @@
   "guest_rebooted": false,
   "checkpoint_after_identity_provisioning": true,
   "retention_policy": 5,
-  "native_backup_retains_secrets_inside_protected_storage": true
+  "native_backup_retains_secrets_inside_protected_storage": true,
+  "replica_followup": {
+    "observed_at": 1793511105.217314,
+    "native_chain_state": "completed",
+    "independent_native_steps_passed": 2,
+    "verified_vm_count": 7,
+    "controller_copy_included": true,
+    "copy_and_digest_rate_mib_s": 20,
+    "identity_restore_accepted": false,
+    "limits": "Archive-copy verification passed. The prior isolated controller restore predates the new identity; current identity recovery remains pending an eligible isolated test."
+  }
 }
