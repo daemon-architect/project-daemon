@@ -1,0 +1,41 @@
+{
+  "root_ca": "<TRUST_ROOT_PEM>",
+  "dns": [
+    {
+      "id": "controller",
+      "name": "Controller",
+      "hostname": "<CONTROLLER_FQDN>",
+      "expected_ipv4": [
+        "<CONTROLLER_LAN_IPV4>"
+      ]
+    }
+  ],
+  "https": [
+    {
+      "id": "controller",
+      "name": "Phoenix session endpoint",
+      "url": "https://<CONTROLLER_FQDN>:9400/api/v1/session",
+      "accepted_status": [
+        200
+      ],
+      "json_field": "authenticated",
+      "json_type": "boolean"
+    }
+  ],
+  "delivery_hosts": [
+    "<SOURCE_NAME>"
+  ],
+  "wazuh_agent_names": [
+    "<AGENT_NAME>"
+  ],
+  "receipts": {
+    "delivery": "/opt/daemon/state/phoenix/coverage-remediation-current.json",
+    "wazuh": "/opt/daemon/state/phoenix/infrastructure-security-current.json"
+  },
+  "media_targets": [
+    {
+      "name": "<REGISTERED_MEDIA_HOST>",
+      "role": "media_ops"
+    }
+  ]
+}

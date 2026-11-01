@@ -1,5 +1,8 @@
 # How the automation works
 
+> **31 October — Phoenix R69.10 implementation:** [Fresh Debian controller: source, templates, commands and acceptance](../../implementations/phoenix-clean-install/README.md). [Recurring functional checks](../../implementations/monitoring/functional-assurance/README.md) and [rotating isolated restores](../../implementations/enterprise-runtime-acceptance/rotating-restores/README.md) have separate scope and verification. The exact Git-sourced read-only installation, 22 native base/broker checks and six-workspace browser test passed. All four isolated restore profiles and cleanup passed; their weekly rotation is enabled. Remaining model/input producers and operational-provider reconstruction are still in progress. The armed November 1 04:00 Eastern restart is unchanged.
+
+
 [Home](../../README.md) · [Systems](../infrastructure/README.md) · [Connections](../infrastructure/connections.md) · [Decisions](../decisions/README.md) · [Source catalogue](../showcase/component-index.md) · [Status](../CURRENT-STATUS.md)
 
 [Provider switching](#proton-profile-switching) · [Storage observations](#storage-network-observation) · [Recovery verification](#rolling-recovery-verification) · [Backup pruning](#workload-backup-pruning) · [Original retirement](#original-filesystem-retirement) · [Coverage freshness](#coverage-freshness) · [Host enrollment and updates](#hypervisor-and-enrollment-automation) · [Unattended observation](#unattended-workflow-observation) · [RelayX](#relayx-native-health-and-hardening)
@@ -114,16 +117,12 @@ Each walkthrough identifies the decision, permitted changes, stop conditions, re
 
 ## Hypervisor and enrollment automation
 
-**Problem and decision.** Forge-02 needed the same identity, evidence and scheduled-maintenance coverage as Forge-01. Updates needed to include signed Proxmox candidates while preserving live guests, quorum, recovery and SSH policy. Role-specific native automation replaces recurring assistant-issued commands.
+**Problem and decision.** The active hypervisor needs consistent identity, evidence and scheduled-maintenance coverage. Updates needed to include signed Proxmox candidates while preserving live guests, quorum, recovery and SSH policy. Role-specific native automation replaces recurring assistant-issued commands.
 
 | Source | Execution owner and actual responsibility | Inputs / result / consequence |
 |---|---|---|
-| [renew-proxmox-cert.py](../../implementations/proxmox/forge02/renew-proxmox-cert.py) | Forge-02 certificate renewal | Uses existing certificate/key for mTLS, validates name/chain/key, retains prior certificate and rolls back failed application; signing credentials stay at CA |
-| [host-observation.py](../../implementations/proxmox/forge02/host-observation.py) | Forced-command host observer | Fixed inventory/package/coverage protocol; pinned source-restricted SSH; not caller-chosen shell execution |
-| [host-config-export.py](../../implementations/proxmox/forge02/host-config-export.py) | Host export before transfer | Encrypts native configuration for the designated recipient; raw configuration does not leave source in cleartext |
-| [host-config-backup.py](../../implementations/proxmox/forge02/host-config-backup.py) | Controller receipt/retention | Validates decryption and archive membership, retains five only after a new valid archive; no routine extraction/restore |
 | [worker.py](../../implementations/proxmox/hypervisor-updates/worker.py) | Fixed host-side maintenance protocol | Signed origin/release policy, package database, quorum/services/jobs/headroom checks; requested versions and guest/SSH invariants checked after installation |
-| [controller.py](../../implementations/proxmox/hypervisor-updates/controller.py) | Serialized cycle and observation | Fresh critical recovery/replica, source-encrypted config backup plus Arrakis copy; Forge-02 then 60-second observation then Forge-01; failure stops next host |
+| [controller.py](../../implementations/proxmox/hypervisor-updates/controller.py) | Serialized cycle and observation | Fresh critical recovery/replica, source-encrypted config backup plus Arrakis copy; Current approved-host scope; fresh observations and failure gates stop the cycle |
 | [observe.py](../../implementations/proxmox/hypervisor-updates/observe.py) | Read host maintenance state | Installed/running versions, holds, dated receipt and service result; read-only observation does not refresh APT metadata |
 | [install-host.py](../../implementations/proxmox/hypervisor-updates/install-host.py) | Per-host installer | Validates target identity, installs fixed worker/authorized forced-command key and preserves checkpoint |
 | [install-controller.py](../../implementations/proxmox/hypervisor-updates/install-controller.py) | Controller installer | Requires pinned known_hosts; starts observation, deliberately leaves installation timer disabled until accepted |
@@ -132,7 +131,7 @@ Each walkthrough identifies the decision, permitted changes, stop conditions, re
 
 The recorded schedule is Saturday 05:30 America/New_York with up to fifteen minutes jitter and persistent catch-up. Candidate major versions remain Proxmox 9 / Debian 13; held packages and removals stop acceptance. No automatic host reboot occurs. A successful zero-change cycle proves the gates/cycle ran, not that packages were installed or a new kernel activated.
 
-**Rebuild/operate:** [Exact deployment commands, paths, tests, pause files, prerequisites and rollback](../../implementations/proxmox/hypervisor-updates/README.md); [enrollment sequence](../runbooks/forge-02-enterprise-enrollment.md). Missing recovery producers block installation; never invent a receipt. Restore configuration/install checkpoints as documented, keep package rollback a separate assessed recovery and never kill dpkg as an undo. [Forge-01](../infrastructure/forge-01.md), [Forge-02](../infrastructure/forge-02.md), [Arrakis](../infrastructure/arrakis.md), [Caladan](../infrastructure/caladan.md).
+**Rebuild/operate:** [Exact deployment commands, paths, tests, pause files, prerequisites and rollback](../../implementations/proxmox/hypervisor-updates/README.md). Missing recovery producers block installation; never invent a receipt. Restore configuration/install checkpoints as documented, keep package rollback a separate assessed recovery and never kill dpkg as an undo. [Forge-01](../infrastructure/forge-01.md), [Arrakis](../infrastructure/arrakis.md), [Caladan](../infrastructure/caladan.md).
 
 ## Unattended workflow observation
 
@@ -175,7 +174,7 @@ The read-only Linux probe now includes newly enabled system timers on every run 
 
 **Trace.** Native timer → exact allowlist and current-boot administrative history → quorum/storage guard → bounded `qm start` only when eligible → named receipt → existing controller observer → Phoenix R69.2. Separately, verified NFS source → rsync completion → dated archive receipt. Stale or failed evidence cannot become a successful copy merely because the timer is enabled. Deliberate maintenance holds require explicit checkpoint resumption.
 
-[Complete source, prerequisites, exact commands, retry limits, evidence, screenshots and rollback](../../implementations/monitoring/enterprise-boot-recovery/README.md). No new live cold-boot recovery start was exercised; full infrastructure restart acceptance remains incomplete while Forge-02 is unreachable.
+[Complete source, prerequisites, exact commands, retry limits, evidence, screenshots and rollback](../../implementations/monitoring/enterprise-boot-recovery/README.md). No new live cold-boot recovery start was exercised; full infrastructure restart acceptance remains incomplete; the current restart is scheduled for 1 November at 04:00 Eastern.
 
 ## October 28: Argus and Plex scheduled-service reliability
 
@@ -183,12 +182,12 @@ The read-only Linux probe now includes newly enabled system timers on every run 
 
 ## October 28: backup input coverage and Phoenix R69.4
 
-[Source, exact upgrade/rebuild inputs, native proof, screenshot and rollback](../../implementations/monitoring/hypervisor-config-coverage/README.md). Forge-01's real encrypted archive passes expanded coverage for network includes, shared modules and service drop-ins; five copies remain. Forge-02's controller validator is prepared, while its offline exporter and recovery acceptance remain pending. Phoenix now opens selected dependency evidence in place and retains the reason behind unknown coverage. An actual host restore remains untested.
+[Source, exact upgrade/rebuild inputs, native proof, screenshot and rollback](../../implementations/monitoring/hypervisor-config-coverage/README.md). Forge-01's real encrypted archive passes expanded coverage for network includes, shared modules and service drop-ins; five copies remain. Phoenix now opens selected dependency evidence in place and retains the reason behind unknown coverage. An actual host restore remains untested.
 
 
 ## October 28: native Argus ownership and reconciliation
 
-[Implementation, exact prepared-base commands, native proof, scheduled guard and rollback](../../implementations/monitoring/argus-native-ownership/README.md). The corrected 1,927-state compile enforces root ownership on all 35 administrative file states. Native file-only preview/apply corrected ownership on 193 paths while preserving content, modes, types and paths; one residual helper received a separate metadata-only correction. Twenty current-source overlays preserve vendor files and original source/Fleet/NIDS roots. A five-minute native guard passed its real scheduled tick. A genuine later 1,942-state full run and fresh mine update justify clearing the superseded boot-failure markers; no failed units remained. Fifty-one isolated tests pass. No new reboot/full highstate was initiated, and full environment/Forge-02 acceptance remains open.
+[Implementation, exact prepared-base commands, native proof, scheduled guard and rollback](../../implementations/monitoring/argus-native-ownership/README.md). The corrected 1,927-state compile enforces root ownership on all 35 administrative file states. Native file-only preview/apply corrected ownership on 193 paths while preserving content, modes, types and paths; one residual helper received a separate metadata-only correction. Twenty current-source overlays preserve vendor files and original source/Fleet/NIDS roots. A five-minute native guard passed its real scheduled tick. A genuine later 1,942-state full run and fresh mine update justify clearing the superseded boot-failure markers; no failed units remained. Fifty-one isolated tests pass. No new reboot/full highstate was initiated, and full environment restart acceptance remains incomplete.
 
 ## Collector autonomy and update activation — 29 October
 

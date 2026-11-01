@@ -1,0 +1,6 @@
+{
+  "actions": {
+    "cleanup": "<CLEANUP_UNIT>.service",
+    "recover": "<RECOVERY_UNIT>.service"
+  }
+}

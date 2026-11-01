@@ -1,0 +1,32 @@
+const labels={pass:'Passed',fail:'Needs attention',pending:'Indexing',unavailable:'Unavailable',healthy:'Current',checking:'Checking',attention:'Needs attention'};
+export function functionalGroups(rows=[]){return [
+ {id:'applications',name:'Applications',checks:rows.filter(r=>!r.id.startsWith('dns-')&&!r.id.startsWith('https-')&&!r.id.startsWith('so-')&&!r.id.startsWith('wazuh-'))},
+ {id:'dns-tls',name:'DNS & HTTPS',checks:rows.filter(r=>r.id.startsWith('dns-')||r.id.startsWith('https-'))},
+ {id:'security-delivery',name:'Security delivery',checks:rows.filter(r=>r.id.startsWith('so-')||r.id.startsWith('wazuh-'))}
+ ];}
+export function functionalPanel(data={},ctx){
+ const {esc,clock,status,fresh}=ctx,current=fresh(data,360),rows=Array.isArray(data.checks)?data.checks:[];
+ const summary=!current?'Current results unavailable':data.state==='healthy'?rows.length+' checks passed':data.state==='checking'?'Waiting for current indexing evidence':'Checks need attention';
+ return '<section class="assurance-panel" aria-label="Functional service checks"><div class="sectionhead"><h2>Functional service checks</h2>'+status(summary,current&&data.state==='healthy'?'good':'warn')+'</div><p class="count">Every three minutes · Checked '+esc(clock(data.observed_at))+' · Read-only checks</p><div class="assurance-groups">'+functionalGroups(rows).map(g=>{
+  const bad=g.checks.filter(x=>['fail','unavailable'].includes(x.state)).length,pending=g.checks.filter(x=>x.state==='pending').length;
+  return '<button type="button" data-functional-group="'+esc(g.id)+'"><strong>'+esc(g.name)+'</strong><span>'+esc(!current?'Unverified':bad?bad+' need attention':pending?pending+' indexing':g.checks.length+' passed')+'</span><small>Open checks &amp; evidence ↗</small></button>';
+ }).join('')+'</div><p class="count">Application responses, trusted certificates and indexed delivery are checked separately. A passing result does not clear security findings.</p></section>';
+}
+export function restorePanel(data={},ctx){
+ const {esc,clock,status,fresh}=ctx,current=fresh(data,900),profiles=Array.isArray(data.profiles)?data.profiles:[],active=data.active;
+ return '<section class="assurance-panel" aria-label="Isolated restore verification"><div class="sectionhead"><h2>Isolated restore verification</h2>'+status(!current?'Evidence unavailable':active?'Verification running':data.state==='healthy'?'Current':'Review coverage',current&&data.state==='healthy'?'good':'warn')+'</div>'+(active?'<p><strong>'+esc(active.name||'Temporary verification')+'</strong> · '+esc(active.phase||'Checking')+' · Started '+esc(clock(active.started_at))+'</p>':'')+'<p class="count">Network disconnected · Automatic boot disabled · Owned test copies only</p>'+(profiles.length?'<div class="assurance-profiles">'+profiles.map(p=>{
+  const last=p.last_test||{},good=current&&p.current===true&&last.state==='verified'&&last.cleanup==='temporary_vm_removed';
+  return '<button type="button" data-restore-profile="'+esc(p.id)+'"><strong>'+esc(p.name)+'</strong><span>'+esc(good?'Verified '+clock(last.verified_at):last.cleanup==='needs_review'?'Cleanup needs review':last.verified_at?'Retest due · '+clock(last.verified_at):'No accepted test')+'</span><small>Open scope &amp; result ↗</small></button>';
+ }).join('')+'</div>':'<p>Expanded restore coverage is being commissioned. No successful test is inferred.</p>')+'<p class="count">Checked '+esc(clock(data.observed_at))+' · '+esc(data.schedule||'Schedule acceptance pending')+'</p></section>';
+}
+export function assuranceDetail(kind,id,data={},ctx){
+ const {esc,clock}=ctx;
+ if(kind==='functional'){
+  const group=functionalGroups(Array.isArray(data.checks)?data.checks:[]).find(g=>g.id===id);if(!group)return '<p>Check group unavailable.</p>';
+  const known={http_status:'HTTP response',api_http:'API response',identity_http:'Identity response',authenticated_catalog_http:'Catalogue response',version:'Software version',queue_state:'Queue state',catalog_readable:'Authenticated catalogue',queue_api_readable:'Queue API',last_verified_at:'Source marker verified',last_indexed_at:'Latest indexed activity',checked_agents:'Agents checked',affected:'Affected systems',duration_ms:'Response time (ms)',address_set_matches:'DNS set matches',application_identity_verified:'Application identity matches',error_type:'Failure category',cause_type:'Underlying failure category'};
+  const age=Date.now()/1000-Number(data.observed_at),current=data.available===true&&data.stale!==true&&Number.isFinite(age)&&age>=0&&age<=360;
+  return '<h2>'+esc(group.name)+'</h2><p>Observed '+esc(clock(data.observed_at))+(current?'':' · Historical or unavailable evidence')+'</p>'+group.checks.map(r=>{const facts={...r.facts};for(const k of ['http_status','duration_ms','error_type','cause_type'])if(r[k]!=null)facts[k]=r[k];return '<article class="assurance-evidence"><div class="sectionhead"><h3>'+esc(r.name)+'</h3><strong>'+esc((current?'':'Recorded · ')+(labels[r.state]||'Unknown'))+'</strong></div><p>'+esc(r.detail||'No result detail')+'</p><dl>'+Object.entries(facts).filter(([k])=>Object.hasOwn(known,k)).map(([k,v])=>'<div><dt>'+esc(known[k])+'</dt><dd>'+esc(k.endsWith('_at')?clock(v):typeof v==='boolean'?(v?'Yes':'No'):Array.isArray(v)?v.join(', ')||'None':v)+'</dd></div>').join('')+'</dl></article>';}).join('')+'<p>'+esc(data.scope||'No scope supplied')+'</p><ul>'+(data.limits||[]).map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>';
+ }
+ const p=(data.profiles||[]).find(p=>p.id===id);if(!p)return '<p>Restore profile unavailable.</p>';const r=p.last_test||{};
+ return '<h2>'+esc(p.name)+'</h2><p>'+esc(r.scope||'An accepted isolated test is not yet recorded.')+'</p><dl>'+[['Last accepted test',clock(r.verified_at)],['Result',r.state||'Not verified'],['Cleanup',r.cleanup||'Not recorded'],['Elapsed seconds',r.duration_seconds??'Not recorded'],['Backup point',clock(r.backup_created_at)],['Network isolation',r.network_disconnected===true?'Verified':'Not verified'],['Automatic boot disabled',r.onboot_disabled===true?'Verified':'Not verified']].map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'+((r.checks||[]).length?'<h3>Local acceptance</h3><ul>'+r.checks.map(c=>'<li>'+esc(c.name)+' · '+esc(c.passed?'Passed':'Not passed')+'</li>').join('')+'</ul>':'')+'<p>Production network access, upstream ingestion and full clean installation are separate acceptance checks.</p>';
+}

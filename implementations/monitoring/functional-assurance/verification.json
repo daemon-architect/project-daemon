@@ -1,0 +1,180 @@
+{
+  "status": "deployed_and_verified_for_stated_scope",
+  "source_ui_version": "R69.10",
+  "verified_on": "2026-10-31",
+  "first_observed_at": null,
+  "initial_snapshot_exact_timestamp_retained": false,
+  "configured_checks": 32,
+  "initial_state": "healthy",
+  "checks": [
+    {
+      "id": "dns-phoenix",
+      "name": "Phoenix DNS",
+      "state": "pass"
+    },
+    {
+      "id": "dns-forge",
+      "name": "Forge DNS",
+      "state": "pass"
+    },
+    {
+      "id": "dns-arrakis",
+      "name": "Arrakis DNS",
+      "state": "pass"
+    },
+    {
+      "id": "dns-caladan",
+      "name": "Caladan DNS",
+      "state": "pass"
+    },
+    {
+      "id": "dns-ca",
+      "name": "Issuing CA DNS",
+      "state": "pass"
+    },
+    {
+      "id": "dns-media",
+      "name": "Media operations DNS",
+      "state": "pass"
+    },
+    {
+      "id": "dns-plex",
+      "name": "Plex DNS",
+      "state": "pass"
+    },
+    {
+      "id": "dns-download",
+      "name": "Media downloader DNS",
+      "state": "pass"
+    },
+    {
+      "id": "https-phoenix",
+      "name": "Phoenix session contract",
+      "state": "pass"
+    },
+    {
+      "id": "https-ca",
+      "name": "Issuing CA health contract",
+      "state": "pass"
+    },
+    {
+      "id": "https-forge",
+      "name": "Forge management HTTPS",
+      "state": "pass"
+    },
+    {
+      "id": "https-arrakis",
+      "name": "Arrakis management HTTPS",
+      "state": "pass"
+    },
+    {
+      "id": "https-caladan",
+      "name": "Caladan management HTTPS",
+      "state": "pass"
+    },
+    {
+      "id": "https-requests",
+      "name": "Media requests HTTPS",
+      "state": "pass"
+    },
+    {
+      "id": "so-ctrl-01",
+      "name": "CTRL-01 \u2192 Security Onion",
+      "state": "pass"
+    },
+    {
+      "id": "so-daemon-log-01",
+      "name": "DAEMON-LOG-01 \u2192 Security Onion",
+      "state": "pass"
+    },
+    {
+      "id": "so-daemon-mon-01",
+      "name": "DAEMON-MON-01 \u2192 Security Onion",
+      "state": "pass"
+    },
+    {
+      "id": "so-daemon-ca-issuing",
+      "name": "DAEMON-CA-ISSUING \u2192 Security Onion",
+      "state": "pass"
+    },
+    {
+      "id": "so-forge-01",
+      "name": "FORGE-01 \u2192 Security Onion",
+      "state": "pass"
+    },
+    {
+      "id": "so-plex-01",
+      "name": "PLEX-01 \u2192 Security Onion",
+      "state": "pass"
+    },
+    {
+      "id": "so-media-ops-01",
+      "name": "MEDIA-OPS-01 \u2192 Security Onion",
+      "state": "pass"
+    },
+    {
+      "id": "so-media-download-01",
+      "name": "MEDIA-DOWNLOAD-01 \u2192 Security Onion",
+      "state": "pass"
+    },
+    {
+      "id": "so-daemon-ops-01",
+      "name": "DAEMON-OPS-01 \u2192 Security Onion",
+      "state": "pass"
+    },
+    {
+      "id": "so-daemon-git-01",
+      "name": "DAEMON-GIT-01 \u2192 Security Onion",
+      "state": "pass"
+    },
+    {
+      "id": "wazuh-agents",
+      "name": "Wazuh agent collectors",
+      "state": "pass"
+    },
+    {
+      "id": "wazuh-index",
+      "name": "Wazuh indexed activity",
+      "state": "pass"
+    },
+    {
+      "id": "seerr",
+      "name": "Seerr API",
+      "state": "pass"
+    },
+    {
+      "id": "sonarr",
+      "name": "Sonarr authenticated API",
+      "state": "pass"
+    },
+    {
+      "id": "radarr",
+      "name": "Radarr authenticated API",
+      "state": "pass"
+    },
+    {
+      "id": "prowlarr",
+      "name": "Prowlarr authenticated API",
+      "state": "pass"
+    },
+    {
+      "id": "plex",
+      "name": "Plex identity and authenticated catalogue",
+      "state": "pass"
+    },
+    {
+      "id": "sabnzbd",
+      "name": "SABnzbd authenticated API",
+      "state": "pass"
+    }
+  ],
+  "python_tests": 15,
+  "renderer_contract_checks": 4,
+  "independent_source_contracts": 21,
+  "limits": [
+    "Checks originate from the configured controller and guest transports; external client connectivity is separate.",
+    "Security Onion has per-source markers; Wazuh global index activity is not a per-agent delivery marker.",
+    "No content request, download, import or playback was initiated.",
+    "Functional readiness does not clear integrity findings or prove a malware-free system."
+  ]
+}

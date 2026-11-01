@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {functionalPanel,restorePanel,assuranceDetail} from '../payload/opt/daemon/phoenix-next/web/assurance.js';
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),now=Date.now()/1000;
+const ctx={esc,clock:x=>x?'observed':'not observed',status:(s,k)=>esc(s),fresh:(d,age)=>d.available===true&&d.stale!==true&&now-d.observed_at>=0&&now-d.observed_at<=age};
+let value={available:true,observed_at:now,checks:[{id:'sonarr',name:'Test <script>',state:'fail',http_status:401,error_type:'HTTPError',facts:{error_type:'AssertionError'}}]};
+let html=assuranceDetail('functional','applications',value,ctx);assert(html.includes('401'));assert(html.includes('HTTPError'));assert(!html.includes('<script>'));assert(html.includes('&lt;script&gt;'));
+value.observed_at=now-1000;html=assuranceDetail('functional','applications',value,ctx);assert(html.includes('Historical or unavailable'));assert(html.includes('Recorded ·'));
+html=restorePanel({available:true,observed_at:now,state:'attention',profiles:[{id:'log',name:'LOG',current:false,last_test:{state:'verified',cleanup:'temporary_vm_removed',verified_at:now-36*86400}}]},ctx);assert(html.includes('Retest due'));assert(!html.includes('Verified observed'));
+html=functionalPanel({available:false,checks:[]},ctx);assert(html.includes('Current results unavailable'));assert(!html.includes('0 checks passed'));
+console.log(JSON.stringify({passed:true,checks:4,scope:'Failure evidence, escaping, stale-result labeling and expired restore acceptance'}));

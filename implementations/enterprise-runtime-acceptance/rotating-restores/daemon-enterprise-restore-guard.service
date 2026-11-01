@@ -1,0 +1,8 @@
+[Unit]
+Description=Independent expiry guard for owned isolated restore copies
+After=pve-cluster.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-enterprise-restore-assurance guard
+TimeoutStartSec=240
+UMask=0077

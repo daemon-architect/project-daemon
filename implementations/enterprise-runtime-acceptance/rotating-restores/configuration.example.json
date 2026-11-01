@@ -1,0 +1,49 @@
+{
+  "node": "forge-01",
+  "test_vmid": 9910,
+  "restore_storage": "<LOCAL_RESTORE_STORAGE>",
+  "backup_storage": "<BACKUP_STORAGE>",
+  "profiles": [
+    {
+      "id": "log",
+      "name": "Logging relay",
+      "source_vmid": "<LOG_VM_ID>",
+      "cores": 2,
+      "memory": 2048,
+      "isolated_ipv4": "<LOG_LAN_IPV4>"
+    },
+    {
+      "id": "ctrl",
+      "name": "CTRL / Phoenix",
+      "source_vmid": "<CTRL_VM_ID>",
+      "cores": 4,
+      "memory": 8192,
+      "isolated_ipv4": "<CTRL_LAN_IPV4>"
+    },
+    {
+      "id": "wazuh",
+      "name": "Wazuh manager / indexer",
+      "source_vmid": "<WAZUH_VM_ID>",
+      "cores": 4,
+      "memory": 8192,
+      "isolated_ipv4": "<WAZUH_LAN_IPV4>",
+      "inspection_transport": "serial",
+      "serial_credentials": {
+        "file": "<ROOT_ONLY_EXISTING_CREDENTIAL_JSON>",
+        "path": [
+          "os",
+          "root"
+        ]
+      }
+    },
+    {
+      "id": "mon",
+      "name": "Monitoring",
+      "source_vmid": "<MON_VM_ID>",
+      "cores": 2,
+      "memory": 4096,
+      "isolated_ipv4": "<MON_LAN_IPV4>"
+    }
+  ],
+  "restore_bandwidth_kib": 65536
+}

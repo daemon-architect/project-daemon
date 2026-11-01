@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily eligibility for weekly rotating Enterprise restore acceptance
+[Timer]
+OnCalendar=*-*-* 00:15:00 America/New_York
+Persistent=false
+AccuracySec=60s
+Unit=daemon-enterprise-restore.service
+[Install]
+WantedBy=timers.target

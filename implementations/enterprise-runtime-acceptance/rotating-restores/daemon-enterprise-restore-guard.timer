@@ -1,0 +1,9 @@
+[Unit]
+Description=Enforce isolated restore test deadlines every minute
+[Timer]
+OnBootSec=30s
+OnCalendar=*-*-* *:*:00
+AccuracySec=5s
+Unit=daemon-enterprise-restore-guard.service
+[Install]
+WantedBy=timers.target

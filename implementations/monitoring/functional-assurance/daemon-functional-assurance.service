@@ -1,0 +1,18 @@
+[Unit]
+Description=Read-only Enterprise functional assurance
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-functional-assurance
+TimeoutStartSec=180s
+UMask=0077
+Nice=10
+CPUQuota=25%
+MemoryMax=192M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/opt/daemon/state/phoenix /var/lib/daemon/functional-assurance

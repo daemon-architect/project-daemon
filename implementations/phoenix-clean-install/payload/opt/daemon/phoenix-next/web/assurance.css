@@ -1,0 +1,10 @@
+.assurance-panel{margin:0 0 20px;padding:20px;border:1px solid var(--line,#293346);border-radius:12px;background:var(--panel,#111b2a)}
+.assurance-panel h2{font-size:1.15rem;margin:0}.assurance-panel p{line-height:1.5;overflow-wrap:anywhere}
+.assurance-groups,.assurance-profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.assurance-profiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.assurance-groups button,.assurance-profiles button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;min-width:0;white-space:normal;padding:14px;overflow-wrap:anywhere}
+.assurance-groups small,.assurance-profiles small{opacity:.75}.assurance-evidence{border-top:1px solid #293346;padding:16px 0}.assurance-evidence h3{font-size:1.05rem;margin:0}
+.assurance-evidence dl>div,#evidence-popover dl>div{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2fr);gap:12px;padding:5px 0}#evidence-popover dd{margin:0;overflow-wrap:anywhere}
+.read-only-notice{padding:12px 16px;margin:0 0 18px;border:1px solid #4d6986;border-radius:8px;background:#15273b;line-height:1.5}
+@media(max-width:800px){.assurance-groups,.assurance-profiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.assurance-groups,.assurance-profiles{grid-template-columns:1fr}.assurance-panel{padding:16px}.assurance-panel .sectionhead{align-items:flex-start;flex-direction:column;gap:10px}}
