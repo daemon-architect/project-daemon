@@ -46,3 +46,10 @@ python3 /mnt/caladan/enterprise/operations/arrakis-migration/completion_verifier
  From a local root Python session, load that checkpoint's `cron-command.json`, verify its cron ID/description and prior script checksum, then restore both source and pin together using `install_verifier.atomic` and `Client.call('cronjob.update', ID, {'command': PREVIOUS_COMMAND})`. Keep the schedule and enabled policy intact. Re-run the restored checker and inspect its dated result. The previous source can legitimately reproduce the overlap bug; do not call it healthy merely because rollback succeeded.
 
 Phoenix files were checkpointed under `/var/backups/daemon/recovery-evidence-*`, with the release-identifier follow-up under `recovery-version-*`. Restore only the explicitly changed files from their own checkpoint, preserve modes/owners, then verify the source inspector and displayed release. The model module is reloaded by its recurring job; static files need no API restart. This rollback does not change data or replication policy.
+
+
+## Repeated-hour native jobs — 1 November 2026
+
+TrueNAS reran the 01:00 task after the daylight-saving clock moved back; that native job succeeded. The checker keeps the current midnight snapshot day and recognizes a second bounded 01:00–01:50 window only for active jobs whose native `job.time_started` belongs to that repeated hour. A first-hour job carried into the repeated hour remains overdue, even if its progress heartbeat is fresh. Missing job-start proof is not accepted. Missing snapshots, native errors, disabled schedules and clock failures still block. The original first-window deadline is not extended for a carried-over job.
+
+The checker and native pin were updated together with rollback, leaving the five-minute cadence and every replication job unchanged. [Dated observed scheduler behavior and deployment](verification-clock-change-20261101.json). Twenty-six verifier/installer tests now pass, including fresh repeated-hour runs, old carried jobs and missing-start evidence. This remains metadata verification; no content/application restore readiness is claimed.

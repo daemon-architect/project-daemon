@@ -37,3 +37,10 @@ Phoenix R69.11 displays the recovery state, expected snapshot, active/completed 
 ## Production progress follow-up — 1 November 2026
 
 [Actual phase-aware observer/collector, dependency, execution-path tests, deployment and rollback](native-progress/README.md) remove the old migration estimator from current recovery. The batch finished without interruption. [Native and metadata acceptance](native-progress/verification-20261101.json) is separately dated and does not claim application restore readiness.
+
+
+## Repeated-hour native jobs — 1 November 2026
+
+TrueNAS reran the 01:00 task after the daylight-saving clock moved back; that native job succeeded. The checker keeps the current midnight snapshot day and recognizes a second bounded 01:00–01:50 window only for active jobs whose native `job.time_started` belongs to that repeated hour. A first-hour job carried into the repeated hour remains overdue, even if its progress heartbeat is fresh. Missing job-start proof is not accepted. Missing snapshots, native errors, disabled schedules and clock failures still block. The original first-window deadline is not extended for a carried-over job.
+
+The checker and native pin were updated together with rollback, leaving the five-minute cadence and every replication job unchanged. [Dated observed scheduler behavior and deployment](verification-clock-change-20261101.json). Twenty-six verifier/installer tests now pass, including fresh repeated-hour runs, old carried jobs and missing-start evidence. This remains metadata verification; no content/application restore readiness is claimed.
