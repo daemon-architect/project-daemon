@@ -1,0 +1,9 @@
+{
+  "hostname": "media.example.invalid",
+  "assets": {
+    "/sw.js": "0f4a9b608124ad9e668b2c4f606eb257ce013eeabd4b130ed0bd26b66534ce6d",
+    "/media-recovery": "cbaedc9f6652959e657f50a8fb9985ca814dced8e908dc8db0343aeb2ac6b53f",
+    "/media-recovery/recover.js": "4c9242844adc537fa6843c5ee50ade084b3ac4b837f379f6a5102f2d6cc81fdf",
+    "/media-recovery/recover.css": "cc29c710998673e889fe17774040945a9a9a13d4a553c8851c840ff9042b9848"
+  }
+}

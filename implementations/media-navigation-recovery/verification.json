@@ -1,0 +1,377 @@
+{
+  "collection_date": "2026-11-02 UTC",
+  "scope": "Existing proxy repair and native monitoring update; actual Phoenix desktop/mobile verified; phone access unresolved; whole environment remains in progress",
+  "navigation": {
+    "deployment_observed_at": 1793578125.838659,
+    "main_configuration_sha256": "aea826917eba6b1b9286bc326f03c30ff08cfaaa29b82d5cfe2372a85d53d774",
+    "owned_include_sha256": "ce437c169164f8783450b7e92b8689cf80b79dc759e81840dc05140e84af015d",
+    "proxy_reload_only": true,
+    "application_pids_unchanged": true,
+    "original_integrity_baselines_preserved": true,
+    "guard_explicitly_registered": true,
+    "browser_lifecycle": {
+      "observed_at": 1793578024.955556,
+      "passed": true,
+      "checks": [
+        "Actual old root worker reproduces misleading offline fallback on another app",
+        "Replacement retires only the root registration",
+        "Scoped Seerr registration and unrelated/legacy caches remain intact",
+        "Other application navigates normally after root retirement",
+        "Scoped Seerr offline support remains functional",
+        "Recovery link replaces a legacy-controlled page with the application without clearing data"
+      ],
+      "retirement_source_sha256": "0f4a9b608124ad9e668b2c4f606eb257ce013eeabd4b130ed0bd26b66534ce6d",
+      "scope": "Actual isolated Chromium service-worker lifecycle on loopback, using the captured deployed old worker and reviewed replacement; document HTML is a fixture. No production client session, cookies, action or screenshot is used."
+    },
+    "trusted_https_routes": [
+      {
+        "path": "/sw.js",
+        "status": 200,
+        "bytes": 418,
+        "mime": "application/javascript",
+        "no_store": true,
+        "exact_asset": true
+      },
+      {
+        "path": "/media-recovery/",
+        "status": 200,
+        "bytes": 534,
+        "mime": "text/html",
+        "no_store": true,
+        "exact_asset": true
+      },
+      {
+        "path": "/media-recovery/recover.js",
+        "status": 200,
+        "bytes": 1011,
+        "mime": "application/javascript",
+        "no_store": true,
+        "exact_asset": true
+      },
+      {
+        "path": "/media-recovery/recover.css",
+        "status": 200,
+        "bytes": 199,
+        "mime": "text/css",
+        "no_store": true,
+        "exact_asset": true
+      },
+      {
+        "path": "/requests/sw.js",
+        "status": 200,
+        "bytes": 4897,
+        "mime": "application/javascript; charset=UTF-8",
+        "no_store": false,
+        "cache_scoped": true,
+        "offline_url_scoped": true
+      },
+      {
+        "path": "/prowlarr/",
+        "status": 200,
+        "bytes": 10099,
+        "mime": "text/html",
+        "no_store": true
+      },
+      {
+        "path": "/requests/",
+        "status": 200,
+        "bytes": 303307,
+        "mime": "text/html; charset=utf-8",
+        "no_store": true
+      }
+    ],
+    "registration_rewritten": true
+  },
+  "six_application_apis": [
+    {
+      "host": "MEDIA-OPS-01",
+      "available": true,
+      "observed_at": 1793579968.9580681,
+      "checks": [
+        {
+          "id": "seerr",
+          "name": "Seerr API",
+          "state": "pass",
+          "detail": "Read-only application response verified.",
+          "http_status": null,
+          "version": "3.5.1"
+        },
+        {
+          "id": "sonarr",
+          "name": "Sonarr authenticated API",
+          "state": "pass",
+          "detail": "Read-only application response verified.",
+          "http_status": null,
+          "version": "4.0.20.3014"
+        },
+        {
+          "id": "radarr",
+          "name": "Radarr authenticated API",
+          "state": "pass",
+          "detail": "Read-only application response verified.",
+          "http_status": null,
+          "version": "6.4.4.10685"
+        },
+        {
+          "id": "prowlarr",
+          "name": "Prowlarr authenticated API",
+          "state": "pass",
+          "detail": "Read-only application response verified.",
+          "http_status": null,
+          "version": "2.7.0.5723"
+        }
+      ]
+    },
+    {
+      "host": "PLEX-01",
+      "available": true,
+      "observed_at": 1793579969.2040727,
+      "checks": [
+        {
+          "id": "plex",
+          "name": "Plex identity and authenticated catalogue",
+          "state": "pass",
+          "detail": "Read-only application response verified.",
+          "http_status": null,
+          "version": "1.43.5.11079-b3b13e506"
+        }
+      ]
+    },
+    {
+      "host": "MEDIA-DOWNLOAD-01",
+      "available": true,
+      "observed_at": 1793579966.6486313,
+      "checks": [
+        {
+          "id": "sabnzbd",
+          "name": "SABnzbd authenticated API",
+          "state": "pass",
+          "detail": "Read-only application response verified.",
+          "http_status": null,
+          "version": "5.1.3"
+        }
+      ]
+    }
+  ],
+  "real_web_assets": {
+    "observed_at": 1793580651.5898774,
+    "views": [
+      {
+        "application": "plex",
+        "document_http": 200,
+        "offline_fallback": false,
+        "same_origin_assets": 4,
+        "asset_failures": 0,
+        "read_only": true
+      },
+      {
+        "application": "seerr",
+        "document_http": 200,
+        "offline_fallback": false,
+        "same_origin_assets": 23,
+        "asset_failures": 0,
+        "read_only": true
+      },
+      {
+        "application": "prowlarr",
+        "document_http": 200,
+        "offline_fallback": false,
+        "same_origin_assets": 2,
+        "asset_failures": 0,
+        "read_only": true
+      },
+      {
+        "application": "radarr",
+        "document_http": 200,
+        "offline_fallback": false,
+        "same_origin_assets": 2,
+        "asset_failures": 0,
+        "read_only": true
+      },
+      {
+        "application": "sonarr",
+        "document_http": 200,
+        "offline_fallback": false,
+        "same_origin_assets": 2,
+        "asset_failures": 0,
+        "read_only": true
+      },
+      {
+        "application": "sabnzbd",
+        "document_http": 200,
+        "offline_fallback": false,
+        "same_origin_assets": 5,
+        "asset_failures": 0,
+        "read_only": true
+      }
+    ],
+    "scope": "Real trusted HTTPS login documents and linked same-origin script/style response status and MIME; not account authentication or remote client acceptance."
+  },
+  "natural_38_check_cycle": {
+    "observed_at": 1793580662.598642,
+    "state": "healthy",
+    "checks": 38,
+    "web_checks": [
+      {
+        "id": "https-web-plex",
+        "state": "pass",
+        "name": "Plex web"
+      },
+      {
+        "id": "https-web-requests",
+        "state": "pass",
+        "name": "Seerr sign-in"
+      },
+      {
+        "id": "https-web-prowlarr",
+        "state": "pass",
+        "name": "Prowlarr sign-in"
+      },
+      {
+        "id": "https-web-radarr",
+        "state": "pass",
+        "name": "Radarr sign-in"
+      },
+      {
+        "id": "https-web-sonarr",
+        "state": "pass",
+        "name": "Sonarr sign-in"
+      },
+      {
+        "id": "https-web-sabnzbd",
+        "state": "pass",
+        "name": "SABnzbd sign-in"
+      }
+    ],
+    "limits": [
+      "Resolver checks originate on CTRL; external client connectivity is separate.",
+      "No content request, download, import or playback was initiated.",
+      "Security Onion has per-source markers; Wazuh global index activity is not a per-agent delivery marker.",
+      "Functional readiness does not clear integrity findings or prove a malware-free system."
+    ]
+  },
+  "web_monitor_source": {
+    "sha256": "bbcf161dc1f942de00dc2b2892532cd9f29ae2f172242962612f03c120843f8f",
+    "previous_sha256": "49bcc39faceaf3ee595f9a4fd06b579b6d02a22145f03f3a9971d64babc38db2",
+    "deployed_at": 1793580588.7159421,
+    "schedule_changed": false,
+    "application_restart": false,
+    "site_configuration_exported": false
+  },
+  "limits": [
+    "The affected WG1 phone is not accepted; no successful client result was observed.",
+    "Count-only WG1 sampling saw no suite packets during its short observation; this does not prove a client fault.",
+    "Browser relay was blocked by existing forwarding restrictions and removed; no production media-page render or screenshot is claimed.",
+    "The optional isolated Chromium lifecycle uses real captured historical workers and fixture HTML, not the production user session.",
+    "Native API and page checks are not playback, download or account-login tests.",
+    "Original integrity findings remain visible.",
+    "Initial static trailing-slash route and an assumed registration chunk selector failed acceptance and were corrected before final route acceptance.",
+    "Plex canonical document redirects from /web/ to /web/index.html; the strict contract uses the real document.",
+    "Whole-environment and fresh-media-host reconstruction and sustained unattended acceptance remain incomplete.",
+    "The intermediate 38-check cycle and 20-check Phoenix Access group precede canonical Plex DNS-monitor enrollment; the current configured cohort is 39 with a 21-check Access group."
+  ],
+  "canonical_dns_dependency": {
+    "observed_at": 1793581444.7102633,
+    "configuration": {
+      "changed": true,
+      "web_contracts": 6,
+      "checkpoint": "functional-web-1793581444707606635",
+      "configuration_sha256": "34d5724d473c499a1b3d659baf416bc1e7a7daae2f1ef9f64c66d8ddb3c31744"
+    },
+    "canonical_dns_check": {
+      "id": "dns-plex-web",
+      "name": "Plex HTTPS identity DNS",
+      "state": "pass",
+      "detail": "Controller resolver returned the configured address set.",
+      "facts": {
+        "duration_ms": 4,
+        "address_set_matches": true
+      }
+    },
+    "new_schema_valid": true,
+    "native_peer_policy_unchanged": true,
+    "dns_server_or_firewall_changed": false,
+    "functional_check_cohort": 39,
+    "source_sha256": "bbcf161dc1f942de00dc2b2892532cd9f29ae2f172242962612f03c120843f8f"
+  },
+  "intermediate_phoenix_web_contract_views": {
+    "observed_at": 1793581203.4283943,
+    "views": [
+      {
+        "width": 1440,
+        "functional_panel": true,
+        "six_named_web_checks_visible": true,
+        "expected_access_group_count": true,
+        "api_evidence": true,
+        "safe_details": true,
+        "overflow": false,
+        "javascript_error_count": 0,
+        "escape_closes": true
+      },
+      {
+        "width": 390,
+        "functional_panel": true,
+        "six_named_web_checks_visible": true,
+        "expected_access_group_count": true,
+        "api_evidence": true,
+        "safe_details": true,
+        "overflow": false,
+        "javascript_error_count": 0,
+        "escape_closes": true
+      }
+    ],
+    "limits": "Authenticated read-only deployed UI. Browser trust bypass used only for automation; native trusted TLS separately passed. No operational action or content request executed."
+  },
+  "phoenix_web_contract_views": {
+    "observed_at": 1793581654.8200326,
+    "views": [
+      {
+        "width": 1440,
+        "functional_panel": true,
+        "six_named_web_checks_visible": true,
+        "expected_access_group_count": true,
+        "api_evidence": true,
+        "safe_details": true,
+        "overflow": false,
+        "javascript_error_count": 0,
+        "escape_closes": true
+      },
+      {
+        "width": 390,
+        "functional_panel": true,
+        "six_named_web_checks_visible": true,
+        "expected_access_group_count": true,
+        "api_evidence": true,
+        "safe_details": true,
+        "overflow": false,
+        "javascript_error_count": 0,
+        "escape_closes": true
+      }
+    ],
+    "limits": "Authenticated read-only deployed UI. Browser trust bypass used only for automation; native trusted TLS separately passed. No operational action or content request executed."
+  },
+  "natural_39_check_cycle": {
+    "observed_at": 1793581656.5253356,
+    "helper_sha256": "e11a6d21288b9865c38116e44f05e1b16e165dafaf970572c4e6ab9824327611",
+    "exact_published_helper_repeat": {
+      "changed": false,
+      "web_contracts": 6
+    },
+    "functional_observed_at": 1793581562.619805,
+    "functional_state": "healthy",
+    "functional_checks": 39,
+    "canonical_dns_present": true,
+    "all_checks_pass": true,
+    "independent_guardian_state": "healthy",
+    "guardian_observed_at": 1793581622.554451,
+    "live_client_acceptance": false
+  },
+  "focused_test_results": {
+    "navigation": 13,
+    "functional_and_transport": 49,
+    "provider_policy": 12,
+    "total": 74,
+    "browser_lifecycle_scenarios": 6,
+    "repository_documentation_checks": 2
+  }
+}

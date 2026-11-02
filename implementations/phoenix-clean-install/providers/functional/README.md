@@ -2,7 +2,7 @@
 
 [Controller build](../../README.md) · [Canonical worker and tests](../../../monitoring/functional-assurance/README.md) · [Recovery feed](../inventory/RESTORE.md)
 
-This provider checks real DNS sets, trusted HTTPS response contracts, six application APIs, ten source-correlated Security Onion deliveries and the configured Wazuh agent/global-index observations. It does not submit a media request, download, import, playback, service restart or remediation. The current complete cohort is 32 checks. A missing host does not discard other observations.
+This provider checks real DNS sets, trusted HTTPS response contracts, six application APIs, ten source-correlated Security Onion deliveries and the configured Wazuh agent/global-index observations. It does not submit a media request, download, import, playback, service restart or remediation. The current complete cohort is 39 checks, including six actual suite web pages and the canonical Plex DNS identity. Dated acceptance below records the original 32-check cohort. A missing host does not discard other observations.
 
 The worker no longer imports the general workflow observer. Its separate transport specifies the existing protected SSH identity, previously verified host pins and exactly three application roles. Ambient SSH configuration, agents, forwarding and unpinned hosts are disabled. Remote code is only the root-owned canonical probe and its enumerated role. Results must match that role's application IDs, current clock and complete authenticated proof; unknown API fields and bodies are discarded.
 
@@ -14,7 +14,7 @@ The existing management key remains an administrative credential on its authoriz
 |---|---|
 | Fresh controller | Accepted Debian 13 / Python 3.13 read-only base; `phoenix-web` group; OpenSSH client and `getent` |
 | Worker sources | The three files in [source manifest](SOURCE-PROVENANCE.json); canonical copies under `implementations/monitoring/functional-assurance` |
-| Site configuration | [Complete 32-check template](configuration.example.json), with every site address and example DNS name replaced |
+| Site configuration | [Complete 39-check template](configuration.example.json), with every site address and example DNS name replaced |
 | Application transport | [Explicit schema](transport.example.json), root-only key/pin paths, three unique existing media roles and private management addresses |
 | Host trust | Existing verified entries for all three peers in the root-owned pin file; no trust-on-first-use or automatic key acceptance |
 | Protected SSH identity | Supplied separately, root-only, already authorized on the three media hosts; never copied into Git |
@@ -90,7 +90,7 @@ systemctl show daemon-functional-assurance.service --property=Result,ExecMainSta
 systemctl list-timers --all daemon-functional-assurance.timer
 ```
 
-The verifier does not refresh a collector. It requires exact installed sources, current native ownership/policy, the real complete 32-check cohort, a later observation, web credential denial and the independent guardian. Verify `/api/v1/functional-health` and actual Phoenix Operate desktop/mobile details separately. Test restoration, source-to-index delivery, application state and full reconstruction within their own stated scopes; do not infer them from a running process.
+The verifier does not refresh a collector. It requires exact installed sources, current native ownership/policy, the exact complete cohort derived from the site configuration, a later observation, web credential denial and the independent guardian. Verify `/api/v1/functional-health` and actual Phoenix Operate desktop/mobile details separately. Test restoration, source-to-index delivery, application state and full reconstruction within their own stated scopes; do not infer them from a running process.
 
 The worker reports application versions and narrowly selected readiness fields, never credentials, raw catalogues, media titles or queue entries. Security Onion requires matching source markers and complete recent queries. A 120-second indexing grace remains pending. Wazuh global index activity is not independent per-agent delivery proof. Resolver tests originate on CTRL; they do not prove another client's path or playback performance.
 
@@ -124,3 +124,11 @@ sudo python3 -B verify_live.py --not-before '<ACTUAL_ROLL_FORWARD_EPOCH_SECONDS>
 The command accepts only the known first worker digest or an already-current source, touches only its source and generated file mode, and preserves timestamps, keys, configuration and application state. Unknown source stops the change. This avoids treating an earlier VM checkpoint as containing later source changes.
 
 For an independent online checkpoint, use a unique native oneshot and `systemd-run --no-block` with the existing reviewed `vzdump` snapshot/zstd/five-copy/64 MiB/s policy. Observe the native unit until `Result=success`, `ExecMainStatus=0`, `SubState=exited` and `MainPID=0`; then inspect the actual newest archive/retention metadata before stopping only that finished oneshot. A waiting CLI timeout is not proof of job failure; inspect before any retry.
+
+## Six suite web pages added after original acceptance
+
+The canonical worker now supports bounded `max_body_bytes`, required `body_contains` markers and forbidden `body_excludes` markers. The current template includes six trusted HTTP-200 documents; it does not accept a redirect or offline page as the expected application. `policy.py` validates the same optional fields and retains the existing private-peer derivation. `verify_live.py` requires the exact configured ID set and matching count instead of a fixed historical 32. Historical source hashes and dated acceptance files above remain unchanged.
+
+For the existing configured controller, use the [narrow web-contract update and rollback](../../../media-navigation-recovery/README.md#controller-web-checks). The original `upgrade_existing.py` remains a migration from the original 32-check commissioning state, and must not be rerun against a later controller. A complete new isolated lifecycle for this later web-contract revision is not claimed.
+
+Plex has an existing host DNS name and a distinct certificate identity. The template and narrow config helper now retain both DNS-monitor identities on the same configured address. This adds one DNS check without editing a resolver, certificate, network or peer policy. The intermediate 38-check observation is dated evidence before that dependency reconciliation.
