@@ -132,3 +132,9 @@ The canonical worker now supports bounded `max_body_bytes`, required `body_conta
 For the existing configured controller, use the [narrow web-contract update and rollback](../../../media-navigation-recovery/README.md#controller-web-checks). The original `upgrade_existing.py` remains a migration from the original 32-check commissioning state, and must not be rerun against a later controller. A complete new isolated lifecycle for this later web-contract revision is not claimed.
 
 Plex has an existing host DNS name and a distinct certificate identity. The template and narrow config helper now retain both DNS-monitor identities on the same configured address. This adds one DNS check without editing a resolver, certificate, network or peer policy. The intermediate 38-check observation is dated evidence before that dependency reconciliation.
+
+## Canonical delivery input
+
+The functional monitor now reads `/var/lib/phoenix-delivery/current.json` as a regular root-owned file. Its policy and complete template use that path. The API retains a separate stable state link; the functional reader still refuses symbolic links. Existing migration uses the [narrow input reconciler](../delivery/switch_functional_input.py), preserving other settings and a protected checkpoint. Configure the [delivery provider](../delivery/README.md) before functional activation. Infrastructure-security input provisioning remains a separate prerequisite.
+
+The configured isolated verifier derives its negative-check count from the current DNS, HTTPS and media-role configuration. It no longer assumes the commissioning template’s fixed 19 checks; the current expanded template has 26 negative checks. Dated commissioning receipts remain historical.

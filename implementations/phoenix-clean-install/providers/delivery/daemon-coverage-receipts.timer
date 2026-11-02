@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh Enterprise coverage recovery status
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+RandomizedDelaySec=30
+[Install]
+WantedBy=timers.target

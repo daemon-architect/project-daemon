@@ -1,0 +1,20 @@
+{
+  "ctrl": {
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "VERSION_ID": "13",
+      "ID": "debian"
+    },
+    "python": "3.13.5",
+    "architecture": "x86_64"
+  },
+  "argus": {
+    "os": {
+      "ID": "ol",
+      "VERSION_ID": "9.8",
+      "PRETTY_NAME": "Oracle Linux Server 9.8"
+    },
+    "python": "3.9.25",
+    "architecture": "x86_64"
+  }
+}

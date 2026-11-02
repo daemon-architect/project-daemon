@@ -1,0 +1,219 @@
+{
+  "schema": "daemon.delivery.isolated-acceptance.v1",
+  "source_commit": "debcde0be70012454cd16f94807ebf8f1e0b0c18",
+  "archive_sha256": "0fc287d9b872365cde652ced5b36bdc573efed74055b66b3031cfd3c81d3fa34",
+  "platform": {
+    "git_commit": "debcde0be70012454cd16f94807ebf8f1e0b0c18",
+    "os_release": {
+      "PRETTY_NAME": "\"Debian GNU/Linux 13 (trixie)\"",
+      "VERSION_ID": "\"13\"",
+      "ID": "debian"
+    },
+    "kernel": "6.12.113+deb13-cloud-amd64",
+    "python": "3.13.5",
+    "packages": {
+      "python3-aiohttp": "3.11.16-1+deb13u1",
+      "python3-yaml": "6.0.2-1+b2",
+      "qemu-guest-agent": "1:10.0.13+ds-0+deb13u1"
+    }
+  },
+  "isolation": {
+    "network_interfaces": 0,
+    "onboot": false,
+    "vcpus": 2,
+    "memory_mib": 3072,
+    "disk_gib": 16,
+    "production_identity_present": false,
+    "candidate_only_authentication": true,
+    "new_downloads": false,
+    "cached_pinned_assets_verified": true
+  },
+  "installed_sources": {
+    "files_checked": 111,
+    "mismatches": 0,
+    "unsafe_permissions": 0,
+    "console_assets_verified": true
+  },
+  "base": {
+    "checks_passed": 13,
+    "before_reboot": true
+  },
+  "brokers": {
+    "before_checks_passed": 9,
+    "after": {
+      "observed_at_utc": "2026-11-02T12:21:23.449120+00:00",
+      "passed": true,
+      "checks": 9
+    }
+  },
+  "providers_before": {
+    "inventory": {
+      "checks_passed": 12,
+      "configured": false
+    },
+    "directory": {
+      "checks_passed": 8,
+      "configured": false
+    },
+    "functional": {
+      "checks_passed": 12,
+      "configured": false
+    },
+    "delivery": {
+      "checks_passed": 16,
+      "configured": false
+    }
+  },
+  "providers_after": {
+    "inventory": {
+      "checks_passed": 12,
+      "configured": false
+    },
+    "directory": {
+      "checks_passed": 8,
+      "configured": false
+    },
+    "delivery": {
+      "checks_passed": 16,
+      "configured": false
+    }
+  },
+  "model_after": {
+    "observed_at_utc": "2026-11-02T12:21:32.609770+00:00",
+    "passed": true,
+    "checks": 9
+  },
+  "network_definitions_after": {
+    "observed_at_utc": "2026-11-02T12:21:02.309570+00:00",
+    "passed": true,
+    "checks": 6
+  },
+  "functional_configured": {
+    "before": {
+      "observed_at_utc": "2026-11-02T12:16:38.922387+00:00",
+      "passed": true,
+      "checks": 8
+    },
+    "after": {
+      "observed_at_utc": "2026-11-02T12:20:29.068586+00:00",
+      "passed": true,
+      "checks": 8
+    },
+    "expected_negative_observations": 26,
+    "generated_isolated_identity": true,
+    "positive_source_health_fixture": false,
+    "natural_postboot_observation": true
+  },
+  "reboot": {
+    "graceful": true,
+    "new_boot_confirmed": true,
+    "active_services_or_timers": 9,
+    "delivery_natural_attempt_after_request": true,
+    "no_manual_postboot_start": true
+  },
+  "browser": {
+    "before": {
+      "observed_at_utc": "2026-11-02T12:15:35.204145+00:00",
+      "views": [
+        {
+          "page": "operations",
+          "read_only_notice": true,
+          "overflow": false
+        },
+        {
+          "page": "command",
+          "read_only_notice": true,
+          "overflow": false
+        },
+        {
+          "page": "topology",
+          "read_only_notice": true,
+          "overflow": false
+        },
+        {
+          "page": "services",
+          "read_only_notice": true,
+          "overflow": false
+        },
+        {
+          "page": "assets",
+          "read_only_notice": true,
+          "overflow": false
+        },
+        {
+          "page": "investigations",
+          "read_only_notice": true,
+          "overflow": false
+        },
+        {
+          "page": "topology-configured-definition",
+          "read_only_notice": true,
+          "overflow": false
+        }
+      ],
+      "javascript_errors": 0,
+      "relay_errors": 0
+    },
+    "after": {
+      "observed_at_utc": "2026-11-02T12:21:41.076003+00:00",
+      "views": [
+        {
+          "page": "operations",
+          "read_only_notice": true,
+          "overflow": false
+        },
+        {
+          "page": "command",
+          "read_only_notice": true,
+          "overflow": false
+        },
+        {
+          "page": "topology",
+          "read_only_notice": true,
+          "overflow": false
+        },
+        {
+          "page": "services",
+          "read_only_notice": true,
+          "overflow": false
+        },
+        {
+          "page": "assets",
+          "read_only_notice": true,
+          "overflow": false
+        },
+        {
+          "page": "investigations",
+          "read_only_notice": true,
+          "overflow": false
+        },
+        {
+          "page": "topology-configured-definition",
+          "read_only_notice": true,
+          "overflow": false
+        }
+      ],
+      "javascript_errors": 0,
+      "relay_errors": 0
+    }
+  },
+  "cleanup": {
+    "pending": false,
+    "observed_at_utc": "2026-11-02T12:22:55.477959+00:00",
+    "guest_absent": true,
+    "temporary_seed_removed": true,
+    "graceful_only": true
+  },
+  "failures_and_corrections": [
+    "First exact-Git build refused a stale functional-source manifest before installing the functional and delivery providers. Corrected the manifest; added offline mismatch/symlink tests and independent read-only hosted CI; rebuilt in a new guest.",
+    "The first browser attempt expected five site definitions before their separate documented example installer had run. Installed those definitions in the isolated guest, with no network action, and both later browser walkthroughs passed.",
+    "First configured-negative activation returned a subprocess error and left no installed configuration. Its validation passed; a guarded retry succeeded. Exact cause of that first error is unproven. No successful first-attempt claim is made.",
+    "Early post-reboot probes ran before guest-agent readiness and were not accepted. New-boot readiness was established before all accepted postboot evidence."
+  ],
+  "limits": [
+    "This proves fresh source/permissions/read-only UI/provider plumbing and actual negative configured writes on an isolated controller.",
+    "Ten-source authenticated production delivery is separately dated evidence on the existing environment, not a fresh upstream build.",
+    "The combined existing-install transition refinement and failure rollback branch were not live exercised.",
+    "Operational-provider authority, remaining infrastructure-security reconstruction, whole-environment isolated rebuilding and sustained seven-day acceptance remain unfinished."
+  ]
+}

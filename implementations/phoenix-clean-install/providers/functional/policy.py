@@ -2,7 +2,7 @@
 import ipaddress,pathlib,re,urllib.parse
 from functional_transport import private_address,validate_config
 
-RECEIPTS={'delivery':'/opt/daemon/state/phoenix/coverage-remediation-current.json','wazuh':'/opt/daemon/state/phoenix/infrastructure-security-current.json'}
+RECEIPTS={'delivery':'/var/lib/phoenix-delivery/current.json','wazuh':'/opt/daemon/state/phoenix/infrastructure-security-current.json'}
 
 def validate(configuration,transport,resolvers):
  validate_config(transport)
