@@ -4,7 +4,7 @@ class FunctionalPolicy(unittest.TestCase):
  def inputs(self):
   targets=[{'name':'MEDIA-OPS-01','role':'media_ops','address':'192.168.80.31'},{'name':'PLEX-01','role':'plex','address':'192.168.80.32'},{'name':'MEDIA-DOWNLOAD-01','role':'download','address':'192.168.80.33'}]
   t={'schema':'daemon.phoenix.functional-transport.v1','identity_file':'/root/protected/key','known_hosts_file':'/root/protected/pins','targets':targets}
-  c={'root_ca':'/etc/daemon/pki/phoenix/root-ca.crt','dns':[{'id':'controller','name':'Controller','hostname':'controller.example.invalid','expected_ipv4':['192.168.80.30']}],'https':[{'id':'controller','name':'Controller','url':'https://controller.example.invalid:9400/api/v1/session','accepted_status':[200],'json_field':'authenticated','json_type':'boolean'}],'delivery_hosts':['LOG-01'],'wazuh_agent_names':['LOG-01'],'receipts':{'delivery':'/opt/daemon/state/phoenix/coverage-remediation-current.json','wazuh':'/opt/daemon/state/phoenix/infrastructure-security-current.json'},'media_targets':[{k:x[k] for k in ['name','role']} for x in targets]}
+  c={'root_ca':'/etc/daemon/pki/phoenix/root-ca.crt','dns':[{'id':'controller','name':'Controller','hostname':'controller.example.invalid','expected_ipv4':['192.168.80.30']}],'https':[{'id':'controller','name':'Controller','url':'https://controller.example.invalid:9400/api/v1/session','accepted_status':[200],'json_field':'authenticated','json_type':'boolean'}],'delivery_hosts':['LOG-01'],'wazuh_agent_names':['LOG-01'],'receipts':{'delivery':'/var/lib/phoenix-delivery/current.json','wazuh':'/opt/daemon/state/phoenix/infrastructure-security-current.json'},'media_targets':[{k:x[k] for k in ['name','role']} for x in targets]}
   return c,t
  def test_egress_contains_only_explicit_private_sources_and_resolver(self):
   c,t=self.inputs();peers=validate(c,t,['192.168.80.1']);self.assertEqual(set(peers),{'192.168.80.1','192.168.80.30','192.168.80.31','192.168.80.32','192.168.80.33'});self.assertNotIn('0.0.0.0',dropin(peers))
@@ -31,4 +31,8 @@ class FunctionalPolicy(unittest.TestCase):
   with self.assertRaises(ValueError):validate(c,t,['192.168.80.1'])
   c,t=self.inputs()
   with self.assertRaises(ValueError):validate(c,t,['203.0.113.1'])
+class CanonicalReceiptPolicy(unittest.TestCase):
+ def test_legacy_api_link_is_not_accepted_as_functional_input(self):
+  c,t=FunctionalPolicy().inputs();c['receipts']['delivery']='/opt/daemon/state/phoenix/coverage-remediation-current.json'
+  with self.assertRaises(ValueError):validate(c,t,['192.168.80.1'])
 if __name__=='__main__':unittest.main()

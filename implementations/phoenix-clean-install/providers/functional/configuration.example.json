@@ -229,7 +229,7 @@
     }
   ],
   "receipts": {
-    "delivery": "/opt/daemon/state/phoenix/coverage-remediation-current.json",
+    "delivery": "/var/lib/phoenix-delivery/current.json",
     "wazuh": "/opt/daemon/state/phoenix/infrastructure-security-current.json"
   },
   "delivery_hosts": [

@@ -1,0 +1,58 @@
+{
+  "schema": "daemon.phoenix.delivery.v1",
+  "identity_file": "<EXISTING_PROTECTED_IDENTITY_FILE>",
+  "known_hosts_file": "<EXISTING_VERIFIED_KNOWN_HOSTS_FILE>",
+  "targets": [
+    {
+      "name": "CTRL-01",
+      "address": null,
+      "vmid": null
+    },
+    {
+      "name": "DAEMON-LOG-01",
+      "address": "<LOG_LAN_IPV4>",
+      "vmid": null
+    },
+    {
+      "name": "DAEMON-MON-01",
+      "address": "<MON_LAN_IPV4>",
+      "vmid": null
+    },
+    {
+      "name": "DAEMON-CA-ISSUING",
+      "address": "<CA_LAN_IPV4>",
+      "vmid": null
+    },
+    {
+      "name": "FORGE-01",
+      "address": "<FORGE_LAN_IPV4>",
+      "vmid": null
+    },
+    {
+      "name": "PLEX-01",
+      "address": "<PLEX_LAN_IPV4>",
+      "vmid": null
+    },
+    {
+      "name": "MEDIA-OPS-01",
+      "address": "<MEDIA_OPS_LAN_IPV4>",
+      "vmid": null
+    },
+    {
+      "name": "MEDIA-DOWNLOAD-01",
+      "address": "<DOWNLOADER_LAN_IPV4>",
+      "vmid": null
+    },
+    {
+      "name": "DAEMON-OPS-01",
+      "address": "<FORGE_LAN_IPV4>",
+      "vmid": "<OPS_VMID>"
+    },
+    {
+      "name": "DAEMON-GIT-01",
+      "address": "<FORGE_LAN_IPV4>",
+      "vmid": "<GIT_VMID>"
+    }
+  ],
+  "query_peer": "<ARGUS_LAN_IPV4>"
+}

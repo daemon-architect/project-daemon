@@ -1,0 +1,32 @@
+[Unit]
+Description=Verify Enterprise source-to-index delivery receipts
+After=network-online.target
+[Service]
+Type=oneshot
+User=root
+Group=phoenix-web
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-coverage-receipts
+StateDirectory=phoenix-delivery
+StateDirectoryMode=0750
+TimeoutStartSec=90
+UMask=0027
+Nice=10
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/phoenix-delivery
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+InaccessiblePaths=-/opt/daemon/secrets
+IPAddressDeny=any
+MemoryMax=256M
+MemorySwapMax=0
+CPUQuota=75%

@@ -1,0 +1,99 @@
+{
+  "state": "existing_deployment_accepted_fresh_build_pending",
+  "deployment": {
+    "observed_at": 1793618728.854144,
+    "deployed": true,
+    "cutover_started_at": 1793618725.782278,
+    "source_hashes": {
+      "/etc/daemon/delivery-provider/site.json": "a0c6eb65c8b3a39d995340a586bbc62881848dea33b7f7f28fda651e3f7cf8c2",
+      "/usr/local/lib/daemon/delivery_assurance.py": "eeddb83de6d4bedce3cb023ff85f9d8dcbf9420356efddfe1028dfc96a64f93b",
+      "/usr/local/libexec/daemon-delivery-query.py": "fbda43e2ce332eef6df7693e7ede32382fd48977f5ed5e345ba28e04fd6a494b",
+      "/usr/local/sbin/daemon-coverage-receipts": "797f3aaa0b1dc9f6aae264d5c2210b6fcfee7b855ccd4a05e4a55ce4666012de",
+      "/etc/systemd/system/daemon-coverage-receipts.service": "0beee73132bc0697a4ebc1a85e7feccd14f293e630bfba90d7fbfab6afa0705c",
+      "/etc/systemd/system/daemon-coverage-receipts.service.d/20-explicit-peers.conf": "70fdc7852644d82654ef771bc8131dd5d1cdd7202af9620ed6c076aa23db7520"
+    },
+    "target_count": 10,
+    "peer_count": 8,
+    "delivery_summary": {
+      "verified": 10,
+      "pending": 0,
+      "unverified": 0,
+      "stale": 0,
+      "not-submitted": 0,
+      "query-failed": 0,
+      "identity-review": 0
+    },
+    "identity_and_host_pins_preserved": true,
+    "server_key_authority_unchanged": true,
+    "timer_bytes_preserved": true,
+    "agent_or_application_action": false,
+    "new_probe_submitted": false,
+    "later_natural_acceptance_pending": true
+  },
+  "consumer_correction": {
+    "changed": true,
+    "checkpoint": "functional-delivery-input-1793618944487892707.json",
+    "configuration_sha256": "343001591e4077d4e30b9a8e067360c2d4c2cc6b1b55b79d851fc6bf12ba682e",
+    "other_fields_preserved": true,
+    "service_action": false,
+    "observed_at": 1793618944.4992356,
+    "helper_sha256": "bd881f265ca2efe1ad117d3ff40784783d8229736195f7aacbb310408d5326e5"
+  },
+  "later_native": {
+    "observed_at": 1793619053.4128494,
+    "delivery": {
+      "observed_at": 1793619033.3598714,
+      "transport": "explicit_pinned_ssh",
+      "targets": 10,
+      "summary": {
+        "verified": 10,
+        "pending": 0,
+        "unverified": 0,
+        "stale": 0,
+        "not-submitted": 0,
+        "query-failed": 0,
+        "identity-review": 0
+      },
+      "noncached_verified": 2,
+      "regular_canonical_state": true,
+      "stable_consumer_is_link": true
+    },
+    "functional": {
+      "observed_at": 1793619002.2549753,
+      "state": "healthy",
+      "checks": 39,
+      "failures": []
+    },
+    "guardian": {
+      "observed_at": 1793619009.3223934,
+      "state": "healthy",
+      "delivery_state": "healthy"
+    },
+    "native_unit": [
+      "Result=success",
+      "ExecMainStatus=0",
+      "CapabilityBoundingSet=",
+      "User=root",
+      "Group=phoenix-web",
+      "ReadWritePaths=/var/lib/phoenix-delivery"
+    ]
+  },
+  "egress_negative_control": {
+    "observed_at": 1793619163.5631247,
+    "passed": true,
+    "registered_query_peer_reachable_inside_policy": true,
+    "unregistered_peer_reachable_before_after": true,
+    "unregistered_peer_blocked_inside_policy": true,
+    "authentication_attempted": false,
+    "keys_or_authority_changed": false,
+    "temporary_unit_collected": true,
+    "scope": "Native private-peer egress negative control only; existing administrative SSH server authority remains unchanged."
+  },
+  "focused_tests": 36,
+  "limits": [
+    "No source-agent, key, canary, application, forwarding, firewall or integrity-baseline change.",
+    "Initial consumer incompatibility was corrected separately; the combined upgrade transition has not been exercised live.",
+    "Existing root SSH authority remains administrative.",
+    "Fresh build/reboot and whole-environment acceptance are separate."
+  ]
+}
