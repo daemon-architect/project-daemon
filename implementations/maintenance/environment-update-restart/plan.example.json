@@ -1,0 +1,39 @@
+{
+  "connections": {
+    "forge": {
+      "user": "root",
+      "address": "<VERIFIED_FORGE_ADDRESS>",
+      "identity_file": "/root/protected-provision/<FORGE_IDENTITY_FILE>"
+    },
+    "ctrl": {
+      "address": "<VERIFIED_CTRL_ADDRESS>",
+      "forge_identity_file": "/root/protected-provision/<CTRL_FORGE_IDENTITY_FILE>",
+      "vmid": 523
+    },
+    "arrakis": {
+      "address": "<VERIFIED_ARRAKIS_ADDRESS>"
+    },
+    "caladan": {
+      "user": "truenas_admin",
+      "address": "<VERIFIED_CALADAN_ADDRESS>",
+      "identity_file": "/root/protected-provision/<CALADAN_IDENTITY_FILE>",
+      "known_hosts": "/root/protected-provision/<CALADAN_KNOWN_HOSTS>",
+      "host_key_alias": "<VERIFIED_CALADAN_HOST_KEY_ALIAS>"
+    },
+    "cerberus": {
+      "user": "root",
+      "address": "<VERIFIED_CERBERUS_ADDRESS>",
+      "identity_file": "/root/protected-provision/<CERBERUS_IDENTITY_FILE>"
+    },
+    "relayx": {
+      "user": "daemon-ops",
+      "address": "<VERIFIED_RELAYX_ADDRESS>",
+      "identity_file": "/root/protected-provision/<RELAYX_IDENTITY_FILE>"
+    }
+  },
+  "start_at": "<ACTUAL_AUTHORIZED_START_EPOCH>",
+  "kernel_source_sha256": "<SHA256_OF_INSTALLED_HOST_WORKER>",
+  "coordinator_sha256": "<SHA256_OF_THIS_COORDINATOR>",
+  "transport_sha256": "<SHA256_OF_THIS_TRANSPORT>",
+  "firmware_update": false
+}

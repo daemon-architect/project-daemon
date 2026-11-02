@@ -1,0 +1,59 @@
+import hashlib,json,os,pathlib,pwd,shutil,subprocess,time
+cert=pathlib.Path('/etc/daemon/media-web/tls.crt')
+key=pathlib.Path('/etc/daemon/media-web/tls.key')
+ca='/etc/daemon/media-web/root-ca.crt'
+state=pathlib.Path('/var/lib/daemon/media-web-loaded-cert.sha256')
+dest=pathlib.Path('/var/lib/sabnzbd/tls')
+def run(args,timeout=35):
+ p=subprocess.run(args,capture_output=True,text=True,timeout=timeout)
+ if p.returncode:raise RuntimeError('Certificate operation failed: '+args[0]+' '+args[1])
+ return p
+for unit in ['wg-quick@proton-media.service','daemon-proton-policy.service','daemon-proton-guard.service','daemon-usenet-policy.service','daemon-usenet-guard.service']:
+ if subprocess.run(['systemctl','is-active','--quiet',unit]).returncode:raise RuntimeError('VPN/guard prerequisite inactive: '+unit)
+run(['openssl','x509','-in',str(cert),'-checkend','86400','-noout'])
+cert_key=run(['openssl','x509','-in',str(cert),'-pubkey','-noout']).stdout
+private_key=run(['openssl','pkey','-in',str(key),'-pubout']).stdout
+if cert_key!=private_key:raise RuntimeError('TLS certificate and private key do not match')
+digest=hashlib.sha256(cert.read_bytes()+key.read_bytes()).hexdigest()
+target_cert=dest/'tls.crt';target_key=dest/'tls.key'
+ready=all([state.exists(),state.read_text().strip()==digest,target_cert.exists(),target_key.exists(),target_cert.read_bytes()==cert.read_bytes(),target_key.read_bytes()==key.read_bytes()])
+"""Local-only consumer selection; never starts a stopped application."""
+REQUIRED=('wg-quick@proton-media.service','daemon-proton-policy.service','daemon-proton-guard.service','daemon-usenet-policy.service','daemon-usenet-guard.service')
+CLIENTS=('qbittorrent-nox@media-download.service','daemon-sabnzbd.service')
+def active_consumers(properties):
+ result=[]
+ for unit in CLIENTS:
+  value=properties(unit)
+  if value.get('LoadState')=='not-found':continue
+  if value.get('LoadState')!='loaded':raise RuntimeError('Consumer unit cannot be inspected')
+  state=value.get('ActiveState')
+  if state=='active':result.append(unit)
+  elif state!='inactive':raise RuntimeError('Consumer is failed or transitioning')
+ return result
+
+def properties(unit):
+ p=run(['systemctl','show',unit,'-p','LoadState','-p','ActiveState'])
+ return dict(x.split('=',1) for x in p.stdout.splitlines())
+units=active_consumers(properties)
+if not units:
+ print(json.dumps({'certificate_loaded':False,'reload_needed':False,'status':'waiting_for_active_consumers'}));raise SystemExit(0)
+
+if ready and all(subprocess.run(['systemctl','is-active','--quiet',u]).returncode==0 for u in units):
+ print(json.dumps({'certificate_loaded':True,'reload_needed':False}));raise SystemExit(0)
+dest.mkdir(mode=0o700,exist_ok=True)
+user=pwd.getpwnam('sabnzbd');os.chown(dest,user.pw_uid,user.pw_gid)
+for source,target in [(cert,target_cert),(key,target_key)]:
+ tmp=target.with_suffix(target.suffix+'.new')
+ shutil.copyfile(source,tmp);os.chown(tmp,user.pw_uid,user.pw_gid);tmp.chmod(0o600);os.replace(tmp,target)
+for unit in units:
+ if properties(unit)['ActiveState']!='active':raise RuntimeError('Consumer stopped before certificate reload; state preserved')
+ run(['systemctl','restart',unit],45)
+time.sleep(2)
+endpoints=[]
+if 'qbittorrent-nox@media-download.service' in units:endpoints.append((443,'/api/v2/app/version',{'200','403'}))
+if 'daemon-sabnzbd.service' in units:endpoints.append((8443,'/',{'200','401','302'}))
+for port,path,statuses in endpoints:
+ p=run(['curl','--noproxy','*','--silent','--show-error','--output','/dev/null','--write-out','%{http_code}','--resolve','<DOWNLOAD_FQDN>:'+str(port)+':<DOWNLOAD_ADDRESS>','--cacert',ca,'https://<DOWNLOAD_FQDN>'+(':'+str(port) if port!=443 else '')+path],15)
+ if p.stdout not in statuses:raise RuntimeError('HTTPS status check failed on port '+str(port))
+state.parent.mkdir(parents=True,exist_ok=True);state.write_text(digest+'\n');state.chmod(0o600)
+print(json.dumps({'certificate_loaded':True,'reload_needed':True,'qbit_https':'qbittorrent-nox@media-download.service' in units,'sab_https':'daemon-sabnzbd.service' in units}))

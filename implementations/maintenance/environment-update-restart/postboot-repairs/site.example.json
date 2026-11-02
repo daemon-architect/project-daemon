@@ -1,0 +1,6 @@
+{
+  "download_fqdn": "<DOWNLOAD_FQDN>",
+  "download_address": "<DOWNLOAD_ADDRESS>",
+  "vpn_gateway": "<VPN_GATEWAY>",
+  "vpn_client_address": "<VPN_CLIENT_ADDRESS>"
+}

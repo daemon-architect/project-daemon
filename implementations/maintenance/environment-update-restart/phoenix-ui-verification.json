@@ -1,0 +1,38 @@
+{
+  "observed_at": 1793660252.4343922,
+  "views": [
+    {
+      "width": 1440,
+      "record_id": "E304",
+      "record_visible": true,
+      "reboot_and_mount_counts": true,
+      "failed_acceptance_explicit": true,
+      "declined_diagnostics_explicit": true,
+      "vpn_hold_explicit": true,
+      "source_tests_visible": true,
+      "records_overflow": false,
+      "application_evidence": true,
+      "application_api_status": true,
+      "escape_closes": true,
+      "operate_overflow": false,
+      "javascript_error_count": 0
+    },
+    {
+      "width": 390,
+      "record_id": "E304",
+      "record_visible": true,
+      "reboot_and_mount_counts": true,
+      "failed_acceptance_explicit": true,
+      "declined_diagnostics_explicit": true,
+      "vpn_hold_explicit": true,
+      "source_tests_visible": true,
+      "records_overflow": false,
+      "application_evidence": true,
+      "application_api_status": true,
+      "escape_closes": true,
+      "operate_overflow": false,
+      "javascript_error_count": 0
+    }
+  ],
+  "scope": "Actual deployed Records and Operate at desktop/mobile widths; GET/login only, no operational actions. Native trusted TLS was checked separately; browser trust bypass is limited to automation."
+}
