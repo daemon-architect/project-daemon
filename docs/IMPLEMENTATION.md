@@ -14,7 +14,7 @@
 
 ## Enterprise delivery verifier — November 2
 
-[Source, configuration, units, commands, tests and rollback](../implementations/phoenix-clean-install/providers/delivery/README.md) reconstructs the ten-source delivery collector. Complete query metadata and matching identity are required for verification and cache reuse; malformed sources remain independent. Explicit SSH has no ambient-agent/config fallback and native egress is limited to eight current private peers. The functional consumer reads the canonical regular file. Production, isolated build and whole-environment acceptance are distinguished.
+[Source, configuration, units, commands, tests and rollback](../implementations/phoenix-clean-install/providers/delivery/README.md) reconstructs the ten-source delivery collector. Complete query metadata and matching identity are required for verification and cache reuse; malformed sources remain independent. Explicit SSH has no ambient-agent/config fallback and native egress is limited to eight current private peers. The functional consumer reads the canonical regular file. The dated isolated build and reboot passed 111 source hashes, native permissions/timers and actual browser views; production ten-source delivery passed separately. Remaining authenticated upstream reconstruction and whole-environment acceptance stay distinct.
 
 ## Build order
 

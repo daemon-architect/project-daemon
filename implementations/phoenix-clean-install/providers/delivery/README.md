@@ -8,7 +8,7 @@ Ten existing Enterprise sources write native coverage-guard receipts. The contro
 
 The old classifier could verify an incompletely described or threshold-counted query. Its cache trusted a verified label without requiring matching identity and explicit completeness; a malformed probe could also break the whole collection phase. The replacement requires successful complete shard metadata, a non-timeout result, an exact total at most 100, all returned hits and matching source identity. Cache reuse checks the same marker and valid evidence timestamps. A bad source remains independent. Tests reproduce those failure classes; they do not establish exploitation.
 
-[Production evidence](verification-deployed.json) records ten real verified sources, a later natural cycle, all 39 functional checks and a healthy independent guardian. The native peer policy permits its registered query peer and blocks an otherwise reachable unregistered peer. Isolated fresh installation/reboot and final publication remain pending in this draft.
+[Production evidence](verification-deployed.json) records ten real verified sources, a later natural cycle, all 39 functional checks and a healthy independent guardian. The native peer policy permits its registered query peer and blocks an otherwise reachable unregistered peer. [Isolated exact-Git acceptance](verification-isolated.json) separately passed a fresh Debian installation, 111 installed-source hashes, native provider/permission checks, actual reboot, natural postboot attempts, six browser workspaces and the configured Atlas drawer. The owned NIC-free guest and temporary seed were removed. This does not establish fresh authenticated upstream delivery or whole-environment rebuilding.
 
 | Input | What it provides |
 | --- | --- |
@@ -100,3 +100,33 @@ VM backups preserve configured controller inputs and identities; Git preserves c
 ## Rebuild manifest gate
 
 The first exact-Git candidate stopped before functional installation: the prior web-check source changed while its installer manifest still held the old digest. The guard correctly refused the source; production was unaffected. The current functional manifest now pins the reviewed worker. [Offline consistency check](../../../../tests/verify_rebuild_manifests.py), [negative tests](../../../../tests/test_rebuild_manifests.py) and [read-only hosted CI](../../../../.github/workflows/rebuild-contracts.yml) check source hashes and canonical copies on pushes. CI uses no lab credentials, reaches no lab system, installs no dependencies and does not establish branch-protection enforcement. The official checkout action is pinned to an immutable reviewed release commit.
+
+## Repeating the isolated acceptance
+
+Use an owned disposable Debian 13 VM with no NIC, onboot disabled, bounded resources and an independent cleanup deadline. The accepted build used two vCPUs, 3 GiB RAM, a 16 GiB disk, already cached/pinned packages and console assets, and a generated candidate-only password/test certificate. Restore no production identity or database. Install the base and empty-map brokers using the parent runbook, then run these from the corresponding directories in dependency order:
+
+```sh
+python3 -B providers/model/install.py
+python3 -B providers/inventory/install.py --unconfigured
+python3 -B providers/service-directory/install.py --unconfigured
+python3 -B providers/functional/install.py --unconfigured
+python3 -B providers/delivery/install.py
+python3 -B providers/network-definitions/install_site.py --source providers/network-definitions/site.example.json
+python3 -B providers/inventory/verify_installed.py
+python3 -B providers/service-directory/verify_installed.py
+python3 -B providers/functional/verify_installed.py
+python3 -B providers/delivery/verify_installed.py --exercise
+python3 -B providers/functional/verify_configured_isolated.py --activate
+```
+
+Run these commands only in that NIC-free read-only candidate. The functional acceptance helper generates its own isolated key and deliberately unreachable peers. Its 26 real observations must report failure/unavailability. It does not produce positive health fixtures. The delivery provider remains unconfigured and deny-all.
+
+Record the request time and boot identity, gracefully reboot the candidate, and wait for guest-agent readiness and a new boot before running acceptance. Do not start collectors manually after boot. Require a new natural delivery attempt after the reboot request, a current configured-functional observation, enabled timers, unchanged installed hashes/permissions and actual protected browser views:
+
+```sh
+python3 -B providers/delivery/verify_installed.py --not-before '<REBOOT_REQUEST_EPOCH_SECONDS>'
+python3 -B providers/functional/verify_configured_isolated.py --after-boot
+python3 -B providers/network-definitions/install_site.py --source providers/network-definitions/site.example.json --check
+```
+
+The accepted receipt names the precise Git commit, platform versions, counts and failure corrections. The base authentication/read-only and unconfigured provider checks were run before activation; broker boundaries, model, directory/inventory, Atlas metadata, delivery attempts and browser authentication/views were checked again after reboot. The loopback-only browser relay returned actual guest HTTPS responses over QEMU guest-agent stdin and submitted only login POSTs. Native trusted TLS was checked separately. Inspect the six workspaces and Networks drawer; all must retain their read-only notice, missing evidence must remain unavailable, and labels must fit without overflow. Remove only the owned guest and its candidate seed after acceptance. Stop on drift, false health, an absent future timer deadline, failure to reboot or cleanup failure.

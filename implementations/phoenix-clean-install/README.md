@@ -126,3 +126,5 @@ The [recovery-evidence patch](../rolling-recovery-retention/README.md) adds sche
 ## Enterprise delivery input producer
 
 [Delivery provider source, protected schema, units, fresh installation, existing upgrade and acceptance](providers/delivery/README.md) reconstructs one upstream input for functional/security coverage. An unconfigured attempt contacts no peer and never claims an observation. Configured collection retains the existing server key authority within an explicit native peer boundary. Real source receipts and Security Onion query authority are external prerequisites. Infrastructure-security input, operational authority and whole-environment acceptance remain separate.
+
+Dated November 2 [delivery-provider acceptance](providers/delivery/verification-isolated.json) adds fresh unconfigured receipt production, real negative functional writes, automatic postboot attempts, 111 exact installed-source hashes and pre/post browser checks. Ten-source real production delivery is separate evidence; no production key was placed in the isolated build.

@@ -1,5 +1,5 @@
 {
-  "state": "existing_deployment_accepted_fresh_build_pending",
+  "state": "existing_delivery_and_isolated_plumbing_accepted",
   "deployment": {
     "observed_at": 1793618728.854144,
     "deployed": true,
@@ -28,7 +28,8 @@
     "timer_bytes_preserved": true,
     "agent_or_application_action": false,
     "new_probe_submitted": false,
-    "later_natural_acceptance_pending": true
+    "later_natural_acceptance_pending": true,
+    "record_scope": "Historical initial cutover; its then-pending later acceptance is resolved by the dated later_native and latest_native fields."
   },
   "consumer_correction": {
     "changed": true,
@@ -95,5 +96,75 @@
     "Initial consumer incompatibility was corrected separately; the combined upgrade transition has not been exercised live.",
     "Existing root SSH authority remains administrative.",
     "Fresh build/reboot and whole-environment acceptance are separate."
-  ]
+  ],
+  "latest_native": {
+    "observed_at": 1793621648.4745884,
+    "passed": true,
+    "checks": [
+      "source-delivery_assurance.py",
+      "source-delivery_query.py",
+      "source-daemon-coverage-receipts",
+      "source-daemon-coverage-receipts.service",
+      "source-daemon-coverage-receipts.timer",
+      "exact-native-private-peer-policy",
+      "root-stable-consumer",
+      "later-fresh-native-observation",
+      "same-complete-source-cohort",
+      "actual-source-to-index-verification",
+      "root-web-0640-output",
+      "web-read",
+      "web-no-config",
+      "web-no-private-key",
+      "native-role-boundary",
+      "native-result",
+      "timer-enabled-active",
+      "future-native-deadline",
+      "canonical-functional-input",
+      "later-functional-health",
+      "independent-delivery-guardian"
+    ],
+    "delivery_observed_at": 1793621540.5353127,
+    "guardian_observed_at": 1793621585.445959,
+    "target_count": 10,
+    "peer_count": 8,
+    "functional_checks": 39,
+    "noncached_verified_sources": 4,
+    "source_hashes_match": true,
+    "configured_sources_verified": true,
+    "agent_or_application_action": false,
+    "scope": "Existing production provider, later natural source-to-index data, native boundary and actual consumers; not clean authenticated upstream reconstruction or endpoint-compromise attestation."
+  },
+  "deployed_ui": {
+    "observed_at": 1793622089.8259344,
+    "views": [
+      {
+        "width": 1440,
+        "version_present": true,
+        "functional_panel": true,
+        "application_evidence": true,
+        "api_evidence": true,
+        "safe_details": true,
+        "overflow": false,
+        "escape_closes": true,
+        "delivery_limit_visible": true,
+        "delivery_checks_visible": true,
+        "javascript_errors": []
+      },
+      {
+        "width": 390,
+        "version_present": true,
+        "functional_panel": true,
+        "application_evidence": true,
+        "api_evidence": true,
+        "safe_details": true,
+        "overflow": false,
+        "escape_closes": true,
+        "delivery_limit_visible": true,
+        "delivery_checks_visible": true,
+        "javascript_errors": []
+      }
+    ],
+    "limits": "Authenticated read-only deployed UI. Browser trust bypass used only for automation; native trusted TLS separately passed. No operational action or content request executed."
+  },
+  "isolated_acceptance_file": "verification-isolated.json"
 }
