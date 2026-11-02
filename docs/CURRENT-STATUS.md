@@ -1,6 +1,12 @@
 # Status
 
-Documentation updated **31 October 2026 Eastern / 1 November UTC**; earlier results retain their original dates. This page summarizes acceptance; it is not a live service monitor.
+
+## November 2 maintenance and recovery
+
+[Source, schemas, commands and dated receipts](../implementations/maintenance/environment-update-restart/README.md) cover the signed OS transactions on eleven systems, verified infrastructure/guest reboots, encrypted storage return, journal recovery, active certificate consumers and honest VPN-dependent holds. All 39 functional checks passed; strict final acceptance remains failed because background dependencies are unresolved. Captured schedules and the exact original update hold were restored. Vendor appliance upgrades, integrity findings, clean reconstruction and sustained unattended acceptance retain their explicit limits.
+
+
+Maintenance status updated **2 November 2026 UTC**; earlier results retain their original dates. This page summarizes acceptance; it is not a live service monitor.
 
 [Home](../README.md) · [Network](showcase/network-map.md) · [Systems](infrastructure/README.md) · [Services](showcase/network-capabilities.md) · [Build & operate](IMPLEMENTATION.md)
 

@@ -1,0 +1,10 @@
+[Unit]
+Description=Check removed Plex Watchlist requests every three minutes
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=3min
+RandomizedDelaySec=15s
+AccuracySec=5s
+Unit=daemon-watchlist-reconcile.service
+[Install]
+WantedBy=timers.target

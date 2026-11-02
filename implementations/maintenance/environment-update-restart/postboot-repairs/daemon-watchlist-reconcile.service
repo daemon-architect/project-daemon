@@ -1,0 +1,29 @@
+[Unit]
+Description=Reconcile removed Plex Watchlist items with unfinished Seerr requests
+After=network-online.target seerr.service
+Wants=network-online.target
+ConditionPathExists=/var/lib/media-automation/seerr/settings.json
+
+[Service]
+Type=oneshot
+User=seerr
+Group=seerr
+ExecStart=/usr/local/sbin/daemon-watchlist-reconcile --apply
+UMask=0077
+TimeoutStartSec=240
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/var/lib/daemon/watchlist-reconcile
+MemoryMax=256M
+CPUQuota=20%

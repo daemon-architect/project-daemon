@@ -1,0 +1,12 @@
+{
+  "controller": "<CONTROLLER_PRIVATE_ADDRESS>",
+  "boot_id": "<CURRENT_HOST_BOOT_ID>",
+  "running_kernel": "<CURRENT_HOST_KERNEL>",
+  "required_kernel": "<REVIEWED_DEFAULT_KERNEL_WITH_VALID_IMAGE_AND_INITRD>",
+  "media_kernels": {
+    "PLEX-01": "<REVIEWED_DEFAULT_MEDIA_KERNEL>",
+    "MEDIA-OPS-01": "<REVIEWED_DEFAULT_MEDIA_KERNEL>",
+    "MEDIA-DOWNLOAD-01": "<REVIEWED_DEFAULT_MEDIA_KERNEL>"
+  },
+  "resume_units": []
+}

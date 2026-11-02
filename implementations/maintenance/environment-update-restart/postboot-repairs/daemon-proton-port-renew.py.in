@@ -1,0 +1,79 @@
+#!/usr/bin/python3
+import datetime,fcntl,http.cookiejar,json,os,pathlib,re,ssl,subprocess,urllib.parse,urllib.request
+os.umask(0o077)
+state=pathlib.Path('/var/lib/daemon/proton-port/current.json')
+state.parent.mkdir(parents=True,exist_ok=True)
+lock=open('/run/daemon-proton-port.lock','w')
+fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+def run(args):
+ p=subprocess.run(args,capture_output=True,text=True,timeout=15)
+ if p.returncode: raise RuntimeError('Command failed: '+args[0])
+ return p.stdout
+def fw(*args): return run(['firewall-cmd','--zone=proton-media',*args])
+previous=json.loads(state.read_text()) if state.exists() else {}
+now=datetime.datetime.now(datetime.timezone.utc).isoformat()
+"""Recognize only a fresh native fail-closed VPN gate, never an arbitrary stop."""
+def guard_blocks_torrent(value,now,active_state):
+ return (active_state=='inactive' and value.get('permitted') is False and isinstance(value.get('observed_at'),(int,float)) and 0<=now-value['observed_at']<=60 and 'qbittorrent-nox@media-download.service' in value.get('units',[]))
+
+def native_gate_denial():
+ import stat,time
+ p=pathlib.Path('/run/daemon-media-proton-gate.json')
+ try:
+  st=p.lstat()
+  if not stat.S_ISREG(st.st_mode) or st.st_uid!=0 or st.st_mode&0o022 or st.st_size>8192:return False
+  value=json.loads(p.read_text())
+  active=run(['systemctl','show','qbittorrent-nox@media-download.service','-p','ActiveState','--value']).strip()
+  return guard_blocks_torrent(value,time.time(),active)
+ except (OSError,ValueError,TypeError):return False
+
+try:
+ if native_gate_denial():
+  for item in fw('--list-ports').split():fw('--remove-port='+item)
+  value={'status':'blocked','checked_at':now,'reason':'Fresh native VPN safety gate denies torrent activity; no mapping requested','qbit_synchronized':False,'inbound_ports_closed':True}
+  tmp=state.with_suffix('.tmp');tmp.write_text(json.dumps(value)+'\n');tmp.replace(state)
+  print(json.dumps({'status':'blocked','inbound_ports_closed':True}));raise SystemExit(0)
+ for unit in ['wg-quick@proton-media','daemon-proton-policy','daemon-proton-guard','qbittorrent-nox@media-download']:
+  if run(['systemctl','is-active',unit]).strip()!='active':raise RuntimeError('Required VPN/download service inactive')
+ run(['nft','list','table','inet','daemon_proton_guard'])
+ ports=[]
+ for proto in ['udp','tcp']:
+  result=run(['runuser','-u','media-download','--','natpmpc','-a','1','0',proto,'60','-g','<VPN_GATEWAY>'])
+  m=re.search(r'Mapped public port (\d+).*lifetime (\d+)',result)
+  if not m or int(m[2])<60:raise RuntimeError('Provider mapping was not confirmed')
+  ports.append(int(m[1]))
+ if ports[0]!=ports[1] or not 1024<=ports[0]<=65535:raise RuntimeError('Provider returned inconsistent peer ports')
+ port=ports[0]
+ creds=json.loads(pathlib.Path('/etc/daemon/proton-port/qbit.json').read_text())
+ base='https://<DOWNLOAD_FQDN>/api/v2/'
+ opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()),urllib.request.HTTPSHandler(context=ssl.create_default_context(cafile='/etc/daemon/media-web/root-ca.crt')))
+ def post(path,values):
+  return opener.open(urllib.request.Request(base+path,data=urllib.parse.urlencode(values).encode()),timeout=10).read()
+ post('auth/login',{'username':creds['username'],'password':creds['password']})
+ prefs=json.load(opener.open(base+'app/preferences',timeout=10))
+ if prefs.get('current_network_interface')!='proton-media' or prefs.get('current_interface_address')!='<VPN_CLIENT_ADDRESS>':raise RuntimeError('Downloader VPN binding differs from policy')
+ if prefs['listen_port']!=port or prefs['upnp']:
+  post('app/setPreferences',{'json':json.dumps({'listen_port':port,'upnp':False,'random_port':False})})
+  prefs=json.load(opener.open(base+'app/preferences',timeout=10))
+ if prefs['listen_port']!=port or prefs['upnp']:raise RuntimeError('Downloader did not accept the provider port')
+ # This dedicated zone has no permanent ports. Remove obsolete rules.
+ active=fw('--list-ports').split()
+ wanted={str(port)+'/tcp',str(port)+'/udp'}
+ for item in active:
+  if item not in wanted:fw('--remove-port='+item)
+ for item in sorted(wanted):
+  if item in active:fw('--remove-port='+item)
+  fw('--add-port='+item,'--timeout=90')
+ value={'status':'healthy','checked_at':now,'port':port,'lease_seconds':60,'firewall_timeout_seconds':90,'interface':'proton-media','qbit_synchronized':True}
+ if previous.get('port')!=port or previous.get('status')!='healthy':
+  print('Proton peer port '+str(port)+' renewed for TCP and UDP; downloader synchronized; inbound access restricted to the VPN interface.',flush=True)
+except Exception as exc:
+ # Fail closed for new inbound peers. Existing output kill switch is independent.
+ result=subprocess.run(['firewall-cmd','--zone=proton-media','--list-ports'],capture_output=True,text=True,timeout=10)
+ for item in result.stdout.split():
+  subprocess.run(['firewall-cmd','--zone=proton-media','--remove-port='+item],capture_output=True,timeout=10)
+ value={'status':'error','checked_at':now,'reason':str(exc) if isinstance(exc,RuntimeError) else type(exc).__name__}
+ print('Proton forwarding renewal failed: '+value['reason']+'. Outbound VPN restrictions remain enforced.',flush=True)
+ tmp=state.with_suffix('.tmp');tmp.write_text(json.dumps(value)+'\n');tmp.replace(state)
+ raise SystemExit(1)
+tmp=state.with_suffix('.tmp');tmp.write_text(json.dumps(value)+'\n');tmp.replace(state)

@@ -1,0 +1,189 @@
+{
+  "schema": "daemon.environment-maintenance.v1",
+  "record_kind": "Dated completed OS transactions and infrastructure reboots; final acceptance failed with explicit remaining dependencies",
+  "date": "2026-11-02",
+  "os_hosts": [
+    {
+      "host": "CTRL-01",
+      "state": "complete",
+      "changed_packages": 9,
+      "ssh_policy_preserved": true
+    },
+    {
+      "host": "FORGE-01",
+      "state": "complete",
+      "changed_packages": 12,
+      "ssh_policy_preserved": true
+    },
+    {
+      "host": "MON",
+      "state": "complete",
+      "changed_packages": 8,
+      "ssh_policy_preserved": true
+    },
+    {
+      "host": "LOG",
+      "state": "complete",
+      "changed_packages": 5,
+      "ssh_policy_preserved": true
+    },
+    {
+      "host": "PLEX-01",
+      "state": "complete",
+      "changed_packages": 57,
+      "ssh_policy_preserved": true
+    },
+    {
+      "host": "MEDIA-OPS-01",
+      "state": "complete",
+      "changed_packages": 58,
+      "ssh_policy_preserved": true
+    },
+    {
+      "host": "ISSUING-CA",
+      "state": "complete",
+      "changed_packages": 5,
+      "ssh_policy_preserved": true
+    },
+    {
+      "host": "DAEMON-OPS-01",
+      "state": "complete",
+      "changed_packages": 7,
+      "ssh_policy_preserved": true
+    },
+    {
+      "host": "DAEMON-GIT-01",
+      "state": "complete",
+      "changed_packages": 7,
+      "ssh_policy_preserved": true
+    },
+    {
+      "host": "MEDIA-DOWNLOAD-01",
+      "state": "complete",
+      "changed_packages": 54,
+      "ssh_policy_preserved": true
+    },
+    {
+      "host": "WAZUH",
+      "state": "complete",
+      "changed_packages": 54,
+      "ssh_policy_preserved": true
+    }
+  ],
+  "signed_stable_packages": true,
+  "coordinated_plex_wazuh_packages_excluded": true,
+  "automatic_reboot_from_os_workers": false,
+  "focused_tests_passed": 80,
+  "native_initial_quiesce_failure": {
+    "reason": "Remote downloader permit was unknown; console confirmed its actual guard denies and the transaction is idle.",
+    "guests_or_appliances_restarted_before_failure": 0,
+    "original_attempt_preserved": true,
+    "resume": "Limited one-use pre-quiesce resume; fresh protected denial evidence required"
+  },
+  "appliance_update_exceptions": [
+    {
+      "host": "ARGUS-01",
+      "action": "Vendor soup -y update",
+      "state": "not_launched_pending_specific_approval",
+      "reason": "Automatic approval review requires explicit one-time appliance-upgrade approval."
+    }
+  ],
+  "current_boot_acceptance": "BOOT_ACCEPTANCE_FAILED",
+  "final_handoff_failure": {
+    "reason": "The final worker refreshed consumer permits after their intentional shutdown; expected offline status must not invalidate the already-committed hold.",
+    "forge_rebooted_before_abort": false,
+    "original_guests_restored": 11,
+    "recovery": "Source-guarded committed-hold idempotence, with exact unchanged issuer policy and proof of completed initial quiesce; retry host/guests only.",
+    "appliance_reboots_repeated": false
+  },
+  "infrastructure_reboots": {
+    "FORGE-01": {
+      "new_boot_verified": true,
+      "kernel": "7.0.14-26-pve"
+    },
+    "Cerberus": {
+      "new_boot_verified": true,
+      "version": "26.7.8_2",
+      "dns_and_filter_running": true,
+      "wireguard_interfaces": 5
+    },
+    "RelayX": {
+      "new_boot_verified": true,
+      "version": "7.24.2"
+    },
+    "Arrakis": {
+      "new_boot_verified": true,
+      "version": "25.10.7",
+      "pools_online": true,
+      "automatic_unlock_ready": true
+    },
+    "Caladan": {
+      "new_boot_verified": true,
+      "version": "25.10.7",
+      "pools_online": true,
+      "automatic_unlock_ready": true
+    }
+  },
+  "enterprise_guests_rebooted": 11,
+  "stopped_guests_preserved": true,
+  "restored_network_mounts": 7,
+  "current_functional_checks_passed": 39,
+  "unavailable_monitored_hosts": 0,
+  "recovery_repairs": {
+    "journal_empty_match": {
+      "state": "healthy",
+      "journal_history_verified": true,
+      "start_attempts": 0,
+      "guests": 11,
+      "sha256": "011ffbbcd0cf5e5d84899e58cd610ed268d008c67f5f13e3eb45f65a00fdba27",
+      "timer_active": true
+    },
+    "active_certificate_consumers": {
+      "native_service_passed": true,
+      "inactive_torrent_preserved": true,
+      "sab_active": true
+    },
+    "torrent_renewal": {
+      "native_service_passed": true,
+      "state": "blocked",
+      "fresh_native_gate_denial_required": true,
+      "inbound_ports_closed": true
+    },
+    "watchlist": {
+      "failure_detail_added": true,
+      "new_diagnostics_started": false,
+      "external_diagnostics": "declined",
+      "existing_scheduled_state": "operating_system_network_error"
+    }
+  },
+  "captured_schedules_restored": true,
+  "original_maintenance_hold_retained": true,
+  "original_integrity_findings_retained": 3,
+  "privacy_gateway": {
+    "handshake_recent": true,
+    "native_monitor_loss_percent": 100,
+    "private_gateway_probe_loss_percent": 100,
+    "configured_interface_route_and_monitor_agree": true,
+    "one_peer_allows_monitor": true,
+    "reachability_not_accepted": true
+  },
+  "remaining": [
+    "Plex watchlist reconciliation fails; operator declined additional external diagnostics.",
+    "Proton private gateway does not answer its existing reachability monitor; fail-closed acquisition remains held.",
+    "Security Onion vendor update awaits specific approval; not launched.",
+    "RelayX installed package is older than the current stable feed; current role cannot run package updater.",
+    "Clean reconstruction and sustained unattended acceptance are not established by these maintenance checks."
+  ],
+  "complete": false,
+  "phoenix_display": {
+    "record_id": "E304",
+    "actual_records_and_operate_verified": true,
+    "widths": [
+      1440,
+      390
+    ],
+    "javascript_errors": 0,
+    "overflow": false,
+    "receipt": "phoenix-ui-verification.json"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "daemon-media-download-cert-reload": {
+    "exact_reviewed_template_match": true,
+    "deployed_sha256": "09e09157daff7bc197eb6a230e39da61042b267bd218f41c731eb442868b4ddd",
+    "template_sha256": "d4e633aeefb44053b6ae8d4329e7661f5d78788325b71328fc41eebf88d0f289"
+  },
+  "daemon-proton-port-renew": {
+    "exact_reviewed_template_match": true,
+    "deployed_sha256": "c74322abe7b21afb556e857d209f7499c5f24af19ab20329d4ce17609a2f3db8",
+    "template_sha256": "73221bd1ade071e5500be02fe529426f9b201c143bff356d1412a51d4aaf52c7"
+  }
+}
