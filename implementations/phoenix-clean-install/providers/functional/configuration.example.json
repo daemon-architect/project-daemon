@@ -52,7 +52,7 @@
     {
       "id": "plex",
       "name": "Plex",
-      "hostname": "plex.example.invalid",
+      "hostname": "plex-host.example.invalid",
       "expected_ipv4": [
         "<LAN_IPV4_FOR_PLEX_1>"
       ]
@@ -63,6 +63,14 @@
       "hostname": "download.example.invalid",
       "expected_ipv4": [
         "<LAN_IPV4_FOR_DOWNLOAD_1>"
+      ]
+    },
+    {
+      "id": "plex-web",
+      "name": "Plex HTTPS identity",
+      "hostname": "plex.example.invalid",
+      "expected_ipv4": [
+        "<LAN_IPV4_FOR_PLEX_1>"
       ]
     }
   ],
@@ -120,6 +128,103 @@
         302,
         303,
         307
+      ]
+    },
+    {
+      "id": "web-plex",
+      "name": "Plex web",
+      "url": "https://plex.example.invalid:32400/web/index.html",
+      "accepted_status": [
+        200
+      ],
+      "max_body_bytes": 65536,
+      "body_contains": [
+        "<title>Plex</title>"
+      ],
+      "body_excludes": [
+        "You are offline",
+        "You're offline"
+      ]
+    },
+    {
+      "id": "web-requests",
+      "name": "Seerr sign-in",
+      "url": "https://media.example.invalid/requests/login",
+      "accepted_status": [
+        200
+      ],
+      "max_body_bytes": 524288,
+      "body_contains": [
+        "__NEXT_DATA__",
+        "/requests/_next/static/"
+      ],
+      "body_excludes": [
+        "You are offline",
+        "You're offline"
+      ]
+    },
+    {
+      "id": "web-prowlarr",
+      "name": "Prowlarr sign-in",
+      "url": "https://media.example.invalid/prowlarr/login",
+      "accepted_status": [
+        200
+      ],
+      "max_body_bytes": 65536,
+      "body_contains": [
+        "Login - Prowlarr"
+      ],
+      "body_excludes": [
+        "You are offline",
+        "You're offline"
+      ]
+    },
+    {
+      "id": "web-radarr",
+      "name": "Radarr sign-in",
+      "url": "https://media.example.invalid/radarr/login",
+      "accepted_status": [
+        200
+      ],
+      "max_body_bytes": 65536,
+      "body_contains": [
+        "Login - Radarr"
+      ],
+      "body_excludes": [
+        "You are offline",
+        "You're offline"
+      ]
+    },
+    {
+      "id": "web-sonarr",
+      "name": "Sonarr sign-in",
+      "url": "https://media.example.invalid/sonarr/login",
+      "accepted_status": [
+        200
+      ],
+      "max_body_bytes": 65536,
+      "body_contains": [
+        "Login - Sonarr"
+      ],
+      "body_excludes": [
+        "You are offline",
+        "You're offline"
+      ]
+    },
+    {
+      "id": "web-sabnzbd",
+      "name": "SABnzbd sign-in",
+      "url": "https://download.example.invalid:8443/login/",
+      "accepted_status": [
+        200
+      ],
+      "max_body_bytes": 65536,
+      "body_contains": [
+        "SABnzbd - Log in"
+      ],
+      "body_excludes": [
+        "You are offline",
+        "You're offline"
       ]
     }
   ],

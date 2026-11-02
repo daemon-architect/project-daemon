@@ -15,3 +15,9 @@ Application API credentials are read in place from their protected application f
 Security Onion passes require a matching source identity, complete query and recent verified marker. An outstanding marker inside its 120-second grace remains **pending**. Wazuh's recent global index activity is explicitly not a separate per-agent delivery marker. Historical cumulative drops do not imply drops in the latest interval.
 
 Stop on a wrong trust root, mismatched expected DNS set, inaccessible protected input or incomplete delivery query. For rollback, disable only this new timer, restore its code/configuration checkpoint and remove its two registry rows coherently from recovery and metrics. Preserve dated observations and original integrity findings. Reload the control exporter when changing its cached source registry.
+
+## Suite web-page contracts
+
+The current controller adds six trusted HTTPS document checks and explicitly monitors the already-existing canonical Plex DNS alias alongside the original 32 checks, for 39 total. Each requires the actual expected page content, HTTP 200 and a bounded body; an offline fallback or another application page fails. Plex uses its canonical `/web/index.html`, and Seerr explicitly permits its larger login document. This is separate from authenticated API readiness and client connectivity. The schedule remains three minutes.
+
+[Media navigation repair and full deployment/rollback procedure](../../media-navigation-recovery/README.md) includes the worker-isolation repair, independent five-minute guard, site template and dated evidence. [Six-page template](media-web-contracts.example.json), [guarded existing-config update](apply_web_contracts.py), [contract tests](test_web_contracts.py) and [registry-preservation tests](test_web_registry.py) are direct rebuild inputs.

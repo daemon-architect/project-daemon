@@ -1,12 +1,16 @@
 # Build & operate
 
-> **Current implementation — 1 November 2026, Phoenix R69.12:** [Fresh Debian controller source, configuration templates and commands](../implementations/phoenix-clean-install/README.md). The [restricted recovery feed](../implementations/phoenix-clean-install/providers/inventory/RESTORE.md) passed 68 isolated native checks, all 103 application source hashes, actual candidate reboot, browser views and cleanup. Production natural cycles, restricted authority, encrypted configuration inputs, 32 functional checks and desktop/mobile details passed separately. Remaining upstream producers, operational-provider authority, whole-environment reconstruction and sustained unattended acceptance remain in progress. Host kernel activation and the installation hold retain their existing maintenance gates.
+> **Current implementation — 1 November 2026, Phoenix R69.12:** [Fresh Debian controller source, configuration templates and commands](../implementations/phoenix-clean-install/README.md). The [restricted recovery feed](../implementations/phoenix-clean-install/providers/inventory/RESTORE.md) passed 68 isolated native checks, all 103 application source hashes, actual candidate reboot, browser views and cleanup. Production natural cycles, restricted authority, encrypted configuration inputs, 39 functional checks and desktop/mobile details passed separately. Remaining upstream producers, operational-provider authority, whole-environment reconstruction and sustained unattended acceptance remain in progress. Host kernel activation and the installation hold retain their existing maintenance gates.
 
 
 [Home](../README.md) · [Network](showcase/network-map.md) · [Systems](infrastructure/README.md) · [Services](showcase/network-capabilities.md) · [Status](CURRENT-STATUS.md)
 
 
 [System handbooks](infrastructure/README.md) · [Connection register](infrastructure/connections.md) · [Script walkthroughs](reference/automation.md) · [Decisions](decisions/README.md)
+
+## Media suite web access — November 2
+
+[Actual repair, source, deployment, tests and rollback](../implementations/media-navigation-recovery/README.md): Seerr's legacy origin-wide offline worker is retired, its worker/cache is scoped to `/requests/`, and a dedicated five-minute guard checks the served registration and owned assets. The existing three-minute functional monitor now verifies all six actual suite web documents in addition to its APIs, and includes the existing canonical Plex DNS identity, for 39 checks. Six APIs, six web documents and 38 linked assets passed; a later native cycle passed. The affected phone's end-to-end access remains unresolved. These server and isolated-browser results do not establish client connectivity or a full media-host rebuild.
 
 ## Build order
 

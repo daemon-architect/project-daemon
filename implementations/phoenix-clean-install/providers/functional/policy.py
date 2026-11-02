@@ -17,11 +17,16 @@ def validate(configuration,transport,resolvers):
   addresses={private_address(x) for x in row['expected_ipv4']};names[row['hostname'].lower()]=addresses;ids.add(row['id']);peers.update(addresses)
  ids=set()
  for row in configuration['https']:
-  if not set(row)<={'id','name','url','accepted_status','json_field','json_type','json_value'} or not {'id','name','url'}<=set(row) or row['id'] in ids:raise ValueError('Invalid or duplicate HTTPS scope')
+  if not set(row)<={'id','name','url','accepted_status','json_field','json_type','json_value','max_body_bytes','body_contains','body_excludes'} or not {'id','name','url'}<=set(row) or row['id'] in ids:raise ValueError('Invalid or duplicate HTTPS scope')
   url=urllib.parse.urlsplit(row['url'])
   if url.scheme!='https' or not url.hostname or url.username or url.password or url.query or url.fragment or url.hostname.lower() not in names:raise ValueError('HTTPS host must match explicit DNS identity; credentials and query values are forbidden')
   if not all(type(v) is int and 200<=v<400 for v in row.get('accepted_status',[200])) or not row.get('accepted_status',[200]):raise ValueError('Invalid accepted HTTPS statuses')
   if row.get('json_type') not in [None,'boolean']:raise ValueError('Unsupported HTTPS response type')
+  limit=row.get('max_body_bytes',65536)
+  if type(limit) is not int or not 1<=limit<=1048576:raise ValueError('Invalid response-size bound')
+  for field in ['body_contains','body_excludes']:
+   markers=row.get(field,[])
+   if not isinstance(markers,list) or len(markers)>8 or any(not isinstance(x,str) or not 0<len(x)<=256 for x in markers):raise ValueError('Invalid page markers')
   peers.update(names[url.hostname.lower()]);ids.add(row['id'])
  if not resolvers:raise ValueError('Explicit private DNS resolver required')
  peers.update(private_address(x) for x in resolvers)

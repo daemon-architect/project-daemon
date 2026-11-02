@@ -1,0 +1,11 @@
+[Unit]
+Description=Check media browser navigation after boot and every five minutes
+[Timer]
+OnBootSec=120s
+OnCalendar=*-*-* *:00/5:00
+AccuracySec=5s
+RandomizedDelaySec=10s
+Persistent=true
+Unit=daemon-media-navigation-health.service
+[Install]
+WantedBy=timers.target

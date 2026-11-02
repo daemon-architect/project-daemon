@@ -59,15 +59,20 @@ def https_check(item,ca):
  try:
   from urllib.parse import urlsplit
   url=urlsplit(item['url']);assert url.scheme=='https' and url.hostname and not url.username and not url.password and not url.fragment;assert all(type(c) is int and 200<=c<400 for c in item.get('accepted_status',[200]))
+  limit=item.get('max_body_bytes',65536);assert type(limit) is int and 1<=limit<=1048576
+  required=item.get('body_contains',[]);forbidden=item.get('body_excludes',[])
+  assert all(isinstance(markers,list) and len(markers)<=8 and all(isinstance(x,str) and 0<len(x)<=256 for x in markers) for markers in [required,forbidden])
   context=ssl.create_default_context(cafile=ca);context.minimum_version=ssl.TLSVersion.TLSv1_2
   class NoRedirect(urllib.request.HTTPRedirectHandler):
    def redirect_request(self,*args):return None
   opener=urllib.request.build_opener(urllib.request.HTTPSHandler(context=context),NoRedirect())
   try:
-   with opener.open(item['url'],timeout=8) as response:status=response.status;body=response.read(65537)
+   with opener.open(item['url'],timeout=8) as response:status=response.status;body=response.read(limit+1)
   except urllib.error.HTTPError as error:
-   status=error.code;body=error.read(65537)
-  assert len(body)<=65536 and status in item.get('accepted_status',[200])
+   status=error.code;body=error.read(limit+1)
+  assert len(body)<=limit and status in item.get('accepted_status',[200])
+  if required or forbidden:
+   text=body.decode('utf-8',errors='replace');assert all(marker in text for marker in required) and not any(marker in text for marker in forbidden)
   if item.get('json_field'):
    value=json.loads(body);field=item['json_field'];assert field in value
    if item.get('json_type')=='boolean':assert type(value[field]) is bool
