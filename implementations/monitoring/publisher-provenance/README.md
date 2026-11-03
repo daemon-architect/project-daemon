@@ -47,3 +47,8 @@ The existing Enterprise and monitoring scopes remain 12 registered Linux hosts a
 ## Current bounded follow-up — 3 November 2026
 
 [Fresh cached-reference and kernel-history checks](cached-review/README.md) publish actual repeatable commands, strict policies, nineteen tests and native source-hash acceptance. Sonarr/Radarr and every present Prowlarr runtime file matched; updater omissions stay under review. All 49 missing boot paths correlate with completed kernel removals. The existing recurring owner remains active; no duplicate schedule or baseline acceptance was added. Verified platform: Rocky Linux 10.2. Earlier results above retain their original scope/date.
+
+
+## Native updater layout and signed package follow-up — 3 November 2026
+
+[Deployed recurring context, R69.13 source, exact commands and evidence](../package-change-context/README.md) explain the bounded 242-file Prowlarr updater omission using pinned upstream move/mirror behavior and ordered successful logs, with all 512 installed runtime files matching. The existing triage owner also explains 175 retired CA paths on each media guest. Original complete-archive counts and AIDE findings remain; there is no baseline acceptance or blanket removal approval. The current `source/automation_probe.py` carries the strict aggregate context projection. Existing older source/receipts elsewhere retain their historical scope.

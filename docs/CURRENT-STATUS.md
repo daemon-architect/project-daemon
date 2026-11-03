@@ -1,5 +1,10 @@
 # Status
 
+## November 3 recurring package change evidence — Phoenix R69.13
+
+[Implementation, original source, pinned public references, exact rebuild/operations commands, tests, screenshot and live acceptance](../implementations/monitoring/package-change-context/README.md). All three existing daily triage owners passed with unchanged baselines and future deadlines. 525 certificate paths match signed package retirement and original PEM hashes. Prowlarr’s 512 runtime files match; 242 updater omissions are consistent with the reviewed built-in updater and completed ordered log. Actual 1440/390 px Security Coverage and Records pass; retained findings are explicit. Broader configuration provenance, vendor maintenance within authority, reconstruction producers and isolated rebuilding remain in progress.
+
+
 ## November 3 certificate-delivery repair
 
 [Actual corrected worker, guarded installer, exact calendar units, site placeholders, tests and verification](../implementations/media-certificate-renewal/README.md): SABnzbd's normal root redirect incorrectly failed certificate verification and could repeat reloads. The repair verifies the real login route and exact served leaf, reconciles loaded state without restart, and hardens file copies against symlink writes. Native service success, unchanged downloader processes, zero workflow failures and39 functional passes were verified. Earlier findings remain; the device-path diagnostic mistake was corrected and safe scratch exports tested. Phoenix E308 records the scope and limits.

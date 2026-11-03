@@ -115,3 +115,8 @@ The [inventory provider](providers/inventory/README.md) connects the core `infra
 ## Functional observation producer
 
 [Standalone installer, explicit transport, templates and acceptance](providers/functional/README.md) with [canonical source and tests](../monitoring/functional-assurance/README.md). Broader workflow observer import is removed; its own existing jobs remain separate.
+
+
+## R69.13 package change evidence
+
+The current browser payload includes the [recurring native integrity context](../monitoring/package-change-context/README.md): actual source, pinned public certificate reference, component installer, strict collector boundary, exact deployment/rollback commands and dated live acceptance. Reconstruct that producer and its existing reference owner to obtain real data. Installing only the read-only Phoenix web payload does not produce a healthy integrity result. Earlier dated R69.12 component and isolated acceptance records remain historical.
