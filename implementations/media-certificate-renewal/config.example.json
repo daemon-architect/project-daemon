@@ -1,0 +1,4 @@
+{
+  "server_name": "<DOWNLOAD_CERTIFICATE_DNS_NAME>",
+  "address": "<DOWNLOAD_PRIVATE_ADDRESS>"
+}

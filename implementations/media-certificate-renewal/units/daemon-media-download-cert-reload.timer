@@ -1,0 +1,9 @@
+[Unit]
+Description=Verify downloader serves current certificate
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=30min
+Unit=daemon-media-download-cert-reload.service
+Persistent=true
+[Install]
+WantedBy=timers.target

@@ -35,3 +35,5 @@ jobs:
         run: python3 -B -m unittest discover -s automation/internet-update-readiness -p 'test_*.py' -v
       - name: Test bounded media integrity evidence
         run: python3 -B -m unittest discover -s implementations/monitoring/publisher-provenance/cached-review -p 'test_*.py' -v
+      - name: Test guarded certificate delivery
+        run: python3 -B -m unittest discover -s implementations/media-certificate-renewal -p 'test_*.py' -v

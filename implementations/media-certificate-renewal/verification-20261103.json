@@ -1,0 +1,304 @@
+{
+  "observed_date": "2026-11-03 UTC",
+  "record_id": "E308",
+  "repair_acceptance": {
+    "native": {
+      "name": "MEDIA-DOWNLOAD-01",
+      "available": true,
+      "observed_at": 1793703904.4883676,
+      "state": "verified",
+      "issues": [],
+      "default_noop_path_passed": true,
+      "application_processes_unchanged": true,
+      "source_sha256": "61e82bb9428be498098cf51baff0c848df7ffc78591aea9f71e97c606b79558f",
+      "timer": {
+        "NextElapseUSecRealtime": "Tue 2026-11-03 11:15:09 UTC",
+        "Result": "success",
+        "ActiveState": "active"
+      },
+      "service": {
+        "Result": "success",
+        "ExecMainStartTimestampMonotonic": "55559343594",
+        "ExecMainStatus": "0",
+        "ActiveState": "inactive"
+      },
+      "runtime_override_absent": true,
+      "stdout_standard": true
+    },
+    "observer_refresh_exit": 0,
+    "workflow": {
+      "age_seconds": 0.02322244644165039,
+      "workflow_issue_count": 0,
+      "unavailable_hosts": 0
+    },
+    "functional": {
+      "age_seconds": 128.93326139450073,
+      "state": "healthy",
+      "check_count": 39,
+      "passed": 39
+    }
+  },
+  "deployment": {
+    "name": "MEDIA-DOWNLOAD-01",
+    "available": true,
+    "observed_at": 1793703704.276591,
+    "state": "deployed_verified",
+    "issues": [],
+    "installation": {
+      "observed_at": 1793703704.253056,
+      "state": "native_reconciliation_verified",
+      "worker_sha256": "61e82bb9428be498098cf51baff0c848df7ffc78591aea9f71e97c606b79558f",
+      "native_service_success": true,
+      "applications_unchanged": true,
+      "receipt_reconciled_without_restart": true,
+      "temporary_no_restart_override_removed": true,
+      "calendar_deadline_enabled": true,
+      "timer_restored": true,
+      "old_worker_retained": true
+    }
+  },
+  "observed_old_route": {
+    "name": "MEDIA-DOWNLOAD-01",
+    "available": true,
+    "observed_at": 1793703028.9915264,
+    "state": "observed",
+    "issues": [],
+    "local_https": {
+      "/": {
+        "curl_exit": 0,
+        "status": "303",
+        "redirect_to_local_login": true,
+        "location_present": true,
+        "tls_error_present": false
+      },
+      "/login/": {
+        "curl_exit": 0,
+        "status": "200",
+        "redirect_to_local_login": false,
+        "location_present": false,
+        "tls_error_present": false
+      }
+    }
+  },
+  "credential_file_metadata": [
+    {
+      "host": "PLEX-01",
+      "application": "plexmediaserver",
+      "mode": "0o600",
+      "owner_matches_service": true,
+      "other_readable": false
+    },
+    {
+      "host": "MEDIA-OPS-01",
+      "application": "sonarr",
+      "mode": "0o600",
+      "owner_matches_service": true,
+      "other_readable": false
+    },
+    {
+      "host": "MEDIA-OPS-01",
+      "application": "radarr",
+      "mode": "0o600",
+      "owner_matches_service": true,
+      "other_readable": false
+    },
+    {
+      "host": "MEDIA-OPS-01",
+      "application": "prowlarr",
+      "mode": "0o600",
+      "owner_matches_service": true,
+      "other_readable": false
+    },
+    {
+      "host": "MEDIA-OPS-01",
+      "application": "Seerr",
+      "mode": "0o640",
+      "owner_matches_service": true,
+      "other_readable": false
+    },
+    {
+      "host": "MEDIA-DOWNLOAD-01",
+      "application": "SABnzbd",
+      "mode": "0o600",
+      "owner_matches_service": true,
+      "other_readable": false
+    }
+  ],
+  "seerr_group_evidence": {
+    "owner_primary_gid_matches_file": true,
+    "other_nonroot_member_count": 0,
+    "file_mode": 416,
+    "parent_mode": 448,
+    "extended_access_acl": false
+  },
+  "trust_diagnostic": {
+    "PLEX-01": {
+      "name": "PLEX-01",
+      "state": "review_required",
+      "missing_old_paths": 175,
+      "historical_pem_paths": 35,
+      "historical_pem_bytes_matching_explicit_distrust": 0,
+      "old_hash_alias_paths": 140,
+      "alias_names_associated_with_verified_distrusted_certificates": 0,
+      "other_old_paths": 0,
+      "distrusted_certificates_in_current_default_trust": 0,
+      "baseline_accepted": false,
+      "available": true,
+      "observed_at": 1793702697.3031666,
+      "issues": [],
+      "source_aide_report": "20261103T054256Z",
+      "trust_package_bytes_verified": true,
+      "current_complete_distrust_certificates": 0,
+      "selected_baseline_records": 35,
+      "no_persistent_export": true,
+      "default_trust_certificates": 118,
+      "original_baseline_unchanged": true,
+      "limit": "Full original SHA-512 matches apply to the historical PEM bytes. Alias names are associated with those same certificates; historical symlink targets were not captured by this baseline. Native distrust export excludes issuer/serial-only entries. No trust or baseline is changed.",
+      "source_sha256": "3460311ce9f85b1d16ea51c304167be677d31bdf16b1ebb1ebd27025a39ff201",
+      "standard_stdout_link_verified": true
+    },
+    "MEDIA-OPS-01": {
+      "name": "MEDIA-OPS-01",
+      "state": "review_required",
+      "missing_old_paths": 175,
+      "historical_pem_paths": 35,
+      "historical_pem_bytes_matching_explicit_distrust": 0,
+      "old_hash_alias_paths": 140,
+      "alias_names_associated_with_verified_distrusted_certificates": 0,
+      "other_old_paths": 0,
+      "distrusted_certificates_in_current_default_trust": 0,
+      "baseline_accepted": false,
+      "available": true,
+      "observed_at": 1793702697.0814025,
+      "issues": [],
+      "source_aide_report": "20261103T053814Z",
+      "trust_package_bytes_verified": true,
+      "current_complete_distrust_certificates": 0,
+      "selected_baseline_records": 35,
+      "no_persistent_export": true,
+      "default_trust_certificates": 119,
+      "original_baseline_unchanged": true,
+      "limit": "Full original SHA-512 matches apply to the historical PEM bytes. Alias names are associated with those same certificates; historical symlink targets were not captured by this baseline. Native distrust export excludes issuer/serial-only entries. No trust or baseline is changed.",
+      "source_sha256": "3460311ce9f85b1d16ea51c304167be677d31bdf16b1ebb1ebd27025a39ff201",
+      "standard_stdout_link_verified": true
+    },
+    "MEDIA-DOWNLOAD-01": {
+      "name": "MEDIA-DOWNLOAD-01",
+      "state": "review_required",
+      "missing_old_paths": 175,
+      "historical_pem_paths": 35,
+      "historical_pem_bytes_matching_explicit_distrust": 0,
+      "old_hash_alias_paths": 140,
+      "alias_names_associated_with_verified_distrusted_certificates": 0,
+      "other_old_paths": 0,
+      "distrusted_certificates_in_current_default_trust": 0,
+      "baseline_accepted": false,
+      "available": true,
+      "observed_at": 1793702695.5390956,
+      "issues": [],
+      "source_aide_report": "20261103T055011Z",
+      "trust_package_bytes_verified": true,
+      "current_complete_distrust_certificates": 0,
+      "selected_baseline_records": 35,
+      "no_persistent_export": true,
+      "default_trust_certificates": 118,
+      "original_baseline_unchanged": true,
+      "limit": "Full original SHA-512 matches apply to the historical PEM bytes. Alias names are associated with those same certificates; historical symlink targets were not captured by this baseline. Native distrust export excludes issuer/serial-only entries. No trust or baseline is changed.",
+      "source_sha256": "3460311ce9f85b1d16ea51c304167be677d31bdf16b1ebb1ebd27025a39ff201",
+      "standard_stdout_link_verified": true
+    }
+  },
+  "diagnostic_device_link_correction": {
+    "affected_guests": 3,
+    "all_standard_links_restored": true,
+    "unsafe_scripts_retired": true,
+    "safe_scratch_export_regressions_added": true,
+    "replacement_certificate_set_matched_current_public_roots": true
+  },
+  "tests_expected": 26,
+  "actual_certificate_change_live_tested": false,
+  "isolated_fresh_component_build_accepted": false,
+  "whole_environment_rebuild_accepted": false,
+  "actual_deployed_ui": {
+    "observed_at": 1793705046.6127334,
+    "record_id": "E308",
+    "views": [
+      {
+        "width": 1440,
+        "record_visible": true,
+        "publisher_match_visible": true,
+        "kernel_correlation_visible": true,
+        "correct_platform_visible": true,
+        "original_findings_retained": true,
+        "overall_in_progress": true,
+        "records_overflow": false,
+        "javascript_error_count": 0,
+        "coverage_workflow_pass_visible": true,
+        "coverage_review_findings_visible": true,
+        "coverage_overflow": false
+      },
+      {
+        "width": 390,
+        "record_visible": true,
+        "publisher_match_visible": true,
+        "kernel_correlation_visible": true,
+        "correct_platform_visible": true,
+        "original_findings_retained": true,
+        "overall_in_progress": true,
+        "records_overflow": false,
+        "javascript_error_count": 0,
+        "coverage_workflow_pass_visible": true,
+        "coverage_review_findings_visible": true,
+        "coverage_overflow": false
+      }
+    ],
+    "scope": "Actual deployed Records and Security Coverage at1440/390; GET/login only, no operational controls, screenshots, addresses or raw payloads."
+  },
+  "ordinary_calendar_observation": {
+    "name": "MEDIA-DOWNLOAD-01",
+    "available": true,
+    "observed_at": 1793704533.878024,
+    "state": "observed",
+    "issues": [],
+    "service": {
+      "Result": "success",
+      "ExecMainStartTimestampMonotonic": "56366852694",
+      "ExecMainStatus": "0",
+      "ActiveState": "inactive"
+    },
+    "timer": {
+      "NextElapseUSecRealtime": "Tue 2026-11-03 11:30:09 UTC",
+      "Result": "success",
+      "ActiveState": "active"
+    },
+    "runtime_override_absent": true,
+    "stdout_standard": true,
+    "later_native_start_observed": true
+  },
+  "ordinary_calendar_receipt": {
+    "name": "MEDIA-DOWNLOAD-01",
+    "available": true,
+    "observed_at": 1793704646.8441844,
+    "state": "observed",
+    "issues": [],
+    "latest_native_worker_receipt": {
+      "certificate_loaded": true,
+      "reload_needed": false,
+      "receipt_reconciled": false,
+      "application_restarted": false
+    }
+  },
+  "final_installer_no_change_check": {
+    "name": "MEDIA-DOWNLOAD-01",
+    "available": true,
+    "observed_at": 1793704644.1398525,
+    "state": "installer_check",
+    "issues": [],
+    "installation": {
+      "eligible": true,
+      "already_installed": true,
+      "applications_unchanged": true,
+      "changed": false
+    }
+  }
+}

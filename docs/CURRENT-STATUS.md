@@ -1,5 +1,9 @@
 # Status
 
+## November 3 certificate-delivery repair
+
+[Actual corrected worker, guarded installer, exact calendar units, site placeholders, tests and verification](../implementations/media-certificate-renewal/README.md): SABnzbd's normal root redirect incorrectly failed certificate verification and could repeat reloads. The repair verifies the real login route and exact served leaf, reconciles loaded state without restart, and hardens file copies against symlink writes. Native service success, unchanged downloader processes, zero workflow failures and39 functional passes were verified. Earlier findings remain; the device-path diagnostic mistake was corrected and safe scratch exports tested. Phoenix E308 records the scope and limits.
+
 ## November 3 media integrity attribution
 
 [Exact read-only tools, commands, prerequisites and bounded evidence](../implementations/monitoring/publisher-provenance/cached-review/README.md): 2038 present application files match retained publisher bundles; 242 Prowlarr updater omissions remain under review. All 49 missing boot files correlate with completed native kernel removals. Original baselines remain unchanged. All three media systems are verified Rocky Linux 10.2; the previous update-runbook prerequisite is corrected accordingly. Existing publisher automation remains active; no service restart, new schedule or baseline acceptance was introduced. Phoenix record E307 contains the current scope and remaining findings.

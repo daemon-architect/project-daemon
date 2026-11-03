@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "source_files": {
+    "certificate_reloader.py": "61e82bb9428be498098cf51baff0c848df7ffc78591aea9f71e97c606b79558f",
+    "test_trust_retirement.py": "d730e8aa77377262a03212d3cf7e770250cd2c2b6880c5e9e2bc7f1605a594ea",
+    "test_source_manifest.py": "095b5128ca5455c46e7191dffc26c53395cb1d205db7ccc4483cf4beb6d44672",
+    "trust_retirement.py": "3460311ce9f85b1d16ea51c304167be677d31bdf16b1ebb1ebd27025a39ff201",
+    "install.py": "6f311da523fd5c5815d8f8b4122588795ffadb971c516d053c05b553fbb2905a",
+    "test_certificate_reloader.py": "9b859752be9e32f50855a88071244e1990b49c22455893f8b2a36975c33030f8"
+  },
+  "native_worker": "/usr/local/sbin/daemon-media-download-cert-reload",
+  "native_worker_sha256": "61e82bb9428be498098cf51baff0c848df7ffc78591aea9f71e97c606b79558f",
+  "private_configuration": "/etc/daemon/media-cert-reload.json root-owned0600; values separately provisioned",
+  "platform": "Rocky Linux10.2 x86_64, Python3.12 native acceptance; Python>=3.11",
+  "scope": "Existing-owner upgrade and no-restart loaded-certificate reconciliation accepted. Full changed-certificate rotation/fresh-host rebuild not exercised.",
+  "units": "Exact existing fragments plus the deployed persistent quarter-hour override."
+}
