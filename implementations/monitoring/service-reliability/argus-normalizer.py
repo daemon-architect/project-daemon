@@ -24,7 +24,8 @@ STREAMS = [
     "logs-detections.alerts-so",
 ]
 
-QUERY_SIZE = 100
+QUERY_SIZE = 1000
+MAX_SEEN = 50000
 
 
 def utcnow():
@@ -276,8 +277,8 @@ def main():
 
     # Bounded dedup memory.
     seen_list = seen_order
-    if len(seen_list) > 10000:
-        seen_list = seen_list[-10000:]
+    if len(seen_list) > MAX_SEEN:
+        seen_list = seen_list[-MAX_SEEN:]
 
     state = {
         "schema": "daemon.argus.detection-normalizer-state.v1",

@@ -3,92 +3,110 @@
   "bridge_previous_native_sha256": "525b574d8ca74b71420f0afb964373ad3bbf25a61f6fcd4980b5abd271e98a63",
   "template_difference": "One site management address replaced with <ARGUS_ADDRESS>; runtime source is rendered locally",
   "files": {
-    "watch-calendar.conf": {
-      "sha256": "78948fc23bcf2474e2d8da42b5df97fd89bcbb19bf498c6edf160687a5e7d3bd"
-    },
-    "README.md": {
-      "sha256": "8f4161e2a881ae59a94c0368f15f0ecec9958d51747289cb18772e12b75d55f8"
-    },
     "argus_paging.py": {
       "sha256": "d4fe1c7f739f21bf9f8a9abfa423c11a0a749fbc9195a677abecb983d60ffd68"
-    },
-    "make_payload.py": {
-      "sha256": "f1a7ef67687cdc4cf1c51143187900a606bcf654b6fe8631fc1d1db8f53269a2"
     },
     "test_argus_paging.py": {
       "sha256": "6078f7b77a57f4749e748068610cad3966c0dd4c487e12ddb7ecabd272467da1"
     },
-    "test_normalizer_flow.py": {
-      "sha256": "fdb25289090c697b716f0dcfb2069e3ee54075579b7f644a244aa1c4beca0a63"
-    },
-    "install_bridge.py": {
-      "sha256": "1b67d754515f5c35f9cbf9fff29e5e4c075bb4378193260b478127c5f39bbd9b"
-    },
-    "test_bridge_flow.py": {
-      "sha256": "d4facf211a187b1121c9f1185e8fc3243c2a3c58a0db99882b391d3760038d78"
-    },
-    "assets.example.json": {
-      "sha256": "8e0935eee675a1b0f83b42c7079117b3ede2eef8485d10b13b4424e2fc4aadb8"
-    },
-    "install_control_retry.py": {
-      "sha256": "85687713371948686d9ac5c73aa7f0fb89b1a3e8e72716f0430dedd81c274465"
-    },
-    "argus-bridge.py": {
-      "sha256": "ea62a0fc9856491d4dc75ec9dda046f11720eda84d90b3181e6098799e53073a"
-    },
-    "verification.json": {
-      "sha256": "6ade0a4a36a7d72c43c5c4d248a6bed694636de2ddaaf3f402b850ec70a460d7"
+    "install_watcher.py": {
+      "sha256": "25ba9d0ae3d0500f7e094a188b3f88d41d376e6acc1d1a74c0261e7156b8ab77"
     },
     "watch_state.py": {
       "sha256": "f43b756703f12ddb46d94864177ed468ac307f72a9728b9de791c2c4612f3598"
     },
-    "normalizer-calendar.conf": {
-      "sha256": "6b147fe99d094286a46789abce3d69800e424c805edb904f4250e0f29c47aa60"
-    },
-    "install_watcher.py": {
-      "sha256": "25ba9d0ae3d0500f7e094a188b3f88d41d376e6acc1d1a74c0261e7156b8ab77"
+    "README.md": {
+      "sha256": "ec7dfdcf2668f7d5060ecef6e2e77a169f19e23dd51d5b5fdc3efa34a07d7f47"
     },
     "plex-media-watch.py": {
       "sha256": "1ef98f958be8c166c6611e22b92fc308a025220954b74dbad270be7e6642711f"
     },
-    "test_watch_state.py": {
-      "sha256": "9002d34471b43c3d2a0d08e56641c30b78cdf48e5d65c0549130c5e2711b137c"
-    },
-    "argus-normalizer.py": {
-      "sha256": "343ae4105b7f1ddbb8ff2097e792d5f7d9e0aefd5b8e8e061f512c221bbade8a"
+    "make_payload.py": {
+      "sha256": "f1a7ef67687cdc4cf1c51143187900a606bcf654b6fe8631fc1d1db8f53269a2"
     },
     "platforms.json": {
       "sha256": "09bfa6d47dcdb74b28f8f2508dfaef046760cb4625b30ec56a0ac9949f857abd"
     },
+    "normalizer-calendar.conf": {
+      "sha256": "6b147fe99d094286a46789abce3d69800e424c805edb904f4250e0f29c47aa60"
+    },
+    "assets.example.json": {
+      "sha256": "8e0935eee675a1b0f83b42c7079117b3ede2eef8485d10b13b4424e2fc4aadb8"
+    },
+    "argus-bridge.py": {
+      "sha256": "ea62a0fc9856491d4dc75ec9dda046f11720eda84d90b3181e6098799e53073a"
+    },
+    "watch-calendar.conf": {
+      "sha256": "78948fc23bcf2474e2d8da42b5df97fd89bcbb19bf498c6edf160687a5e7d3bd"
+    },
     "install_normalizer.py": {
       "sha256": "5407b5016e97dd3aa99f6054b1237a571e1a45efd141a5f8fb0d7c9728aa16d2"
     },
-    "units/daemon-argus-detection-bridge.service": {
-      "sha256": "70cebfe3ff1a8aa752f6f8b2aeb8ad4f08ea39a14035558b4b9e0611da4fcf38"
+    "test_watch_state.py": {
+      "sha256": "9002d34471b43c3d2a0d08e56641c30b78cdf48e5d65c0549130c5e2711b137c"
     },
-    "units/daemon-argus-detection-normalizer.timer": {
-      "sha256": "c2df5ceeea4b8ce770d72aeb8e5959523c564f5c87e303f76f109ca6b9d43632"
+    "install_control_retry.py": {
+      "sha256": "85687713371948686d9ac5c73aa7f0fb89b1a3e8e72716f0430dedd81c274465"
     },
-    "units/daemon-plex-media-watch.timer": {
-      "sha256": "2d6b972b5331365f10b4ca230c2b1e04e523adda624ead59cc67aa1a24dc5ad3"
+    "install_bridge.py": {
+      "sha256": "1b67d754515f5c35f9cbf9fff29e5e4c075bb4378193260b478127c5f39bbd9b"
     },
-    "units/daemon-argus-detection-normalizer.service": {
-      "sha256": "801c5143fa8537781745fd8b88a286795a06b75b428b65b9f9e3b1203958fd7a"
+    "verification.json": {
+      "sha256": "6ade0a4a36a7d72c43c5c4d248a6bed694636de2ddaaf3f402b850ec70a460d7"
+    },
+    "test_normalizer_flow.py": {
+      "sha256": "fdb25289090c697b716f0dcfb2069e3ee54075579b7f644a244aa1c4beca0a63"
+    },
+    "test_bridge_flow.py": {
+      "sha256": "d4facf211a187b1121c9f1185e8fc3243c2a3c58a0db99882b391d3760038d78"
+    },
+    "argus-normalizer.py": {
+      "sha256": "cc177241fc312fc16006156661fea1b914f503304e95890502698912383010a9"
     },
     "units/daemon-plex-media-watch.service": {
       "sha256": "9131243c2409c21e7e64ea395388347dd7c1b21317301e3879778b274a36c93c"
     },
+    "units/daemon-argus-detection-bridge.service": {
+      "sha256": "70cebfe3ff1a8aa752f6f8b2aeb8ad4f08ea39a14035558b4b9e0611da4fcf38"
+    },
+    "units/daemon-argus-detection-normalizer.service": {
+      "sha256": "801c5143fa8537781745fd8b88a286795a06b75b428b65b9f9e3b1203958fd7a"
+    },
     "units/daemon-argus-detection-bridge.timer": {
       "sha256": "6c87b6fcc811f320a721fb60af1c56c52c21f2e168b71c3f5e434d330243072c"
     },
-    "units/salt-master.service.d/80-daemon-boot-retry.conf": {
-      "sha256": "07126aec9a6233b5caa0da9322c933f9c61441d20ecc2043e0143370a6dfc896"
+    "units/daemon-plex-media-watch.timer": {
+      "sha256": "2d6b972b5331365f10b4ca230c2b1e04e523adda624ead59cc67aa1a24dc5ad3"
+    },
+    "units/daemon-argus-detection-normalizer.timer": {
+      "sha256": "c2df5ceeea4b8ce770d72aeb8e5959523c564f5c87e303f76f109ca6b9d43632"
+    },
+    "units/so-boot-highstate.service.d/80-daemon-boot-retry.conf": {
+      "sha256": "dbe362f4ec683be634f43da12897ba8b157685dbfb1fa2b38e0e103feb029a42"
     },
     "units/daemon-argus-detection-bridge.timer.d/90-reliable-calendar.conf": {
       "sha256": "659ef2aa1746d84a29a7630fa97174c96888d716edbb0b92402422010951db04"
     },
-    "units/so-boot-highstate.service.d/80-daemon-boot-retry.conf": {
-      "sha256": "dbe362f4ec683be634f43da12897ba8b157685dbfb1fa2b38e0e103feb029a42"
+    "units/salt-master.service.d/80-daemon-boot-retry.conf": {
+      "sha256": "07126aec9a6233b5caa0da9322c933f9c61441d20ecc2043e0143370a6dfc896"
+    },
+    "capacity-verification.json": {
+      "sha256": "dd6bff8b3bbd0b259fa1c5ebd0ead1037a3f446a4e2435171b55d0b76f3fe34e"
+    },
+    "upgrade_normalizer_capacity.py": {
+      "sha256": "066ada72ebaf923009293d64e3733577b01617b1176925bdea7d81f49d8f01c8"
+    },
+    "CAPACITY.md": {
+      "sha256": "9df847f18970939559ce2e1816bc75a09519fc9844804cb2c623b355674d7c47"
+    },
+    "test_detection_capacity.py": {
+      "sha256": "9873362b7822b439130cb21040787273922565bce9c8ea9af6d33959e50fe355"
     }
+  },
+  "capacity_current": {
+    "date": "2026-11-03",
+    "worker_sha256": "cc177241fc312fc16006156661fea1b914f503304e95890502698912383010a9",
+    "historical_native_read_total": 12765,
+    "isolated_whole_environment_acceptance": false
   }
 }

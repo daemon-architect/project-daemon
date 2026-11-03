@@ -1,5 +1,12 @@
 # Build & operate
 
+## November 3 detection capacity and finite autonomy finish line
+
+[Source, guarded upgrade, tests, exact commands and native coverage](../implementations/monitoring/service-reliability/CAPACITY.md) fix the detection reader's finite 2,000-record bottleneck. A read-only native comparison retrieved 12,765/12,765 alerts in 2.253 seconds using the corrected bounded batch; the old batch returned 2,000. The deployed ordinary schedule passed without an inspection restart. Dedup capacity increased with the query capacity; original incomplete-coverage errors remain failures above the new limits. Thirty-two component tests pass. No alert payloads or native credentials are exported.
+
+[Three phases / six existing acceptance gates](runbooks/autonomy-acceptance.md) define the remaining Priority 1 finish line. Verified maintenance supersedes stale parent notes; the seven-day observation target remains unchanged. Vendor approval/access limits, retained security reviews, remaining producer reconstruction and isolated whole-environment rebuilding remain open. Phoenix stays R69.14; this source/records correction does not invent a UI release.
+
+
 ## November 3 current configuration — Phoenix R69.14
 
 [Actual recurring source, native/collector/UI inputs, commands, tests and live evidence](../implementations/monitoring/current-configuration/README.md). 104 installed local unit definitions, 18 account-file permission checks, three active official antivirus updaters and three saved boot entries pass. Removed historical units remain separate; original integrity findings and prior provenance remain. Current conformance does not establish historical authorization, restore readiness or full autonomy.

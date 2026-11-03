@@ -4,6 +4,10 @@ An empty Plex watcher state file caused every scheduled check to fail, including
 
 [Source/acceptance](verification.json) · [Installed platforms and allocations](platforms.json) · [Boot recovery](../enterprise-boot-recovery/README.md) · [Observer calendar repair](../observer-calendar-recovery/README.md) · [Source-to-index evidence](../../enterprise-delivery-proof/README.md)
 
+## Current high-volume acceptance — November 3
+
+[Exact capacity source, guarded upgrade, commands, failures, rollback and native evidence](CAPACITY.md) supersede the initial query/dedup capacities and 27-test count below. The current component has 32 tests. A real historical burst now reads 12,765/12,765 records; original incomplete-coverage failures remain historical evidence. The two-stream read remains bounded and fails explicitly above its limits. The ordinary schedule and inspection processes remain unchanged.
+
 ## Owners and data flow
 
 | Owner | Native implementation | Input → effect → result |
@@ -27,11 +31,11 @@ State remains under `/var/lib/daemon/plex-media-watch`, root-readable only. Inva
 
 The legacy normalizer is still consumed by CTRL's detection bridge. It was retained after tracing `/opt/daemon/argus/events/detections.jsonl` through the bridge into `/opt/daemon/state/events/events.jsonl`. Its existing schema, event IDs, authoritative asset resolution and no-execution fields are preserved.
 
-The old query returned the oldest 100 documents from ten minutes. The repaired reader fixes one absolute window per stream, opens a point-in-time context, sorts with a stable shard tie-breaker, pages with `search_after`, uses updated PIT IDs and closes the context. Read time/page bounds remain explicit: 100 hits/page, up to 20 pages/stream, twenty seconds before starting another page, twelve seconds per native request. The original two stream names remain configured. Originals remain indexed in Security Onion; this feed is not a historical backfill.
+The old query returned the oldest 100 documents from ten minutes. The repaired reader fixes one absolute window per stream, opens a point-in-time context, sorts with a stable shard tie-breaker, pages with `search_after`, uses updated PIT IDs and closes the context. Read time/page bounds remain explicit: 1,000 hits/page, up to 20 pages/stream, twenty seconds before starting another page, twelve seconds per native request. The original two stream names remain configured. Originals remain indexed in Security Onion; this feed is not a historical backfill.
 
 Query timeout, failed shards, missing totals/cursors and unconfirmed context cleanup fail. If a bounded read is partial, its received records can be retained, but `coverage_complete` is false and the worker exits 2. It cannot silently report complete coverage. The native Security Onion wrapper already inserts the URI slash, so the adapter strips a leading slash; a double slash specifically broke PIT DELETE even when POST searches worked.
 
-The [30-second calendar](normalizer-calendar.conf) rearms independently. Ordered dedup retains the most recent 10,000 keys instead of taking an arbitrary slice from a set. Events are flushed/fsynced before cursor replacement. CTRL likewise flushes its canonical append before saving its checkpoint, with durable atomic checkpoint writes. A crash before a checkpoint can replay an event; explicit IDs deduplicate it. This is not a claim of transactional exactly-once delivery or archive/retention acceptance.
+The [30-second calendar](normalizer-calendar.conf) rearms independently. Ordered dedup retains the most recent 50,000 keys instead of taking an arbitrary slice from a set. Events are flushed/fsynced before cursor replacement. CTRL likewise flushes its canonical append before saving its checkpoint, with durable atomic checkpoint writes. A crash before a checkpoint can replay an event; explicit IDs deduplicate it. This is not a claim of transactional exactly-once delivery or archive/retention acceptance.
 
 Native acceptance read 221 detections across three pages in the initial ten-minute window. Twenty IDs sampled from the bridge's acknowledged source range matched Phoenix's actual canonical journal. No event payloads, context IDs, addresses or credentials are included in evidence. Inspection-container start times remained unchanged during the control recovery and feed repair.
 
@@ -113,4 +117,4 @@ Remove only `80-daemon-boot-retry.conf` from the two named Salt unit directories
 
 ## Later October 28 native acceptance
 
-The recovery limits above describe the earlier verification. [The ownership follow-up](../argus-native-ownership/README.md) supersedes its pending native-acceptance status and fifteen-minute master retry window: a genuine later 1,942-state native run, fresh mine update and targeted 35-state metadata apply were verified; the current master policy uses a five-minute start deadline and three starts within thirty minutes. Administrative ownership is now enforced through current-source overlays with a native five-minute guard. No new full highstate or reboot was performed. Existing verification files remain historical; full environment restart and Forge-02 acceptance remain open.
+The recovery limits above describe the earlier verification. [The ownership follow-up](../argus-native-ownership/README.md) supersedes its pending native-acceptance status and fifteen-minute master retry window: a genuine later 1,942-state native run, fresh mine update and targeted 35-state metadata apply were verified; the current master policy uses a five-minute start deadline and three starts within thirty minutes. Administrative ownership is now enforced through current-source overlays with a native five-minute guard. No new full highstate or reboot was performed. Existing verification files remain historical. The [November 2 environment-maintenance acceptance](../../maintenance/environment-update-restart/README.md) supersedes that earlier pending restart status; whole-environment rebuilding and sustained autonomous acceptance remain separate.
