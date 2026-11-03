@@ -20,7 +20,7 @@
     "transport": "implementations/maintenance/environment-update-restart/transport.py",
     "transport_sha256": "23f6ec6497c00f9d5c180855afdca64772bc601cd5e3de8e53be282a5eb21c40",
     "policy": "private separately provisioned, root-only",
-    "os": "Existing Debian controller; Rocky Linux 9 x86_64 Plex; Python >=3.11, recorded media Python 3.12",
+    "os": "Existing Debian controller; Rocky Linux 10.2 x86_64 Plex; Python >=3.11, recorded media Python 3.12",
     "external": "Existing signed vendor repository, ClamAV definitions, real completed backup/recovery providers, pinned SSH, existing native update workers and current Phoenix build"
   },
   "acceptance": {

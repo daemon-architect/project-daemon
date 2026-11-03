@@ -8,6 +8,10 @@
 
 [System handbooks](infrastructure/README.md) · [Connection register](infrastructure/connections.md) · [Script walkthroughs](reference/automation.md) · [Decisions](decisions/README.md)
 
+## Read-only media integrity evidence — November 3
+
+[Actual cached-reference and kernel-history tools, native dependencies, exact commands, nineteen tests and live source-hash receipts](../implementations/monitoring/publisher-provenance/cached-review/README.md). The current media platform is Rocky Linux 10.2. These tools depend on the existing reference owner and private local inputs; they do not manufacture clean rebuild or baseline-acceptance claims.
+
 ## Guarded update source and current readiness — November 3
 
 [Actual current coordinator, strict Plex worker, captured units, templates, exact deployment/release commands, tests and rollback](../automation/internet-update-readiness/README.md). Thirty offline policy/source tests cover permits, recovery, artifact safety and the one-time legacy hold release. Actual readiness and native guards pass for four existing owners; eligibility is not an installation claim. Original integrity findings remain. Clean whole-environment rebuilding and sustained autonomy are still separate acceptance work.

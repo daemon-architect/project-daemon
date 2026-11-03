@@ -2,7 +2,7 @@
 
 ## Prerequisites and order
 
-Target the existing Debian controller and Rocky Linux 9 x86_64 Plex guest. Python 3.11+ is required (`hashlib.file_digest`); the recorded media runtime is Python 3.12. Plex needs native DNF/RPM, its signed official repository and installed ClamAV supporting every option in `scan_update_artifact`. A missing scanner/database or unsupported option closes the gate. This component does not install those packages, credentials, base hosts, backup providers or Phoenix from scratch.
+Target the existing Debian controller and Rocky Linux 10.2 x86_64 Plex guest. Python 3.11+ is required (`hashlib.file_digest`); the recorded media runtime is Python 3.12. Plex needs native DNF/RPM, its signed official repository and installed ClamAV supporting every option in `scan_update_artifact`. A missing scanner/database or unsupported option closes the gate. This component does not install those packages, credentials, base hosts, backup providers or Phoenix from scratch.
 
 1. Reconstruct protected management SSH identities and verified host keys, inventory, encrypted storage and actual service mounts. Use [the platform inventory](../../docs/inventory/README.md) and [controller clean-install inputs](../../implementations/phoenix-clean-install/README.md).
 2. Reconstruct existing core/media scheduled update workers, current completed recovery backups and local maintenance policy. Validate real archive/log evidence; do not fabricate it.

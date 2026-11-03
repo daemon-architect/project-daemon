@@ -1,5 +1,9 @@
 # Status
 
+## November 3 media integrity attribution
+
+[Exact read-only tools, commands, prerequisites and bounded evidence](../implementations/monitoring/publisher-provenance/cached-review/README.md): 2038 present application files match retained publisher bundles; 242 Prowlarr updater omissions remain under review. All 49 missing boot files correlate with completed native kernel removals. Original baselines remain unchanged. All three media systems are verified Rocky Linux 10.2; the previous update-runbook prerequisite is corrected accordingly. Existing publisher automation remains active; no service restart, new schedule or baseline acceptance was introduced. Phoenix record E307 contains the current scope and remaining findings.
+
 ## November 3 guarded update readiness
 
 [Current source, sixteen-gate release, actual units, exact commands and tests](../automation/internet-update-readiness/README.md) replace the obsolete migration-only hold. Four existing update owners and their native permit guards passed; normal schedules are eligible again. Plex now rejects incomplete, skipped, limited or changed-artifact antivirus scans. No installation or Plex restart was forced. Actual Updates and Records E306 passed at desktop/mobile widths. Original three integrity baselines remain unchanged and drift provenance remains under review. Eligibility is not proof every package is current; manual appliance policy is unchanged.
