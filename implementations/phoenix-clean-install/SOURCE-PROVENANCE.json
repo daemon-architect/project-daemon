@@ -1,6 +1,6 @@
 {
   "observed_at": 1793548972.6267743,
-  "ui_version": "R69.13",
+  "ui_version": "R69.14",
   "files": [
     {
       "source_host": "CTRL",
@@ -159,12 +159,12 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/command.js",
-      "source_sha256": "465d84398295bc04d2aa248b62cc71ecb6a4e4206465980440ebd4ba378a5a95",
+      "source_sha256": "85cfeaef9962e856794b151618e11fdd3860f58a11d63b78cb8d37492e537b13",
       "export_path": "payload/opt/daemon/phoenix-next/web/command.js",
-      "export_sha256": "465d84398295bc04d2aa248b62cc71ecb6a4e4206465980440ebd4ba378a5a95",
+      "export_sha256": "85cfeaef9962e856794b151618e11fdd3860f58a11d63b78cb8d37492e537b13",
       "normalization": null,
       "updated_at": "2026-11-03 UTC",
-      "change": "R69.13 aggregate signed-package retirement and native updater context; original integrity findings preserved."
+      "change": "R69.14 expandable current-configuration checks with retained original findings."
     },
     {
       "source_host": "CTRL",
@@ -242,12 +242,12 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/index.html",
-      "source_sha256": "4e31ef4581f927e9a810e84f98da9b64ca1c356b626347f7edf9a4b76efe8cdd",
+      "source_sha256": "5c7ad630b3fce4fe065bb634997afcac32af47b18a58d4207bccda410ae7be90",
       "export_path": "payload/opt/daemon/phoenix-next/web/index.html",
-      "export_sha256": "4e31ef4581f927e9a810e84f98da9b64ca1c356b626347f7edf9a4b76efe8cdd",
+      "export_sha256": "5c7ad630b3fce4fe065bb634997afcac32af47b18a58d4207bccda410ae7be90",
       "normalization": null,
       "updated_at": "2026-11-03 UTC",
-      "change": "R69.13 aggregate signed-package retirement and native updater context; original integrity findings preserved."
+      "change": "R69.14 expandable current-configuration checks with retained original findings."
     },
     {
       "source_host": "CTRL",
@@ -777,5 +777,6 @@
   "runtime_configuration_collected": false,
   "updated_at": 1793551546.5230057,
   "recovery_provider_acceptance": "providers/inventory/verification-recovery-deployed-20261101.json",
-  "package_context_updated_at": "2026-11-03 UTC"
+  "package_context_updated_at": "2026-11-03 UTC",
+  "configuration_validation_updated_at": "2026-11-03 UTC"
 }

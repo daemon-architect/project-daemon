@@ -15,7 +15,7 @@
     "scan_ca_reference.py": "42af51a3d76c22bb6be331eeb64c704437100776d722ffeec5d6db9169336cc7",
     "units/daemon-integrity-triage.timer": "ff4b842db39a38f36a095ce586006809e2bf2ea2da43ee248cf3b966242da149",
     "units/daemon-integrity-triage.service": "26359e87756f5a3d290199e2a1dda36c7e33ffee9d29c53a57f54b615f631463",
-    "test_probe_preservation.py": "3632f04bf34097f44b4a2b2eca3ae6ce6b16a8b287211639822e2aac574d5be5"
+    "test_probe_preservation.py": "7fa5f967acf5f35973605364e58ffbd8730095fda9b859030de6dfb2295284ee"
   },
   "native_triage_before": "006eaf7f37bed93a386117b188b4975b244bd369265320798cdc8457a1029c63",
   "native_triage_after": "9d7c08d556201438ddc5aa26589245b53ef8ff3f8e04101970371766ee547cb8",
@@ -24,7 +24,7 @@
   "reconstruction_limit": "Component inputs and existing-owner installation accepted; isolated fresh component and whole-environment rebuild not exercised.",
   "current_collector": {
     "source": "../publisher-provenance/source/automation_probe.py",
-    "native_and_published_sha256": "c1fc5a0bd80a0a0f09a3c8f4b65f823610400e286b8d13c71600a309b0d07d0d",
-    "note": "Includes the pre-existing dated-finding retention/deduplication safeguard, not only the new context forwarding."
+    "native_and_published_sha256": "0c2d7aa8ec24587fb2e1756b5ca1c06df744a00b4ca387a66a37595414112708",
+    "note": "Current R69.14 collector adds strict configuration evidence/review while preserving the E309 dated-finding/deduplication policy. Dated E309 acceptance remains historical."
   }
 }

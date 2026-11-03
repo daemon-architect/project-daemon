@@ -120,3 +120,8 @@ The [inventory provider](providers/inventory/README.md) connects the core `infra
 ## R69.13 package change evidence
 
 The current browser payload includes the [recurring native integrity context](../monitoring/package-change-context/README.md): actual source, pinned public certificate reference, component installer, strict collector boundary, exact deployment/rollback commands and dated live acceptance. Reconstruct that producer and its existing reference owner to obtain real data. Installing only the read-only Phoenix web payload does not produce a healthy integrity result. Earlier dated R69.12 component and isolated acceptance records remain historical.
+
+
+## R69.14 current-configuration producer
+
+[Native source, exact configuration checks, current collector, unchanged units, component installers, commands, failure and rollback](../monitoring/current-configuration/README.md). The current browser payload presents real read-only results; reconstruct the native producer and protected transport to populate it. Dated prior acceptance remains separate from full-environment rebuilding.
