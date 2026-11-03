@@ -1,0 +1,53 @@
+{
+  "observed_date": "2026-11-03",
+  "scope": "Aggregate detection-normalizer capacity and ordinary schedule evidence; no alert payloads or runtime identities exported",
+  "native_source_sha256": "cc177241fc312fc16006156661fea1b914f503304e95890502698912383010a9",
+  "before_source_sha256": "343ae4105b7f1ddbb8ff2097e792d5f7d9e0aefd5b8e8e061f512c221bbade8a",
+  "paging_source_sha256": "d4fe1c7f739f21bf9f8a9abfa423c11a0a749fbc9195a677abecb983d60ffd68",
+  "historical_read": {
+    "read_only": true,
+    "results": [
+      {
+        "page_size": 100,
+        "returned": 2000,
+        "total": 12765,
+        "complete": false,
+        "pages": 20,
+        "elapsed_seconds": 1.337
+      },
+      {
+        "page_size": 1000,
+        "returned": 12765,
+        "total": 12765,
+        "complete": true,
+        "pages": 13,
+        "elapsed_seconds": 2.253
+      }
+    ],
+    "query_time_bound_seconds": 20,
+    "page_limit": 20,
+    "original_documents_changed": false,
+    "normalizer_state_changed": false
+  },
+  "native_scheduled_successes": 2,
+  "fresh_complete_coverage": true,
+  "timer_enabled": true,
+  "execution_allowed": false,
+  "workflow_issues": 0,
+  "unavailable_hosts": 0,
+  "retained_security_findings": 3,
+  "functional_passes": 39,
+  "component_tests": 32,
+  "capacity_tests": 5,
+  "inspection_restarted": false,
+  "vendor_update_performed": false,
+  "whole_environment_rebuild_accepted": false,
+  "unattended_target_seconds": 604800,
+  "unattended_acceptance_complete": false,
+  "downstream": {
+    "pending_source_bytes": 0,
+    "recent_acknowledged_sample": 18,
+    "sample_present_in_canonical_journal": true,
+    "no_execution": true
+  }
+}
