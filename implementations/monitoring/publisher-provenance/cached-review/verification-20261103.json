@@ -1,0 +1,260 @@
+{
+  "observed_date": "2026-11-03 UTC",
+  "record_id": "E307",
+  "scope": "Fresh retained-reference byte comparison and completed kernel-removal correlation; not a full antivirus/AIDE scan, baseline acceptance or clean-environment rebuild.",
+  "native_checks": {
+    "MEDIA-DOWNLOAD-01/kernel": {
+      "name": "MEDIA-DOWNLOAD-01",
+      "missing_boot_paths": 14,
+      "matching_completed_kernel_removals": 14,
+      "unattributed_boot_paths": 0,
+      "matched_versions": {
+        "6.12.0-211.16.1.el10_2.0.1.x86_64": 6,
+        "6.12.0-211.62.1.el10_2.x86_64": 8
+      },
+      "baseline_accepted": false,
+      "limit": "Path/version correlation with completed local RPM transactions; not an isolated restore test or authorization for other file changes.",
+      "available": true,
+      "observed_at": 1793675435.494782,
+      "state": "attributed_kernel_retirement",
+      "issues": [],
+      "source_aide_report": "20261102T054712Z",
+      "source_sha256": "23d7f796e005a3146d38b0c3bf1e193314cb00028a964e4abb28bbb89d228ba3",
+      "original_baseline_unchanged_since_initial_collection": true
+    },
+    "MEDIA-OPS-01/kernel": {
+      "name": "MEDIA-OPS-01",
+      "missing_boot_paths": 14,
+      "matching_completed_kernel_removals": 14,
+      "unattributed_boot_paths": 0,
+      "matched_versions": {
+        "6.12.0-211.16.1.el10_2.0.1.x86_64": 6,
+        "6.12.0-211.62.1.el10_2.x86_64": 8
+      },
+      "baseline_accepted": false,
+      "limit": "Path/version correlation with completed local RPM transactions; not an isolated restore test or authorization for other file changes.",
+      "available": true,
+      "observed_at": 1793675436.8932981,
+      "state": "attributed_kernel_retirement",
+      "issues": [],
+      "source_aide_report": "20261102T055356Z",
+      "source_sha256": "23d7f796e005a3146d38b0c3bf1e193314cb00028a964e4abb28bbb89d228ba3",
+      "original_baseline_unchanged_since_initial_collection": true
+    },
+    "PLEX-01/kernel": {
+      "name": "PLEX-01",
+      "missing_boot_paths": 21,
+      "matching_completed_kernel_removals": 21,
+      "unattributed_boot_paths": 0,
+      "matched_versions": {
+        "6.12.0-211.16.1.el10_2.0.1.x86_64": 6,
+        "6.12.0-211.62.1.el10_2.x86_64": 8,
+        "6.12.0-211.64.1.el10_2.x86_64": 7
+      },
+      "baseline_accepted": false,
+      "limit": "Path/version correlation with completed local RPM transactions; not an isolated restore test or authorization for other file changes.",
+      "available": true,
+      "observed_at": 1793675436.9030528,
+      "state": "attributed_kernel_retirement",
+      "issues": [],
+      "source_aide_report": "20261102T054855Z",
+      "source_sha256": "23d7f796e005a3146d38b0c3bf1e193314cb00028a964e4abb28bbb89d228ba3",
+      "original_baseline_unchanged_since_initial_collection": true
+    },
+    "MEDIA-OPS-01/cached": {
+      "name": "MEDIA-OPS-01",
+      "available": true,
+      "observed_at": 1793675444.4314604,
+      "state": "review_required",
+      "issues": [],
+      "applications": [
+        {
+          "state": "all_files_match_reference",
+          "counts": {
+            "runtime_matches": 525,
+            "updater_matches": 241,
+            "runtime_missing": 0,
+            "updater_missing": 0,
+            "different": 0,
+            "unreadable": 0,
+            "unexpected": 0
+          },
+          "runtime_files_match_reference": true,
+          "baseline_accepted": false,
+          "app": "Sonarr",
+          "observed_at": 1793675439.7303274,
+          "version_components": [
+            4,
+            0,
+            20,
+            3014
+          ],
+          "reference_observed_at": 1793603753.237719,
+          "reference_mode": "retained_publisher_digest",
+          "historical_reference_scan_passed": true,
+          "fresh_antivirus_scan_performed": false,
+          "installed_counts": {
+            "matches": 766,
+            "different": 0,
+            "missing": 0,
+            "unreadable": 0,
+            "unexpected": 0
+          }
+        },
+        {
+          "state": "all_files_match_reference",
+          "counts": {
+            "runtime_matches": 518,
+            "updater_matches": 242,
+            "runtime_missing": 0,
+            "updater_missing": 0,
+            "different": 0,
+            "unreadable": 0,
+            "unexpected": 0
+          },
+          "runtime_files_match_reference": true,
+          "baseline_accepted": false,
+          "app": "Radarr",
+          "observed_at": 1793675442.360501,
+          "version_components": [
+            6,
+            4,
+            4,
+            10685
+          ],
+          "reference_observed_at": 1793603860.782642,
+          "reference_mode": "retained_publisher_digest",
+          "historical_reference_scan_passed": true,
+          "fresh_antivirus_scan_performed": false,
+          "installed_counts": {
+            "matches": 760,
+            "different": 0,
+            "missing": 0,
+            "unreadable": 0,
+            "unexpected": 0
+          }
+        },
+        {
+          "state": "runtime_matches_updater_review",
+          "counts": {
+            "runtime_matches": 512,
+            "updater_matches": 0,
+            "runtime_missing": 0,
+            "updater_missing": 242,
+            "different": 0,
+            "unreadable": 0,
+            "unexpected": 0
+          },
+          "runtime_files_match_reference": true,
+          "baseline_accepted": false,
+          "app": "Prowlarr",
+          "observed_at": 1793675444.428761,
+          "version_components": [
+            2,
+            7,
+            0,
+            5723
+          ],
+          "reference_observed_at": 1793603957.8326502,
+          "reference_mode": "retained_publisher_digest",
+          "historical_reference_scan_passed": true,
+          "fresh_antivirus_scan_performed": false,
+          "installed_counts": {
+            "matches": 512,
+            "different": 0,
+            "missing": 242,
+            "unreadable": 0,
+            "unexpected": 0
+          }
+        }
+      ],
+      "original_baseline_unchanged": true,
+      "network_requests": "loopback_status_only",
+      "download_performed": false,
+      "files_changed": false,
+      "limit": "Retained publisher references are at most48 hours old. This fresh byte comparison is not a new antivirus scan, full AIDE scan, baseline acceptance or malware-absence certificate. Updater-only omissions remain review findings.",
+      "source_sha256": "9e3f14c3470356fd9853f71d5e17c8df459b4047b0bd073d51ea3cb91af7231a",
+      "existing_reference_schedule": {
+        "NextElapseUSecRealtime": "Tue 2026-11-03 07:12:43 UTC",
+        "ActiveState": "active",
+        "UnitFileState": "enabled"
+      },
+      "original_baseline_unchanged_since_initial_collection": true
+    }
+  },
+  "platforms": {
+    "PLEX-01": {
+      "os": {
+        "ID": "rocky",
+        "VERSION_ID": "10.2",
+        "PRETTY_NAME": "Rocky Linux 10.2 (Red Quartz)"
+      },
+      "running_kernel": "6.12.0-211.69.1.el10_2.x86_64",
+      "installed_kernel_versions": [
+        "6.12.0-211.67.1.el10_2.x86_64",
+        "6.12.0-211.68.1.el10_2.x86_64",
+        "6.12.0-211.69.1.el10_2.x86_64"
+      ]
+    },
+    "MEDIA-OPS-01": {
+      "os": {
+        "ID": "rocky",
+        "VERSION_ID": "10.2",
+        "PRETTY_NAME": "Rocky Linux 10.2 (Red Quartz)"
+      },
+      "running_kernel": "6.12.0-211.69.1.el10_2.x86_64",
+      "installed_kernel_versions": [
+        "6.12.0-211.67.1.el10_2.x86_64",
+        "6.12.0-211.68.1.el10_2.x86_64",
+        "6.12.0-211.69.1.el10_2.x86_64"
+      ]
+    },
+    "MEDIA-DOWNLOAD-01": {
+      "os": {
+        "ID": "rocky",
+        "VERSION_ID": "10.2",
+        "PRETTY_NAME": "Rocky Linux 10.2 (Red Quartz)"
+      },
+      "running_kernel": "6.12.0-211.69.1.el10_2.x86_64",
+      "installed_kernel_versions": [
+        "6.12.0-211.67.1.el10_2.x86_64",
+        "6.12.0-211.68.1.el10_2.x86_64",
+        "6.12.0-211.69.1.el10_2.x86_64"
+      ]
+    }
+  },
+  "tests_passed": 19,
+  "production_configuration_changed": false,
+  "files_deleted": false,
+  "new_schedule": false,
+  "original_findings_retained": true,
+  "actual_deployed_ui": {
+    "observed_at": 1793675663.010469,
+    "record_id": "E307",
+    "views": [
+      {
+        "width": 1440,
+        "record_visible": true,
+        "publisher_match_visible": true,
+        "kernel_correlation_visible": true,
+        "correct_platform_visible": true,
+        "original_findings_retained": true,
+        "overall_in_progress": true,
+        "records_overflow": false,
+        "javascript_error_count": 0
+      },
+      {
+        "width": 390,
+        "record_visible": true,
+        "publisher_match_visible": true,
+        "kernel_correlation_visible": true,
+        "correct_platform_visible": true,
+        "original_findings_retained": true,
+        "overall_in_progress": true,
+        "records_overflow": false,
+        "javascript_error_count": 0
+      }
+    ],
+    "scope": "Actual deployed Records at1440/390; GET/login only, no operational controls or screenshots. Post-publication also verifies actual Git commit/counts."
+  }
+}

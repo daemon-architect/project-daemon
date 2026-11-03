@@ -42,3 +42,8 @@ The tagged publisher [update implementation](https://github.com/Prowlarr/Prowlar
 Desktop 1440 px and mobile 390 px checks confirmed R69.7, the actual three-app evidence panel, retained missing-file count, stable expanded details, no horizontal overflow and no JavaScript errors. Browser TLS was bypassed only for that visual automation; client certificate trust is not proved. No screenshots, reference archives, bulk file inventory or raw security events are published.
 
 The existing Enterprise and monitoring scopes remain 12 registered Linux hosts and 19 reporting sources. All consumers passed candidate preflight. Thirty focused tests plus 42 preserved integrity, transport, scheduling and observation-window regressions exercise the new probe. The restricted Wazuh probe was preserved. Historic authorization, the three AIDE reviews, seven-day operation, actual application update/recovery and full rebuild acceptance remain separate work.
+
+
+## Current bounded follow-up — 3 November 2026
+
+[Fresh cached-reference and kernel-history checks](cached-review/README.md) publish actual repeatable commands, strict policies, nineteen tests and native source-hash acceptance. Sonarr/Radarr and every present Prowlarr runtime file matched; updater omissions stay under review. All 49 missing boot paths correlate with completed kernel removals. The existing recurring owner remains active; no duplicate schedule or baseline acceptance was added. Verified platform: Rocky Linux 10.2. Earlier results above retain their original scope/date.

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_files": {
+    "cached_review.py": "9e3f14c3470356fd9853f71d5e17c8df459b4047b0bd073d51ea3cb91af7231a",
+    "kernel_history.py": "23d7f796e005a3146d38b0c3bf1e193314cb00028a964e4abb28bbb89d228ba3",
+    "test_cached_review.py": "698c417ef7cca11baeab4781a0d647c34a6a3d098c3775ccf2010d865b833d1d",
+    "test_kernel_history.py": "c20b88271772d5339f3634dc4c11ad43f5cb9ba750f06c7a3c2f2e06857db8c4"
+  },
+  "required_native_publisher_worker_sha256": "a2b4920fc2376b2fee3f2c829c351e706ed4bf8a00ff0147cb4dd4058465fd82",
+  "required_native_source": "../source/media_provenance.py",
+  "native_acceptance": {
+    "cached_review_source_sha256": "9e3f14c3470356fd9853f71d5e17c8df459b4047b0bd073d51ea3cb91af7231a",
+    "kernel_history_source_sha256": "23d7f796e005a3146d38b0c3bf1e193314cb00028a964e4abb28bbb89d228ba3",
+    "all_three_baselines_measured_unchanged": true
+  },
+  "deployment": "Read-only tools executed through established management access; no new installed service or timer.",
+  "reconstruction_limit": "Depends on the existing publisher-review owner, protected application status inputs, recent verified references and native DNF history; these tools do not build the lab."
+}
