@@ -1,0 +1,16 @@
+{
+  "connections": {
+    "forge": {
+      "address": "<FORGE_MANAGEMENT_ADDRESS>",
+      "user": "<AUTHORIZED_ADMIN_USER>",
+      "identity_file": "<ABSOLUTE_PROTECTED_KEY_PATH>",
+      "known_hosts": "<ABSOLUTE_VERIFIED_KNOWN_HOSTS_PATH>",
+      "host_key_alias": "<VERIFIED_FORGE_HOST_KEY_ALIAS>"
+    },
+    "ctrl": {
+      "address": "<CONTROLLER_MANAGEMENT_ADDRESS>",
+      "forge_identity_file": "<PROTECTED_CONTROLLER_KEY_PATH_ON_FORGE>",
+      "vmid": 501
+    }
+  }
+}

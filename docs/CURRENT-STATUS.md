@@ -1,9 +1,14 @@
 # Status
 
+## November 3 guarded update readiness
+
+[Current source, sixteen-gate release, actual units, exact commands and tests](../automation/internet-update-readiness/README.md) replace the obsolete migration-only hold. Four existing update owners and their native permit guards passed; normal schedules are eligible again. Plex now rejects incomplete, skipped, limited or changed-artifact antivirus scans. No installation or Plex restart was forced. Actual Updates and Records E306 passed at desktop/mobile widths. Original three integrity baselines remain unchanged and drift provenance remains under review. Eligibility is not proof every package is current; manual appliance policy is unchanged.
+
+
 
 ## November 2 maintenance and recovery
 
-[Actual source, protected schemas, commands and dated receipts](../implementations/maintenance/environment-update-restart/README.md) cover the eleven signed OS transactions, verified infrastructure/guest reboots and postboot repairs. The first acceptance failed and remains in history. The [verification-only follow-up](../implementations/maintenance/environment-update-restart/verification-followup.json) passed all 39 functional checks with zero workflow failures and all twelve monitored systems reachable after the VPN and scheduled watchlist recovered. Seven mounts, original guest power choices and the exact original update hold were preserved. Three original integrity findings remain. Vendor appliance/application maintenance, clean whole-environment reconstruction and sustained autonomy retain their explicit limits.
+[Actual source, protected schemas, commands and dated receipts](../implementations/maintenance/environment-update-restart/README.md) cover the eleven signed OS transactions, verified infrastructure/guest reboots and postboot repairs. The first acceptance failed and remains in history. The [verification-only follow-up](../implementations/maintenance/environment-update-restart/verification-followup.json) passed all 39 functional checks with zero workflow failures and all twelve monitored systems reachable after the VPN and scheduled watchlist recovered. Seven mounts, original guest power choices and the exact original update hold were preserved by that maintenance. The later November 3 acceptance deliberately released only the obsolete migration hold. Three original integrity findings remain. Vendor appliance/application maintenance, clean whole-environment reconstruction and sustained autonomy retain their explicit limits.
 
 
 Maintenance status updated **2 November 2026 Eastern / 3 November UTC**; earlier results retain their original dates. This page summarizes acceptance; it is not a live service monitor.
@@ -12,7 +17,7 @@ Maintenance status updated **2 November 2026 Eastern / 3 November UTC**; earlier
 
 ## Main priority: unattended operation
 
-The current workflow observer covers 12 registered Enterprise Linux hosts. The prior October 31 post-repair check reported zero unavailable hosts, zero workflow execution failures and three original integrity reviews still requiring analysis. Wazuh manager recovered, seven security schedules have working recurring deadlines, and the protected archive replica completed both native copy stages on 1 November. Phoenix is now R69.12. Functional and isolated reconstruction acceptance are tracked separately below. Forge kernel activation and its installation hold remain pending separately authorized maintenance. Seven-day unattended operation and an isolated whole-environment rebuild remain incomplete.
+The current workflow observer covers 12 registered Enterprise Linux hosts. The prior October 31 post-repair check reported zero unavailable hosts, zero workflow execution failures and three original integrity reviews still requiring analysis. Wazuh manager recovered, seven security schedules have working recurring deadlines, and the protected archive replica completed both native copy stages on 1 November. Phoenix is now R69.12. Functional and isolated reconstruction acceptance are tracked separately below. Forge kernel activation passed the accepted November 2 maintenance; the obsolete migration-only installation hold was separately released on November 3 after current gates passed. Seven-day unattended operation and an isolated whole-environment rebuild remain incomplete.
 
 [Current installed platforms and scope](inventory/enterprise-20261027.md) · [Automatic schedule discovery](../implementations/monitoring/unattended-workflows/SCHEDULE-DISCOVERY.md) · [Automation source and acceptance](../implementations/monitoring/unattended-workflows/README.md) · [Accepted Seerr updater, exact source and limits](../implementations/seerr-guarded-updates/README.md)
 

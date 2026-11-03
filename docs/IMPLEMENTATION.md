@@ -1,12 +1,16 @@
 # Build & operate
 
-> **Current implementation — 2 November 2026, Phoenix R69.12:** [Fresh Debian controller source, configuration templates and commands](../implementations/phoenix-clean-install/README.md). The [restricted recovery feed](../implementations/phoenix-clean-install/providers/inventory/RESTORE.md) passed 68 isolated native checks, all 103 application source hashes, actual candidate reboot, browser views and cleanup. Production natural cycles, restricted authority, encrypted configuration inputs, 39 functional checks and desktop/mobile details passed separately. Remaining upstream producers, operational-provider authority, whole-environment reconstruction and sustained unattended acceptance remain in progress. Host kernel activation and the installation hold retain their existing maintenance gates.
+> **Current implementation — 2 November 2026, Phoenix R69.12:** [Fresh Debian controller source, configuration templates and commands](../implementations/phoenix-clean-install/README.md). The [restricted recovery feed](../implementations/phoenix-clean-install/providers/inventory/RESTORE.md) passed 68 isolated native checks, all 103 application source hashes, actual candidate reboot, browser views and cleanup. Production natural cycles, restricted authority, encrypted configuration inputs, 39 functional checks and desktop/mobile details passed separately. Remaining upstream producers, operational-provider authority, whole-environment reconstruction and sustained unattended acceptance remain in progress. Host kernel activation passed the dated November 2 maintenance. The obsolete migration-only installation hold was separately released after sixteen current gates on November 3; normal per-run backup, permit and playback gates remain.
 
 
 [Home](../README.md) · [Network](showcase/network-map.md) · [Systems](infrastructure/README.md) · [Services](showcase/network-capabilities.md) · [Status](CURRENT-STATUS.md)
 
 
 [System handbooks](infrastructure/README.md) · [Connection register](infrastructure/connections.md) · [Script walkthroughs](reference/automation.md) · [Decisions](decisions/README.md)
+
+## Guarded update source and current readiness — November 3
+
+[Actual current coordinator, strict Plex worker, captured units, templates, exact deployment/release commands, tests and rollback](../automation/internet-update-readiness/README.md). Thirty offline policy/source tests cover permits, recovery, artifact safety and the one-time legacy hold release. Actual readiness and native guards pass for four existing owners; eligibility is not an installation claim. Original integrity findings remain. Clean whole-environment rebuilding and sustained autonomy are still separate acceptance work.
 
 ## Media suite web access — November 2
 

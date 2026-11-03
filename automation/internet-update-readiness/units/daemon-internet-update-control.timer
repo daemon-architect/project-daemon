@@ -1,0 +1,8 @@
+[Unit]
+Description=Observe autonomous update safety and outcomes every fifteen minutes
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+RandomizedDelaySec=30
+[Install]
+WantedBy=timers.target

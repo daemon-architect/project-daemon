@@ -1,0 +1,10 @@
+[Unit]
+Description=Official Plex stable release check and guarded update
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-plex-stable-update
+UMask=0077
+TimeoutStartSec=45min
+Nice=10
+IOSchedulingClass=idle

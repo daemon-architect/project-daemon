@@ -1,88 +1,42 @@
-# Autonomous update readiness and Plex stable releases
+# Guarded Enterprise updates
 
-> **Current overlay — 29 October 2026:** [Actual updated coordinator, kernel evidence, units, tests and deployment commands](../../implementations/monitoring/collector-autonomy/README.md). Quarter-hour calendar checks continue independently of installation holds; short-lived permits still require recovery and maintenance acceptance. Current native evidence and Phoenix R69.5 supersede the deployment-time hold and missing-marker descriptions below. Historical examples are not instructions to restore obsolete holds.
+**Current acceptance: 3 November 2026 UTC, Phoenix R69.12.** The obsolete Arrakis migration-only hold was released after sixteen current dependency checks. All four configured owners and their native permit guards passed. This restored eligibility for existing schedules; it did not force an installation or prove every package current. [Dated deployment and actual desktop/mobile evidence](verification-20261103.json).
 
+## What runs without opening Phoenix
 
-> **Later activation acceptance:** Both remaining media guests passed coordinated reboot, service, mount and API checks. Phoenix shows zero confirmed pending reboots. Earlier pending-activation and torrent-check statements below are historical; future unattended execution remains separate. [Acceptance and limits](../../implementations/media-activation/README.md).
+The controller observes recovery, update schedules, activation and results on quarter-hour calendar deadlines. Root-owned, machine-bound permits expire after 25 minutes. The consumer [guard](guard.py) denies missing, expired, malformed or unsafe permits and local maintenance markers. The configured scope is **MON, LOG, Issuing CA, CTRL and Forge**, plus **Plex, Media Ops and Media Download**. Other Enterprise inventory machines are not automatically enrolled. Native Radarr/Sonarr/Prowlarr application updates are separate. Cerberus and RelayX firmware remain manual; no automatic reboot is enabled.
 
-> **Status reconciled 22 October 2026:** The deployment-time migration/recovery holds were resolved; core and three media security runs subsequently passed. All three media activations are accepted; future unattended-window acceptance remains outstanding. Historical startup failures below are not current universal holds. [Current delivery status](../../docs/CURRENT-STATUS.md).
+Phoenix **Operate → Updates** (`/#updates`) displays owner and schedule, next run, backup eligibility, dated actual outcomes, current activation evidence and failures. Records **E306** explains this release and the remaining integrity review. Readiness is not installation or activation. Data older than thirty minutes becomes stale; unreachable observations are unavailable. Local Alertmanager delivery is used; email delivery is not claimed. Existing [functional checks](../../implementations/monitoring/functional-assurance/README.md) and [independent collector supervision](../../implementations/monitoring/collector-autonomy/README.md) check the producers independently of browser visits.
 
-Deployed on 18 October 2026. Scheduled checks and permit enforcement are active; installation is intentionally held during the Arrakis encryption migration. This is not evidence that every Enterprise system is patched.
+## Plex artifact safety
 
-![Update readiness](../../docs/screenshots/phoenix-update-readiness.png)
+The [actual deployed worker](plex_update.py) retains official HTTPS repository, exact RPM identity and signature checks, definitions no older than 48 hours, current recovery permit, zero authenticated playback sessions, 5 GiB root headroom, major-version stop and post-install authenticated health checks. Its six-hour schedule uses the captured [native units](units/daemon-plex-stable-update.timer).
 
-## Schedule, ownership and operator experience
+A package now needs an explicit complete clean scan of the **same protected file**. Limits, encryption alerts, skips, warnings, errors, timeout and a changed/replaced file stop installation. Files must be single-link regular files owned by the service user, without group/world write access, and at most 384 MiB. Hash and device/inode/size/timestamps are checked around the scan. ClamAV is limited to 2 GiB expanded data, 20,000 entries and recursion 32; reaching a limit is a rejection, not a clean result. These are bounded scanner checks, not a guarantee against every malicious package. [ClamAV's option contract](https://github.com/Cisco-Talos/clamav/blob/main/docs/man/clamscan.1.in) explains the limit-alert behavior.
 
-CTRL runs `daemon-internet-update-control.timer` every 15 minutes (boot delay two minutes, jitter 30 seconds). [coordinator.py](coordinator.py) reads existing update receipts, evaluates recovery evidence, and issues root-owned, machine-bound update permits expiring in 25 minutes. [guard.py](guard.py) fails closed for absent, expired, invalid or writable-by-others permits and for a local maintenance marker.
+The installed engine passed a benign-file smoke check. Fourteen negative/positive tests cover the safety decisions. No full update or Plex restart was forced for acceptance. The unmodified official-feed, download and install branches retain their earlier verification limits.
 
-The existing core rollout, media OS update timers, Seerr updater and CTRL live-TV updater now check the permit before execution. The existing core rollout covers its established Enterprise scope; this change does not silently enroll every inventory machine. Native Radarr, Sonarr and Prowlarr application updaters are not newly gated by this permit mechanism. Cerberus and RelayX remain manual-update only. Automatic reboot is not introduced.
+## Current source and dependencies
 
-Phoenix Operate and Records show [the panel](panel.js): owner, gate reason, latest outcome, pending reboot, stale evidence, and CISA known-exploited vendor matches. A vendor match requires installed-version and exposure analysis; it is not proof of an affected host. The coordinator caches the official feed daily and sends a local `EnterpriseUpdateReadiness` warning through MON's existing Alertmanager. Email is not enabled by this work.
-
-## Plex pipeline
-
-[plex_update.py](plex_update.py) checks the official public Linux feed every six hours, at 00/06/12/18:20 plus up to ten minutes jitter. It compares the running server identity with the stable release. A major-version change holds for compatibility review.
-
-For an actual update it requires a valid permit, zero authenticated playback sessions, at least 5 GiB root headroom, an active service, no package transaction, the configured official HTTPS repository with signature checks, exact RPM name/version/architecture, a valid signature, ClamAV with fresh definitions and a clean scan. Permit and sessions are rechecked immediately before installation. Local preferences are preserved in a protected checkpoint. Running version and authenticated API health must pass afterward. Secrets remain in the protected host files and memory; they are not emitted in status.
-
-No silent downgrade or automatic VM restore is performed after failure. A failed health check remains a failure with protected logs and the retained recovery copy available for deliberate recovery. The live upgrade branch has **not** been exercised: the installed release already matched the then-current stable version during that historical acceptance.
-
-## Recovery gate and current stop conditions
-
-The core gate requires the exact expected recovery VM set, matching source/latest set, verified replica status, and source completion within 48 hours. Media checks require recent completed backup evidence, an archive file and matching successful backup log. Media checks are not full isolated restore tests.
-
-At deployment the core replica gate failed and recent media backup checks were unsatisfied. Existing backup files were present; this does not mean there were no backups. Three media OS receipts report pending reboots. These are explicit remaining acceptance requirements. A full current WAN exposure audit was not completed by this change.
-
-`/etc/daemon/internet-update-policy.json` currently has `maintenance_hold=true`. After migration completion, verify storage mounts, application health, recovery copies, dependencies and playback before clearing that hold once. Automatic migration-completion detection is **not** implemented. Normal permitted cycles thereafter require no assistant invocation. Do not disable the recovery check to accelerate updates.
-
-## Installed files and rebuild contract
-
-| Source | Destination / owner |
+| Input | Runtime location / purpose |
 |---|---|
-| guard.py | `/usr/local/sbin/daemon-update-permit` on CTRL and the three media hosts |
-| coordinator.py | `/usr/local/sbin/daemon-internet-update-control` on CTRL |
-| plex_update.py | `/usr/local/sbin/daemon-plex-stable-update` on Plex |
-| panel.js | Existing Phoenix frontend integration fragment |
+| [coordinator.py](coordinator.py) | `/usr/local/sbin/daemon-internet-update-control`; current materialized producer, exact deployed hash in the source index. |
+| [update_hold_policy.py](update_hold_policy.py) | `/usr/local/lib/daemon/update_hold_policy.py`; installation-hold semantics. |
+| [guard.py](guard.py) | `/usr/local/sbin/daemon-update-permit` on CTRL and the three media hosts. |
+| [plex_update.py](plex_update.py) | `/usr/local/sbin/daemon-plex-stable-update` on Plex. |
+| [units/](units/daemon-internet-update-control.service) | Exact collected service/timer fragments and the effective quarter-hour schedule override. |
+| [policy.example.json](policy.example.json) | Private `/etc/daemon/internet-update-policy.json` schema. Replace placeholders locally; bootstrap remains held. |
+| [hold release](release_verified_migration_hold.py) and [policy](hold_release_policy.py) | One-time, exact legacy migration hold reconciliation; unrelated/manual holds are refused. |
+| [source index](SOURCE-MANIFEST.json) | Native destinations, source hashes, external prerequisites and acceptance limits. |
 
-Scripts are root-owned mode 0700. Policy and permits are mode 0600. The private policy contains `maintenance_hold`, `forge_address`, `monitor_address` and a `hosts` array with `name`, `role`, `address`, optional `vmid`, `units` and `receipts`. Use verified inventory and pinned SSH identities; no credentials belong in exported examples. This coordinator contains deployment-specific VM IDs and storage names, which must be reconciled before reuse elsewhere.
+The current coordinator reconstructs exactly from the [published base](../../implementations/monitoring/collector-autonomy/source/update_control.py) plus the [activation-notice patch](../../implementations/monitoring/auxiliary-library-activation/source/patch_readiness.py). CI proves equality; do not apply that historical patch a second time to the materialized source. The base remains intact for existing staged installers.
 
-On gated services, `/etc/systemd/system/<service>.d/50-daemon-update-permit.conf` contains:
+Additional runtime helpers must already be installed: [core evidence](../../implementations/core-activation-evidence/README.md), [runtime-library observer and probe](../../implementations/enterprise-library-activation/RUNBOOK.md), [activation notice](../../implementations/monitoring/auxiliary-library-activation/README.md), and [current reboot status](../../implementations/monitoring/collector-autonomy/README.md). Follow their manifests and dependency order; older exact-owner patchers refuse successor versions. Do not overwrite a newer controller with historical source. [Rebuild and operations](RUNBOOK.md) gives exact commands and stop/rollback conditions.
 
-```ini
-[Service]
-ExecCondition=/usr/local/sbin/daemon-update-permit
-```
+## Legacy hold acceptance and remaining work
 
-The coordinator oneshot runs `/usr/bin/python3 /usr/local/sbin/daemon-internet-update-control`, with a five-minute timeout, umask 0077 and Nice 10. Plex's oneshot runs `/usr/bin/python3 /usr/local/sbin/daemon-plex-stable-update`, timeout 45 minutes, umask 0077, Nice 10 and idle IO scheduling. Its persistent timer uses `OnCalendar=*-*-* 00,06,12,18:20:00` and `RandomizedDelaySec=10min`.
+The [release policy](hold_release_policy.py) requires the exact documented migration reason, Boolean hold and all sixteen gates, with no unknown/missing proof. It checks encrypted production/unlock/health and scheduled recovery; accepted boot/kernel/guest cohort; core replica and recent completed media backup metadata; independent guardian, critical dependencies, workflows and 39 functional checks; no other installation overrides; unchanged scope; and the exact strict Plex worker. Protected original policy and native receipt are retained. A repeated command observes that same release; concurrent policy changes stop it.
 
-Read-only operating checks:
+Media archive existence, age and completed logs are **not isolated restore proof**. The release does not automate future migration acceptance. Normal permits continue expiring and reevaluating backup gates. Three original AIDE drift findings remain under analysis: current attribution reports zero other installed-RPM content differences and zero reported metadata risks, while unowned files, configuration provenance and native updater removals remain unresolved. Original baselines and previous derived receipts were preserved; no new complete integrity scan or malware-free certification is claimed.
 
-```sh
-# CTRL
-systemctl status daemon-internet-update-control.timer --no-pager
-systemctl show daemon-internet-update-control.service -p Result -p ExecMainStatus
-# Plex
-systemctl status daemon-plex-stable-update.timer --no-pager
-systemctl show daemon-plex-stable-update.service -p Result -p ExecMainStatus
-# Offline policy tests from this directory
-python3 -m unittest discover -s . -p test_policy.py
-```
-
-Expected: scheduled timers, recent receipts and honest held/ready/attention states. Never treat a held permit or pending reboot as successful patch activation. UI evidence expires after 30 minutes. Seven offline tests cover permits, version parsing and exact/fresh recovery sets. The live current-release check and browser panel passed; actual package installation and rollback remain untested.
-
-Rollback preserves the maintenance gate first. Disable the new Plex timer and coordinator timer, retaining denied permits and local maintenance markers while examining checkpoints under `/var/lib/daemon/internet-updates-checkpoints/`. Restore prior files and systemd drop-ins only under an explicit maintenance plan; removing guards blindly would permit older unattended jobs to run. Preserve protected logs and preferences. This publication deliberately excludes credentials, raw private deployment files and whole frontend snapshots.
-
-
-## Dedicated Updates workspace — 18 October 2026
-
-The status panel was too difficult to discover inside Operate and Records. A permanent **Operate → Updates** sidebar entry and an Overview link now open `/#updates`. Schedule and result tables are expanded by default. Operators can see six enabled schedules across four owners, the exact managed systems, next runs with the host timezone, last results, available running versions, backup gate state and pending reboots. No raw configuration or credentials are exposed.
-
-[Actual workspace screenshot](../../docs/screenshots/phoenix-updates-workspace.png) · [UI source](updates-workspace.js) · [Authenticated browser receipt](../../evidence/2026-10-18-updates-workspace.json)
-
-The existing authenticated improvements API supplies the page; no new listener, API restart or installation action was introduced. Add `updates` to the page map, Operate navigation group, render map and source dependency map; it depends only on `improvements`. The Overview summary uses the same cached source. `updatesView()` and `updateOverview()` are integration fragments for the existing frontend. Source failure or observations older than thirty minutes display unverified/stale status. The same existing timers continue running independently of browser sessions.
-
-Live acceptance used the real Phoenix DNS URL and verified sidebar selection, Overview navigation, direct reload, all four owners and six schedules, mobile page overflow absent and zero JavaScript errors. A browser-only stale-response test verified loss of current status; live data was restored afterward. No patch transaction or reboot was triggered by the UI test.
-
-Coverage: core rollout targets MON, LOG, Issuing CA, Phoenix/CTRL and Forge; media owners are Plex, Media Ops and Media Download. Other appliance stacks and native application updaters must not be inferred as covered by these six schedules. Cerberus and RelayX remain manual-update only. Migration and backup gates still hold installations, and pending reboots still require coordinated activation.
-
-The deployed release is `updates-workspace-polish-1792375574759115538`. The retained `shared-storage-1792373004352306870` release is the pre-workspace rollback target. Repoint the existing frontend symlink atomically to a verified retained release if needed; do not remove update guards or change migration tasks as part of UI rollback.
+Security Onion vendor maintenance still needs its specific authorization; switch package-update authority remains insufficient. Complete clean-environment reconstruction and sustained unattended acceptance remain in progress. [Historical deployment notes](history/2026-10-18-readiness.md) preserve older hold/reboot descriptions without presenting them as current instructions.
