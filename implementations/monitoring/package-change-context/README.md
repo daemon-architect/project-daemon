@@ -1,5 +1,7 @@
 # Explain package changes behind integrity findings
 
+**Current successor:** [R69.14 current-configuration source, commands and acceptance](../current-configuration/README.md). This page retains the dated E309 native worker and upgrade inputs; its shared collector follows the current pinned implementation. Use the successor guide for the complete current worker and configuration checks.
+
 **Deployed 3 November 2026, Phoenix R69.13 / record E309.** Existing daily integrity checks now distinguish two supported explanations from unresolved findings:
 
 - On Plex, Media Ops and Media Download, 175 retired CA paths per host correlate with the exact signed package transition. All 35 original PEM hashes match public certificate bytes from the old signed source; the 140 old hash-alias names correspond to those certificates. Total: 525 paths.
@@ -16,7 +18,7 @@ Captured 3 November 2026 from deployed **Security → Coverage**, after expandin
 | Source | Purpose |
 |---|---|
 | [provenance_context.py](provenance_context.py) | Read-only native evidence, exact pinned public reference, selected original baseline hashes, completed DNF transition, current package verification, bounded current publisher comparison and canonical ordered log parsing |
-| [integrity_triage.py](integrity_triage.py) | Complete deployed triage worker: existing categories/findings plus context from this module |
+| [integrity_triage.py](integrity_triage.py) | Complete E309 triage worker: existing categories/findings plus context from this module |
 | [ca-retirement-reference.json](ca-retirement-reference.json) | Only official public package identities, retired paths, certificate hashes and associated public subject hashes; no site configuration or trust installation |
 | [build_ca_reference.py](build_ca_reference.py) | Regenerate that public reference from two exact signed/scanned RPMs, reading only bounded public data in temporary scratch |
 | [fetch_ca_reference.py](fetch_ca_reference.py), [scan_ca_reference.py](scan_ca_reference.py) | Commissioning-only guarded official fetch and complete clean scans; no recurring download task |
@@ -120,4 +122,4 @@ The final reference-collection window also raised three custom segmentation aler
 
 ## Collector source reconciliation
 
-The final rebuild comparison found that the published collector copy omitted an existing native safeguard. The deployed collector was correct: dated AIDE differences stay visible even when current metadata/configuration checks pass, incomplete validation adds an evidence warning without hiding that finding, and merging avoids duplicate same-unit/same-kind findings. The current [full collector source](../publisher-provenance/source/automation_probe.py) now matches the accepted native SHA-256 exactly, recorded in the manifest. Five regression tests cover that policy and native/source identity. This is a Git reconstruction-input correction; production source, services and UI were not changed. Component tests now total36, with163 distinct tests across the existing publication checks. Previous isolated and sustained acceptance limits remain.
+The final rebuild comparison found that the published collector copy omitted an existing native safeguard. The deployed collector was correct: dated AIDE differences stay visible even when current metadata/configuration checks pass, incomplete validation adds an evidence warning without hiding that finding, and merging avoids duplicate same-unit/same-kind findings. The current [full collector source](../publisher-provenance/source/automation_probe.py) now matches the accepted native SHA-256 exactly, recorded in the manifest. Five regression tests cover that policy and native/source identity. This is a Git reconstruction-input correction; production source, services and UI were not changed. Component tests now total 36, with 163 distinct tests across the existing publication checks. Previous isolated and sustained acceptance limits remain.

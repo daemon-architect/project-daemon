@@ -1,0 +1,255 @@
+{
+  "observed_date": "2026-11-03 UTC",
+  "record_id": "E310",
+  "ui_version": "R69.14",
+  "native_hosts": [
+    {
+      "name": "PLEX-01",
+      "available": true,
+      "observed_at": 1793738739.3154907,
+      "state": "observed",
+      "issues": [],
+      "configuration": {
+        "schema_version": 1,
+        "observed_at": 1793738705.3836365,
+        "historical_changes_approved": false,
+        "baseline_accepted": false,
+        "units": {
+          "state": "passed",
+          "observed_at": 1793738705.9723392,
+          "unit_definitions": 26,
+          "local_fragments": 30,
+          "manager_reload_required": false
+        },
+        "antivirus": {
+          "state": "passed",
+          "observed_at": 1793738705.9881966,
+          "checks_per_day": 12,
+          "signature_age_seconds": 51434,
+          "update_daemon_active_enabled": true,
+          "official_mirror": true
+        },
+        "account_permissions": {
+          "state": "passed",
+          "observed_at": 1793738705.9883163,
+          "protected_account_files": 6,
+          "credential_values_read": false
+        },
+        "boot_metadata": {
+          "state": "passed",
+          "observed_at": 1793738705.990722,
+          "boot_success_marker": 0,
+          "boot_indeterminate_present": true,
+          "saved_entry_present": true,
+          "boot_configuration_changed": false
+        },
+        "state": "passed"
+      },
+      "publisher_context_retained": true,
+      "triage_result": "Result=success\nExecMainStatus=0\nActiveState=inactive\n",
+      "timer": "NextElapseUSecRealtime=Wed 2026-11-04 06:22:49 UTC\nActiveState=active\nUnitFileState=enabled\n",
+      "baseline_hashes_unchanged": true,
+      "aide_entries_retained": 2635,
+      "source_report": "20261103T054256Z"
+    },
+    {
+      "name": "MEDIA-OPS-01",
+      "available": true,
+      "observed_at": 1793738739.3325648,
+      "state": "observed",
+      "issues": [],
+      "configuration": {
+        "schema_version": 1,
+        "observed_at": 1793738723.890608,
+        "historical_changes_approved": false,
+        "baseline_accepted": false,
+        "units": {
+          "state": "passed",
+          "observed_at": 1793738724.665608,
+          "unit_definitions": 43,
+          "local_fragments": 67,
+          "manager_reload_required": false
+        },
+        "antivirus": {
+          "state": "passed",
+          "observed_at": 1793738724.680446,
+          "checks_per_day": 12,
+          "signature_age_seconds": 51453,
+          "update_daemon_active_enabled": true,
+          "official_mirror": true
+        },
+        "account_permissions": {
+          "state": "passed",
+          "observed_at": 1793738724.6805618,
+          "protected_account_files": 6,
+          "credential_values_read": false
+        },
+        "boot_metadata": {
+          "state": "passed",
+          "observed_at": 1793738724.6826553,
+          "boot_success_marker": 1,
+          "boot_indeterminate_present": true,
+          "saved_entry_present": true,
+          "boot_configuration_changed": false
+        },
+        "state": "passed"
+      },
+      "publisher_context_retained": true,
+      "triage_result": "Result=success\nExecMainStatus=0\nActiveState=inactive\n",
+      "timer": "NextElapseUSecRealtime=Wed 2026-11-04 06:23:24 UTC\nActiveState=active\nUnitFileState=enabled\n",
+      "baseline_hashes_unchanged": true,
+      "aide_entries_retained": 8460,
+      "source_report": "20261103T053814Z"
+    },
+    {
+      "name": "MEDIA-DOWNLOAD-01",
+      "available": true,
+      "observed_at": 1793738737.5512016,
+      "state": "observed",
+      "issues": [],
+      "configuration": {
+        "schema_version": 1,
+        "observed_at": 1793738704.709531,
+        "historical_changes_approved": false,
+        "baseline_accepted": false,
+        "units": {
+          "state": "passed",
+          "observed_at": 1793738705.3854158,
+          "unit_definitions": 35,
+          "local_fragments": 40,
+          "manager_reload_required": false
+        },
+        "antivirus": {
+          "state": "passed",
+          "observed_at": 1793738705.4008095,
+          "checks_per_day": 12,
+          "signature_age_seconds": 51433,
+          "update_daemon_active_enabled": true,
+          "official_mirror": true
+        },
+        "account_permissions": {
+          "state": "passed",
+          "observed_at": 1793738705.4008956,
+          "protected_account_files": 6,
+          "credential_values_read": false
+        },
+        "boot_metadata": {
+          "state": "passed",
+          "observed_at": 1793738705.4033668,
+          "boot_success_marker": 0,
+          "boot_indeterminate_present": true,
+          "saved_entry_present": true,
+          "boot_configuration_changed": false
+        },
+        "state": "passed"
+      },
+      "publisher_context_retained": true,
+      "triage_result": "Result=success\nExecMainStatus=0\nActiveState=inactive\n",
+      "timer": "NextElapseUSecRealtime=Wed 2026-11-04 06:21:07 UTC\nActiveState=active\nUnitFileState=enabled\n",
+      "baseline_hashes_unchanged": true,
+      "aide_entries_retained": 5101,
+      "source_report": "20261103T055011Z"
+    }
+  ],
+  "controller_source_hashes": {
+    "probe": {
+      "path": "/usr/local/lib/daemon/automation_probe.py",
+      "before": "3adff932d762425826905baf006e72ce5d3f3782c923906d11239ec39387a75a",
+      "after": "0c2d7aa8ec24587fb2e1756b5ca1c06df744a00b4ca387a66a37595414112708"
+    },
+    "script": {
+      "path": "/opt/daemon/phoenix-next/web/command.js",
+      "before": "ce751cba8c8d95245b6426f67770a71cae06762a98c1b4e47313e4446b6fb533",
+      "after": "85cfeaef9962e856794b151618e11fdd3860f58a11d63b78cb8d37492e537b13"
+    },
+    "index": {
+      "path": "/opt/daemon/phoenix-next/web/index.html",
+      "before": "5c7ad630b3fce4fe065bb634997afcac32af47b18a58d4207bccda410ae7be90",
+      "after": "5c7ad630b3fce4fe065bb634997afcac32af47b18a58d4207bccda410ae7be90"
+    }
+  },
+  "actual_ui": {
+    "observed_at": 1793739516.4330897,
+    "record_id": "E310",
+    "views": [
+      {
+        "width": 1440,
+        "ui_version_visible": true,
+        "configuration_panels": 3,
+        "unit_counts": [
+          26,
+          35,
+          43
+        ],
+        "all_configuration_pass": true,
+        "antivirus_owner_visible": true,
+        "credential_values_unread_visible": true,
+        "boot_marker_zero_visible": true,
+        "previous_provenance_panels_retained": true,
+        "workflow_pass_visible": true,
+        "original_findings_retained": true,
+        "coverage_overflow": false,
+        "record_visible": true,
+        "current_evidence_in_record": true,
+        "overall_in_progress": true,
+        "records_overflow": false,
+        "javascript_errors": 0
+      },
+      {
+        "width": 390,
+        "ui_version_visible": true,
+        "configuration_panels": 3,
+        "unit_counts": [
+          26,
+          35,
+          43
+        ],
+        "all_configuration_pass": true,
+        "antivirus_owner_visible": true,
+        "credential_values_unread_visible": true,
+        "boot_marker_zero_visible": true,
+        "previous_provenance_panels_retained": true,
+        "workflow_pass_visible": true,
+        "original_findings_retained": true,
+        "coverage_overflow": false,
+        "record_visible": true,
+        "current_evidence_in_record": true,
+        "overall_in_progress": true,
+        "records_overflow": false,
+        "javascript_errors": 0
+      }
+    ],
+    "scope": "Actual deployed read-only Security Coverage and Records at1440/390. Expanded metadata only; capture bypass does not establish TLS validation. No operations, raw configuration, credentials or account identities captured."
+  },
+  "policy_tests": 25,
+  "finding_regressions": 3,
+  "new_whole_system_antivirus_scan": false,
+  "application_restarts": false,
+  "boot_configuration_changed": false,
+  "credential_values_collected": false,
+  "isolated_component_rebuild_accepted": false,
+  "whole_environment_rebuild_accepted": false,
+  "final_live_health": {
+    "observed_at": 1793739512.8828971,
+    "controller_installer_check": {
+      "eligible": true,
+      "already_installed": true,
+      "changed": false
+    },
+    "workflow": {
+      "age_seconds": 104.76341891288757,
+      "failures": 0,
+      "unavailable": 0
+    },
+    "functional": {
+      "age_seconds": 90.46641540527344,
+      "state": "healthy",
+      "passed": 39
+    }
+  },
+  "accepted_native_module_hashes": {
+    "PLEX-01": "96d24e98b5054c68b3460cc8e20cdf8a8da22ad8b4570435527fb815e0537b78",
+    "MEDIA-OPS-01": "96d24e98b5054c68b3460cc8e20cdf8a8da22ad8b4570435527fb815e0537b78",
+    "MEDIA-DOWNLOAD-01": "96d24e98b5054c68b3460cc8e20cdf8a8da22ad8b4570435527fb815e0537b78"
+  }
+}

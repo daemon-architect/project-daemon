@@ -1,5 +1,10 @@
 # Build & operate
 
+## November 3 current configuration — Phoenix R69.14
+
+[Actual recurring source, native/collector/UI inputs, commands, tests and live evidence](../implementations/monitoring/current-configuration/README.md). 104 installed local unit definitions, 18 account-file permission checks, three active official antivirus updaters and three saved boot entries pass. Removed historical units remain separate; original integrity findings and prior provenance remain. Current conformance does not establish historical authorization, restore readiness or full autonomy.
+
+
 ## November 3 recurring package change evidence — Phoenix R69.13
 
 [Implementation, original source, pinned public references, exact rebuild/operations commands, tests, screenshot and live acceptance](../implementations/monitoring/package-change-context/README.md). All three existing daily triage owners passed with unchanged baselines and future deadlines. 525 certificate paths match signed package retirement and original PEM hashes. Prowlarr’s 512 runtime files match; 242 updater omissions are consistent with the reviewed built-in updater and completed ordered log. Actual 1440/390 px Security Coverage and Records pass; retained findings are explicit. Broader configuration provenance, vendor maintenance within authority, reconstruction producers and isolated rebuilding remain in progress.

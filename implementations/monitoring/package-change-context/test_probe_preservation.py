@@ -12,5 +12,5 @@ class Preservation(unittest.TestCase):
   e=self.evidence();r=ns['native_integrity_findings'](e);self.assertEqual(ns['merge_integrity_findings'](r,e),r)
  def test_metadata_risks_remain_additional_findings(self):
   e=self.evidence();e['validation']['metadata']['world_writable_regular_files']=1;self.assertEqual(len(ns['native_integrity_findings'](e)),2)
- def test_published_collector_exactly_matches_accepted_native_source(self):self.assertEqual(hashlib.sha256(PROBE.read_bytes()).hexdigest(),'c1fc5a0bd80a0a0f09a3c8f4b65f823610400e286b8d13c71600a309b0d07d0d')
+ def test_published_collector_exactly_matches_accepted_native_source(self):self.assertEqual(hashlib.sha256(PROBE.read_bytes()).hexdigest(),'0c2d7aa8ec24587fb2e1756b5ca1c06df744a00b4ca387a66a37595414112708')
 if __name__=='__main__':unittest.main()

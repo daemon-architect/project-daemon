@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "source_files": {
+    "patch_configuration.py": "b421f9eb5b59faf810a20527dc5228eb656a3a05855097736d65a3e00fea7b14",
+    "install_controller.py": "a7bef146d9d3452a08bf155f8d2cc675d2ff245db6b2d45421995886b415c1dd",
+    "integrity_triage.py": "37012aa59e49f2c8b722cbb0406d189a98ccf702730192cc1a1a4802795a8d7d",
+    "test_configuration.py": "9c4cc06241caa8ce61481681d0af970de966368d1435b789396908e1a2cae9de",
+    "configuration_validation.py": "96d24e98b5054c68b3460cc8e20cdf8a8da22ad8b4570435527fb815e0537b78",
+    "test_source_manifest.py": "89118cfb5036704d5b22a3edac35f6768f8b9fd60381d820253aee7da82d6682",
+    "configuration_forwarding.py": "98b547790c032732507f6116ee57cd54e4b49ae5972b0409327fba62e89ac10a",
+    "install_configuration.py": "c10ace45345df0ad204baad5b7da3917d989f886aa6f6f2abaee68e314260997",
+    "test_current_findings.py": "82bbea4ddd14ba935d5d787b1ba78c0aae4dc20793873b3a53ea6aa214c7498b",
+    "units/daemon-integrity-triage.timer": "ff4b842db39a38f36a095ce586006809e2bf2ea2da43ee248cf3b966242da149",
+    "units/daemon-integrity-triage.service": "26359e87756f5a3d290199e2a1dda36c7e33ffee9d29c53a57f54b615f631463"
+  },
+  "native_collector_sha256": "0c2d7aa8ec24587fb2e1756b5ca1c06df744a00b4ca387a66a37595414112708",
+  "native_controller_before_after": {
+    "probe": {
+      "path": "/usr/local/lib/daemon/automation_probe.py",
+      "before": "3adff932d762425826905baf006e72ce5d3f3782c923906d11239ec39387a75a",
+      "after": "0c2d7aa8ec24587fb2e1756b5ca1c06df744a00b4ca387a66a37595414112708"
+    },
+    "script": {
+      "path": "/opt/daemon/phoenix-next/web/command.js",
+      "before": "ce751cba8c8d95245b6426f67770a71cae06762a98c1b4e47313e4446b6fb533",
+      "after": "85cfeaef9962e856794b151618e11fdd3860f58a11d63b78cb8d37492e537b13"
+    },
+    "index": {
+      "path": "/opt/daemon/phoenix-next/web/index.html",
+      "before": "5c7ad630b3fce4fe065bb634997afcac32af47b18a58d4207bccda410ae7be90",
+      "after": "5c7ad630b3fce4fe065bb634997afcac32af47b18a58d4207bccda410ae7be90"
+    }
+  },
+  "media_before": "9d7c08d556201438ddc5aa26589245b53ef8ff3f8e04101970371766ee547cb8",
+  "media_after": "37012aa59e49f2c8b722cbb0406d189a98ccf702730192cc1a1a4802795a8d7d",
+  "platform": "Media Rocky Linux10.2 x86_64/Python3.12; controller Debian13/Python3.13; systemd/rpm/native existing owner prerequisites.",
+  "scope": "Read-only component accepted on existing native owners. No isolated clean-environment or whole-environment rebuild acceptance."
+}
