@@ -110,13 +110,13 @@ Captured schedules are explicitly resumed after acceptance. Enabled system timer
 
 ## November 2 postboot result
 
-All four network/storage appliances, Forge and the original eleven Enterprise guests rebooted. Forge runs `7.0.14-26-pve`; Cerberus runs `26.7.8_2`; both NAS systems remain on `25.10.7`; RelayX remains on `7.24.2`. Seven original network mounts and all 39 current functional checks passed. These facts do **not** mean final acceptance passed. The strict native acceptance failed and remains visible. Captured schedules and exact original installation-policy semantics were restored separately after healthy storage, mount, guest and functional checks; the original maintenance hold was already enabled and remains enabled.
+All four network/storage appliances, Forge and the original eleven Enterprise guests rebooted. Forge runs `7.0.14-26-pve`; Cerberus runs `26.7.8_2`; both NAS systems remain on `25.10.7`; RelayX remains on `7.24.2`. Seven original network mounts and all 39 current functional checks passed. Those process checks alone did not establish final acceptance. The first strict native acceptance failed and remains in history. The verification-only follow-up passed after actual dependency recovery; see [the dated follow-up receipt](verification-followup.json). Captured schedules and exact original installation-policy semantics were restored separately after healthy storage, mount, guest and functional checks; the original maintenance hold was already enabled and remains enabled.
 
 Three local recovery changes are deployed: the boot worker distinguishes an empty journal match from an unreadable journal; certificate reload acts only on active consumers; torrent port renewal recognizes a fresh native VPN denial and closes inbound ports without contacting the provider. The existing watchlist job now records safe error categories without additional requests or schedule changes. Full source, templates, tests, deployment and rollback are in [postboot repairs](postboot-repairs/README.md).
 
-The current private VPN gateway monitor and its existing tunnel-gateway probe fail despite a recent handshake. Interface, monitor bind/target, route and allowed-prefix checks agree. This does not establish the remote provider as the cause or prove all encrypted data traffic fails. No profile, route, firewall or management path was changed to force a green result. The watchlist job reports an operating-system network error; separate external diagnostics were declined. Those dependencies remain unresolved. Security Onion's appliance updater was not launched because automatic approval review requires specific approval; switch update authority is insufficient. Signed OS transactions are recorded separately from vendor-application upgrades.
+At the first postboot check, the private VPN gateway monitor and its existing tunnel-gateway probe failed despite a recent handshake. Interface, monitor bind/target, route and allowed-prefix checks agreed. This does not establish the remote provider as the cause or prove all encrypted data traffic fails. No profile, route, firewall or management path was changed to force a green result. The watchlist job reported an operating-system network error; separate external diagnostics were declined. Those were the recorded failure conditions. The existing VPN monitor/probe and scheduled watchlist later recovered; the follow-up receipt records their measured return. Security Onion's appliance updater was not launched because automatic approval review requires specific approval; switch update authority is insufficient. Signed OS transactions are recorded separately from vendor-application upgrades.
 
-Do not rerun the coordinator: its one-time reboot markers already exist. Do not clear the failed acceptance or reset integrity baselines. The dated verification receipt records deployed facts and remaining limits. Whole-environment rebuilding and sustained autonomy remain in progress.
+Do not rerun the coordinator: its one-time reboot markers already exist. Do not erase the failed attempt or reset integrity baselines. The [initial receipt](verification.json) preserves the first attempt; the [follow-up](verification-followup.json) records the accepted recovery. Whole-environment rebuilding and sustained autonomy remain in progress.
 
 
 [Infrastructure revalidation](revalidate_infrastructure.py) and [captured-schedule restoration](restore_captured_schedules.py) are the actual existing-install recovery helpers. The first reads current native appliance state and retains it locally; the second requires that fresh proof, changed original boot identities, healthy unlock/pools, exact host source/kernel/guest/mount checks and 39 fresh functional checks. It restores only captured schedules and the exact prior hold, while retaining `BOOT_ACCEPTANCE_FAILED`. These depend on the protected original operation checkpoints (`infrastructure-baseline-local.json`, `plan.json` and the native maintenance checkpoints); they cannot reconstruct missing history or turn a failed overall acceptance into a pass. After reviewing those original inputs, the actual command order is:
@@ -127,3 +127,41 @@ python3 -B restore_captured_schedules.py
 ```
 
 This recovery path does not reboot, repeat appliance updates or change the original global installation policy. Do not use it without the original captured state.
+
+
+## Verification-only recovery after a failed acceptance
+
+The native verifier has now passed: 39 functional checks, trusted Phoenix TLS, expected media kernels/services, no workflow failures, fresh independent guardian and actual infrastructure/guest recovery. The original three integrity findings are retained. Both downloader clients and port renewal recovered under their existing guards. The watchlist recovered on its own schedule; no additional external Plex diagnostic was performed. The evidence does not establish one cause for the preceding gateway outage or which earlier recovery action caused its return.
+
+[The actual retry command](retry_acceptance.py) uses [fresh-proof validation](acceptance_revalidation.py) and [nine negative/acceptance tests](test_acceptance_revalidation.py). It reads the protected original baseline/plan/coordinator checkpoint, gathers new observations through existing pinned access, compares all four infrastructure systems and the switch boot window, and checks exact native source, boot/kernel, guest cohort, mount providers and current privacy readiness. It archives the failed state/plan before rearming only verification. It neither repeats the coordinator nor requests a reboot, application restart, firewall/profile change, permit change or external diagnostic.
+
+From the original protected operations workspace, after the failed dependency has genuinely recovered:
+
+```sh
+python3 -B -m unittest test_acceptance_revalidation
+python3 -B retry_acceptance.py
+```
+
+The command is fixed to this approved operation and expected host-worker digest. A different maintenance namespace/topology/revision needs review. Its original local `infrastructure-baseline-local.json`, `current.json`, `plan.json`, established credentials/pins and native root-only checkpoints must exist; do not fabricate missing history. Expired/incomplete observations, a changed management-interface count, unresolved unlock, resilver, unrelated switch boot, unexpected kernel/provider or changed source stop the retry.
+
+On Forge, observe the native attempt without starting another:
+
+```sh
+systemctl show daemon-environment-maintenance-20261102-verify.service \
+  -p ActiveState -p Result -p ExecMainStatus
+```
+
+A repeated retry command observes its marker before contacting the appliances and starts nothing. This was exercised live while verification was still running. The native job waits for normal collectors and scheduled application jobs; their failure/stale state cannot be bypassed by replacing timestamps. It restores only the prior policy/schedule state after acceptance. The first failed state remains in native history and a root-only backup. No automatic retry daemon was installed, and this does not prove a fully unattended environment or clean whole-environment rebuild. The nine proof tests and preceding 80 focused tests pass; final Git/UI publication verification is recorded separately.
+
+
+### Creating the original baseline for a new reviewed operation
+
+[The baseline capture source](capture_baseline.py) closes the source gap for creating the retry's original observations. It performs the existing full preflight and fresh read-only four-appliance collection before the coordinator starts. [The schema](infrastructure-baseline.example.json) shows the fields; it is not evidence and must never be filled after a completed reboot to manufacture original history.
+
+After the existing host worker/plan and pinned access are provisioned, before the authorized coordinator start:
+
+```sh
+python3 -B capture_baseline.py
+```
+
+The helper refuses an existing baseline, symlink, attempt marker or coordinator checkpoint before making network calls. That refusal was exercised against the real completed-operation workspace: no file or remote state changed. The successful fresh capture branch was not executed retrospectively and is not claimed as tested. Actual maintenance already has its protected original observations. The coordinator produces its own subsequent `current.json` stage history and native checkpoints. Keep the captured baseline, plan, keys and raw checkpoint data local; publish only reviewed schemas/source and dated aggregate evidence.

@@ -1,0 +1,16 @@
+{
+  "cerberus": {
+    "boot": "<OBSERVED_ORIGINAL_FIREWALL_BOOT>",
+    "wireguard_interfaces": "<OBSERVED_ORIGINAL_INTERFACE_COUNT>"
+  },
+  "arrakis": {
+    "boot_id": "<OBSERVED_ORIGINAL_ARRAKIS_BOOT_ID>"
+  },
+  "caladan": {
+    "boot_id": "<OBSERVED_ORIGINAL_CALADAN_BOOT_ID>"
+  },
+  "relayx": {
+    "uptime": "<OBSERVED_ORIGINAL_SWITCH_UPTIME>"
+  },
+  "observed_at": "<ORIGINAL_COLLECTION_EPOCH>"
+}

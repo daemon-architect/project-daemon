@@ -3,7 +3,7 @@
   "source_files": {
     "port_gate_policy.py": "cb8a08edfd076c253ad77735800b96531863aae8f16f6c9e8f77b7cfaaa3fe25",
     "test_environment_maintenance.py": "e013b1f5a6a31a2d9efd5e14401165556d0909124a7aa5a754778b3023931003",
-    "README.md": "2c37e23ed7f260d8fa5aff55b26737d5af08ac0d7e00b7d26feeac819e04fedb",
+    "README.md": "1683ae3f4eed962d48298fa9e717eae2e9384e71e88bda61dce53908baf3777b",
     "host_maintenance.py": "843e3269b5026203effe6c533b83763e2a717ffef50e02a12629c609e29c9cd5",
     "consumer_policy.py": "f92bb32f02f0ff9fbae8f171728149520232d2a76e1a6789d70becbc528705a7",
     "test_empty_stop_history.py": "0b440dd422a2ddf74a86188f0ff0294b8054d82e8410fcfbce86f4cc26c72e29",
@@ -27,7 +27,7 @@
     "dnf-worker.py": "b34cd5ec340a2df45f88772df60d2d28e2796285637d0f04ff4a458200da05fc",
     "environment_maintenance.py": "f0b3b1a7bfdb5bc0a1f77bdd6a889284d4ef95d9a16b244300b20c1ba1ea2e53",
     "postboot-repairs/daemon-watchlist-reconcile.timer": "47e02072dff41f5680bc927e090efa24d660f5d063b42ef5a234d82383520bb4",
-    "postboot-repairs/README.md": "35a606049caa4aaaad37c38bc9670ef4b1c4c8549e02870f242295b14cdfb611",
+    "postboot-repairs/README.md": "4a1cfcc1a051cc8ef096bccf3f5fde428a52a9aacfbabfb8e44679b5c9b8d0c6",
     "postboot-repairs/test_render_templates.py": "81da9d718eb3fc9ab2d35f8aca9e6862f1462316bf57a646eba84bcbc316a007",
     "postboot-repairs/template-comparison.json": "8ff10d73fdab9135b59d64d2d0a558eef03fb6dd880e2d1a08e8e7fb217004d2",
     "postboot-repairs/daemon-proton-port-renew.py.in": "73221bd1ade071e5500be02fe529426f9b201c143bff356d1412a51d4aaf52c7",
@@ -38,6 +38,12 @@
     "postboot-repairs/daemon-media-download-cert-reload.py.in": "d4e633aeefb44053b6ae8d4329e7661f5d78788325b71328fc41eebf88d0f289",
     "postboot-repairs/daemon-watchlist-reconcile.service": "70a1d997ed8235df33b08fd334e6fca48941c395bf127cce569ee3085a6789db",
     "postboot-repairs/site.example.json": "6b5d9bdd3eaaf185fbf3e4991955871c387d074fdeede6a3cdedccb97b6dd349",
-    "phoenix-ui-verification.json": "8705c65d23a021dce67c825c4d1e6561bf4cf6291b3fb1c16509857f395ccea7"
+    "phoenix-ui-verification.json": "8705c65d23a021dce67c825c4d1e6561bf4cf6291b3fb1c16509857f395ccea7",
+    "retry_acceptance.py": "884dd68e324fa69a8dd019fac7f6fe175552baf994671e6aa02047a764866fbb",
+    "test_acceptance_revalidation.py": "90538d504344ef7995efd15c84754a43c8ad14ad698fb81839c2dbd56a889ed7",
+    "acceptance_revalidation.py": "64e2ed05b23379b5ad945610169a6e64c09b7b7562be5919339be15fe24e10f3",
+    "phoenix-followup-ui-verification.json": "2c656684c89584136fb1af2f85bcb6cee5608cc3d05edb322ee73408c4f61f03",
+    "capture_baseline.py": "6c1223cfb61e28828d7fa73383cceea31d8a2f854caf01967cc976c9dca5cbe1",
+    "infrastructure-baseline.example.json": "c5107442e239f93b99c6ecad2e45f0d9afe5fcaecd796cf136d6a0a8d0f3c91f"
   }
 }
