@@ -1,0 +1,8 @@
+{
+  "timers": [
+    "<REQUIRED_TIMER>.timer"
+  ],
+  "services": [
+    "<REQUIRED_SERVICE>.service"
+  ]
+}

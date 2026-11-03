@@ -1,0 +1,74 @@
+{
+  "observed_date": "2026-11-03",
+  "scope": "Actual fresh component-prefix placement/native proof and live migration. No fresh OS/VM or whole-environment rebuild accepted.",
+  "fresh_prefix_cycles": [
+    {
+      "cycle": 1,
+      "hosts": 12,
+      "workflow_state": "healthy",
+      "workflow_issues": 0,
+      "unavailable": 0,
+      "security_findings": 3,
+      "healthy_seconds": 0,
+      "target_seconds": 604800,
+      "window_met": false,
+      "all_expected_names": true
+    },
+    {
+      "cycle": 2,
+      "hosts": 12,
+      "workflow_state": "healthy",
+      "workflow_issues": 0,
+      "unavailable": 0,
+      "security_findings": 3,
+      "healthy_seconds": 5.2175233364105225,
+      "target_seconds": 604800,
+      "window_met": false,
+      "all_expected_names": true
+    }
+  ],
+  "installed_prefix_hashes": {
+    "etc/systemd/system/daemon-autonomy-observer.timer": "18f5b5fa16fab1b2dec55efc90324ec516336e5cda3150e330f75cd99ef279e2",
+    "etc/systemd/system/daemon-autonomy-observer.service": "cd5ac77e10c8612f2238d478b547e8d75b977ee1cfa0cefe8e5f9dc1d26c0be4",
+    "usr/local/sbin/daemon-autonomy-observer": "a6cdf1f6baf4b1fd2ae019e06f30a22ef8c73cc20ae35b5eab34608a8ae52e0f",
+    "usr/local/lib/daemon/automation_targets.py": "f2f5cb416ea8e262589e8873867472b6b06042a776d96efb7e4d7e0eb2d5687a",
+    "usr/local/lib/daemon/automation_probe.py": "0c2d7aa8ec24587fb2e1756b5ca1c06df744a00b4ca387a66a37595414112708",
+    "usr/local/lib/daemon/automation_outcomes.py": "967eb0201d1f6a9dc6c0ecb053ca70fda18791b857d0dac6b26ddf357756bb45"
+  },
+  "source_sha256": "a6cdf1f6baf4b1fd2ae019e06f30a22ef8c73cc20ae35b5eab34608a8ae52e0f",
+  "registered_targets": 12,
+  "credential_values_collected_or_copied": false,
+  "server_credentials_or_password_policy_changed": false,
+  "new_listener_or_timer": false,
+  "native_production": {
+    "native_scheduled_successes": 2,
+    "same_target_service_and_timer_scope": true,
+    "every_remote_has_explicit_identity": true,
+    "workflow_issues": 0,
+    "unavailable": 0,
+    "retained_security_findings": 3,
+    "healthy_since_preserved": true,
+    "target_seconds": 604800,
+    "window_met": false,
+    "functional_passes": 39
+  },
+  "fixed_receiver": {
+    "available": true,
+    "state": "healthy",
+    "issues": 0,
+    "profile_fields": [
+      "services",
+      "timers"
+    ],
+    "canonical_probe_sha256": "0c2d7aa8ec24587fb2e1756b5ca1c06df744a00b4ca387a66a37595414112708",
+    "existing_probe_sha256": "cda2ce62e4e3dccd93fb03826f7a8eb7cb552ef760a04e235c24a7fdac27828b",
+    "production_changed": false
+  },
+  "receiver_new_key_enrollment_accepted": false,
+  "component_tests": 29,
+  "fresh_os_accepted": false,
+  "whole_environment_accepted": false,
+  "overall_autonomy_complete": false,
+  "owned_proof_cleanup_verified": true,
+  "native_no_change_path_verified": true
+}

@@ -1,5 +1,7 @@
 # Collector autonomy and guarded update scheduling
 
+> **November 3 current observer:** [Actual fresh-install provider, explicit identity/host-key configuration, native evidence and rollback](../../phoenix-clean-install/providers/automation/README.md) supersede this dated observer source/placement. The [accepted November 2 maintenance](../../maintenance/environment-update-restart/README.md) supersedes earlier pending host/kernel activation statements; earlier roster, candidate and service measurements below retain their original dates. The existing supervision and shared classifier retain their own acceptance. No seven-day or whole-environment rebuild is claimed.
+
 > **31 October failure-path follow-up:** [Bounded cache recovery, durable native acceptance and cross-failure security counts](../cache-and-finding-resilience/README.md). Fresh integrity counts now remain exported during unrelated workflow/schedule failures. Real cache refreshes passed; no finding/baseline was suppressed.
 
 > **31 October service-activation follow-up:** [Bounded auxiliary worker, native units, exact commands, 32 tests and dated acceptance](../auxiliary-library-activation/README.md). All twelve media retained-library processes are cleared; the existing observer discovered the three schedules automatically. Four kernel-activation warnings and the three integrity findings remain.
