@@ -1,0 +1,8 @@
+[Unit]
+Description=Reload media downloader after private certificate renewal
+After=wg-quick@proton-media.service daemon-proton-policy.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-media-download-cert-reload
+UMask=0077
+TimeoutStartSec=120

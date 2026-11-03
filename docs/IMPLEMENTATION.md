@@ -8,6 +8,10 @@
 
 [System handbooks](infrastructure/README.md) · [Connection register](infrastructure/connections.md) · [Script walkthroughs](reference/automation.md) · [Decisions](decisions/README.md)
 
+## Guarded certificate-delivery repair — November 3
+
+[Current source/config separation, existing-owner installer, units, tests, exact fresh-placement/rollback commands and native no-restart verification](../implementations/media-certificate-renewal/README.md). Source validity, exact served leaf, privacy prerequisites and operator-stopped consumers remain guarded. The component fixes repeat reloads from a normal login redirect; actual changed-certificate rotation/fresh-host reconstruction retain their explicit acceptance limits.
+
 ## Read-only media integrity evidence — November 3
 
 [Actual cached-reference and kernel-history tools, native dependencies, exact commands, nineteen tests and live source-hash receipts](../implementations/monitoring/publisher-provenance/cached-review/README.md). The current media platform is Rocky Linux 10.2. These tools depend on the existing reference owner and private local inputs; they do not manufacture clean rebuild or baseline-acceptance claims.
