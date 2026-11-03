@@ -1,0 +1,33 @@
+{
+  "observed_at": 1793665160.0472527,
+  "record_id": "E305",
+  "views": [
+    {
+      "width": 1440,
+      "record_visible": true,
+      "accepted_native_result_visible": true,
+      "workflow_recovery_visible": true,
+      "prior_failure_preserved": true,
+      "remaining_limits_visible": true,
+      "records_overflow": false,
+      "all_proton_route_segments_good": true,
+      "proton_connected_class": true,
+      "overview_overflow": false,
+      "javascript_error_count": 0
+    },
+    {
+      "width": 390,
+      "record_visible": true,
+      "accepted_native_result_visible": true,
+      "workflow_recovery_visible": true,
+      "prior_failure_preserved": true,
+      "remaining_limits_visible": true,
+      "records_overflow": false,
+      "all_proton_route_segments_good": true,
+      "proton_connected_class": true,
+      "overview_overflow": false,
+      "javascript_error_count": 0
+    }
+  ],
+  "scope": "Actual deployed Records and Overview; GET/login only. No screenshot, external exit address, location identity, account or runtime payload exported. Native trusted TLS separately passed."
+}

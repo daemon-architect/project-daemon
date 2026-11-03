@@ -3,10 +3,10 @@
 
 ## November 2 maintenance and recovery
 
-[Source, schemas, commands and dated receipts](../implementations/maintenance/environment-update-restart/README.md) cover the signed OS transactions on eleven systems, verified infrastructure/guest reboots, encrypted storage return, journal recovery, active certificate consumers and honest VPN-dependent holds. All 39 functional checks passed; strict final acceptance remains failed because background dependencies are unresolved. Captured schedules and the exact original update hold were restored. Vendor appliance upgrades, integrity findings, clean reconstruction and sustained unattended acceptance retain their explicit limits.
+[Actual source, protected schemas, commands and dated receipts](../implementations/maintenance/environment-update-restart/README.md) cover the eleven signed OS transactions, verified infrastructure/guest reboots and postboot repairs. The first acceptance failed and remains in history. The [verification-only follow-up](../implementations/maintenance/environment-update-restart/verification-followup.json) passed all 39 functional checks with zero workflow failures and all twelve monitored systems reachable after the VPN and scheduled watchlist recovered. Seven mounts, original guest power choices and the exact original update hold were preserved. Three original integrity findings remain. Vendor appliance/application maintenance, clean whole-environment reconstruction and sustained autonomy retain their explicit limits.
 
 
-Maintenance status updated **2 November 2026 UTC**; earlier results retain their original dates. This page summarizes acceptance; it is not a live service monitor.
+Maintenance status updated **2 November 2026 Eastern / 3 November UTC**; earlier results retain their original dates. This page summarizes acceptance; it is not a live service monitor.
 
 [Home](../README.md) · [Network](showcase/network-map.md) · [Systems](infrastructure/README.md) · [Services](showcase/network-capabilities.md) · [Build & operate](IMPLEMENTATION.md)
 
@@ -166,4 +166,4 @@ The [service-directory implementation](../implementations/phoenix-clean-install/
 
 ## Functional producer reconstruction
 
-[Canonical source, explicit transport, fresh staging, guarded upgrade, verification and rollback](../implementations/phoenix-clean-install/providers/functional/README.md) remove the general-observer import dependency and preserve the existing 32-check cohort and timer. The [dated clean and production acceptance](../implementations/phoenix-clean-install/providers/functional/README.md) verifies the corrected configured writer, 88 native lifecycle checks, 106 runtime hashes, actual reboot/cleanup, later natural production cycles and desktop/mobile views. Existing source-key authority is retained, not represented as server-enforced read-only access.
+[Canonical source, explicit transport, fresh staging, guarded upgrade, verification and rollback](../implementations/phoenix-clean-install/providers/functional/README.md) removed the general-observer import dependency and preserved the then-current 32-check cohort and timer; the November maintenance receipt verifies the later 39-check deployed cohort. The [dated clean and production acceptance](../implementations/phoenix-clean-install/providers/functional/README.md) verifies the corrected configured writer, 88 native lifecycle checks, 106 runtime hashes, actual reboot/cleanup, later natural production cycles and desktop/mobile views. Existing source-key authority is retained, not represented as server-enforced read-only access.

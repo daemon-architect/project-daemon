@@ -1,0 +1,92 @@
+{
+  "schema": "daemon.environment-maintenance-followup.v1",
+  "observed_at": 1793664864.4598918,
+  "scope": "Actual verification-only recovery of the previously rebooted infrastructure and Enterprise cohort; vendor update exceptions and full reconstruction remain separate",
+  "native_phase": "ACTIVATED_AND_VERIFIED",
+  "native_service_result": {
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ActiveState": "inactive"
+  },
+  "acceptance": {
+    "functional_checks": 39,
+    "observed_at": 1793664792.266639,
+    "phoenix_verified_tls": true,
+    "workflow_healthy": true,
+    "media": {
+      "PLEX-01": {
+        "kernel": "6.12.0-211.69.1.el10_2.x86_64",
+        "services_active": true
+      },
+      "MEDIA-OPS-01": {
+        "kernel": "6.12.0-211.69.1.el10_2.x86_64",
+        "services_active": true
+      },
+      "MEDIA-DOWNLOAD-01": {
+        "kernel": "6.12.0-211.69.1.el10_2.x86_64",
+        "services_active": true
+      }
+    },
+    "security_findings_retained": 3
+  },
+  "phoenix_native_result_published": true,
+  "current_dependencies": {
+    "workflow_issue_count": 0,
+    "unavailable_hosts": 0,
+    "security_findings": 3,
+    "guardian_healthy": true,
+    "guardian_age": 44,
+    "proton_ready": true,
+    "proton_age": 7,
+    "downloader": {
+      "name": "MEDIA-DOWNLOAD-01",
+      "available": true,
+      "state": "observed",
+      "issues": [],
+      "observed_at": 1793664892.915898,
+      "port_renewal_status": "healthy",
+      "gate_permitted": true,
+      "qbit_active": true,
+      "sab_active": true
+    }
+  },
+  "retry": {
+    "fresh_infrastructure_revalidation": true,
+    "prior_failure_preserved": true,
+    "new_reboot_requested": false,
+    "repeated_invocation_observed_only": true,
+    "expired_or_incomplete_observations_fail_closed": true
+  },
+  "original_update_hold_retained": true,
+  "stopped_guests_preserved": true,
+  "network_mounts_verified": 7,
+  "focused_tests": 89,
+  "external_plex_diagnostics": "declined_not_run",
+  "causality": "The records show gateway and scheduled watchlist recovery; they do not prove a single cause for the preceding outage or which earlier action caused recovery.",
+  "remaining": [
+    "Security Onion vendor update requires specific authorization; not launched.",
+    "RelayX package update requires existing sufficient management authority; not performed.",
+    "Ordinary RPM OS transactions excluded coordinated Plex/Wazuh vendor packages; this receipt does not prove every vendor application is latest.",
+    "Three original integrity findings remain; no original baseline was reset.",
+    "Clean whole-environment reconstruction and sustained unattended acceptance remain in progress."
+  ],
+  "whole_environment_complete": false,
+  "actual_deployed_ui": {
+    "record_id": "E305",
+    "records_and_overview_verified": true,
+    "all_proton_route_segments_good": true,
+    "widths": [
+      1440,
+      390
+    ],
+    "javascript_errors": 0,
+    "overflow": false,
+    "receipt": "phoenix-followup-ui-verification.json"
+  },
+  "baseline_capture": {
+    "source_and_placeholder_schema_supplied": true,
+    "retroactive_capture_refused_before_network_calls": true,
+    "original_baseline_unchanged": true,
+    "successful_new_capture_live_verified": false
+  }
+}
