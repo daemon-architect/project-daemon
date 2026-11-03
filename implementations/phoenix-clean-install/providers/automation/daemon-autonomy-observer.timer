@@ -1,0 +1,9 @@
+[Unit]
+Description=Inspect Enterprise automation independently of Phoenix sessions
+[Timer]
+OnBootSec=120
+OnUnitInactiveSec=300
+RandomizedDelaySec=15
+Persistent=true
+[Install]
+WantedBy=timers.target

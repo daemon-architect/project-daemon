@@ -1,0 +1,49 @@
+{
+  "runtime": {
+    "observer": {
+      "source": "autonomy_observer.py",
+      "sha256": "a6cdf1f6baf4b1fd2ae019e06f30a22ef8c73cc20ae35b5eab34608a8ae52e0f"
+    },
+    "targets_module": {
+      "source": "automation_targets.py",
+      "sha256": "f2f5cb416ea8e262589e8873867472b6b06042a776d96efb7e4d7e0eb2d5687a"
+    },
+    "service": {
+      "source": "daemon-autonomy-observer.service",
+      "sha256": "e2d58b238b19a92ecbda2bdebb516f13d2b55a11a9c698621de5045551220d01"
+    },
+    "timer": {
+      "source": "daemon-autonomy-observer.timer",
+      "sha256": "18f5b5fa16fab1b2dec55efc90324ec516336e5cda3150e330f75cd99ef279e2"
+    },
+    "outcomes": {
+      "source": "../../../monitoring/collector-autonomy/source/automation_outcomes.py",
+      "sha256": "967eb0201d1f6a9dc6c0ecb053ca70fda18791b857d0dac6b26ddf357756bb45"
+    },
+    "probe": {
+      "source": "../../../monitoring/publisher-provenance/source/automation_probe.py",
+      "sha256": "0c2d7aa8ec24587fb2e1756b5ca1c06df744a00b4ca387a66a37595414112708"
+    }
+  },
+  "scope": "Current observer and explicit transport; shared protected-value-free collector/classifier remain at their canonical Git paths.",
+  "base_commit": "05032280947adcbae2767ce658a9d7e919b8e8c6",
+  "seven_day_target_seconds": 604800,
+  "fixed_receiver": {
+    "source": "fixed_receiver.py",
+    "sha256": "09cbca120dbb6a0abfd98e6acc1507f129601aad3802e90fbf30c63f609ac57a"
+  },
+  "files": {
+    "README.md": "ca67e4964ce72af9c626f5b9659b4c0f6b83611c7b943b56c778b80a78a4d71c",
+    "automation_targets.py": "f2f5cb416ea8e262589e8873867472b6b06042a776d96efb7e4d7e0eb2d5687a",
+    "autonomy_observer.py": "a6cdf1f6baf4b1fd2ae019e06f30a22ef8c73cc20ae35b5eab34608a8ae52e0f",
+    "daemon-autonomy-observer.service": "e2d58b238b19a92ecbda2bdebb516f13d2b55a11a9c698621de5045551220d01",
+    "daemon-autonomy-observer.timer": "18f5b5fa16fab1b2dec55efc90324ec516336e5cda3150e330f75cd99ef279e2",
+    "fixed_receiver.py": "09cbca120dbb6a0abfd98e6acc1507f129601aad3802e90fbf30c63f609ac57a",
+    "install.py": "d1581f527060268cc59368cd8031060f6bea73c15f54e1b6c24780c8daf1821b",
+    "probe-profile.example.json": "11133d4030bfc3c9e6b3a6baeca1034ae9caa634d6d37b568f60d840c722c594",
+    "targets.example.json": "f149d252eedc13a43b11ed77147d53253211a1e6a33f2bcb84970048ef512c61",
+    "test_provider.py": "3eb37f0fb765e5374822c3967482dbecba836a4842aba177dbbb129dd038881e",
+    "upgrade_existing.py": "a8b48baf9dd735acee0eb4425f5b637110560927cc79206d0430fa46f6231fd8",
+    "verification.json": "5c5a7097a62e81211bf263f3c5b0f6c924a31a58df5fc3426cd75184ae85f3d2"
+  }
+}

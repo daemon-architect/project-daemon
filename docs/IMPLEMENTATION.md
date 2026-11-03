@@ -1,5 +1,10 @@
 # Build & operate
 
+## November 3 automation provider reconstruction
+
+[Actual source, fresh placement, explicit transport, receiver dependency, tests, commands and rollback](../implementations/phoenix-clean-install/providers/automation/README.md) reconstruct the existing 12-system observer. Two native runs from an empty component prefix passed; production's natural schedule retained its existing counter, all three security findings and 39 functional passes. SSH now uses explicit existing identity/host-key files without agent/global fallback. Invalid clocks cannot manufacture seven-day acceptance, and state writes are durable/private/atomic. The existing timer and sandbox remain. This is component-prefix proof on the existing controller, not fresh-OS or whole-environment acceptance; the six gates remain open.
+
+
 ## November 3 detection capacity and finite autonomy finish line
 
 [Source, guarded upgrade, tests, exact commands and native coverage](../implementations/monitoring/service-reliability/CAPACITY.md) fix the detection reader's finite 2,000-record bottleneck. A read-only native comparison retrieved 12,765/12,765 alerts in 2.253 seconds using the corrected bounded batch; the old batch returned 2,000. The deployed ordinary schedule passed without an inspection restart. Dedup capacity increased with the query capacity; original incomplete-coverage errors remain failures above the new limits. Thirty-two component tests pass. No alert payloads or native credentials are exported.

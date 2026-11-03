@@ -138,3 +138,7 @@ The current browser payload includes the [recurring native integrity context](..
 ## R69.14 current-configuration producer
 
 [Native source, exact configuration checks, current collector, unchanged units, component installers, commands, failure and rollback](../monitoring/current-configuration/README.md). The current browser payload presents real read-only results; reconstruct the native producer and protected transport to populate it. Dated prior acceptance remains separate from full-environment rebuilding.
+
+## Reconstruct scheduled-workflow observation
+
+[Automation provider](providers/automation/README.md): exact native worker, pinned shared probe/classifier, target templates, explicit SSH/receiver boundaries, fresh placement, known-source migration, tests, native component-prefix proof and rollback. Fresh OS/receiver enrollment and whole-environment acceptance retain their separate limits.

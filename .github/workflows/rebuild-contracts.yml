@@ -43,3 +43,5 @@ jobs:
         run: python3 -B -m unittest discover -s implementations/monitoring/current-configuration -p 'test_*.py' -v
       - name: Test bounded detection and existing service reliability
         run: python3 -B -m unittest discover -s implementations/monitoring/service-reliability -p 'test_*.py' -v
+      - name: Test fresh automation provider
+        run: python3 -B -m unittest discover -s implementations/phoenix-clean-install/providers/automation -p 'test_*.py' -v

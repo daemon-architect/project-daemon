@@ -1,5 +1,7 @@
 # Unattended workflow observation
 
+> **November 3 current observer:** [Actual fresh-install provider, explicit identity/host-key configuration, native evidence and rollback](../../phoenix-clean-install/providers/automation/README.md) supersede this dated observer source/placement. The [accepted November 2 maintenance](../../maintenance/environment-update-restart/README.md) supersedes earlier pending host/kernel activation statements; earlier roster, candidate and service measurements below retain their original dates. The existing supervision and shared classifier retain their own acceptance. No seven-day or whole-environment rebuild is claimed.
+
 > **31 October failure-path follow-up:** [Bounded cache recovery, durable native acceptance and cross-failure security counts](../cache-and-finding-resilience/README.md). Fresh integrity counts now remain exported during unrelated workflow/schedule failures. Real cache refreshes passed; no finding/baseline was suppressed.
 
 > **31 October service-activation follow-up:** [Bounded auxiliary worker, native units, exact commands, 32 tests and dated acceptance](../auxiliary-library-activation/README.md). All twelve media retained-library processes are cleared; the existing observer discovered the three schedules automatically. Four kernel-activation warnings and the three integrity findings remain.
@@ -20,9 +22,9 @@ System context: [phoenix](../../../docs/infrastructure/phoenix.md) · [mon](../.
 
 Deployed and checked October 26, 2026 UTC. This extends the existing Phoenix coverage view and MON metrics; it is not an autonomous repair engine or proof that the lab can already operate unattended for seven days.
 
-## Current recovery implementation: October 27 evening
+## Historical checkpoint: October 27 evening boot recovery
 
-[Persistent Enterprise boot/archive recovery and Phoenix R69.2](../enterprise-boot-recovery/README.md) supersede the old Forge thirty-minute boot window and add native receipt validation to this directory's canonical probe. They include exact deployment, explicit maintenance-resume commands and dated native completions. The partial infrastructure restart remains incomplete because Forge-02 is unreachable. Earlier availability/schedule counts below are historical checkpoints, not a claim that every system is currently reachable. [Reporting calendar repairs](../observer-calendar-recovery/README.md) supersede the earlier completion-relative scheduling workaround for those eleven collectors.
+[Persistent Enterprise boot/archive recovery and Phoenix R69.2](../enterprise-boot-recovery/README.md) supersede the old Forge thirty-minute boot window and add native receipt validation to this directory's canonical probe. They include exact deployment, explicit maintenance-resume commands and dated native completions. At that checkpoint, infrastructure-restart acceptance was incomplete. The later accepted maintenance supersedes that pending-restart status; isolated reconstruction and unattended acceptance remain separate. Earlier availability/schedule counts below are historical checkpoints, not a claim that every system is currently reachable. [Reporting calendar repairs](../observer-calendar-recovery/README.md) supersede the earlier completion-relative scheduling workaround for those eleven collectors.
 
 ## Historical checkpoint: October 27 requester acceptance
 

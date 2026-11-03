@@ -125,3 +125,7 @@ The current browser payload includes the [recurring native integrity context](..
 ## R69.14 current-configuration producer
 
 [Native source, exact configuration checks, current collector, unchanged units, component installers, commands, failure and rollback](../monitoring/current-configuration/README.md). The current browser payload presents real read-only results; reconstruct the native producer and protected transport to populate it. Dated prior acceptance remains separate from full-environment rebuilding.
+
+## Scheduled-workflow producer
+
+[Actual observer, source pins and fresh-install inputs](providers/automation/README.md) are separate from the API/UI payload. Runtime private configuration, credentials and historical health are not source inputs. The observer retains the existing seven-day target and reports security findings separately from workflow execution.

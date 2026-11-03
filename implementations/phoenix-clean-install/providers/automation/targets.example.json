@@ -1,0 +1,31 @@
+[
+  {
+    "name": "CONTROLLER",
+    "address": null,
+    "timers": [
+      "daemon-autonomy-observer.timer"
+    ],
+    "services": []
+  },
+  {
+    "name": "ENTERPRISE_HOST",
+    "address": "<PRIVATE_MANAGEMENT_IP>",
+    "identity_file": "/etc/daemon/autonomy/<PROTECTED_IDENTITY_FILE>",
+    "known_hosts": "/etc/daemon/autonomy/<PINNED_HOST_KEYS_FILE>",
+    "timers": [
+      "<REQUIRED_TIMER>.timer"
+    ],
+    "services": [
+      "<REQUIRED_SERVICE>.service"
+    ]
+  },
+  {
+    "name": "FIXED_PROBE_HOST",
+    "address": "<PRIVATE_MANAGEMENT_IP>",
+    "forced_probe": true,
+    "identity_file": "/etc/daemon/autonomy/<DEDICATED_PROBE_IDENTITY_FILE>",
+    "known_hosts": "/etc/daemon/autonomy/<PINNED_HOST_KEYS_FILE>",
+    "timers": [],
+    "services": []
+  }
+]
