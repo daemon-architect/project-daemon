@@ -1,0 +1,59 @@
+{
+  "maintenance_hold": true,
+  "maintenance_reason": "Bootstrap acceptance incomplete; do not enable installations before site acceptance",
+  "forge_address": "<FORGE_MANAGEMENT_ADDRESS>",
+  "monitor_address": "<MON_MANAGEMENT_ADDRESS>",
+  "hosts": [
+    {
+      "name": "Enterprise core rollout",
+      "role": "core",
+      "units": [
+        "daemon-enterprise-update-cycle.timer"
+      ],
+      "receipts": {
+        "rollout": "/opt/daemon/state/phoenix/enterprise-update-automation-current.json"
+      },
+      "address": ""
+    },
+    {
+      "name": "Plex",
+      "role": "plex",
+      "vmid": 529,
+      "units": [
+        "daemon-enterprise-security-update.timer",
+        "daemon-plex-stable-update.timer"
+      ],
+      "receipts": {
+        "os": "/var/lib/daemon/enterprise-updates/latest.json",
+        "plex": "/var/lib/daemon/plex-stable-update/current.json"
+      },
+      "address": "<PLEX_MANAGEMENT_ADDRESS>"
+    },
+    {
+      "name": "Media Ops",
+      "role": "media",
+      "vmid": 531,
+      "units": [
+        "daemon-enterprise-security-update.timer",
+        "daemon-seerr-auto-update.timer"
+      ],
+      "receipts": {
+        "os": "/var/lib/daemon/enterprise-updates/latest.json",
+        "seerr": "/var/lib/daemon/seerr-auto-update/current.json"
+      },
+      "address": "<MEDIA_OPS_MANAGEMENT_ADDRESS>"
+    },
+    {
+      "name": "Media Download",
+      "role": "download",
+      "vmid": 532,
+      "units": [
+        "daemon-enterprise-security-update.timer"
+      ],
+      "receipts": {
+        "os": "/var/lib/daemon/enterprise-updates/latest.json"
+      },
+      "address": "<MEDIA_DOWNLOAD_MANAGEMENT_ADDRESS>"
+    }
+  ]
+}

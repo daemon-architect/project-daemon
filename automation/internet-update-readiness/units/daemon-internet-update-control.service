@@ -1,0 +1,9 @@
+[Unit]
+Description=Enterprise update readiness, advisory and receipt collection
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-internet-update-control
+UMask=0077
+TimeoutStartSec=5min
+Nice=10

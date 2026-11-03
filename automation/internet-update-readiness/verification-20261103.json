@@ -1,0 +1,139 @@
+{
+  "observed_date": "2026-11-03 UTC",
+  "scope": "Bounded deployed scan safety and legacy migration-hold release; not a full updater transaction or isolated whole-environment rebuild.",
+  "record_id": "E306",
+  "release": {
+    "observed_at": 1793670923.53107,
+    "state": "legacy_migration_hold_released",
+    "released": true,
+    "gates": {
+      "controller_source_verified": true,
+      "migration_current": true,
+      "production_encrypted_accepted": true,
+      "scheduled_recovery_passed": true,
+      "postboot_accepted": true,
+      "host_boot_and_cohort_verified": true,
+      "core_recovery_verified": true,
+      "media_backups_verified": true,
+      "guardian_current": true,
+      "critical_dependencies_healthy": true,
+      "workflow_healthy": true,
+      "functional_checks_healthy": true,
+      "hypervisor_not_held": true,
+      "installation_overrides_absent": true,
+      "managed_scope_unchanged": true,
+      "plex_scan_gate_verified": true
+    },
+    "changed_keys": [
+      "maintenance_hold",
+      "maintenance_reason"
+    ],
+    "manual_appliance_updates_unchanged": true,
+    "installation_forced": false
+  },
+  "plex_scan_deployment": {
+    "name": "PLEX-01",
+    "available": true,
+    "observed_at": 1793670374.2560754,
+    "state": "deployed_verified",
+    "issues": [],
+    "source_sha256": "00eeea8f6c2328ea00eb16e3715f9f950481a7de259115a8ca978417eb8733e1",
+    "native_benign_scan_passed": true,
+    "incomplete_scan_alerts_enabled": true,
+    "timer_restored": true,
+    "application_restarted": false,
+    "updater_main_executed": false
+  },
+  "update_permits": {
+    "state": "ready",
+    "maintenance_hold": false,
+    "recovery_verified": true,
+    "hosts": [
+      {
+        "name": "Enterprise core rollout",
+        "permit": true,
+        "state": "ready",
+        "backup_gate_passed": true
+      },
+      {
+        "name": "Plex",
+        "permit": true,
+        "state": "ready",
+        "backup_gate_passed": true
+      },
+      {
+        "name": "Media Ops",
+        "permit": true,
+        "state": "ready",
+        "backup_gate_passed": true
+      },
+      {
+        "name": "Media Download",
+        "permit": true,
+        "state": "ready",
+        "backup_gate_passed": true
+      }
+    ],
+    "policy": {
+      "automatic_reboot": false,
+      "appliance_auto_updates": false
+    },
+    "observed_at": 1793670923.634773,
+    "issue_count": 0
+  },
+  "integrity_baselines": "Three original baseline hashes measured unchanged; original dated AIDE reports reused for current attribution. No baseline acceptance or malware-absence claim.",
+  "integrity_remaining": "Unowned/native-updater removal and configuration provenance require file-level review.",
+  "actual_deployed_ui": {
+    "observed_at": 1793672479.7894986,
+    "record_id": "E306",
+    "views": [
+      {
+        "width": 1440,
+        "owner_count": 4,
+        "all_owner_names_visible": true,
+        "all_owners_ready": true,
+        "live_readiness_not_stale": true,
+        "updates_overflow": false,
+        "record_visible": true,
+        "scan_fix_visible": true,
+        "hold_release_visible": true,
+        "integrity_limits_visible": true,
+        "overall_in_progress": true,
+        "records_overflow": false,
+        "javascript_error_count": 0
+      },
+      {
+        "width": 390,
+        "owner_count": 4,
+        "all_owner_names_visible": true,
+        "all_owners_ready": true,
+        "live_readiness_not_stale": true,
+        "updates_overflow": false,
+        "record_visible": true,
+        "scan_fix_visible": true,
+        "hold_release_visible": true,
+        "integrity_limits_visible": true,
+        "overall_in_progress": true,
+        "records_overflow": false,
+        "javascript_error_count": 0
+      }
+    ],
+    "scope": "Actual deployed Updates and Records at desktop/mobile widths. GET/login only. No screenshots or runtime addresses/identities exported; TLS acceptance separately established in E305."
+  },
+  "regression_tests_expected": 30,
+  "clean_environment_acceptance": false,
+  "installer_already_installed_check": {
+    "name": "PLEX-01",
+    "available": true,
+    "observed_at": 1793672666.0549674,
+    "state": "verified",
+    "issues": [],
+    "installer_check": {
+      "eligible": true,
+      "installed": true,
+      "changed": false
+    },
+    "application_restarted": false,
+    "updater_main_executed": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-11-03 UTC",
+  "source_files": {
+    "plex_update.py": "00eeea8f6c2328ea00eb16e3715f9f950481a7de259115a8ca978417eb8733e1",
+    "coordinator.py": "8ff654a98ef59f049d9935ea3df98ad363f5a486d855f0fd4b8d76b75a6c5691",
+    "update_hold_policy.py": "dfbae403a4b07571778f305697854079130aa562f882a1a0501173fd275c9871",
+    "hold_release_policy.py": "d41b695ba22383a8a88403fe8bfcf695f6be9391832600f6a671e26f035c4780",
+    "release_verified_migration_hold.py": "81c77d97dc7cff8b6552a7044d558819fa63b3f7660a80ffd8d47ca88ca30a58",
+    "install_plex_scan_gate.py": "e88547d3f14970decf1ada93625fde224077c4f8b7abc080f636334a01232c77",
+    "test_update_artifact_scan.py": "820e894d0150f0c806466a14063e6b584bd17a4c8bc831de731b3bc651cc940e",
+    "test_hold_release_policy.py": "ca784226d7c1aa7d303dffb13781b198a385c210f5023bc69437bae77f2d0932",
+    "test_source_consistency.py": "f38c65b0da5b070b714a297ba5d34e3ab38961eacfc3ff1979b956a48f9c2a3a"
+  },
+  "verified_native": {
+    "/usr/local/sbin/daemon-plex-stable-update": "00eeea8f6c2328ea00eb16e3715f9f950481a7de259115a8ca978417eb8733e1",
+    "/usr/local/sbin/daemon-internet-update-control": "8ff654a98ef59f049d9935ea3df98ad363f5a486d855f0fd4b8d76b75a6c5691"
+  },
+  "dependencies": {
+    "transport": "implementations/maintenance/environment-update-restart/transport.py",
+    "transport_sha256": "23f6ec6497c00f9d5c180855afdca64772bc601cd5e3de8e53be282a5eb21c40",
+    "policy": "private separately provisioned, root-only",
+    "os": "Existing Debian controller; Rocky Linux 9 x86_64 Plex; Python >=3.11, recorded media Python 3.12",
+    "external": "Existing signed vendor repository, ClamAV definitions, real completed backup/recovery providers, pinned SSH, existing native update workers and current Phoenix build"
+  },
+  "acceptance": {
+    "deployed_plex_worker": true,
+    "complete_native_benign_scan": true,
+    "legacy_hold_release": true,
+    "actual_phoenix_updates_records": true,
+    "new_installer_already_installed_check": true,
+    "full_updater_transaction_for_this_change": false,
+    "isolated_full_environment_rebuild": false
+  }
+}

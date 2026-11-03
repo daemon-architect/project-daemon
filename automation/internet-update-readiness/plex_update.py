@@ -14,6 +14,33 @@ def sessions():
  token=E.parse(p).getroot().get('PlexOnlineToken');assert token,'Missing local authentication'
  req=urllib.request.Request('http://127.0.0.1:32400/status/sessions',headers={'X-Plex-Token':token})
  with urllib.request.urlopen(req,timeout=10) as r:return int(E.fromstring(r.read()).get('size','-1'))
+class ScanRejected(RuntimeError):pass
+MAX_ARTIFACT_BYTES=384*1024**2
+def scan_update_artifact(scanner,path,runner=run):
+ """Require an explicit complete clean result for the same protected artifact."""
+ import hashlib,stat
+ def identity(s):return s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns
+ def inspect():
+  try:
+   s=path.lstat()
+   if not stat.S_ISREG(s.st_mode) or s.st_uid!=os.geteuid() or s.st_mode&0o022 or s.st_nlink!=1:raise ScanRejected('Update artifact ownership or type is unsafe')
+   if not 0<s.st_size<=MAX_ARTIFACT_BYTES:raise ScanRejected('Update artifact exceeds the complete-scan file limit')
+   fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+   with os.fdopen(fd,'rb') as stream:
+    before=os.fstat(stream.fileno());digest=hashlib.file_digest(stream,'sha256').hexdigest();after=os.fstat(stream.fileno())
+   if identity(s)!=identity(before) or identity(before)!=identity(after) or identity(after)!=identity(path.lstat()):raise ScanRejected('Update artifact changed while it was inspected')
+   return identity(s),digest
+  except OSError:raise ScanRejected('Update artifact could not be completely inspected') from None
+ before,digest=inspect()
+ args=[scanner,'--alert-exceeds-max=yes','--alert-encrypted=yes','--max-filesize=384M','--max-scansize=2048M','--max-files=20000','--max-recursion=32','--max-scantime=300000','--no-summary',str(path)]
+ try:result=runner(args,timeout=360)
+ except (OSError,subprocess.TimeoutExpired):raise ScanRejected('Antivirus scan failed or timed out') from None
+ text=result.stdout+'\n'+result.stderr
+ if result.returncode!=0 or re.search(r'(?i)\b(?:warning|error|found|skipped)\b|Heuristics\.Limits\.Exceeded',text) or not result.stdout.strip().endswith(': OK'):raise ScanRejected('Antivirus scan did not establish a complete clean result')
+ after,new_digest=inspect()
+ if after!=before or new_digest!=digest:raise ScanRejected('Update artifact changed during its antivirus scan')
+ return {'state':'passed','complete_clean_result':True,'sha256':digest,'bytes':before[2],'limit_alerts_enabled':True,'encrypted_archive_alerts_enabled':True}
+
 def main():
  ROOT.mkdir(mode=0o700,parents=True,exist_ok=True)
  with (ROOT/'lock').open('a') as lock:
@@ -51,7 +78,7 @@ def main():
    if not scanner:hold('Downloaded package retained; malware scanner unavailable');return
    databases=[p for p in pathlib.Path('/var/lib/clamav').glob('daily.*') if p.suffix in ['.cld','.cvd']]
    if not databases or time.time()-max(p.stat().st_mtime for p in databases)>48*3600:hold('Malware signatures older than 48 hours');return
-   q=run([scanner,'--no-summary',str(rpms[0])],600);assert q.returncode==0,'Malware check failed or could not complete'
+   state['artifact_scan']=scan_update_artifact(scanner,rpms[0]);save()
    if run(['/usr/local/sbin/daemon-update-permit']).returncode or sessions()!=0:hold('Gate changed before installation');return
    # Existing verified VM recovery is required by the permit issuer. Preserve local preferences too.
    prefs=pathlib.Path('/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Preferences.xml')
@@ -69,5 +96,5 @@ def main():
    assert sessions()>=0,'Authenticated service health failed'
    state.update(state='updated',running_version=observed,completed_at=time.time(),reason='Signed official release and authenticated API verified');save()
   except Exception as e:
-   state.update(state='failed',reason='Update check or verification failed; inspect protected local logs',error_type=type(e).__name__);save();raise
+   state.update(state='failed',reason=str(e) if isinstance(e,ScanRejected) else 'Update check or verification failed; inspect protected local logs',error_type=type(e).__name__);save();raise
 if __name__=='__main__':main()

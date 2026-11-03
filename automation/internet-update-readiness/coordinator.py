@@ -1,6 +1,8 @@
 #!/usr/bin/python3
 """Observe update owners and issue short-lived permits; never change appliance firmware."""
-import fcntl,json,os,pathlib,shlex,subprocess,time,urllib.request
+import fcntl,json,os,pathlib,shlex,subprocess,time,urllib.request,sys
+sys.path.insert(0,'/usr/local/lib/daemon')
+from update_hold_policy import installation_policy
 BASE=pathlib.Path('/var/lib/daemon/internet-updates')
 STATE=pathlib.Path('/opt/daemon/state/phoenix')
 REMOTE=r'''import pathlib,json,subprocess,sys,time
@@ -21,9 +23,16 @@ for label,name in v['receipts'].items():
  else:r['receipts'][label]={'state':'missing'}
 import shutil
 r['plex_scanner_available']=bool(shutil.which('clamscan'))
+if v.get('live_reboot'):
+ sys.path.insert(0,'/usr/local/libexec');import daemon_reboot_status;r['reboot_status']=daemon_reboot_status.collect()
 print(json.dumps(r))
 '''
 def atomic(p,data,mode=0o600):
+ if pathlib.Path(p).name=='security-improvements-current.json':
+  try:
+   data['hypervisor_updates']=json.loads(pathlib.Path('/opt/daemon/state/phoenix/hypervisor-updates-current.json').read_text())
+  except (OSError,ValueError):
+   data['hypervisor_updates']={'observed_at':0,'hosts':[],'cycle':{'state':'unavailable'}}
  p.parent.mkdir(parents=True,exist_ok=True);t=p.with_suffix('.pending');t.write_text(json.dumps(data,indent=2));t.chmod(mode);t.replace(p)
 def remote(addr,code,timeout=35):
  a=['ssh','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=8','root@'+addr,'python3 -c '+shlex.quote(code)] if addr else ['python3','-c',code]
@@ -39,7 +48,18 @@ def main():
   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
   cfg=json.loads(pathlib.Path('/etc/daemon/internet-update-policy.json').read_text());now=time.time()
   out={'available':True,'observed_at':now,'state':'checking','hosts':[],'advisories':[],'policy':{'check_interval_minutes':15,'plex_interval_hours':6,'automatic_reboot':False,'appliance_auto_updates':False},'issues':[]}
-  held=cfg.get('maintenance_hold',True);reason='Encryption migration maintenance hold' if held else 'Recovery validation pending'
+  installation=installation_policy(cfg,'/var/lib/daemon/environment-restart-20261027/schedule-holds')
+  held=installation['held'];out['installation_holds']=installation['installation_holds']
+  hold_reason='Maintenance hold; current recovery acceptance needs verification'
+  try:
+   migration=json.loads((STATE/'caladan-network-current.json').read_text());verification=migration.get('migration',{}).get('verification',{})
+   if 0<=now-migration.get('observed_at',0)<=180 and verification.get('phase')=='production_recovery':
+    scheduled=verification.get('scheduled_recovery',{});out['scheduled_recovery']=scheduled
+    hold_reason='Encryption complete; first scheduled recovery verification pending' if scheduled.get('state')=='WAITING_FIRST_WINDOW' else 'Encryption complete; scheduled recovery verification failed' if scheduled.get('state')=='FAIL' else 'Encryption complete; installation maintenance hold still requires release'
+  except Exception:pass
+  if installation['installation_holds']:hold_reason=installation['reason']
+  out['hold_reason']=hold_reason if held else None
+  reason=hold_reason if held else 'Recovery validation pending'
   recovery=False
   try:
    code="import json,pathlib; b=pathlib.Path('/var/lib/daemon/off-arrakis-recovery'); s=(b/'latest').resolve(); m=json.loads((s/'manifest.json').read_text()); d=json.loads(pathlib.Path('/var/lib/daemon/caladan-replica/current.json').read_text()); d.update(source_completed_at=m['completed_at'],latest_set=s.name); print(json.dumps(d))"
@@ -47,7 +67,7 @@ def main():
   except Exception:pass
   out['recovery_verified']=recovery;out['maintenance_hold']=held
   if not recovery:out['issues'].append('Verified recovery gate is not satisfied; automatic installations are held.')
-  if held:out['issues'].append('Encryption migration hold is active; observations continue, disruptive updates wait.')
+  if held:out['issues'].append(hold_reason+'. Checks continue; installations remain held.')
   permitted=recovery and not held
   reason='Verified recovery; no maintenance hold' if permitted else reason if held else 'Recovery validation unavailable or failed'
   media_recovery={}
@@ -70,17 +90,41 @@ print(json.dumps(out))"""
    item={'name':h['name'],'role':h['role']}
    host_recovery=recovery if h['role']=='core' else media_recovery.get(str(h.get('vmid')),False)
    host_permitted=host_recovery and not held
-   host_reason='Encryption migration maintenance hold' if held else 'Recent completed backup evidence unavailable' if not host_recovery else 'Recovery gates passed'
+   host_reason=hold_reason if held else 'Recent completed backup evidence unavailable' if not host_recovery else 'Recovery gates passed'
    item['backup_gate_passed']=host_recovery
    try:
-    item.update(remote(h.get('address'),REMOTE.replace('INPUT',repr(json.dumps({'allowed':host_permitted,'reason':host_reason,'units':h['units'],'receipts':h['receipts']})))))
+    item.update(remote(h.get('address'),REMOTE.replace('INPUT',repr(json.dumps({'allowed':host_permitted,'reason':host_reason,'units':h['units'],'receipts':h['receipts'],'live_reboot':h['role']!='core'})))))
     item['state']='ready' if host_permitted else 'held'
     if any(v.get('ActiveState')!='active' for v in item['units'].values()):item['state']='attention';out['issues'].append(h['name']+': an update timer is not active.')
     if any(v.get('state',v.get('phase'))=='failed' for v in item['receipts'].values()):out['issues'].append(h['name']+': last update/check reported failure; inspect its receipt.')
-    if any(v.get('reboot_required') is True for v in item['receipts'].values()):out['issues'].append(h['name']+': reboot required; installed fixes may not be running.')
+    if item.get('reboot_status',{}).get('required') is True:out['issues'].append(h['name']+': reboot required; installed fixes may not be running.')
     if h['role']=='plex' and not item.get('plex_scanner_available'):out['issues'].append('Plex: package malware scanner unavailable; release installation cannot proceed.')
    except Exception:item.update(state='unavailable',reason='Host access failed; any earlier update permit expires within 25 minutes');out['issues'].append(h['name']+': current update state unavailable.')
+   if h['role']=='core':
+    try:
+     import sys
+     sys.path.insert(0,'/usr/local/libexec')
+     from daemon_core_reboot_evidence import collect
+     from daemon_activation_notice import activation_notice
+     evidence=collect(remote)
+     item['reboot_members']=evidence['members']
+     item.setdefault('receipts',{}).update(evidence['receipts'])
+     for member in evidence['members']:
+      notice=activation_notice(member)
+      if notice:out['issues'].append(notice)
+      if member.get('error'):out['issues'].append(member['name'].upper()+': current activation evidence unavailable.')
+    except Exception:out['issues'].append('Core member activation collector unavailable; do not infer healthy.')
    out['hosts'].append(item)
+  # Runtime activation is independent of installed-package version and reboot markers.
+  try:
+   import sys
+   sys.path.insert(0,'/usr/local/libexec')
+   import daemon_library_observer
+   activation=daemon_library_observer.observe(remote,cfg['forge_address'])
+   out['library_activation']=activation
+   out['issues'].extend(daemon_library_observer.notices(activation,time.time()))
+  except Exception:
+   out['issues'].append('Runtime library activation observation unavailable; no clean result inferred.')
   # Public vendor/advisory metadata only. Cached to avoid poll-time downloads.
   cache=BASE/'kev.json'
   try:
