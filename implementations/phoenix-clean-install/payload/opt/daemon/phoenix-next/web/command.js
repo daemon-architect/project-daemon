@@ -1,4 +1,14 @@
 import {functionalPanel,restorePanel,assuranceDetail} from './assurance.js?v=R69.12';
+function provenanceContext(c){
+ if(!c)return '';
+ const ca=c.certificate_retirement,p=c.publisher_layout;
+ let text='<div class="provenance-context"><p><strong>Package change evidence</strong></p>';
+ text+=ca?.state==='signed_package_retirement'?'<p><strong>Certificate package:</strong> '+esc(ca.retired_paths)+' retired paths explained by signed old/new packages and a completed native upgrade. All '+esc(ca.historical_pem_matches)+' original PEM hashes match the old signed source; '+esc(ca.associated_hash_aliases)+' alias names correspond to those certificates. Current trust packages verify. · '+esc(clock(ca.observed_at))+'</p>':'<p>Certificate retirement evidence needs review; no removal is automatically accepted.</p>';
+ if(p?.state==='native_update_layout_consistent')text+='<p><strong>Prowlarr update layout:</strong> '+esc(p.runtime_matches)+' installed runtime files match the verified publisher bundle. The '+esc(p.updater_missing)+' absent updater files are consistent with this release’s built-in updater: upstream source moves the updater out before mirroring the application. The ordered local update log records successful completion. · '+esc(clock(p.observed_at))+' · Reference '+esc(clock(p.reference_observed_at))+'</p>';
+ else if(p?.state!=='not_applicable')text+='<p>Prowlarr layout evidence needs review; runtime or updater differences remain unresolved.</p>';
+ return text+'<p>Original AIDE findings remain visible. These checks do not accept a baseline, establish the exact historical actor, prove malware absence or restore retired trust roots. Historical alias targets were not captured.</p></div>';
+}
+
 function nativeIntegrityValidation(v){
  if(v?.available!==true)return '<p>Native integrity validation is unavailable; no clean result is inferred.</p>';
  const c=v.categories,m=v.metadata,checks=Array.isArray(v.checks)?v.checks:[];
@@ -6,7 +16,7 @@ function nativeIntegrityValidation(v){
  if(!c||!m||!fields.every(k=>Number.isInteger(c[k])&&c[k]>=0))return '<p>Native integrity validation is incomplete; review the collector.</p>';
  const labels={selinux:'SELinux',nginx:'nginx configuration',accounts:'Account databases',groups:'Group database'},states={pass:'Passed',warning:'Warning',fail:'Failed',unavailable:'Unavailable',not_applicable:'Not installed',observer_required:'Awaiting management check'};
  const lines=checks.map(r=>'<li>'+esc(labels[r.id]||'Unknown check')+': '+esc(states[r.state]||'Unknown')+(r.id==='accounts'&&r.state==='warning'?' · '+esc(r.warning_count)+' missing-home warning(s)':'')+(r.observed_at?' · '+esc(clock(r.observed_at)):'')+'</li>').join('');
- return '<div class="integrity-validation-summary"><p><strong>Current native checks</strong> · '+esc(clock(v.observed_at))+'</p><ul>'+lines+'</ul><p><strong>File evidence:</strong> '+esc(c.package_matches)+' match the installed RPM database; '+esc(c.package_configuration_differences)+' configuration differences; '+esc(c.generated_policy_differences+c.generated_conversion_cache_differences)+' differences at generated policy/cache paths; '+esc(c.other_package_differences)+' other package-content differences.</p><p><strong>Permissions:</strong> '+esc(m.world_writable_regular_files)+' world-writable regular files; '+esc(m.unowned_privileged_regular_files)+' files without a unique RPM owner with privileged modes; '+esc(m.unowned_capability_files)+' files without a unique RPM owner with capabilities.</p><p><strong>Without a unique RPM owner:</strong> '+esc(c.unowned_present)+' present paths and '+esc(c.unowned_missing)+' missing paths. No files were removed by this check.</p><p>Baseline unchanged. Configuration checks and generated-file labels do not establish change authorization, third-party code origin or a malware-free system.</p></div>';
+ return provenanceContext(v.provenance_context)+'<div class="integrity-validation-summary"><p><strong>Current native checks</strong> · '+esc(clock(v.observed_at))+'</p><ul>'+lines+'</ul><p><strong>File evidence:</strong> '+esc(c.package_matches)+' match the installed RPM database; '+esc(c.package_configuration_differences)+' configuration differences; '+esc(c.generated_policy_differences+c.generated_conversion_cache_differences)+' differences at generated policy/cache paths; '+esc(c.other_package_differences)+' other package-content differences.</p><p><strong>Permissions:</strong> '+esc(m.world_writable_regular_files)+' world-writable regular files; '+esc(m.unowned_privileged_regular_files)+' files without a unique RPM owner with privileged modes; '+esc(m.unowned_capability_files)+' files without a unique RPM owner with capabilities.</p><p><strong>Without a unique RPM owner:</strong> '+esc(c.unowned_present)+' present paths and '+esc(c.unowned_missing)+' missing paths. No files were removed by this check.</p><p>Baseline unchanged. Configuration checks and generated-file labels do not establish change authorization, third-party code origin or a malware-free system.</p></div>';
 }
 
 
@@ -1351,7 +1361,7 @@ function command(){return commandWithoutUpdateSummary();}
 
 const queueStatuses={open:'Backlog',next:'Next',in_progress:'In progress',deferred:'Deferred',completed:'Completed',cancelled:'Cancelled'};
 let queueFilter='active',queuePage=0;
-const PHOENIX_UI_VERSION='R69.12';
+const PHOENIX_UI_VERSION='R69.13';
 function phoenixReleaseLine(snapshot){
  let text='<p class="count">Phoenix Version '+esc(PHOENIX_UI_VERSION);
  if(snapshot&&typeof snapshot.version==='string'){

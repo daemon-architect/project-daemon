@@ -1,0 +1,65 @@
+{
+  "release": "Prowlarr v2.7.0.5723",
+  "engine": {
+    "name": "MEDIA-OPS-01",
+    "available": true,
+    "observed_at": 1793715534.5513842,
+    "state": "observed",
+    "issues": [],
+    "release_version": "2.7.0.5723",
+    "path": "src/NzbDrone.Update/UpdateEngine/InstallUpdateService.cs",
+    "git_blob_sha": "5ea53453b6c83858b47975b51dc6d3217e77d1c3",
+    "source_sha256": "bfa5e3ea977c2406c674b3ee3caae3e9a8f0296a29a2172a032ebfaba46313ef",
+    "matches_cached_release_tree": true,
+    "official_blob_url": "https://api.github.com/repos/Prowlarr/Prowlarr/git/blobs/5ea53453b6c83858b47975b51dc6d3217e77d1c3"
+  },
+  "supporting": {
+    "name": "MEDIA-OPS-01",
+    "available": true,
+    "observed_at": 1793715839.761632,
+    "state": "observed",
+    "issues": [],
+    "sources": [
+      {
+        "path": "src/NzbDrone.Update/UpdateEngine/BackupAndRestore.cs",
+        "git_blob_sha": "8bfcada5eb457df3d597bc63410d915175426808",
+        "source_sha256": "c3a3f2b13c0ea1e66391cfec0ec557326ce38d93f4093ffefe59f12da0ebf609",
+        "official_blob_url": "https://api.github.com/repos/Prowlarr/Prowlarr/git/blobs/8bfcada5eb457df3d597bc63410d915175426808"
+      },
+      {
+        "path": "src/NzbDrone.Update/UpdateApp.cs",
+        "git_blob_sha": "ce4e926568fdd11f2d7a0ad6ed3543c3d4ef656a",
+        "source_sha256": "616285168c7879c3fd0a874bf47e0a37cfd01f9c62520365cbdd38f4335551b1",
+        "official_blob_url": "https://api.github.com/repos/Prowlarr/Prowlarr/git/blobs/ce4e926568fdd11f2d7a0ad6ed3543c3d4ef656a"
+      },
+      {
+        "path": "src/NzbDrone.Common/Disk/DiskTransferService.cs",
+        "git_blob_sha": "d3ab34bf9e9e2504f70cc4b65b8316eab7f417b9",
+        "source_sha256": "1079bbbcf5a77a8640fc7400ae9bbd6a4e9a97f4f003a1eb151cee3dc767b5a2",
+        "official_blob_url": "https://api.github.com/repos/Prowlarr/Prowlarr/git/blobs/d3ab34bf9e9e2504f70cc4b65b8316eab7f417b9"
+      }
+    ]
+  },
+  "scope": "Pinned official release source explains move-before-mirror behavior; local logs are supporting evidence, not a signed actor attestation.",
+  "preparation_and_paths": {
+    "name": "MEDIA-OPS-01",
+    "available": true,
+    "observed_at": 1793718269.1350784,
+    "state": "observed",
+    "issues": [],
+    "sources": [
+      {
+        "path": "src/NzbDrone.Core/Update/InstallUpdateService.cs",
+        "git_blob_sha": "793e1a8acf11199c3ee0d613056b6624ada9bfca",
+        "source_sha256": "0e1e14ed56c443103420dffbbeba363d2923bf5b90f44e52f58d56264138e20f",
+        "official_blob_url": "https://api.github.com/repos/Prowlarr/Prowlarr/git/blobs/793e1a8acf11199c3ee0d613056b6624ada9bfca"
+      },
+      {
+        "path": "src/NzbDrone.Common/Extensions/PathExtensions.cs",
+        "git_blob_sha": "30a467f2108060a0a71e9a020f71eb3c3676e5b1",
+        "source_sha256": "e58f368ff077c828f064a225bd89211029ecce206981972ba213314f96b722a9",
+        "official_blob_url": "https://api.github.com/repos/Prowlarr/Prowlarr/git/blobs/30a467f2108060a0a71e9a020f71eb3c3676e5b1"
+      }
+    ]
+  }
+}

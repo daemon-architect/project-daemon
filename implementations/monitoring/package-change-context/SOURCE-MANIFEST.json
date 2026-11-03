@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source_files": {
+    "fetch_ca_reference.py": "68132aea4b47196cf90a141a0a4fb2a0e5e7529e8db75b2380bd73f7d07ccd64",
+    "patch_context.py": "847f3699ec74887b3ae7e488e99690b386a641d0b65090d4f13a8aa7eab22e5d",
+    "install_context.py": "116da9d0c137d821a0770746dbe41a7275c0d570f9e5a97502d2660d404ed775",
+    "install_controller.py": "53b0b3c85e7a4f00499d8c3e555e211a484b294a292814f018ef5e51352dee68",
+    "integrity_triage.py": "9d7c08d556201438ddc5aa26589245b53ef8ff3f8e04101970371766ee547cb8",
+    "build_ca_reference.py": "f0bd236ca94cadbb74bd545a25e0dd3aef8a88e3f56e456da39d315e298fd113",
+    "test_provenance_context.py": "a33c99f96900d89f5d3bd9f1a30518f3f11e7dbe7ec79abd0944a701246bd965",
+    "context_forwarding.py": "1fcaa405ece809f9d22b6c841bbb011312aee6b83a325a20ee289b39c81e1a02",
+    "test_source_manifest.py": "dd12453c2691f94529ca1a5950d300ed2099551b82357663df63e24b38b2f071",
+    "ca-retirement-reference.json": "14dd14b4897040ccd3e5f4c42abe0144a060daea8fbf1912231ae3bd6fdbadb5",
+    "provenance_context.py": "574abcbeac9fbcaa8ab97ee5f077ac51a3856bf2a47ce3ca21bfcc657593e3fc",
+    "scan_ca_reference.py": "42af51a3d76c22bb6be331eeb64c704437100776d722ffeec5d6db9169336cc7",
+    "units/daemon-integrity-triage.timer": "ff4b842db39a38f36a095ce586006809e2bf2ea2da43ee248cf3b966242da149",
+    "units/daemon-integrity-triage.service": "26359e87756f5a3d290199e2a1dda36c7e33ffee9d29c53a57f54b615f631463"
+  },
+  "native_triage_before": "006eaf7f37bed93a386117b188b4975b244bd369265320798cdc8457a1029c63",
+  "native_triage_after": "9d7c08d556201438ddc5aa26589245b53ef8ff3f8e04101970371766ee547cb8",
+  "publisher_owner_sha256": "a2b4920fc2376b2fee3f2c829c351e706ed4bf8a00ff0147cb4dd4058465fd82",
+  "platform": "Media: Rocky Linux10.2 x86_64 Python3.12, rpm/rpmkeys/rpm2cpio, OpenSSL, SQLite, ClamAV. Controller: Debian13 Python3.13, existing Phoenix R69.12 base.",
+  "reconstruction_limit": "Component inputs and existing-owner installation accepted; isolated fresh component and whole-environment rebuild not exercised."
+}

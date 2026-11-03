@@ -1,0 +1,288 @@
+{
+  "observed_date": "2026-11-03 UTC",
+  "phoenix_record": "E309",
+  "ui_version": "R69.13",
+  "native_hosts": [
+    {
+      "name": "PLEX-01",
+      "available": true,
+      "observed_at": 1793717572.8242667,
+      "state": "observed",
+      "issues": [],
+      "context": {
+        "schema_version": 1,
+        "observed_at": 1793717532.8316095,
+        "baseline_accepted": false,
+        "certificate_retirement": {
+          "state": "signed_package_retirement",
+          "retired_paths": 175,
+          "historical_pem_matches": 35,
+          "associated_hash_aliases": 140,
+          "baseline_accepted": false,
+          "observed_at": 1793717533.0223475,
+          "current_trust_packages_verified": true,
+          "completed_upgrade_verified": true,
+          "original_baseline_unchanged": true
+        },
+        "publisher_layout": {
+          "state": "not_applicable",
+          "baseline_accepted": false
+        }
+      },
+      "triage_result": "Result=success\nExecMainStatus=0\nActiveState=inactive\n",
+      "timer": "NextElapseUSecRealtime=Wed 2026-11-04 06:21:17 UTC\nActiveState=active\nUnitFileState=enabled\n",
+      "baseline_hashes_unchanged": true,
+      "aide_entries_retained": 2635,
+      "source_report": "20261103T054256Z"
+    },
+    {
+      "name": "MEDIA-OPS-01",
+      "available": true,
+      "observed_at": 1793717572.8635805,
+      "state": "observed",
+      "issues": [],
+      "context": {
+        "schema_version": 1,
+        "observed_at": 1793717545.1464458,
+        "baseline_accepted": false,
+        "certificate_retirement": {
+          "state": "signed_package_retirement",
+          "retired_paths": 175,
+          "historical_pem_matches": 35,
+          "associated_hash_aliases": 140,
+          "baseline_accepted": false,
+          "observed_at": 1793717545.2582493,
+          "current_trust_packages_verified": true,
+          "completed_upgrade_verified": true,
+          "original_baseline_unchanged": true
+        },
+        "publisher_layout": {
+          "state": "native_update_layout_consistent",
+          "observed_at": 1793717550.0578024,
+          "reference_observed_at": 1793690421.8442783,
+          "update_log_modified_at": 1793145689.9135692,
+          "runtime_matches": 512,
+          "updater_missing": 242,
+          "baseline_accepted": false
+        }
+      },
+      "triage_result": "Result=success\nExecMainStatus=0\nActiveState=inactive\n",
+      "timer": "NextElapseUSecRealtime=Wed 2026-11-04 06:22:26 UTC\nActiveState=active\nUnitFileState=enabled\n",
+      "baseline_hashes_unchanged": true,
+      "aide_entries_retained": 8460,
+      "source_report": "20261103T053814Z"
+    },
+    {
+      "name": "MEDIA-DOWNLOAD-01",
+      "available": true,
+      "observed_at": 1793717571.2014012,
+      "state": "observed",
+      "issues": [],
+      "context": {
+        "schema_version": 1,
+        "observed_at": 1793717539.391464,
+        "baseline_accepted": false,
+        "certificate_retirement": {
+          "state": "signed_package_retirement",
+          "retired_paths": 175,
+          "historical_pem_matches": 35,
+          "associated_hash_aliases": 140,
+          "baseline_accepted": false,
+          "observed_at": 1793717539.5575898,
+          "current_trust_packages_verified": true,
+          "completed_upgrade_verified": true,
+          "original_baseline_unchanged": true
+        },
+        "publisher_layout": {
+          "state": "not_applicable",
+          "baseline_accepted": false
+        }
+      },
+      "triage_result": "Result=success\nExecMainStatus=0\nActiveState=inactive\n",
+      "timer": "NextElapseUSecRealtime=Wed 2026-11-04 06:22:15 UTC\nActiveState=active\nUnitFileState=enabled\n",
+      "baseline_hashes_unchanged": true,
+      "aide_entries_retained": 5101,
+      "source_report": "20261103T055011Z"
+    }
+  ],
+  "controller_source_hashes": {
+    "probe": {
+      "path": "/usr/local/lib/daemon/automation_probe.py",
+      "before": "7e51b7e9d69e1591bd3886e2e071ab7f99f53c946d032713bdc895f4297584e6",
+      "after": "c1fc5a0bd80a0a0f09a3c8f4b65f823610400e286b8d13c71600a309b0d07d0d"
+    },
+    "script": {
+      "path": "/opt/daemon/phoenix-next/web/command.js",
+      "before": "a3249f112ad7b849459c03a496e4d22e5811e00ca346d227e766b6a4c94df979",
+      "after": "465d84398295bc04d2aa248b62cc71ecb6a4e4206465980440ebd4ba378a5a95"
+    },
+    "index": {
+      "path": "/opt/daemon/phoenix-next/web/index.html",
+      "before": "ead9655b50637f10e6bbaede1254d3f57d5cf6fc053ae39d5ba674b4e7ec8dfa",
+      "after": "4e31ef4581f927e9a810e84f98da9b64ca1c356b626347f7edf9a4b76efe8cdd"
+    }
+  },
+  "actual_ui": {
+    "observed_at": 1793717789.1780822,
+    "record_id": "E309",
+    "views": [
+      {
+        "width": 1440,
+        "ui_version_visible": true,
+        "context_panels": 3,
+        "certificate_explanations": 3,
+        "layout_visible": true,
+        "workflow_pass_visible": true,
+        "original_findings_retained": true,
+        "coverage_overflow": false,
+        "focused_capture_taken": true,
+        "record_visible": true,
+        "record_has_current_evidence": true,
+        "overall_in_progress": true,
+        "records_overflow": false,
+        "javascript_errors": 0
+      },
+      {
+        "width": 390,
+        "ui_version_visible": true,
+        "context_panels": 3,
+        "certificate_explanations": 3,
+        "layout_visible": true,
+        "workflow_pass_visible": true,
+        "original_findings_retained": true,
+        "coverage_overflow": false,
+        "record_visible": true,
+        "record_has_current_evidence": true,
+        "overall_in_progress": true,
+        "records_overflow": false,
+        "javascript_errors": 0
+      }
+    ],
+    "scope": "Actual deployed Security Coverage and Records, desktop/mobile, read-only GET/login; focused capture includes only fixed provenance text/counts/dates. Browser TLS bypass is limited to capture and is not certificate validation."
+  },
+  "reference_packages": [
+    {
+      "version": "2025.2.80_v9.0.305-102.el10",
+      "bytes": 1002107,
+      "sha256": "fb3e6f93a2cc5b162f30e4641d937d58fa762ed482795da8ae21972b1f6a2193",
+      "trusted_distribution_signature_passed": true,
+      "exact_identity_passed": true,
+      "public_trust_source_present": true,
+      "listed_paths": 780,
+      "package_installed": false
+    },
+    {
+      "version": "2026.2.92_v9.0.319-100.3.el10_2",
+      "bytes": 1003474,
+      "sha256": "92645747b01d378de8db932103b444c80e16afb39852b628e345a4d9515b4ce6",
+      "trusted_distribution_signature_passed": true,
+      "exact_identity_passed": true,
+      "public_trust_source_present": true,
+      "listed_paths": 640,
+      "package_installed": false
+    }
+  ],
+  "complete_reference_scans": {
+    "old": {
+      "2025.2.80_v9.0.305-102.el10": {
+        "name": "MEDIA-OPS-01",
+        "available": true,
+        "observed_at": 1793716791.4432092,
+        "state": "complete_clean_scan_passed",
+        "issues": [],
+        "scan": {
+          "version": "2025.2.80_v9.0.305-102.el10",
+          "observed_at": 1793716791.4427168,
+          "definition_age_seconds": 29506.608581,
+          "state": "passed",
+          "complete_clean_result": true,
+          "sha256": "fb3e6f93a2cc5b162f30e4641d937d58fa762ed482795da8ae21972b1f6a2193",
+          "bytes": 1002107,
+          "limit_alerts_enabled": true,
+          "encrypted_archive_alerts_enabled": true
+        },
+        "package_installed": false
+      }
+    },
+    "current": {
+      "2026.2.92_v9.0.319-100.3.el10_2": {
+        "name": "MEDIA-OPS-01",
+        "available": true,
+        "observed_at": 1793716855.4493177,
+        "state": "complete_clean_scan_passed",
+        "issues": [],
+        "scan": {
+          "version": "2026.2.92_v9.0.319-100.3.el10_2",
+          "observed_at": 1793716855.4489284,
+          "definition_age_seconds": 29571.216409,
+          "state": "passed",
+          "complete_clean_result": true,
+          "sha256": "92645747b01d378de8db932103b444c80e16afb39852b628e345a4d9515b4ce6",
+          "bytes": 1003474,
+          "limit_alerts_enabled": true,
+          "encrypted_archive_alerts_enabled": true
+        },
+        "package_installed": false
+      }
+    }
+  },
+  "security_onion_window": {
+    "available": true,
+    "observed_at": 1793718331.8877146,
+    "window_start": 1793715401.9249954,
+    "current_target_events": {
+      "value": 18701,
+      "relation": "eq"
+    },
+    "latest_target_event_age_seconds": 7.284716367721558,
+    "alert_total": {
+      "value": 224,
+      "relation": "eq"
+    },
+    "returned": 224,
+    "complete_window": true,
+    "classifications": {
+      "known_management_ssh": 221,
+      "other_rules_requiring_attribution": 3
+    },
+    "malware_or_exploit_rule_ids": [],
+    "scope": "Read-only Security Onion window for the existing media operations host during official source/package reference collection. No address, payload or command line exported; no malware-absence certification."
+  },
+  "focused_tests": 30,
+  "isolated_component_rebuild_accepted": false,
+  "whole_environment_rebuild_accepted": false,
+  "baseline_acceptance": false,
+  "application_restart": false,
+  "final_live_health": {
+    "observed_at": 1793718300.6735256,
+    "controller_installer_check": {
+      "eligible": true,
+      "already_installed": true,
+      "changed": false
+    },
+    "workflow": {
+      "age_seconds": 71.37801361083984,
+      "failures": 0,
+      "unavailable": 0
+    },
+    "functional": {
+      "age_seconds": 118.190598487854,
+      "state": "healthy",
+      "passed": 39
+    }
+  },
+  "reference_derivation_final_source_exercised": true,
+  "boundary_alert_review": {
+    "rule": "Services/DMZ attempts Enterprise administration",
+    "matching_alerts": 3,
+    "exact_latest_probe_receipt_match": true,
+    "latest_probe_state": "consistent",
+    "positive_dns_control_passed": true,
+    "all_five_expected_denials_timed_out": true,
+    "all_three_zeek_flows_syn_only_zero_response_packets": true,
+    "successful_administration_observed": false,
+    "historical_probe_process_attribution": "Earlier two flows fit the existing cadence and fixed destinations; historical process identity not independently retained.",
+    "rule_suppressed": false,
+    "firewall_changed": false
+  }
+}

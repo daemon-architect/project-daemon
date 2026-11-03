@@ -37,3 +37,5 @@ jobs:
         run: python3 -B -m unittest discover -s implementations/monitoring/publisher-provenance/cached-review -p 'test_*.py' -v
       - name: Test guarded certificate delivery
         run: python3 -B -m unittest discover -s implementations/media-certificate-renewal -p 'test_*.py' -v
+      - name: Test recurring package change evidence
+        run: python3 -B -m unittest discover -s implementations/monitoring/package-change-context -p 'test_*.py' -v

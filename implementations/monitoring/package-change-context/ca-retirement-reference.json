@@ -1,0 +1,511 @@
+{
+  "complete_artifact_scans_passed": true,
+  "distribution_signatures_verified": true,
+  "historical_public_certificates": [
+    {
+      "certificate_sha256": "125609aa301da0a249b97a8239cb6a34216f44dcac9f3954b14292f2e8c8608f",
+      "pem_sha512": "018fd3cf2886fab9ac8da90c3dcf6ef061adb9421c0278191a3b1b147aabff7a6e8bfe01d365596e1dd3ec955fac400da2140275345b4c6d8c87858a7693592b",
+      "present_in_new_public_source": false,
+      "subject_hashes": [
+        "406c9bb1",
+        "dbff3a01"
+      ]
+    },
+    {
+      "certificate_sha256": "0376ab1d54c5f9803ce4b2e201a0ee7eef7b57b636e8a93c9b8d4860c96f5fa7",
+      "pem_sha512": "0a4f387ec572a6ec8ddb24832d0eba5b3971b27fe47f40bf895f4153089c8b64e2a3ba80a8ec43e8e7929a5b8cdb91cb27b9d3b6179d69b963addf5a26185f15",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "2b349938",
+        "e48193cf"
+      ]
+    },
+    {
+      "certificate_sha256": "945bbc825ea554f489d1fd51a73ddf2ea624ac7019a05205225c22a78ccfa8b4",
+      "pem_sha512": "0fc362a0cf8f2f2b00ccecf4b52eda18c7199dccf1072f7439d42245812438ba88a0e2eeae8ef79b557ad062b79fcb6e76d4698dd2236550ff1e5415f7decf70",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "9b5697b0",
+        "1ae85e5e"
+      ]
+    },
+    {
+      "certificate_sha256": "eaa962c4fa4a6bafebe415196d351ccd888d4f53f3fa8ae6d7c466a94e6042bb",
+      "pem_sha512": "149fbaaa04f28c4f122f30a3354237a7d93e79656831ad756b668db7b030cf1625bf6bfdeae33166dda5d4cab90880c7b3988e7bf34d465f83dda52f19848c1f",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "8d86cdd1",
+        "882de061"
+      ]
+    },
+    {
+      "certificate_sha256": "2ffb7f813bbbb3c89ab4e8162d0f16d71509a830cc9d73c262e5140875d1ad4a",
+      "pem_sha512": "14ff74012a1899d0d56112269db3e3931b378c8ce8ed664f910efc2654743fc4d078df6560a89aa6116dafb60c32c6c7443d880519810a1d56ebaed023ddb567",
+      "present_in_new_public_source": false,
+      "subject_hashes": [
+        "81f2d2b1",
+        "34d996fb"
+      ]
+    },
+    {
+      "certificate_sha256": "7431e5f4c3c1ce4690774f0b61e05440883ba9a01ed00ba6abd7806ed3b118cf",
+      "pem_sha512": "16afb0b729a8202a8b7ec9c07c64a41a44562e09826fcc305627e536da2485bf3b58229fbc27ec7a153b322a9796f377e7374ecece9e2f73552850362a5aaedb",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "244b5494",
+        "81b9768f"
+      ]
+    },
+    {
+      "certificate_sha256": "18f1fc7f205df8adddeb7fe007dd57e3af375a9c4d8d73546bf4f1fed1e18d35",
+      "pem_sha512": "21a98dbeb3500b71744a8c374c2c703d15fe7c875e91792be67532b41780a1f8abcc7a43d76ecc417593085b81c6a14ad68d86da565e278d993168c9a519a6fc",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "76faf6c0",
+        "9339512a"
+      ]
+    },
+    {
+      "certificate_sha256": "ffe943d793424b4f7c440c1c3d648d5363f34b82dc87aa7a9f118fc5dee101f1",
+      "pem_sha512": "2ae9743c5b909cfc070fcd315d2417d2d670856fb406a34a647f056f95e3fd43e0b6bfce3c78178be9135ff61b8b704452d2d29f9b1f6cb9954acb4612baf86c",
+      "present_in_new_public_source": false,
+      "subject_hashes": [
+        "4fd49c6c",
+        "e7dd1bc4"
+      ]
+    },
+    {
+      "certificate_sha256": "4200f5043ac8590ebb527d209ed1503029fbcbd41ca1b506ec27f15ade7dac69",
+      "pem_sha512": "3caf7c2010ecc09efc8c693940dae61669af0e1499df70972104ea879677e35c030258e507eafff17ec56cff775ca7bbc714ae9e04f7405945f333376b8d4cf7",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "b66938e9",
+        "bdacca6f"
+      ]
+    },
+    {
+      "certificate_sha256": "43df5774b03e7fef5fe40d931a7bedf1bb2e6b42738c4e6d3841103d3aa7f339",
+      "pem_sha512": "3e41b9e5307a407c8d6b5f494e0753b6e4427765ab24410f2a13f5d3ff324a0a66acd07539f296be5e11c926de5b0bec5e6fa0115d05b5a32f4fdb888f613cbb",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "02265526",
+        "455f1b52"
+      ]
+    },
+    {
+      "certificate_sha256": "e3b6a2db2ed7ce48842f7ac53241c7b71d54144bfb40c11f3f1d0b42f5eea12d",
+      "pem_sha512": "456efce7132a2ccb711f3cc77ad2cf5b7a14d8d9232788cca72576c2555af8015500d26f1ed1a948cb13851016fe6015ab57dd4d50e429b8b06f9f9a1c19acfb",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "e113c810",
+        "fde84897"
+      ]
+    },
+    {
+      "certificate_sha256": "3e9099b5015e8f486c00bcea9d111ee721faba355a89bcf1df69561e3dc6325c",
+      "pem_sha512": "4838ab45e8c66637810ad03b8fefd023ddf2234b4a976b47639d7521325fcf45ca3b37c2b11b8e282614aa139f1178d6d13f1f15f728c1ef0ea0fec55c1906d2",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "b1159c4c",
+        "69105f4f"
+      ]
+    },
+    {
+      "certificate_sha256": "0a81ec5a929777f145904af38d5d509f66b5e2c58fcdb531058b0e17f3f0b41b",
+      "pem_sha512": "485fd6fde44a2a314b6a7f85777213f114ab9ab4e56dd82f616d5f98bcf87877d4f2dd7812e3c7590602d31f4ca49a6102436c3314f88cc9d5fc1d7c63b87460",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "93bc0acc",
+        "86212b19"
+      ]
+    },
+    {
+      "certificate_sha256": "bc4d809b15189d78db3e1d8cf4f9726a795da1643ca5f1358e1ddb0edc0d7eb3",
+      "pem_sha512": "49592f80ebc1376e3125c3cc97df037b8c5b208fe243a67605bd42f585db92c5b2fe9710936c9889494ec0baecb67daaf3d2ff13ba80da86e7828e90c9b90f9c",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "4b718d9b",
+        "869fbf79"
+      ]
+    },
+    {
+      "certificate_sha256": "02bdf96e2a45dd9bf18fc7e1dbdf21a0379ba3c9c2610344cfd8d606fec1ed81",
+      "pem_sha512": "5c586a24574097213c75b4b5517f8e4f468958c33e2f651818ab0f76daf732f0cf080d0dd76dc0fa0f4d6674e5ddb528f9795369b41544142b6b649828716223",
+      "present_in_new_public_source": false,
+      "subject_hashes": [
+        "8312c4c1",
+        "8d10a21f"
+      ]
+    },
+    {
+      "certificate_sha256": "85a0dd7dd720adb7ff05f83d542b209dc7ff4528f7d677b18389fea5e5c49e86",
+      "pem_sha512": "6be3132e7b4527a960f52e9f8a5edcc4f6b7596b46563ea560c0f211ae43d8c56855a50593a40b7f5559dcc4560c719e660298f80ef72cbbd540482d9693eb05",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "d7e8dc79",
+        "7a819ef2"
+      ]
+    },
+    {
+      "certificate_sha256": "f356bea244b7a91eb35d53ca9ad7864ace018e2d35d5f8f96ddf68a6f41aa474",
+      "pem_sha512": "6dd3d1de42547d978513cc51461b6bdb8ee6bbc8042c54c886a69c095be4569efffa504cf5b5cec6d3910f1cbe2986d5f29e2a086eb25bd39a0718ee40209b89",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "e36a6752",
+        "b872f2b4"
+      ]
+    },
+    {
+      "certificate_sha256": "86a1ecba089c4a8d3bbe2734c612ba341d813e043cf9e8a862cd5c57a36bbe6b",
+      "pem_sha512": "875dc06b674d2f5ea40b733a4dd39cf0a138b84c7f607dcb745cfa8ce680fc70297fdf79664f87aff1b6fe28aa05fbda4cdc32a0b9d7d3254186f117903684d8",
+      "present_in_new_public_source": false,
+      "subject_hashes": [
+        "14bc7599",
+        "b74d2bd5"
+      ]
+    },
+    {
+      "certificate_sha256": "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73",
+      "pem_sha512": "88b3907e8f40f0633c39ec5180c3b52bb73c936efb62433ed7726eb482088ad141c2060d141d1a9a25a88c879d4ab504f665e93d9e466469dcc880b2ca816de5",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "f39fc864",
+        "cf701eeb"
+      ]
+    },
+    {
+      "certificate_sha256": "11437cda7bb45e41365f45b39a38986b0de00def348e0c7bb0873633800bc38b",
+      "pem_sha512": "91052316f1d5145c23e5086dfcb6d5b048a7dfa8f48bd1a786b25cb3c01d38468a087026890c79e74db65a981a6bcc2fb6c21b50e3405234c0affccac0ffb023",
+      "present_in_new_public_source": false,
+      "subject_hashes": [
+        "228f89db",
+        "595e996b"
+      ]
+    },
+    {
+      "certificate_sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+      "pem_sha512": "9367a52225dee68c4de2d3416938d61391e2de8a71e70d1ba8da5492bd1974c872c0abdf158b98adcce2916a43d15c3abaff05ac163bd0f1231cbf5d015bab6f",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "3513523f",
+        "399e7759"
+      ]
+    },
+    {
+      "certificate_sha256": "9a296a5182d1d451a2e37f439b74daafa267523329f90f9a0d2007c334e23c9a",
+      "pem_sha512": "9ea37bb1f81f24046394e993a86cdfb8e3e0fafb752f50dc756ed8e286e86f1891a88142839daefae8bf5881793916cf4d2dc425da85bba534025f84fd3a5d8c",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "fa5da96b",
+        "1ec40989"
+      ]
+    },
+    {
+      "certificate_sha256": "0c2cd63df7806fa399ede809116b575bf87989f06518f9808c860503178baf66",
+      "pem_sha512": "9eb0126e05168fe701ac13825e4a8604cf82e42dd7b00c39ca2a67c0853a3bde93062d8c789d372835339fd1a3653bf0371f3501af9952ac5108bae84760f634",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "40547a79",
+        "5a3f0ff8"
+      ]
+    },
+    {
+      "certificate_sha256": "bef256daf26e9c69bdec1602359798f3caf71821a03e018257c53c65617f3d4a",
+      "pem_sha512": "ad21723bcdd0cc8c05cfff706aef4d77055a29b6dfd2fae4c5b65da6125d17e50a518d8cd89481e163d326a9976928c46043bf4c3788e3209f490df37e5c0f0e",
+      "present_in_new_public_source": false,
+      "subject_hashes": [
+        "ba8887ce",
+        "068570d1"
+      ]
+    },
+    {
+      "certificate_sha256": "02ed0eb28c14da45165c566791700d6451d7fb56f0b2ab1d3b8eb070e56edff5",
+      "pem_sha512": "b356cb3d1e4e8bf20a7bb5ceb6a679a764afe3f790e8208354dc57a94a034a50ba472b63eba60efc3c1b23107d69b5f26537f6a276dc166c1223387b01d29c1f",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "106f3e4d",
+        "b3fb433b"
+      ]
+    },
+    {
+      "certificate_sha256": "73c176434f1bc6d5adf45b0e76e727287c8de57616c1e6e6141a2b2cbc7d8e4c",
+      "pem_sha512": "b3f4de2a0d85339e9285a5e9ba8a0324fc46a64f78c6f89288b6158f54ce2a2e9c2fefbf2e763e8943f66fd24742f2f9699cb845e8bbd907f4e9892fa594b4b0",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "6b99d060",
+        "bf64f35b"
+      ]
+    },
+    {
+      "certificate_sha256": "dd6936fe21f8f077c123a1a521c12224f72255b73e03a7260693e8a24b0fa389",
+      "pem_sha512": "ba565368e7e2875e0e17c1bf0c9b4129734d5d1ece9b1e371d512d79cf7c5274f7d9c9e6dc9f32712577d2945d482246775c614765990e035e67623433aa844a",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "5cd81ad7",
+        "63a2c897"
+      ]
+    },
+    {
+      "certificate_sha256": "97552015f5ddfc3c8788c006944555408894450084f100867086bc1a2bb58dc8",
+      "pem_sha512": "bf510f0c0c7ebaeca1cebaa67c2819a89ccfef120908722d6967af060ecf0cc80118e72eaeecb98b00e8444064d6563a57baab062f75ecf63d3c68d69dddcece",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "f249de83",
+        "edcbddb5"
+      ]
+    },
+    {
+      "certificate_sha256": "3f034bb5704d44b2d08545a02057de93ebf3905fce721acbc730c06ddaee904e",
+      "pem_sha512": "d6df524ebcf421d24a40031529852182586692ba2e6769b6f1e623ab331216ce8b4218bab8dc4388e3eb96ebf10c9a186d3d9856a92a2d1dad88e27ff9d0b59b",
+      "present_in_new_public_source": false,
+      "subject_hashes": [
+        "616816f6",
+        "5d139d02"
+      ]
+    },
+    {
+      "certificate_sha256": "c0a6f4dc63a24bfdcf54ef2a6a082a0a72de35803e2ff5ff527ae5d87206dfd5",
+      "pem_sha512": "e828f7f44074bf641013ffacfae3d47ebb5961da8ad477ab4e5a2586c33a9a32ba460ebdcebbf8b64b6a8846f72550c6923b34237bdb7fdf3582f59f26ac6a0f",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "ca6e4ad9",
+        "9d6523ce"
+      ]
+    },
+    {
+      "certificate_sha256": "bd71fdf6da97e4cf62d1647add2581b07d79adf8397eb4ecba9c5e8488821423",
+      "pem_sha512": "eaad6347cca7d3b09b21af323825a4f761ba65234fe4dfea480a20215ddae83fc5b117eeea4ccc1e6962b2afdbd88548d1e86834d00ef09d3c07558a26be30a9",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "9c8dfbd4",
+        "ccc52f49"
+      ]
+    },
+    {
+      "certificate_sha256": "55903859c8c0c3ebb8759ece4e2557225ff5758bbd38ebd48276601e1bd58097",
+      "pem_sha512": "edfda1487ab4f144fa32d3e4f00cdd2e7f426f8528c57f5fa1c873cc204bbe9ed481a1e84ee9f47b183d4a26a20550799e67514020166f90f00d6d8901b1917a",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "d887a5bb",
+        "9aef356c"
+      ]
+    },
+    {
+      "certificate_sha256": "8d25cd97229dbf70356bda4eb3cc734031e24cf00fafcfd32dc76eb5841c7ea8",
+      "pem_sha512": "f26c3f7c175edf374f3f23c461fcd1686190a14ddd3248db909f38f30dc58098260a3fc08a323868f4fc093066081fa9f6d60e915e9019154151457c93a660b1",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "626dceaf",
+        "c559d742"
+      ]
+    },
+    {
+      "certificate_sha256": "62dd0be9b9f50a163ea0f8e75c053b1eca57ea55c8688f647c6881f2c8357b95",
+      "pem_sha512": "f3dad9d7067084ee24b880979119c73fe5927244d34dabb6885d9cbf57a7a9aeed25987444b2f26cfe98d9a37e7dfaccef9d4f4df2bd739b16ec271ce873c259",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "4f316efb",
+        "3c860d51"
+      ]
+    },
+    {
+      "certificate_sha256": "70a73f7f376b60074248904534b11482d5bf0e698ecc498df52577ebf2e93b9a",
+      "pem_sha512": "fdaa5e2bbbd028fbca65642524687a1ecadaa641c8813022e0f7deeb450a3e43447fe2e8feec785efd39b5992b05acdf06ae25a85413e50f6fcd152b8e241761",
+      "present_in_new_public_source": true,
+      "subject_hashes": [
+        "b727005e",
+        "dbc54cab"
+      ]
+    }
+  ],
+  "limit": "Signed package path retirement and original PEM byte matching. Historical symlink targets and authorization are not established.",
+  "new_version": "2026.2.92_v9.0.319-100.3.el10_2",
+  "old_version": "2025.2.80_v9.0.305-102.el10",
+  "package_sha256": {
+    "2025.2.80_v9.0.305-102.el10": "fb3e6f93a2cc5b162f30e4641d937d58fa762ed482795da8ae21972b1f6a2193",
+    "2026.2.92_v9.0.319-100.3.el10_2": "92645747b01d378de8db932103b444c80e16afb39852b628e345a4d9515b4ce6"
+  },
+  "public_source_sha256": {
+    "2025.2.80_v9.0.305-102.el10": "02ad6e337e41b5e7bea51e6def6d97f608d244d4ec134856fe0324a375af6b59",
+    "2026.2.92_v9.0.319-100.3.el10_2": "6f87e66e3a23ea23ea49623e2268642088324d543b991f9574893e0f35eb839f"
+  },
+  "retired_paths": [
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/02265526.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/068570d1.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/106f3e4d.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/14bc7599.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/1ae85e5e.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/1ec40989.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/228f89db.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/244b5494.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/2b349938.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/34d996fb.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/3513523f.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/399e7759.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/3c860d51.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/40547a79.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/406c9bb1.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/455f1b52.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/4b718d9b.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/4f316efb.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/4fd49c6c.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/595e996b.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/5a3f0ff8.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/5cd81ad7.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/5d139d02.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/616816f6.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/626dceaf.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/63a2c897.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/69105f4f.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/6b99d060.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/76faf6c0.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/7a819ef2.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/81b9768f.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/81f2d2b1.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/8312c4c1.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/86212b19.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/869fbf79.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/882de061.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/8d10a21f.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/8d86cdd1.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/9339512a.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/93bc0acc.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/9aef356c.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/9b5697b0.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/9c8dfbd4.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/9d6523ce.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/AffirmTrust_Commercial.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/AffirmTrust_Networking.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/AffirmTrust_Premium.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/AffirmTrust_Premium_ECC.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/Atos_TrustedRoot_2011.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/COMODO_Certification_Authority.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/Certigna.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/CommScope_Public_Trust_ECC_Root-01.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/CommScope_Public_Trust_ECC_Root-02.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/CommScope_Public_Trust_RSA_Root-01.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/CommScope_Public_Trust_RSA_Root-02.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/DigiCert_Assured_ID_Root_CA.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/DigiCert_Global_Root_CA.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/DigiCert_High_Assurance_EV_Root_CA.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/Entrust_Root_Certification_Authority.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/Entrust_Root_Certification_Authority_-_EC1.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/Entrust_Root_Certification_Authority_-_G2.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/FIRMAPROFESIONAL_CA_ROOT-A_WEB.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/GLOBALTRUST_2020.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/GTS_Root_R2.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/QuoVadis_Root_CA_2.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/QuoVadis_Root_CA_3.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/SecureSign_Root_CA12.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/SecureTrust_CA.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/Secure_Global_CA.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/SwissSign_Gold_CA_-_G2.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/TeliaSonera_Root_CA_v1.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/Trustwave_Global_Certification_Authority.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/Trustwave_Global_ECC_P256_Certification_Authority.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/Trustwave_Global_ECC_P384_Certification_Authority.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/b1159c4c.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/b3fb433b.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/b66938e9.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/b727005e.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/b74d2bd5.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/b872f2b4.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/ba8887ce.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/bdacca6f.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/bf64f35b.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/c559d742.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/ca6e4ad9.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/ccc52f49.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/certSIGN_ROOT_CA.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/cf701eeb.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/d7e8dc79.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/d887a5bb.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/dbc54cab.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/dbff3a01.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/e113c810.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/e36a6752.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/e48193cf.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/e7dd1bc4.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/ePKI_Root_Certification_Authority.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/edcbddb5.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/emSign_ECC_Root_CA_-_C3.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/emSign_ECC_Root_CA_-_G3.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/emSign_Root_CA_-_C1.pem",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/f249de83.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/f39fc864.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/fa5da96b.0",
+    "/etc/pki/ca-trust/extracted/pem/directory-hash/fde84897.0",
+    "/etc/pki/tls/certs/02265526.0",
+    "/etc/pki/tls/certs/068570d1.0",
+    "/etc/pki/tls/certs/106f3e4d.0",
+    "/etc/pki/tls/certs/14bc7599.0",
+    "/etc/pki/tls/certs/1ae85e5e.0",
+    "/etc/pki/tls/certs/1ec40989.0",
+    "/etc/pki/tls/certs/228f89db.0",
+    "/etc/pki/tls/certs/244b5494.0",
+    "/etc/pki/tls/certs/2b349938.0",
+    "/etc/pki/tls/certs/34d996fb.0",
+    "/etc/pki/tls/certs/3513523f.0",
+    "/etc/pki/tls/certs/399e7759.0",
+    "/etc/pki/tls/certs/3c860d51.0",
+    "/etc/pki/tls/certs/40547a79.0",
+    "/etc/pki/tls/certs/406c9bb1.0",
+    "/etc/pki/tls/certs/455f1b52.0",
+    "/etc/pki/tls/certs/4b718d9b.0",
+    "/etc/pki/tls/certs/4f316efb.0",
+    "/etc/pki/tls/certs/4fd49c6c.0",
+    "/etc/pki/tls/certs/595e996b.0",
+    "/etc/pki/tls/certs/5a3f0ff8.0",
+    "/etc/pki/tls/certs/5cd81ad7.0",
+    "/etc/pki/tls/certs/5d139d02.0",
+    "/etc/pki/tls/certs/616816f6.0",
+    "/etc/pki/tls/certs/626dceaf.0",
+    "/etc/pki/tls/certs/63a2c897.0",
+    "/etc/pki/tls/certs/69105f4f.0",
+    "/etc/pki/tls/certs/6b99d060.0",
+    "/etc/pki/tls/certs/76faf6c0.0",
+    "/etc/pki/tls/certs/7a819ef2.0",
+    "/etc/pki/tls/certs/81b9768f.0",
+    "/etc/pki/tls/certs/81f2d2b1.0",
+    "/etc/pki/tls/certs/8312c4c1.0",
+    "/etc/pki/tls/certs/86212b19.0",
+    "/etc/pki/tls/certs/869fbf79.0",
+    "/etc/pki/tls/certs/882de061.0",
+    "/etc/pki/tls/certs/8d10a21f.0",
+    "/etc/pki/tls/certs/8d86cdd1.0",
+    "/etc/pki/tls/certs/9339512a.0",
+    "/etc/pki/tls/certs/93bc0acc.0",
+    "/etc/pki/tls/certs/9aef356c.0",
+    "/etc/pki/tls/certs/9b5697b0.0",
+    "/etc/pki/tls/certs/9c8dfbd4.0",
+    "/etc/pki/tls/certs/9d6523ce.0",
+    "/etc/pki/tls/certs/b1159c4c.0",
+    "/etc/pki/tls/certs/b3fb433b.0",
+    "/etc/pki/tls/certs/b66938e9.0",
+    "/etc/pki/tls/certs/b727005e.0",
+    "/etc/pki/tls/certs/b74d2bd5.0",
+    "/etc/pki/tls/certs/b872f2b4.0",
+    "/etc/pki/tls/certs/ba8887ce.0",
+    "/etc/pki/tls/certs/bdacca6f.0",
+    "/etc/pki/tls/certs/bf64f35b.0",
+    "/etc/pki/tls/certs/c559d742.0",
+    "/etc/pki/tls/certs/ca6e4ad9.0",
+    "/etc/pki/tls/certs/ccc52f49.0",
+    "/etc/pki/tls/certs/cf701eeb.0",
+    "/etc/pki/tls/certs/d7e8dc79.0",
+    "/etc/pki/tls/certs/d887a5bb.0",
+    "/etc/pki/tls/certs/dbc54cab.0",
+    "/etc/pki/tls/certs/dbff3a01.0",
+    "/etc/pki/tls/certs/e113c810.0",
+    "/etc/pki/tls/certs/e36a6752.0",
+    "/etc/pki/tls/certs/e48193cf.0",
+    "/etc/pki/tls/certs/e7dd1bc4.0",
+    "/etc/pki/tls/certs/edcbddb5.0",
+    "/etc/pki/tls/certs/f249de83.0",
+    "/etc/pki/tls/certs/f39fc864.0",
+    "/etc/pki/tls/certs/fa5da96b.0",
+    "/etc/pki/tls/certs/fde84897.0"
+  ],
+  "schema_version": 1,
+  "system_trust_changed": false
+}

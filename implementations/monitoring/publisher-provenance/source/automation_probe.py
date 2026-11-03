@@ -28,6 +28,32 @@ def evaluate(timers, services, failures):
         issues.append({'unit':unit,'kind':'security_finding' if integrity else ('security_gate' if gate else 'workflow_failure'),'reason':'Integrity differences require review; baseline unchanged' if integrity else ('Candidate rejected by dependency security audit; installed version unchanged' if gate else 'Scheduled service failed'),'exit_status':rc,'result':row.get('Result'),'last_exit':row.get('ExecMainExitTimestamp')})
     return issues
 
+"""Strict aggregate-only management boundary for native provenance context."""
+import math
+
+def provenance_context_evidence(value,now):
+ def stamp(n,age=36*3600):return type(n) in [int,float] and math.isfinite(n) and 0<=now-n<=age
+ try:
+  if not isinstance(value,dict) or value.get('schema_version')!=1 or value.get('baseline_accepted') is not False or not stamp(value.get('observed_at')):raise ValueError()
+  out={'available':True,'observed_at':value['observed_at'],'baseline_accepted':False}
+  for key in ['certificate_retirement','publisher_layout']:
+   row=value[key]
+   if not isinstance(row,dict) or row.get('baseline_accepted') is not False:raise ValueError()
+   state=row.get('state')
+   if state=='review_required':out[key]={'state':state};out['available']=False;continue
+   if state=='not_applicable' and key=='publisher_layout':out[key]={'state':state};continue
+   if not stamp(row.get('observed_at')):raise ValueError()
+   if key=='certificate_retirement':
+    counts={'retired_paths':175,'historical_pem_matches':35,'associated_hash_aliases':140}
+    if state!='signed_package_retirement' or any(type(row.get(k)) is not int or row[k]!=n for k,n in counts.items()) or any(row.get(k) is not True for k in ['current_trust_packages_verified','completed_upgrade_verified','original_baseline_unchanged']):raise ValueError()
+    out[key]={'state':state,'observed_at':row['observed_at'],**counts}
+   else:
+    counts={'runtime_matches':512,'updater_missing':242}
+    if state!='native_update_layout_consistent' or any(type(row.get(k)) is not int or row[k]!=n for k,n in counts.items()) or not stamp(row.get('reference_observed_at'),48*3600) or not stamp(row.get('update_log_modified_at'),10*365*86400):raise ValueError()
+    out[key]={'state':state,'observed_at':row['observed_at'],'reference_observed_at':row['reference_observed_at'],'update_log_modified_at':row['update_log_modified_at'],**counts}
+  return out
+ except (KeyError,TypeError,ValueError,OverflowError,AttributeError):return {'available':False}
+
 def native_integrity_evidence(value, observed, source, now):
     """Forward only bounded aggregate validation, never private paths or tool output."""
     try:
@@ -41,7 +67,7 @@ def native_integrity_evidence(value, observed, source, now):
         assert all(valid_count(n) for n in list(value['categories'].values())+list(value['metadata'].values())) and sum(value['categories'].values())==value['entries']
         rows=value['checks'];assert isinstance(rows,list) and len(rows)==4 and all(isinstance(r,dict) for r in rows) and {r['id'] for r in rows}==checks
         assert all(r['state'] in {'pass','warning','fail','unavailable','not_applicable','observer_required'} and valid_count(r['warning_count']) and (r['state'] not in {'not_applicable','observer_required'} or r['id']=='nginx') for r in rows)
-        return {'available':True,'observed_at':at,'entries':value['entries'],'categories':value['categories'],'metadata':value['metadata'],'checks':[{k:r[k] for k in ['id','state','warning_count']} for r in rows],'baseline_changed':False}
+        return {'available':True,'observed_at':at,'entries':value['entries'],'categories':value['categories'],'metadata':value['metadata'],'checks':[{k:r[k] for k in ['id','state','warning_count']} for r in rows],'baseline_changed':False,'provenance_context':provenance_context_evidence(value.get('provenance_context'),now)}
     except (KeyError,TypeError,ValueError,AssertionError,OverflowError):return {'available':False}
 
 def run_nginx_validation(args):
