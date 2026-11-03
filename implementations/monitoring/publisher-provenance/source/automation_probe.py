@@ -85,16 +85,26 @@ def complete_nginx_validation(evidence,run=run_nginx_validation):
 
 def native_integrity_findings(evidence):
     if not evidence.get('available'):return []
+    out=[]
+    if evidence.get('status')=='review_required' and type(evidence.get('entries')) is int and evidence['entries']>0 and evidence.get('baseline_changed') is False:
+        out.append({'unit':'daemon-aide-check.service','kind':'security_finding','reason':'Dated integrity differences still require review; baseline unchanged'})
     value=evidence.get('validation',{})
     if not value.get('available'):
-        return [{'unit':'daemon-integrity-triage.service','kind':'integrity_evidence','reason':'Native integrity validation missing, invalid or stale; no clean state inferred'}]
+        return out+[{'unit':'daemon-integrity-triage.service','kind':'integrity_evidence','reason':'Native integrity validation missing, invalid or stale; no clean state inferred'}]
     if value['metadata']['metadata_unavailable']:
-        return [{'unit':'daemon-integrity-triage.service','kind':'integrity_evidence','reason':'Some integrity metadata could not be inspected; review remains incomplete'}]
+        return out+[{'unit':'daemon-integrity-triage.service','kind':'integrity_evidence','reason':'Some integrity metadata could not be inspected; review remains incomplete'}]
     risks=sum(value['metadata'][key] for key in ['world_writable_regular_files','unowned_privileged_regular_files','unowned_capability_files','unexpected_missing_paths'])
     failed=any(row['state'] in ['fail','unavailable','observer_required'] for row in value['checks'])
     if risks or failed:
-        return [{'unit':'daemon-integrity-triage.service','kind':'security_finding','reason':'Native integrity checks report configuration or file-metadata risks; baseline unchanged'}]
-    return []
+        out.append({'unit':'daemon-integrity-triage.service','kind':'security_finding','reason':'Native integrity checks report configuration or file-metadata risks; baseline unchanged'})
+    return out
+
+def merge_integrity_findings(issues,evidence):
+    out=list(issues)
+    for finding in native_integrity_findings(evidence):
+        if not any(item.get('unit')==finding['unit'] and item.get('kind')==finding['kind'] for item in out if isinstance(item,dict)):
+            out.append(finding)
+    return out
 
 # Functions embedded into the existing read-only management probe.
 import math
@@ -251,7 +261,7 @@ def main():
     if 'daemon-integrity-triage.timer' in timers and not evidence.get('available'):
         issues.append({'unit':'daemon-integrity-triage.service','kind':'integrity_evidence','reason':'Integrity scan or attribution receipt missing, invalid or stale; baseline unchanged'})
     evidence=complete_nginx_validation(evidence)
-    issues.extend(native_integrity_findings(evidence))
+    issues=merge_integrity_findings(issues,evidence)
     recovery={}
     if 'daemon-application-recovery.timer' in timers:
         try:

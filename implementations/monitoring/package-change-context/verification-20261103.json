@@ -284,5 +284,13 @@
     "historical_probe_process_attribution": "Earlier two flows fit the existing cadence and fixed destinations; historical process identity not independently retained.",
     "rule_suppressed": false,
     "firewall_changed": false
+  },
+  "collector_source_reconciliation": {
+    "native_and_published_sha256": "c1fc5a0bd80a0a0f09a3c8f4b65f823610400e286b8d13c71600a309b0d07d0d",
+    "regression_tests": 5,
+    "component_tests_including_source": 36,
+    "distinct_publication_tests": 163,
+    "production_changed": false,
+    "scope": "Corrected the existing Git collector copy to retain the already-deployed dated-finding/deduplication safeguard. No claim of isolated rebuilding is added."
   }
 }
