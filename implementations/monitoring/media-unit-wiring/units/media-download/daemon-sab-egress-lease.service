@@ -1,0 +1,9 @@
+[Unit]
+Description=Fail-closed public egress lease for SABnzbd
+Before=daemon-sabnzbd.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-sab-egress-lease offline
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target

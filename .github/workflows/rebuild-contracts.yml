@@ -63,3 +63,5 @@ jobs:
         run: python3 -B -m unittest discover -s implementations/monitoring/host-liveness -p 'test_*.py' -v
       - name: Test restricted appliance observer reconstruction
         run: python3 -B -m unittest discover -s implementations/monitoring/cerberus-observer -p 'test_*.py' -v
+      - name: Test reviewed media unit staging
+        run: python3 -B -m unittest discover -s implementations/monitoring/media-unit-wiring -p 'test_*.py' -v

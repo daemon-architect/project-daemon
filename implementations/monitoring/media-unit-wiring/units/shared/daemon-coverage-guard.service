@@ -1,0 +1,18 @@
+[Unit]
+Description=Validated and rate-limited Wazuh collection recovery
+After=wazuh-agent.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-coverage-guard
+TimeoutStartSec=120
+UMask=0077
+Nice=10
+CPUQuota=20%
+MemoryMax=192M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/daemon/coverage-guard /var/ossec/etc /var/ossec/logs /var/ossec/queue /var/ossec/var /etc/systemd/system /run
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any

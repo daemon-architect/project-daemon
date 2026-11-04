@@ -1,0 +1,10 @@
+{
+  "schema": "daemon.media-unit-bindings.v1",
+  "roles": {
+    "plex": {},
+    "media-ops": {},
+    "media-download": {
+      "SITE_ADDRESS_1": "<SITE_ADDRESS_1>"
+    }
+  }
+}

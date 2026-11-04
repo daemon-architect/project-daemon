@@ -1,0 +1,25 @@
+[Unit]
+Description=Plex staging health and bounded worker recovery
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-staging-supervisor
+StateDirectory=daemon/staging-supervisor
+StateDirectoryMode=0700
+UMask=0077
+TimeoutStartSec=240
+Nice=15
+CPUQuota=25%
+MemoryMax=256M
+SupplementaryGroups=usenet-import media-store
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+CapabilityBoundingSet=
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/var/lib/daemon/staging-supervisor

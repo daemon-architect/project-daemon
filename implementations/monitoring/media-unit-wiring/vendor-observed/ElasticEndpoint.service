@@ -1,0 +1,12 @@
+[Unit]
+Description=ElasticEndpoint
+
+[Service]
+ExecStart=/opt/Elastic/Endpoint/elastic-endpoint run
+Restart=on-failure
+StartLimitInterval=600
+RestartSec=15
+StartLimitBurst=16
+
+[Install]
+WantedBy=runlevel2.target

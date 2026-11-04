@@ -1,0 +1,49 @@
+[Unit]
+Description=Seerr media request service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=seerr
+Group=seerr
+SupplementaryGroups=media
+WorkingDirectory=/opt/daemon-seerr/v3.5.0/app
+Environment=HOME=/var/lib/media-automation/seerr
+Environment=NODE_ENV=production
+Environment=CONFIG_DIRECTORY=/var/lib/media-automation/seerr
+Environment=HOST=127.0.0.1
+Environment=PORT=5055
+Environment=TZ=America/New_York
+Environment=NEXT_TELEMETRY_DISABLED=1
+ExecStart=/opt/daemon-seerr/v3.5.0/node /opt/daemon-seerr/v3.5.0/app/dist/index.js
+ExecStartPost=/usr/bin/bash -c 'for i in {1..45}; do /usr/bin/curl -fsS --max-time 2 -o /dev/null http://127.0.0.1:5055/api/v1/settings/public && exit 0; sleep 2; done; exit 1'
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=120
+TimeoutStopSec=45
+KillSignal=SIGTERM
+NoNewPrivileges=true
+CapabilityBoundingSet=
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/media-automation/seerr
+ProtectHome=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+ProtectHostname=true
+LockPersonality=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=2G
+CPUQuota=150%
+TasksMax=256
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

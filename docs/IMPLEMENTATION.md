@@ -1,5 +1,12 @@
 # Build & operate
 
+## November 4 media service wiring and integrity attribution
+
+[Actual role-specific unit/drop-in inputs, existing source links, protected bind schema, staging code/tests, exact commands/dependency/stop/rollback and native proof](../implementations/monitoring/media-unit-wiring/README.md) preserve 107 reviewed fragments represented in the retained integrity cohort. Thirty-one already matched recorded path/bytes. The rest are captured directly from the dated native state. All 101 site fragments staged into owned empty prefixes, matched current native bytes and passed systemd validation; six vendor-generated references remained excluded from staging. No service activation or production unit placement by the stager. This is component wiring with existing prerequisites, not whole-host/application rebuilding.
+
+The stale Seerr v3.5.0 service description was corrected while its actual v3.5.1 override and preexisting running process were preserved. All three current configuration validations pass; the original integrity findings and baselines remain. Exact source recovery narrows the review but does not establish every historical authorization. Remaining upstream/base/MON/current-browser/persistent-appliance/full-environment restore and unchanged seven-day/final acceptance remain in progress.
+
+
 ## November 4 bounded appliance observation
 
 [Actual command helper/template, source-pinned native CLI, fixed fixtures, exact rebuild/activation/stop/rollback inputs and deployed evidence](../implementations/monitoring/cerberus-observer/README.md) close the recovered observer's unbounded native-command gap. Three-second command deadlines, one-second group-kill grace, a fifteen-second command budget and 196608-byte output limits now apply; exceeding a bound produces unavailable data, never a partial healthy result. Ten isolated finite native cases and a real candidate observation/four core checks pass. Later original minute cycles, strict transport, 8/8 registered health and 39 functional checks pass without any appliance service restart or configuration/authentication/network change. Thirty-two component tests bind the actual rendered/embedded source. The first Monit reader rejection is retained as a reader correction.

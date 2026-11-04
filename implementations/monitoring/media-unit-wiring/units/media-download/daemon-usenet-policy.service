@@ -1,0 +1,14 @@
+[Unit]
+Description=Route SABnzbd service account through Proton
+Requires=wg-quick@proton-media.service daemon-proton-policy.service daemon-usenet-guard.service
+BindsTo=wg-quick@proton-media.service
+After=wg-quick@proton-media.service daemon-proton-policy.service daemon-usenet-guard.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-usenet-policy start
+ExecStop=/usr/local/sbin/daemon-usenet-policy stop
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

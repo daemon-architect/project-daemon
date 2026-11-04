@@ -1,0 +1,11 @@
+[Unit]
+Description=Fail-closed network egress for SABnzbd account
+After=nftables.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-usenet-guard
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
