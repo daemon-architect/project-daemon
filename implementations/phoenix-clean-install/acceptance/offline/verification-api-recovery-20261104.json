@@ -1,0 +1,191 @@
+{
+  "schema": "daemon.fresh-api-recovery.v1",
+  "scope": "Fresh Debian13 NIC-free candidate built from exact Git source; isolated API timer/liveness proof, not whole environment/current UI/restore acceptance",
+  "candidate_runtime_source_commit": "60301e3a11be51de03a352b2c889de8f32f51826",
+  "candidate_runtime_archive_sha256": "72354bf140928e7dd478aea379f1b9ead3a61ce3d4f39e18512450e1851c3955",
+  "verifier_source_commit": "be32a1a6fde688f65359bfa112341c56699d9f1d",
+  "verifier_only_correction": true,
+  "verifier_committed_after_native_run": true,
+  "native_executed_verifier_bytes_match_git": true,
+  "candidate_runtime_changed_for_correction": false,
+  "native_proof": {
+    "native_proof_complete": true,
+    "observed_at": 1793818319.356825,
+    "result": {
+      "accepted": true,
+      "detailed_https_health_requires_authentication": true,
+      "existing_metrics_policy_preserved": true,
+      "final_verified_tls_health": true,
+      "guardian_mode_still_observe": true,
+      "healthy_api_not_restarted": true,
+      "isolated_identity_accepted": true,
+      "legacy_loopback_http_liveness_supported": true,
+      "limits": [
+        "Owned NIC-free candidate API only; no production failure injection.",
+        "This does not prove full upstream/receiver/MON/browser/whole-environment restore or seven-day autonomy."
+      ],
+      "live_process_liveness_failure_observed": true,
+      "network_interfaces": 0,
+      "observed_at": 1793818309.9224794,
+      "onboot": false,
+      "owned_failure_rule_removed": true,
+      "production_operations": 0,
+      "source_commit": "60301e3a11be51de03a352b2c889de8f32f51826",
+      "timer_has_future_deadline": true,
+      "timer_recovered_stopped_api": true,
+      "timer_recovery_seconds": 2.049,
+      "unresponsive_api_restarted": true,
+      "verified_tls_health": true,
+      "verifier_sha256": "82aaab27b95d5aa5b1f9ae9ce6628e77287ba57b59bd29135b32c753026af438",
+      "watchdog_timer_restored_disabled": true,
+      "wrapper_sha256": "01383e6f9d5734fb8bfddeb0f98c6d8ff53d81bbd1f295b04ea99199dee81ab1"
+    },
+    "native_exit": 0,
+    "host_owned_isolation_verified": true,
+    "native_cli_executed": true
+  },
+  "normal_factory": {
+    "passed": true,
+    "factory_steps": {
+      "metrics-service": 0,
+      "watchdog": 0,
+      "observer": 0,
+      "inventory": 0,
+      "watchdog-run": 0,
+      "access-syntax": 0,
+      "services": 0,
+      "guardian-run": 0,
+      "metrics": 0,
+      "observer-run": 0,
+      "guardian": 0,
+      "base": 0,
+      "brokers": 0,
+      "model": 0
+    },
+    "runtime_source_matches": {
+      "automation": true,
+      "freshness": true,
+      "watchdog": true,
+      "metrics": true
+    },
+    "factory_source_install_passed": true,
+    "fresh_os_metrics_native_exit": 0,
+    "activation_states": {
+      "daemon-autonomy-observer.timer": "disabled",
+      "daemon-coverage-freshness.timer": "disabled",
+      "phoenix-watchdog.timer": "disabled"
+    }
+  },
+  "first_rejections": {
+    "first_candidate_private_https_health_status": 401,
+    "first_candidate_controls_performed": false,
+    "first_candidate_removed_gracefully": true,
+    "second_verifier_rejected_bad_http_expectation": true,
+    "supported_legacy_http_observed": true,
+    "first_actual_timer_recovery_seconds": 46.329,
+    "first_actual_recoveries_passed": true,
+    "rejected_result_retained": true,
+    "persistent_timer_future_deadline_sampled_too_early": true,
+    "deadline_reader_corrected_to_wait_for_genuinely_future_epoch": true
+  },
+  "cleanup": {
+    "cleanup_verified": true,
+    "observed_at": 1793818381.1162965,
+    "result": {
+      "cleanup": "temporary_vm_removed",
+      "seed_material_removed": true,
+      "graceful_only": true,
+      "vm_absent": true,
+      "cleanup_timer_preserved": true
+    },
+    "standalone_cleanup_cli_executed": true,
+    "source_staging_removed": true
+  },
+  "production": {
+    "observed_at": 1793818387.1870363,
+    "production_api_process_unchanged": true,
+    "production_watchdog_profile_and_sources_unchanged": true,
+    "original_observation_origin_unchanged": true,
+    "automation": {
+      "workflow_issue_count": 0,
+      "security_finding_count": 3,
+      "unavailable_hosts": 0,
+      "healthy_observation_seconds": 13831.025719165802,
+      "observation_target_seconds": 604800,
+      "observation_window_met": false
+    },
+    "functional_state": "healthy",
+    "functional_states": {
+      "pass": 39,
+      "fail": 0,
+      "pending": 0
+    }
+  },
+  "actual_phoenix": {
+    "observed_at": 1793818689.536253,
+    "record_id": "E320",
+    "views": [
+      {
+        "width": 1440,
+        "workflow_pass_visible": true,
+        "watchdog_visible": true,
+        "retained_findings_visible": true,
+        "record_visible": true,
+        "six_gates_visible": true,
+        "three_phases_visible": true,
+        "native_counts_visible": true,
+        "seven_day_target_visible": true,
+        "overall_in_progress": true,
+        "tls_auth_boundary_visible": true,
+        "production_unchanged_visible": true,
+        "rejected_proofs_visible": true,
+        "cleanup_visible": true,
+        "records_overflow": false,
+        "ui_version_visible": true,
+        "parent_child_tasks_reconciled": true,
+        "soc_fleet_visible": true,
+        "soc_coverage_visible": true,
+        "soc_overflow": false,
+        "queue_overflow": false,
+        "javascript_errors": 0
+      },
+      {
+        "width": 390,
+        "workflow_pass_visible": true,
+        "watchdog_visible": true,
+        "retained_findings_visible": true,
+        "record_visible": true,
+        "six_gates_visible": true,
+        "three_phases_visible": true,
+        "native_counts_visible": true,
+        "seven_day_target_visible": true,
+        "overall_in_progress": true,
+        "tls_auth_boundary_visible": true,
+        "production_unchanged_visible": true,
+        "rejected_proofs_visible": true,
+        "cleanup_visible": true,
+        "records_overflow": false,
+        "ui_version_visible": true,
+        "parent_child_tasks_reconciled": true,
+        "soc_fleet_visible": true,
+        "soc_coverage_visible": true,
+        "soc_overflow": false,
+        "queue_overflow": false,
+        "javascript_errors": 0
+      }
+    ],
+    "scope": "Actual deployed read-only Records/Git/tasks/SOC at 1440/390; no operations or screenshots; capture exception does not establish TLS validation."
+  },
+  "tests_passed": 432,
+  "production_firmware_authentication_baselines_or_policy_changed": false,
+  "fresh_base_interface_version": "R69.14",
+  "source_version_evidence": "Actual index.html masthead and command.js PHOENIX_UI_VERSION both declare R69.14; stale SOURCE-INDEX introduction corrected. This is source evidence, not fresh-browser rendering acceptance.",
+  "production_interface_version": "R69.14",
+  "whole_environment_accepted": false,
+  "limits": [
+    "Server intentionally retains trusted-local plaintext GET access; new verified TLS liveness does not remove that preexisting boundary.",
+    "The source bundle declares R69.14; complete clean-OS browser/runtime acceptance remains separate.",
+    "Original integrity/capture/authentication reviews, complete upstream/MON/receiver/base reconstruction and isolated whole-environment restore remain.",
+    "Original604800-second uninterrupted observer and final audit remain incomplete; no counter/baseline reset."
+  ]
+}

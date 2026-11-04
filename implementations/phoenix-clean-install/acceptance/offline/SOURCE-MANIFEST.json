@@ -2,7 +2,7 @@
   "cleanup_owner_sha256": "687ae1e7acc0d377e14a9a68b39d3a26ec0174936c8bf038f7595031ccc8455c",
   "executed_creator_sha256": "2c9a2566a5ac735127dd98938be3e33f1f91e61e93299fd2d19f8add958da096",
   "files": {
-    "README.md": "5e95b3622ef87a0fab89b7c2ecd67851a81cb17ca5a6adeb6ed465ef236a60bf",
+    "README.md": "4108afd20b6a83c5fddac679b105d23b680cac6aeba43cbc59258185eb8e82d7",
     "cache-verification-network-policy.json": "e7e060582e8806a238580a7f924a0f358c6062c1d51dcbc2631534e62887d0d4",
     "cache-verification.json": "46ddd1002e977badec0bb107f83a648d2019b9b22a811a0cf8a21625a931a701",
     "cached-packages-network-policy.json": "d3b28ace3fb13e80ac44b919b99eefac7f0fb1bfb50f5ac28ed7cf79e0a9a782",
@@ -18,7 +18,8 @@
     "verify_cache.py": "5c32047ca96afb54abf4915f4fb9d4fb912bc50dcdd6b516ab3c94cd114de033",
     "verify_guest.py": "f6b44c677cbfc210551774872c1f0bbcc69fe6d93427eef66ff55e097ec693e5",
     "verify_api_recovery.py": "82aaab27b95d5aa5b1f9ae9ce6628e77287ba57b59bd29135b32c753026af438",
-    "test_api_recovery.py": "23e0c7151996dfe617629fec20126c71989b8be9c308ac62f0bf08e4e659cd96"
+    "test_api_recovery.py": "23e0c7151996dfe617629fec20126c71989b8be9c308ac62f0bf08e4e659cd96",
+    "verification-api-recovery-20261104.json": "77d2891b771bfd2208e91e7bd3542c5accff24fceabd601116bc137bae19ab16"
   },
   "post_run_source_normalization": "Blank-line trailing whitespace removed; Python AST equals the executed creator.",
   "schema": "daemon.offline-acceptance-source.v1",
