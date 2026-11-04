@@ -1,5 +1,10 @@
 # Build & operate
 
+## November 4 controller metrics and independent MON consumer
+
+[Actual exporter/adapter, current shared source, protected profile, installers, units/access template, fixed MON job/rules, native CLI, tests and rollback](../implementations/phoenix-clean-install/providers/metrics/README.md). Malformed/oversize summaries and future timestamps cannot produce a healthy summary; valid findings survive unrelated schema faults. Native prefix/loopback proof and deployed MON scrape pass with the original three findings retained. Current listener/access policy stayed unchanged; only the exporter restarted. Complete MON/other-producer provisioning and whole-environment acceptance remain separate.
+
+
 ## November 4 independent guardian supervision
 
 [Current supervisor, wrapper, fresh placement, known-source migration, native acceptance, tests and rollback](../implementations/phoenix-clean-install/providers/watchdog/README.md). Supervision now runs before API liveness and respects deliberately disabled/stopped schedules. Corrupt recovery history holds rather than clearing the budget; the fixed three-per-day/fifteen-minute allowance remains. Nine native cases and ordinary deployment cycles passed with all 39 functional checks and three integrity reviews retained. The existing fixed API restart branch remains explicit. Fresh OS, complete exporter/other-producer reconstruction, isolated whole-environment recovery and seven-day acceptance remain unfinished.

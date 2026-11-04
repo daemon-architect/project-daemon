@@ -150,3 +150,7 @@ The current browser payload includes the [recurring native integrity context](..
 ## Independent guardian supervision
 
 [Watchdog source and rebuild inputs](providers/watchdog/README.md): exact wrapper/supervisor, pinned shared helper, observe-only guardian profile, existing API authority boundary, units, installers, native CLI, tests and rollback. Complete monitoring exporter and whole-environment acceptance remain separate.
+
+## Controller metrics and independent consumer
+
+[Current source and exact rebuild inputs](providers/metrics/README.md) include the protected profile, bounded reads/metrics, shared source pins, access contract, service/sandbox, native CLI, current MON job/rules and rollback. Complete MON and upstream-producer provisioning remain separate.

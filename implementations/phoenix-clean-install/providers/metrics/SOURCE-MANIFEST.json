@@ -1,0 +1,95 @@
+{
+  "schema": "daemon.control-metrics-source.v1",
+  "previous_exporter_sha256": "c7c89cab026b6c76402e388a2d845bb91e40801ccae3f3c91cd716b8da14d3e4",
+  "previous_metrics_sha256": "8805fcd6c2467c580847e4cd04d6fafb440adb302cc850dc1129e6c0aef69bfa",
+  "runtime": {
+    "exporter": {
+      "source": "control_exporter.py",
+      "destination": "opt/daemon/scripts/daemon-control-exporter.py",
+      "mode": "0755",
+      "sha256": "86c7914809226491f369c64175f9e0a2ca09f0de329f8a76cc0861480d343308"
+    },
+    "config": {
+      "source": "exporter_config.py",
+      "destination": "opt/daemon/scripts/exporter_config.py",
+      "mode": "0644",
+      "sha256": "72e89d759af06c408ac9d3cbfb59209c71303eb2634a160f80739a836acec4ce"
+    },
+    "metrics": {
+      "source": "monitoring_metrics.py",
+      "destination": "opt/daemon/scripts/monitoring_metrics.py",
+      "mode": "0644",
+      "sha256": "054c5cb8c6cd989d79f8b3db36b790d709f12fefbb17574c976c743baa312e87"
+    },
+    "bounded": {
+      "source": "daemon_bounded_state.py",
+      "destination": "opt/daemon/scripts/daemon_bounded_state.py",
+      "mode": "0644",
+      "sha256": "0b807e6e1915c391457b3016ec56f4cb7077f1142800a8e188f6a7f1e1a96799"
+    },
+    "registry": {
+      "source": "../freshness/monitoring_contracts.py",
+      "destination": "usr/local/lib/daemon/monitoring_contracts.py",
+      "mode": "0644",
+      "sha256": "f84ec563c8c443afd38033853d451dd3e2256befbc7ade9b6f6fd176b9101bf4"
+    },
+    "daemon-controller-metrics-access.service": {
+      "source": "units/daemon-controller-metrics-access.service",
+      "destination": "etc/systemd/system/daemon-controller-metrics-access.service",
+      "mode": "0644",
+      "sha256": "8609024ae00813e8b5eed20ee53d20f4555e229c8fb0e28d9b4429691550154a"
+    },
+    "daemon-control-exporter.service": {
+      "source": "units/daemon-control-exporter.service",
+      "destination": "etc/systemd/system/daemon-control-exporter.service",
+      "mode": "0644",
+      "sha256": "21293b2cdf282b6f7981abb0406f6ad784f1e009e5fa07527b898f9d85d00d0a"
+    },
+    "05-metrics-access.conf": {
+      "source": "units/daemon-control-exporter.service.d/05-metrics-access.conf",
+      "destination": "etc/systemd/system/daemon-control-exporter.service.d/05-metrics-access.conf",
+      "mode": "0644",
+      "sha256": "8a20c9e6b95d105db0f0adffd4ad53c80a240683866aac9e106d7244323487d3"
+    },
+    "90-reader-hardening.conf": {
+      "source": "units/daemon-control-exporter.service.d/90-reader-hardening.conf",
+      "destination": "etc/systemd/system/daemon-control-exporter.service.d/90-reader-hardening.conf",
+      "mode": "0644",
+      "sha256": "f2438594d90f329b0c8af6c8aef1023d120f30e3939b70e2a58cd783855b496b"
+    },
+    "bounded-analytics.conf": {
+      "source": "units/daemon-control-exporter.service.d/bounded-analytics.conf",
+      "destination": "etc/systemd/system/daemon-control-exporter.service.d/bounded-analytics.conf",
+      "mode": "0644",
+      "sha256": "74e95cc02402364ae498a247f2209c3a9d385c79751fe4a415ea8a04c17d8a27"
+    },
+    "write_helper": {
+      "source": "../freshness/freshness_policy.py",
+      "destination": "usr/local/lib/daemon/freshness_policy.py",
+      "mode": "0750",
+      "sha256": "90ae420a7b60d608f8e1070f28bed1b72c00548d92ba8845fab7f5b6146dcf01"
+    }
+  },
+  "previous_access_sha256": "a366ac7b198cbcc914704fa84b7a1e273afdd9249c6c8c2d9c1c2e78fabef9df",
+  "files": {
+    "README.md": "cecc6bb53af05f1b163f2d3135d8e6d991119c5e714867121cfbe147a0f595b5",
+    "accept_native.py": "b094e5d8d0a24b745979c73b01d087056faafb85dd76dcc3f442d3f36f2a7ab1",
+    "access.nft.example": "767e6905efda272798658b52c45a6c35a56bdef5df74a66b572bfb1ef9ab3b7e",
+    "control_exporter.py": "86c7914809226491f369c64175f9e0a2ca09f0de329f8a76cc0861480d343308",
+    "daemon_bounded_state.py": "0b807e6e1915c391457b3016ec56f4cb7077f1142800a8e188f6a7f1e1a96799",
+    "exporter_config.py": "72e89d759af06c408ac9d3cbfb59209c71303eb2634a160f80739a836acec4ce",
+    "install.py": "ec9617ca022d0ad0ba057096dfd0f57afca25d5ea1d25fe476e9fe68ba18dbb1",
+    "mon/daemon-monitoring-supervision.yml": "b233b0ee95d761db0485b1794728a36444c55cfb178bd6189cc4b8d694c65488",
+    "mon/scrape.example.yml": "879654c781f0d2b38dc19a79c4db9952f181e73066efabbf4275bde51e7b3e93",
+    "monitoring_metrics.py": "054c5cb8c6cd989d79f8b3db36b790d709f12fefbb17574c976c743baa312e87",
+    "settings.example.json": "253de7172d3bde4212ffb9222085f883211e8ea295478c6e50e091022ea91ba8",
+    "test_metrics.py": "43c446ac3ec8a6c82b964140851efa92293272a31ce3991d91e2e88f941c665d",
+    "units/daemon-control-exporter.service": "21293b2cdf282b6f7981abb0406f6ad784f1e009e5fa07527b898f9d85d00d0a",
+    "units/daemon-control-exporter.service.d/05-metrics-access.conf": "8a20c9e6b95d105db0f0adffd4ad53c80a240683866aac9e106d7244323487d3",
+    "units/daemon-control-exporter.service.d/90-reader-hardening.conf": "f2438594d90f329b0c8af6c8aef1023d120f30e3939b70e2a58cd783855b496b",
+    "units/daemon-control-exporter.service.d/bounded-analytics.conf": "74e95cc02402364ae498a247f2209c3a9d385c79751fe4a415ea8a04c17d8a27",
+    "units/daemon-controller-metrics-access.service": "8609024ae00813e8b5eed20ee53d20f4555e229c8fb0e28d9b4429691550154a",
+    "upgrade_existing.py": "319eaa0e2f677987ad35c3ee4867793fea25aadd334334cf84c57a0c8ac73bb1",
+    "verification.json": "72f053c142339623410e4a0c1915be7b04e5714ce762dd65d8ea01b916839542"
+  }
+}

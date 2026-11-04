@@ -1,0 +1,12 @@
+[Unit]
+Description=Restrict raw controller metrics to MON and local applications
+Before=daemon-control-exporter.service daemon-recovery-exporter.service daemon-graph-exporter.service daemon-state-exporter.service daemon-pki-exporter.service daemon-impact-exporter.service daemon-drift-exporter.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/nftables.d/daemon-controller-metrics.nft
+ExecStop=/usr/sbin/nft delete table inet daemon_controller_metrics
+
+[Install]
+WantedBy=multi-user.target
