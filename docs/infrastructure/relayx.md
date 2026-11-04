@@ -3,6 +3,10 @@
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)
 
 
+## November 4 staged RouterOS activation
+
+[Actual source, exact native activation/verification commands, dependency and trust handling, tests and receipt](../../implementations/maintenance/vendor-activation/README.md). The explicitly approved restart activated the already-downloaded RouterOS 7.25.1 package, previously 7.24.2. All three bridges, fifty-two ports, nine VLAN rows, one bond/eight logging rules retain configured intent; all fourteen previously running physical links returned. The weak-exponent RSA host key rotated as documented; one matching local pin was updated only after corroboration, with strict checking/unrelated entries retained. Controller root had no matching pin. Independent receiver corroboration is not misrepresented as mutual TLS identity proof. Protected management/LOG/Phoenix sources passed; the operator's Mac end-to-end path was not directly tested. RouterBOOT remains 7.24.2 with 7.25.1 offered; no flash or second reboot occurred. Updater privilege and manual appliance policy remain unchanged.
+
 ## Port and consumer index
 
 | Port / bundle | Connected responsibility | Next page |

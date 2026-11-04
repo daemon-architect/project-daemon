@@ -1,0 +1,205 @@
+{
+  "schema": "daemon.vendor-activation.v1",
+  "observed_at": "2026-11-04T15:03:57.825953+00:00",
+  "scope": "Two explicitly approved sequential native reboots and post-return snapshots; not whole-environment acceptance",
+  "relayx": {
+    "accepted": true,
+    "counts": {
+      "bonds": 1,
+      "bridges": 3,
+      "logging": 8,
+      "ports": 52,
+      "vlans": 9
+    },
+    "expected_version": "7.25.1",
+    "expected_version_active": true,
+    "limits": [
+      "Compared selected configured fields and physical carrier only.",
+      "No end-to-end client, throughput, log ingestion or RouterBOOT acceptance."
+    ],
+    "new_running_physical_links_count": 0,
+    "previous_running_physical_links_missing_count": 0,
+    "running_physical_after": 14,
+    "running_physical_before": 14,
+    "switching_intent_preserved": {
+      "bonds": true,
+      "bridges": true,
+      "logging": true,
+      "ports": true,
+      "vlans": true
+    },
+    "previous_version": "7.24.2",
+    "routerboot_current": "7.24.2",
+    "routerboot_available": "7.25.1",
+    "routerboot_flashed": false,
+    "strict_host_key_checking_preserved": true,
+    "matching_local_host_pin_replaced": 1,
+    "controller_root_matching_pins": 0,
+    "corroboration": "Controlled approved update, documented weak-RSA-exponent rotation and exact independent receiver rekey event match; receiver has server-authenticated TLS, not mutual client authentication.",
+    "private_recovery_export_retained": true
+  },
+  "argus": {
+    "boot_changed": true,
+    "cluster_green": true,
+    "expected_kernel": "6.12.0-208.112.5.el9uek.x86_64",
+    "expected_kernel_active": true,
+    "expected_so": "3.4.0",
+    "expected_so_active": true,
+    "failed_units_count": 0,
+    "index_query_complete": true,
+    "limits": [
+      "Postboot event time does not prove every source, ingestion latency, lossless capture or malware absence.",
+      "Vendor transaction, Fleet/source delivery and isolated restore require separate evidence."
+    ],
+    "mounts_readwrite": true,
+    "native_ready": true,
+    "observed_at": 1793804415.6452482,
+    "postboot_records": 97253,
+    "postboot_snapshot_accepted": true,
+    "postboot_suricata_records": 107,
+    "postboot_zeek_records": 5754,
+    "reboot_advisory_exit": 0,
+    "resume_marker_absent": true,
+    "zero_unassigned": true,
+    "native_cli_exit": 0
+  },
+  "early_postboot_rejection": {
+    "native_ready": false,
+    "cluster_status": "red",
+    "unassigned_shards": 482,
+    "detector_query_failed": true,
+    "subsequent_recovery_unassigned": 81,
+    "recovered_naturally": true,
+    "failed_units_manually_cleared": false,
+    "extra_services_restarted": false,
+    "data_deleted": false
+  },
+  "dependent_sources": {
+    "soc": {
+      "age_seconds": 4.194836854934692,
+      "fleet_available": true,
+      "ingest_available": true,
+      "fleet_total": 21,
+      "agent_status_counts": {
+        "online": 14,
+        "offline": 7
+      },
+      "agent_versions": {
+        "9.4.8": 2,
+        "9.4.5": 19
+      },
+      "host_count": 20,
+      "host_state_counts": {
+        "Inventory member": 4,
+        "online": 1,
+        "running": 11,
+        "stopped": 4
+      }
+    },
+    "delivery": {
+      "age_seconds": 276.84702229499817,
+      "available": true,
+      "summary": {
+        "verified": 10,
+        "pending": 0,
+        "unverified": 0,
+        "stale": 0,
+        "not-submitted": 0,
+        "query-failed": 0,
+        "identity-review": 0
+      },
+      "hosts_count": 10
+    },
+    "functional": {
+      "age_seconds": 56.21197247505188,
+      "state": "healthy",
+      "check_count": 39,
+      "state_counts": {
+        "pass": 39
+      },
+      "nonpass_ids": []
+    },
+    "automation": {
+      "workflow_issue_count": 0,
+      "security_finding_count": 3,
+      "unavailable_hosts": 0,
+      "healthy_observation_seconds": 0,
+      "observation_target_seconds": 604800,
+      "observation_window_met": false
+    }
+  },
+  "running_virtual_hosts": 11,
+  "running_virtual_hosts_with_online_fleet": 11,
+  "actual_browser": {
+    "observed_at": 1793804733.6645882,
+    "record_id": "E319",
+    "views": [
+      {
+        "width": 1440,
+        "workflow_pass_visible": true,
+        "watchdog_visible": true,
+        "retained_findings_visible": true,
+        "record_visible": true,
+        "six_gates_visible": true,
+        "three_phases_visible": true,
+        "native_counts_visible": true,
+        "seven_day_target_visible": true,
+        "overall_in_progress": true,
+        "routeros_version_visible": true,
+        "kernel_activation_visible": true,
+        "startup_failure_preserved": true,
+        "records_overflow": false,
+        "ui_version_visible": true,
+        "parent_child_tasks_reconciled": true,
+        "soc_fleet_visible": true,
+        "soc_coverage_visible": true,
+        "soc_overflow": false,
+        "queue_overflow": false,
+        "javascript_errors": 0
+      },
+      {
+        "width": 390,
+        "workflow_pass_visible": true,
+        "watchdog_visible": true,
+        "retained_findings_visible": true,
+        "record_visible": true,
+        "six_gates_visible": true,
+        "three_phases_visible": true,
+        "native_counts_visible": true,
+        "seven_day_target_visible": true,
+        "overall_in_progress": true,
+        "routeros_version_visible": true,
+        "kernel_activation_visible": true,
+        "startup_failure_preserved": true,
+        "records_overflow": false,
+        "ui_version_visible": true,
+        "parent_child_tasks_reconciled": true,
+        "soc_fleet_visible": true,
+        "soc_coverage_visible": true,
+        "soc_overflow": false,
+        "queue_overflow": false,
+        "javascript_errors": 0
+      }
+    ],
+    "scope": "Actual deployed read-only Records/Git/tasks/SOC at 1440/390; no operations or screenshots; capture exception does not establish TLS validation."
+  },
+  "tests": {
+    "new_acceptance_tests_passed": 18,
+    "native_switch_collector_and_comparator_passed": true,
+    "native_argus_boot_reader_passed": true
+  },
+  "policy": {
+    "automatic_network_appliance_updates": false,
+    "original_observation_target_seconds": 604800,
+    "counter_seeded_shortened_or_cleared": false,
+    "original_security_findings_retained": 3,
+    "whole_environment_accepted": false,
+    "complete_rebuild_accepted": false
+  },
+  "remaining": [
+    "Original security/integrity-authorization, capture capacity and legacy aggregate authentication review.",
+    "Remaining upstream/authority/base/MON/API-watchdog reconstruction and isolated whole-environment restore acceptance.",
+    "Original uninterrupted seven-day observation and final live/Phoenix/Git audit.",
+    "RouterBOOT is separate maintenance; it was not flashed."
+  ]
+}

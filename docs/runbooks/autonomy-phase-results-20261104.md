@@ -2,7 +2,22 @@
 
 The pass through all three phases continues the existing six gates. A blocked or missed objective is retained for later finish; it does not stop independent work or become a fabricated pass.
 
-## Later November 4 pass
+## Approved restart and postboot pass — current
+
+[Source, exact commands, acceptance, dependency/host-trust handling, failure tests and rollback limits](../../implementations/maintenance/vendor-activation/README.md); [actual aggregate receipt](../../implementations/maintenance/vendor-activation/verification.json).
+
+| Phase/gate | Current result | Evidence and remaining limit |
+|---|---|---|
+| 1/1 | In progress | Native workflow failures/unavailable hosts zero; all 39 functional checks and 10 source-delivery checks pass. Original three integrity findings, sustained capture/security and legacy aggregate authentication review remain. |
+| 1/2 | In progress | Actual activation/read-only verifier source and command-level dependencies/stop/rollback supplied. Earlier accepted component inputs remain; complete upstream/MON/authority/base reconstruction remains. |
+| 2/3 | Vendor transaction and approved activation snapshots accepted | Argus rebooted once: changed boot ID, exact 208 kernel, reboot advice zero, SO 3.4.0/no resume, readiness/green search/zero unassigned/zero failed units/read-write storage pass. Complete postboot query: 97,253 records, 5,754 Zeek and 107 Suricata. Original startup rejection recovered naturally. Eleven running virtual hosts have online Fleet. This does not close complete restore or every-agent-update acceptance. |
+| 2/4 | Approved staged RouterOS activation accepted | RelayX rebooted once to 7.25.1. All configured switching/logging intent and 14 prior physical links preserved; exact local host pin reconciled with strict checking retained. Dependent logging/management sources passed. Native updater refusal unchanged; RouterBOOT not flashed and manual appliance policy preserved. |
+| 3/5 | Existing expanded component proof retained | Earlier fourteen-step/27-package fresh-OS component proof remains. Complete API-watchdog/base/upstream/receiver/MON/browser/full-environment rebuild and restore remain MISSING. |
+| 3/6 | Running | The original 604800-second observer was not altered. The maintenance outage interrupted continuity naturally. All three parent tasks remain in progress; final full audit follows sustained acceptance. Actual deployed Records E319/tasks/SOC/Coverage were checked at 1440/390 widths. |
+
+No other systems were rebooted by these two actions. No automatic firmware policy, credential, baseline, network/VLAN or unrelated power-state change. Phoenix remains R69.14. The earlier approval-held and startup receipts below remain historical.
+
+## Earlier application-only pass — historical
 
 | Phase/gate | Current result at this pass | Evidence and remaining limit |
 |---|---|---|
@@ -29,6 +44,6 @@ The earlier pass below remains identifiable as historical. Its vendor approval h
 Installed vendor versions are observations, not recommendations or assertions that every patch is current. The fixture counter stayed at zero because it correctly detected its wait-online failure. That separate fixture is not the production observation window. Read [the acceptance policy](autonomy-acceptance.md) and [actual scripts/results](../../implementations/phoenix-clean-install/acceptance/offline/README.md) before treating any gate as complete.
 
 
-## Verified publication and current result
+## Earlier publication result — historical
 
 The earlier component pass is published in [PR 232](https://github.com/daemon-architect/project-daemon/pull/232), main `362b3c9105b2a06e100809d1f4e519d39e767e33`: all 23 reviewed files and hosted Rebuild contracts match; 394 local tests, 3180 links and actual desktop/mobile views passed. Records E318 adds the final native vendor/Fleet/delivery proof and the explicit activation hold. It does not close the original security/reconstruction/restore/seven-day/final-audit gates. The observer advanced naturally; no counter, original baseline or manual power choice was reset.
