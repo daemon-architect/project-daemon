@@ -20,3 +20,18 @@ class Isolation(unittest.TestCase):
     def test_invalid_nonce_or_commit_refused(self):
         for kw in [{'run_id':'other'},{'commit':'other'}]:
             with self.assertRaises(ValueError):self.check(**kw)
+
+class Liveness(unittest.TestCase):
+    def response(self, body, status=200):
+        import json
+        from unittest.mock import MagicMock,patch
+        import verify_api_recovery as v
+        r=MagicMock();r.__enter__.return_value=r;r.status=status;r.read.return_value=json.dumps(body).encode()
+        with patch.object(v.urllib.request,'urlopen',return_value=r) as opener:
+            result=v.healthy(None)
+            self.assertEqual(opener.call_args.args[0],'https://127.0.0.1:9400/api/v1/session')
+            return result
+    def test_anonymous_readonly_session_passes(self):self.assertTrue(self.response({'authenticated':False,'actions_enabled':False}))
+    def test_incomplete_or_privileged_session_refused(self):
+        for body in [{},{'authenticated':True,'actions_enabled':False},{'authenticated':False,'actions_enabled':True}]:self.assertFalse(self.response(body))
+    def test_unauthorized_status_refused(self):self.assertFalse(self.response({'authenticated':False,'actions_enabled':False},401))

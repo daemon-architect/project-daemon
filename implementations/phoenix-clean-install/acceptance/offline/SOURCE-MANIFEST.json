@@ -17,8 +17,8 @@
     "verification.json": "a9f571965c6e4f1e3339b4de71ddbb97b1e3a5d0bb27f4cbeed03091e17a542a",
     "verify_cache.py": "5c32047ca96afb54abf4915f4fb9d4fb912bc50dcdd6b516ab3c94cd114de033",
     "verify_guest.py": "f6b44c677cbfc210551774872c1f0bbcc69fe6d93427eef66ff55e097ec693e5",
-    "verify_api_recovery.py": "7923323576105dee95a5d0deaaa4d8454260e90a86dbe40bf9ea43cfb6c04164",
-    "test_api_recovery.py": "4f518d0508d2021ee66ff5284098252fed484021485471e9e5319d97888d2e5c"
+    "verify_api_recovery.py": "48ed51e58a90b90118040292994aaf8a865a23ac380c7fd55dea0892f66730f7",
+    "test_api_recovery.py": "0253b504d98af8713e40bf695db9375804da5dd24f7bc977488fa514b78f5738"
   },
   "post_run_source_normalization": "Blank-line trailing whitespace removed; Python AST equals the executed creator.",
   "schema": "daemon.offline-acceptance-source.v1",

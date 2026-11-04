@@ -44,7 +44,7 @@ def render_wrapper(raw,supervisor,ca_file,api_transport):
     raw=raw.replace(b'/usr/local/lib/daemon/watchdog_supervision.py',str(supervisor).encode())
     if api_transport=='tls':
         if not str(ca_file).startswith('/') or any(x in str(ca_file) for x in ['"','\n','\r','$','`']):raise ValueError('Unsafe local CA path')
-        raw=raw.replace(needle,b'URL="https://127.0.0.1:9400/api/v1/health"')
+        raw=raw.replace(needle,b'URL="https://127.0.0.1:9400/api/v1/session"')
         raw=raw.replace(curl,('if ! curl -fsS --cacert "'+str(ca_file)+'" ').encode())
     return raw
 

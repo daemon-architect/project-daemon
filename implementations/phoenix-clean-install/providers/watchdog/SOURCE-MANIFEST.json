@@ -47,9 +47,9 @@
     }
   },
   "files": {
-    "README.md": "a6527f0fd20b38a86538caf6f223293eee48d57d2c0d746c5fad26bbe053f640",
+    "README.md": "100687130c576d2c994a2ca4c5d80a4b31a2c0a970afb3a22db7142be7d8c395",
     "accept_native.py": "f89f47c34abd3bdfcde32007376be25f232444f99510558bd33c9f1ad3ab8c70",
-    "install.py": "60ef7561f73dff4120b345ac2236a2930327db16d3b7f626bee75ac6004811ce",
+    "install.py": "8449f16db6ac01e91bee127c774bfcab09b7898f686a49bf3d82e9fab3f32534",
     "phoenix-watchdog.sh": "0ae47230315f27872407488a9882df1528eb7cbd4fe63c4ecf3ecf59f36d5861",
     "settings.example.json": "af52340a908fe8e52a5a0d1451231edfaebc738b2d7ffaa03ab72fb4ae4fa6eb",
     "test_watchdog.py": "c365c46b6a98fdd39ac98ef64e37d367dde0373f8a4761438a371f814c56b5b1",
@@ -60,6 +60,6 @@
     "upgrade_existing.py": "69edea675848da347bf742f09bfec74ca74b5730d2dd7c6381b4cc3732d875ba",
     "verification.json": "00b9977baf66f35161078d86bb8ca85131ae91b15d1b565feadc180d09945d0c",
     "watchdog_supervision.py": "fae02ce2927df2ac8e169d0a87ee78b88b851500b95a6fc0866e6aa1848a2199",
-    "test_transport.py": "62544280e582d37920afff6d228e0e104790bbcfbabee7d5398d641a9f9bf048"
+    "test_transport.py": "e999bc8d0da7eb55a3b0e7c017b3a8ca72720336b01b38f671adb43ccaf3332a"
   }
 }

@@ -40,8 +40,9 @@ def show(unit, prop):
 
 def healthy(context):
     try:
-        with urllib.request.urlopen('https://127.0.0.1:9400/api/v1/health', context=context, timeout=3) as r:
-            return r.status == 200
+        with urllib.request.urlopen('https://127.0.0.1:9400/api/v1/session', context=context, timeout=3) as r:
+            data = json.loads(r.read(4096))
+            return r.status == 200 and data.get('authenticated') is False and data.get('actions_enabled') is False
     except Exception:
         return False
 
@@ -95,7 +96,7 @@ def collect(run_id, commit):
     raw = Path('/usr/local/bin/phoenix-watchdog.sh').read_text()
     if raw.encode() != expected:
         raise ValueError('Installed watchdog does not match reviewed source')
-    if ('URL="https://127.0.0.1:9400/api/v1/health"' not in raw
+    if ('URL="https://127.0.0.1:9400/api/v1/session"' not in raw
             or '--cacert "/etc/daemon/pki/phoenix/root-ca.crt"' not in raw
             or '--insecure' in raw):
         raise ValueError('Unknown watchdog transport')

@@ -7,7 +7,7 @@ class Transport(unittest.TestCase):
     def raw(self):return (BASE/'phoenix-watchdog.sh').read_bytes()
     def test_tls_is_fixed_verified_loopback(self):
         x=install.render_wrapper(self.raw(),Path('/usr/local/lib/daemon/watchdog_supervision.py'),Path('/etc/daemon/pki/phoenix/root-ca.crt'),'tls').decode()
-        self.assertIn('URL="https://127.0.0.1:9400/api/v1/health"',x)
+        self.assertIn('URL="https://127.0.0.1:9400/api/v1/session"',x)
         self.assertIn('--cacert "/etc/daemon/pki/phoenix/root-ca.crt"',x)
         self.assertNotIn(' -k',x);self.assertNotIn('--insecure',x)
         self.assertIn('systemctl restart "$SERVICE"',x)
