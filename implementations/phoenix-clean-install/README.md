@@ -146,3 +146,7 @@ The current browser payload includes the [recurring native integrity context](..
 ## Reconstruct collector freshness and bounded recovery
 
 [Freshness guardian](providers/freshness/README.md): current source/registry, observe-only fresh bootstrap, guarded recovery profile, sandbox, known-source migration, actual standalone native acceptance, precise dependencies and rollback. Upstream producer and independent-watchdog rebuilding remain separate.
+
+## Independent guardian supervision
+
+[Watchdog source and rebuild inputs](providers/watchdog/README.md): exact wrapper/supervisor, pinned shared helper, observe-only guardian profile, existing API authority boundary, units, installers, native CLI, tests and rollback. Complete monitoring exporter and whole-environment acceptance remain separate.

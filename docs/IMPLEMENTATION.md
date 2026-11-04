@@ -1,5 +1,10 @@
 # Build & operate
 
+## November 4 independent guardian supervision
+
+[Current supervisor, wrapper, fresh placement, known-source migration, native acceptance, tests and rollback](../implementations/phoenix-clean-install/providers/watchdog/README.md). Supervision now runs before API liveness and respects deliberately disabled/stopped schedules. Corrupt recovery history holds rather than clearing the budget; the fixed three-per-day/fifteen-minute allowance remains. Nine native cases and ordinary deployment cycles passed with all 39 functional checks and three integrity reviews retained. The existing fixed API restart branch remains explicit. Fresh OS, complete exporter/other-producer reconstruction, isolated whole-environment recovery and seven-day acceptance remain unfinished.
+
+
 ## November 4 freshness guardian recovery policy and rebuild
 
 [Actual source, fresh observe-only placement, known-source migration, sandbox, standalone native acceptance, commands and rollback](../implementations/phoenix-clean-install/providers/freshness/README.md). The guardian now holds disabled/masked/stopped schedules instead of re-enabling them; shared budgets remain, malformed sources stay independent and corrupt budget state fails closed. Native proof covers 21 real freshness contracts without production controls plus owned-unit recovery/cooldown/limit cases. Current sandboxed cycles and 39 functional checks pass with three integrity reviews retained. The source registry was recovered, not expanded. Other producer/authority, fresh-OS, whole-environment and seven-day acceptance remain open.

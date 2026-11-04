@@ -1,0 +1,121 @@
+{
+  "observed_date": "2026-11-04",
+  "scope": "Existing controller native component-prefix proof and normal production cycles; not fresh OS or whole environment.",
+  "source_hashes": {
+    "supervisor": "fae02ce2927df2ac8e169d0a87ee78b88b851500b95a6fc0866e6aa1848a2199",
+    "wrapper": "0ae47230315f27872407488a9882df1528eb7cbd4fe63c4ecf3ecf59f36d5861"
+  },
+  "native_cases": [
+    {
+      "case": "live_observe_1",
+      "state": "healthy",
+      "reason": "guardian_current",
+      "action": "none",
+      "controls": 0,
+      "forbidden_commands": 0
+    },
+    {
+      "case": "live_observe_2",
+      "state": "healthy",
+      "reason": "guardian_current",
+      "action": "none",
+      "controls": 0,
+      "forbidden_commands": 0
+    },
+    {
+      "case": "disabled_timer_held",
+      "state": "attention",
+      "reason": "schedule_disabled_or_unverified",
+      "action": "none",
+      "controls": 0,
+      "forbidden_commands": 0
+    },
+    {
+      "case": "stopped_enabled_timer_held",
+      "state": "attention",
+      "reason": "schedule_stopped_or_unverified",
+      "action": "none",
+      "controls": 0,
+      "forbidden_commands": 0
+    },
+    {
+      "case": "one_owned_guardian_refresh",
+      "state": "attention",
+      "reason": "refresh_guardian",
+      "action": "refresh_queued_awaiting_receipt",
+      "controls": 2,
+      "forbidden_commands": 0
+    },
+    {
+      "case": "fresh_owned_result",
+      "state": "healthy",
+      "reason": "guardian_current",
+      "action": "none",
+      "controls": 0,
+      "forbidden_commands": 0
+    },
+    {
+      "case": "cooldown_held",
+      "state": "attention",
+      "reason": "recovery_budget_or_cooldown",
+      "action": "none",
+      "controls": 0,
+      "forbidden_commands": 0
+    },
+    {
+      "case": "daily_limit_held",
+      "state": "attention",
+      "reason": "recovery_budget_or_cooldown",
+      "action": "none",
+      "controls": 0,
+      "forbidden_commands": 0
+    },
+    {
+      "case": "corrupt_history_held_unchanged",
+      "state": "attention",
+      "reason": "recovery_history_invalid",
+      "action": "none",
+      "controls": 0,
+      "forbidden_commands": 0
+    }
+  ],
+  "fixture_executions": 1,
+  "owned_prefix_removed": true,
+  "runtime_fixture_units_removed": true,
+  "source_staging_removed": true,
+  "production": {
+    "ordinary_scheduled_successes": 10,
+    "watchdog_observed_after_deployment": true,
+    "guardian_state": "healthy",
+    "contracts": 21,
+    "original_findings": 3,
+    "workflow_issues": 0,
+    "unavailable": 0,
+    "target_seconds": 604800,
+    "window_met": false,
+    "functional_state": "healthy",
+    "functional_passes": 39
+  },
+  "watchdog_policy": {
+    "interval_seconds": 60,
+    "evidence_deadline_seconds": 180,
+    "cooldown_seconds": 900,
+    "max_attempts_per_24h": 3,
+    "application_restarts_allowed": false,
+    "baseline_changes_allowed": false,
+    "recovery_enabled": true,
+    "disabled_or_stopped_timers_held": true,
+    "recovery_history_valid": true
+  },
+  "tests_passed": 38,
+  "preflight_candidates_stopped_before_source_replacement": 2,
+  "fresh_os_accepted": false,
+  "whole_environment_accepted": false,
+  "overall_autonomy_complete": false,
+  "earlier_indexing_grace": {
+    "functional_state": "checking",
+    "functional_passes": 38,
+    "context": "A CA-to-Security-Onion source marker was inside its normal indexing grace; later completed observation passed all39 checks."
+  },
+  "production_observed_at": 1793775514.7689567
+}

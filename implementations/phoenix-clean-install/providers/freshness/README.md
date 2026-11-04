@@ -22,7 +22,7 @@ The service remains privileged for local manager queries and fixed recovery requ
 
 ## Prerequisites and placement
 
-Use a prepared Debian 13 amd64 controller with Python 3.13, systemd, `systemctl`, `systemd-run`, `systemd-analyze` and `logger`. All code uses the standard library. Native proof ran with 256 MiB and a 120-second deadline; the unchanged production deadline is 120 seconds. Actual producer applications, credentials, trusted delivery, source files and independent watchdog/exporter provisioning are separate dependencies. No credential value is read or copied by placement.
+Use a prepared Debian 13 amd64 controller with Python 3.13, systemd, `systemctl`, `systemd-run`, `systemd-analyze` and `logger`. All code uses the standard library. Native proof ran with 256 MiB and a 120-second deadline; the unchanged production deadline is 120 seconds. Actual producer applications, credentials, trusted delivery, source files, the [watchdog bootstrap](../watchdog/README.md) and remaining complete exporter provisioning are separate dependencies. No credential value is read or copied by placement.
 
 | Artifact | Path/boundary |
 |---|---|
@@ -63,7 +63,7 @@ systemctl show daemon-coverage-freshness.service -p Result -p ExecMainStatus -p 
 systemctl show daemon-coverage-freshness.timer -p ActiveState -p NextElapseUSecRealtime
 ```
 
-`phoenix-web` must already exist for the optional reader group; it applies only when creating a new output directory. Existing base ownership/ACLs are retained. Omit it for a root-only standalone component. Missing producers remain missing; observe mode cannot enable/start/restart them. Root history remains private and unseeded. This does not reconstruct the 21 upstream sources or independent watchdog merely by writing a current guardian snapshot.
+`phoenix-web` must already exist for the optional reader group; it applies only when creating a new output directory. Existing base ownership/ACLs are retained. Omit it for a root-only standalone component. Missing producers remain missing; observe mode cannot enable/start/restart them. Root history remains private and unseeded. This does not reconstruct the 21 upstream sources or independent watchdog merely by writing a current guardian snapshot; use the [separate watchdog build](../watchdog/README.md).
 
 ## Reproduce native acceptance from Git
 

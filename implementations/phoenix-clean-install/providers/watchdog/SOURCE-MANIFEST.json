@@ -1,0 +1,64 @@
+{
+  "schema": "daemon.watchdog-source.v1",
+  "previous_supervisor_sha256": "d33dad46f727eba7ac0dd9fe387a221a6460edf49474ff0aab66ddaf9239e5a4",
+  "previous_wrapper_sha256": "c2a21729bce1820fb5a5ef83208efd45cf7282ea29babbaacd99c9d4653f935e",
+  "runtime": {
+    "supervisor": {
+      "source": "watchdog_supervision.py",
+      "destination": "usr/local/lib/daemon/watchdog_supervision.py",
+      "mode": "0644",
+      "sha256": "fae02ce2927df2ac8e169d0a87ee78b88b851500b95a6fc0866e6aa1848a2199"
+    },
+    "wrapper": {
+      "source": "phoenix-watchdog.sh",
+      "destination": "usr/local/bin/phoenix-watchdog.sh",
+      "mode": "0755",
+      "sha256": "0ae47230315f27872407488a9882df1528eb7cbd4fe63c4ecf3ecf59f36d5861"
+    },
+    "policy": {
+      "source": "../freshness/freshness_policy.py",
+      "destination": "usr/local/lib/daemon/freshness_policy.py",
+      "mode": "0750",
+      "sha256": "90ae420a7b60d608f8e1070f28bed1b72c00548d92ba8845fab7f5b6146dcf01"
+    },
+    "phoenix-watchdog.service": {
+      "source": "units/phoenix-watchdog.service",
+      "destination": "etc/systemd/system/phoenix-watchdog.service",
+      "mode": "0644",
+      "sha256": "9af401004f33e492545bea472465ba36c672881b87e0a6a129aa03a16b8bb149"
+    },
+    "phoenix-watchdog.timer": {
+      "source": "units/phoenix-watchdog.timer",
+      "destination": "etc/systemd/system/phoenix-watchdog.timer",
+      "mode": "0644",
+      "sha256": "6e26a44373b991203d66ce36f0276118a956765cd01b398b90e1d049542794b6"
+    },
+    "80-guardian-supervision.conf": {
+      "source": "units/phoenix-watchdog.service.d/80-guardian-supervision.conf",
+      "destination": "etc/systemd/system/phoenix-watchdog.service.d/80-guardian-supervision.conf",
+      "mode": "0644",
+      "sha256": "61252fbfcd67232cb4620cfc4e06b72ea083a44ff8d0a28136e0711f95d05e64"
+    },
+    "90-reliable-calendar.conf": {
+      "source": "units/phoenix-watchdog.timer.d/90-reliable-calendar.conf",
+      "destination": "etc/systemd/system/phoenix-watchdog.timer.d/90-reliable-calendar.conf",
+      "mode": "0644",
+      "sha256": "b963b62c4c5fc9505ee7fdc80dfa82010c3a5b780b19d7f103e7abf5893c21e8"
+    }
+  },
+  "files": {
+    "README.md": "bb8749e856b6137719c919555c4445c5bb1382b214b32e2132f825394fd01e70",
+    "accept_native.py": "f89f47c34abd3bdfcde32007376be25f232444f99510558bd33c9f1ad3ab8c70",
+    "install.py": "256f9dfec81b979d7d36a3aea2f0e7467ed67856029d0fe08b8fbea943657324",
+    "phoenix-watchdog.sh": "0ae47230315f27872407488a9882df1528eb7cbd4fe63c4ecf3ecf59f36d5861",
+    "settings.example.json": "af52340a908fe8e52a5a0d1451231edfaebc738b2d7ffaa03ab72fb4ae4fa6eb",
+    "test_watchdog.py": "c365c46b6a98fdd39ac98ef64e37d367dde0373f8a4761438a371f814c56b5b1",
+    "units/phoenix-watchdog.service": "9af401004f33e492545bea472465ba36c672881b87e0a6a129aa03a16b8bb149",
+    "units/phoenix-watchdog.service.d/80-guardian-supervision.conf": "61252fbfcd67232cb4620cfc4e06b72ea083a44ff8d0a28136e0711f95d05e64",
+    "units/phoenix-watchdog.timer": "6e26a44373b991203d66ce36f0276118a956765cd01b398b90e1d049542794b6",
+    "units/phoenix-watchdog.timer.d/90-reliable-calendar.conf": "b963b62c4c5fc9505ee7fdc80dfa82010c3a5b780b19d7f103e7abf5893c21e8",
+    "upgrade_existing.py": "69edea675848da347bf742f09bfec74ca74b5730d2dd7c6381b4cc3732d875ba",
+    "verification.json": "00b9977baf66f35161078d86bb8ca85131ae91b15d1b565feadc180d09945d0c",
+    "watchdog_supervision.py": "fae02ce2927df2ac8e169d0a87ee78b88b851500b95a6fc0866e6aa1848a2199"
+  }
+}
