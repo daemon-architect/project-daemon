@@ -63,7 +63,7 @@ systemctl show daemon-coverage-freshness.service -p Result -p ExecMainStatus -p 
 systemctl show daemon-coverage-freshness.timer -p ActiveState -p NextElapseUSecRealtime
 ```
 
-`phoenix-web` must already exist for the optional reader group; it applies only when creating a new output directory. Existing base ownership/ACLs are retained. Omit it for a root-only standalone component. Missing producers remain missing; observe mode cannot enable/start/restart them. Root history remains private and unseeded. This does not reconstruct the 21 upstream sources or independent watchdog merely by writing a current guardian snapshot; use the [separate watchdog build](../watchdog/README.md).
+`phoenix-web` must already exist for the optional reader group; it applies only when creating a new output directory. Existing base ownership/ACLs are retained. Omit it for a root-only standalone component. Missing producers remain missing; observe mode cannot enable/start/restart them. Root history remains private and unseeded. This does not reconstruct the upstream sources or independent watchdog merely by writing a current guardian snapshot; use the [separate watchdog build](../watchdog/README.md).
 
 ## Reproduce native acceptance from Git
 
@@ -103,7 +103,7 @@ The upgrader requires the recorded old worker, exact current shared modules/base
 
 ## Verify and operate
 
-A normal native cycle must report the expected 21 contracts, current original producer times, correct findings/expected-offline distinctions and no unexpected queued refresh. Review the action behind attention. Queue submission is not fresh-evidence success. Check effective sandbox properties and future calendar deadline; verify independent observer/application results, not just the guardian's process exit code.
+A normal native cycle must report the expected 22 contracts, current original producer times, correct findings/expected-offline distinctions and no unexpected queued refresh. Review the action behind attention. Queue submission is not fresh-evidence success. Check effective sandbox properties and future calendar deadline; verify independent observer/application results, not just the guardian's process exit code.
 
 ```sh
 systemctl show daemon-coverage-freshness.service -p Result -p ExecMainStatus -p NoNewPrivileges -p PrivateDevices -p ProtectHome -p ProtectSystem -p RestrictAddressFamilies -p ReadWritePaths
@@ -119,3 +119,7 @@ Unsafe/malformed profile/history, invalid source hashes, unknown existing defini
 For a fresh failed candidate, remove only that owned prefix after its own transient services are inactive. Never remove the production state tree or shared credential inputs. The standalone proof automatically removes successful owned resources; failure receipts and source directories remain local until reviewed.
 
 For live rollback, disable only the guardian timer and let its short cycle finish. Restore `worker` from the returned private checkpoint with its recorded original mode 0700/root:root and verify old digest `bfc99608d451e4f84f029c2e87e55983ba46ce4a5bc3512e43b0a7b2265f9728`. Remove only this release's matching policy helper/profile and sandbox drop-in, then daemon-reload and re-enable/start that timer. Preserve original base/calendar, shared registry/classifier, budgets, snapshots and maintenance marker. The restored older source again has its former enable-policy and write behavior; prefer correcting the current source when possible. No whole-controller, SSH, application, firewall or credential restoration is authorized by this procedure.
+
+## Later November 4 registry extension
+
+[Registered host liveness](../../../monitoring/host-liveness/README.md) adds the twenty-second contract. Its existing parent schedule is respected, but its bounded recovery target is a separate read-only oneshot; the broad control-cycle action pipeline is never started or rearmed by this retry. A fresh coherent failure stays attention with per-host reasons, malformed counts/rows are rejected, and the healthy row reports 8 of 8 registered reachability checks separately from application/security. The current policy has 41 regression tests; earlier 21-contract/33-test/native receipts above remain historical. Global maintenance and shared cooldown/day budgets are unchanged. The narrow migration, native deployment/MON proof and rollback live with that component.

@@ -1,0 +1,34 @@
+{
+  "schema": "daemon.host-liveness.v1",
+  "ansible_config": "/opt/daemon/ansible.cfg",
+  "inventory": "/opt/daemon/inventory/hosts.yml",
+  "identity": "/root/.ssh/registered-hosts",
+  "known_hosts": "/root/.ssh/known_hosts",
+  "expected_hosts": [
+    "argus-01",
+    "arrakis",
+    "cerberus",
+    "daemon-ca-issuing",
+    "daemon-ctrl-01",
+    "daemon-mon-01",
+    "forge-01",
+    "log-01"
+  ],
+  "local_host": "daemon-ctrl-01",
+  "local_hostname": "controller.example.invalid",
+  "native": {
+    "name": "cerberus",
+    "path": "/opt/daemon/state/phoenix/cerberus-current.json",
+    "expected_name": "cerberus",
+    "max_age_seconds": 180,
+    "required_checks": [
+      "Cerberus_Memory",
+      "Cerberus_Wazuh_Agent",
+      "Cerberus_Log_Storage",
+      "Cerberus_SSH"
+    ]
+  },
+  "state_dir": "/opt/daemon/state/health",
+  "lock_file": "/var/lib/daemon/host-liveness/check.lock",
+  "phoenix_state_file": "/opt/daemon/state/phoenix/host-liveness-current.json"
+}

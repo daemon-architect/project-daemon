@@ -1,0 +1,19 @@
+# Reserved documentation addresses; replace locally before use.
+all:
+  hosts:
+    argus-01:
+      ansible_host: 192.0.2.10
+    arrakis:
+      ansible_host: 192.0.2.11
+    cerberus:
+      ansible_host: 192.0.2.12
+    daemon-ca-issuing:
+      ansible_host: 192.0.2.13
+    daemon-ctrl-01:
+      ansible_host: 192.0.2.14
+    daemon-mon-01:
+      ansible_host: 192.0.2.15
+    forge-01:
+      ansible_host: 192.0.2.16
+    log-01:
+      ansible_host: 192.0.2.17

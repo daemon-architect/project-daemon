@@ -85,3 +85,7 @@ Related: [Infrastructure index](README.md) · [Switching boundaries](relayx.md) 
 ## Website exception update — 1 November 2026
 
 [Current worker, scoped policy reference, guarded hostname command, rollback and dated acceptance](../../implementations/networking/website-exceptions/README.md) capture the Wi-Fi-only HTTPS ISP exception. Approved websites and their login destinations share the same destination table; actual identities remain protected local inputs. No firewall configuration, WireGuard management, NAT or media VPN policy changed. The existing minute refresh naturally repopulates the bounded destination table. This is routing acceptance, not an account-login test.
+
+## Registered health transport — November 4
+
+The old aggregate Ansible root login is superseded by [restricted native appliance acceptance](../../implementations/monitoring/host-liveness/README.md): fresh matching observer identity plus four exact core Monit checks. Six Linux peers use strict pinned SSH and the controller checks its local runtime; the existing eight-host compatibility cohort passes without broader Cerberus authorization. The guardian's twenty-second contract can refresh only read-only evidence, respects the existing owner/maintenance hold and retains fresh host failures as attention. Independent MON confirms the actual results. This does not replace firewall policy checks, indexed log-delivery acceptance or complete receiver/appliance rebuilding.

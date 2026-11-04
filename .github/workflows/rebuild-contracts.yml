@@ -59,3 +59,5 @@ jobs:
         run: python3 -B -m unittest discover -s implementations/maintenance/security-onion-vendor-update -p 'test_*.py' -v
       - name: Test one-time vendor activation evidence
         run: python3 -B -m unittest discover -s implementations/maintenance/vendor-activation -p 'test_*.py' -v
+      - name: Test registered host liveness and strict trust
+        run: python3 -B -m unittest discover -s implementations/monitoring/host-liveness -p 'test_*.py' -v

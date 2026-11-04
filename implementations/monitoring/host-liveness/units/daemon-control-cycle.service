@@ -1,0 +1,10 @@
+[Unit]
+Description=DAEMON Control Plane Cycle
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/daemon/scripts/daemon-control-cycle.sh
+User=root
+Group=root
