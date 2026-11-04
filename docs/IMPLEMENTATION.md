@@ -1,5 +1,10 @@
 # Build & operate
 
+## November 4 fresh-OS component proof and phase ledger
+
+[Actual creation, signed-cache verification, guest checks, owned cleanup, tests and limitations](../implementations/phoenix-clean-install/acceptance/offline/README.md). Exact current Git source rebuilt the read-only base and four new providers on a NIC-free Debian 13 guest: 13 application contracts and six metrics cases passed. Runtime source pins match. Missing nftables and a correctly detected no-network wait failure remain visible; no complete environment or seven-day pass is claimed. The guest/seeds were removed gracefully. [All-six-gate results and missed objectives](runbooks/autonomy-phase-results-20261104.md) retain vendor/authority, other reconstruction and recovery limits.
+
+
 ## November 4 controller metrics and independent MON consumer
 
 [Actual exporter/adapter, current shared source, protected profile, installers, units/access template, fixed MON job/rules, native CLI, tests and rollback](../implementations/phoenix-clean-install/providers/metrics/README.md). Malformed/oversize summaries and future timestamps cannot produce a healthy summary; valid findings survive unrelated schema faults. Native prefix/loopback proof and deployed MON scrape pass with the original three findings retained. Current listener/access policy stayed unchanged; only the exporter restarted. Complete MON/other-producer provisioning and whole-environment acceptance remain separate.

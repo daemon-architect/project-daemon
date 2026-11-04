@@ -51,3 +51,5 @@ jobs:
         run: python3 -B -m unittest discover -s implementations/phoenix-clean-install/providers/watchdog -p 'test_*.py' -v
       - name: Test controller metrics rebuild
         run: python3 -B -m unittest discover -s implementations/phoenix-clean-install/providers/metrics -p 'test_*.py' -v
+      - name: Test owned offline acceptance safety
+        run: python3 -B -m unittest discover -s implementations/phoenix-clean-install/acceptance/offline -p 'test_*.py' -v

@@ -48,3 +48,7 @@ These checks validate repository contracts, not live recovery. Use the [build or
 Phoenix's Priority 1 parent, reproducibility parent and clean-Phoenix reconstruction task use this same finish line. Dated component results remain distinct from overall acceptance. Older parent notes that still described already-completed host/guest activation are superseded by the verified November 2 maintenance and the November 3 reconciliation; this is not a new reboot request.
 
 After each significant change, update deployed Phoenix records and the affected views, publish the reviewed sanitized implementation/rebuild inputs through the established private repository workflow, and verify the exact remote files. After unattended acceptance, perform the separate final live-to-Git audit. Missing producer reconstruction, incomplete isolated rebuilding, security review or publication remains explicit work in progress.
+
+## Latest dated pass through the gates
+
+[November 4 results and missed objectives](autonomy-phase-results-20261104.md) and [executable fresh-OS component proof](../../implementations/phoenix-clean-install/acceptance/offline/README.md) add actual acceptance evidence. They leave the six-gate finish line unchanged and retain incomplete objectives for later finish.

@@ -1,0 +1,342 @@
+{
+  "date": "2026-11-04",
+  "source_commit_tested": "f30d487dd34c4400686bb4a938e4c9196fe43c08",
+  "source_archive_sha256": "c5528e5865adb3921240869d79cf1f6e2b09313792d56934d5782dfedd702b04",
+  "fresh_os_family": "Debian13",
+  "guest_resources": {
+    "vcpu": 2,
+    "memory_mib": 3072,
+    "disk_gib": 16,
+    "nics": 0,
+    "onboot": false
+  },
+  "application_contracts": [
+    {
+      "name": "Trusted TLS and anonymous session contract",
+      "passed": true
+    },
+    {
+      "name": "Anonymous protected read denied",
+      "passed": true
+    },
+    {
+      "name": "Installed protected password login succeeds",
+      "passed": true
+    },
+    {
+      "name": "Session cookie security flags",
+      "passed": true
+    },
+    {
+      "name": "UI and core evidence routes served",
+      "passed": true
+    },
+    {
+      "name": "Missing providers are not reported as available",
+      "passed": true
+    },
+    {
+      "name": "Read-only mutation denied /api/v1/operations",
+      "passed": true
+    },
+    {
+      "name": "Read-only mutation denied /api/v1/media/staging-action",
+      "passed": true
+    },
+    {
+      "name": "Read-only mutation denied /api/v1/tools/run",
+      "passed": true
+    },
+    {
+      "name": "Operational session denied /console",
+      "passed": true
+    },
+    {
+      "name": "Operational session denied /terminal",
+      "passed": true
+    },
+    {
+      "name": "Operational session denied /api/v1/ssh-launcher",
+      "passed": true
+    },
+    {
+      "name": "Unprivileged hardened service identity",
+      "passed": true
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "http_status": 200,
+      "response_bytes": 11255
+    },
+    {
+      "path": "/next/command.js",
+      "http_status": 200,
+      "response_bytes": 295502
+    },
+    {
+      "path": "/next/command.css",
+      "http_status": 200,
+      "response_bytes": 70428
+    },
+    {
+      "path": "/next/api.js",
+      "http_status": 200,
+      "response_bytes": 4914
+    },
+    {
+      "path": "/next/assurance.js",
+      "http_status": 200,
+      "response_bytes": 8081
+    },
+    {
+      "path": "/next/assurance.css",
+      "http_status": 200,
+      "response_bytes": 1449
+    },
+    {
+      "path": "/next/environment.js",
+      "http_status": 200,
+      "response_bytes": 52333
+    },
+    {
+      "path": "/next/environment.css",
+      "http_status": 200,
+      "response_bytes": 7405
+    },
+    {
+      "path": "/next/investigation.js",
+      "http_status": 200,
+      "response_bytes": 6857
+    },
+    {
+      "path": "/api/v1/session",
+      "http_status": 200,
+      "response_bytes": 95
+    },
+    {
+      "path": "/api/v1/inventory",
+      "http_status": 200,
+      "response_bytes": 308,
+      "unconfigured_is_unavailable": true
+    },
+    {
+      "path": "/api/v1/services",
+      "http_status": 200,
+      "response_bytes": 114
+    },
+    {
+      "path": "/api/v1/operations",
+      "http_status": 200,
+      "response_bytes": 2072
+    },
+    {
+      "path": "/api/v1/environment",
+      "http_status": 200,
+      "response_bytes": 15560
+    },
+    {
+      "path": "/api/v1/functional-health",
+      "http_status": 200,
+      "response_bytes": 58,
+      "unconfigured_is_unavailable": true
+    },
+    {
+      "path": "/api/v1/restore-assurance",
+      "http_status": 200,
+      "response_bytes": 216,
+      "unconfigured_is_unavailable": true
+    },
+    {
+      "path": "/api/v1/reminders",
+      "http_status": 200,
+      "response_bytes": 45
+    },
+    {
+      "path": "/api/v1/security/improvements",
+      "http_status": 200,
+      "response_bytes": 19
+    },
+    {
+      "path": "/api/v1/updates/internet",
+      "http_status": 404,
+      "response_bytes": 102
+    },
+    {
+      "path": "/api/v1/tools",
+      "http_status": 200,
+      "response_bytes": 2938
+    },
+    {
+      "path": "/api/v1/soc/coverage",
+      "http_status": 200,
+      "response_bytes": 14
+    },
+    {
+      "path": "/api/v1/media/pipeline",
+      "http_status": 200,
+      "response_bytes": 32
+    }
+  ],
+  "factory_steps": {
+    "metrics-service": 127,
+    "watchdog": 0,
+    "observer": 0,
+    "inventory": 0,
+    "watchdog-run": 0,
+    "services": 0,
+    "guardian-run": 0,
+    "metrics": 0,
+    "observer-run": 0,
+    "guardian": 0,
+    "base": 0,
+    "brokers": 0,
+    "model": 0
+  },
+  "runtime_source_matches": {
+    "automation": true,
+    "freshness": true,
+    "watchdog": true,
+    "metrics": true
+  },
+  "factory_guardian": {
+    "contracts": 21,
+    "state": "attention",
+    "recovery_enabled": false,
+    "queued_refreshes": 0
+  },
+  "factory_observer": {
+    "workflow_issue_count": 1,
+    "healthy_observation_seconds": 0,
+    "observation_target_seconds": 604800,
+    "observation_window_met": false
+  },
+  "activation_states": {
+    "daemon-autonomy-observer.timer": "disabled",
+    "daemon-coverage-freshness.timer": "disabled",
+    "phoenix-watchdog.timer": "disabled"
+  },
+  "factory_target_count": 1,
+  "fresh_os_metrics_native": {
+    "cases": [
+      {
+        "case": "live_prefix_render",
+        "passed": true,
+        "findings": 0,
+        "contracts": 21,
+        "production_controls": 0
+      },
+      {
+        "case": "owned_loopback_http",
+        "passed": true,
+        "status": 200,
+        "production_listener_changes": 0
+      },
+      {
+        "case": "unknown_route404",
+        "passed": true
+      },
+      {
+        "case": "malformed_health_not_healthy",
+        "passed": true
+      },
+      {
+        "case": "future_observation_invalid_findings_retained",
+        "passed": true,
+        "findings": 0
+      },
+      {
+        "case": "unrelated_schema_failure_retains_findings",
+        "passed": true,
+        "findings": 0
+      }
+    ],
+    "owned_prefix_removed": true,
+    "owned_listener_closed": true,
+    "production_controls": 0,
+    "fresh_os_accepted": false,
+    "new_monitor_acl_applied": false,
+    "whole_environment_accepted": false
+  },
+  "expected_missing": [
+    "nftables is absent from cached base; metrics service/access dependency was not bypassed"
+  ],
+  "factory_failure_cause": {
+    "before": {
+      "workflow_issue_count": 1,
+      "host_evidence": [
+        {
+          "name": "candidate-self",
+          "issues": [
+            {
+              "unit": "systemd-networkd-wait-online.service",
+              "kind": "workflow_failure",
+              "reason": "Scheduled service failed",
+              "exit_status": "1",
+              "result": "exit-code",
+              "last_exit": "Wed 2026-11-04 08:00:05 UTC"
+            }
+          ],
+          "available": true
+        }
+      ],
+      "healthy_seconds": 0,
+      "window_met": false
+    },
+    "api_state": "Result=success\nActiveState=active\n",
+    "candidate_observer_rerun_exit": 0,
+    "after": {
+      "workflow_issue_count": 1,
+      "host_evidence": [
+        {
+          "name": "candidate-self",
+          "issues": [
+            {
+              "unit": "systemd-networkd-wait-online.service",
+              "kind": "workflow_failure",
+              "reason": "Scheduled service failed",
+              "exit_status": "1",
+              "result": "exit-code",
+              "last_exit": "Wed 2026-11-04 08:00:05 UTC"
+            }
+          ],
+          "available": true
+        }
+      ],
+      "healthy_seconds": 0,
+      "window_met": false
+    }
+  },
+  "cleanup": {
+    "cleanup_verified": true,
+    "observed_at": 1793780177.4068785,
+    "result": {
+      "cleanup": "temporary_vm_removed",
+      "seed_material_removed": true,
+      "graceful_only": true,
+      "vm_absent": true,
+      "cleanup_timer_preserved": true
+    },
+    "standalone_cleanup_cli_executed": true,
+    "source_staging_removed": true
+  },
+  "final_cleanup": {
+    "observed_at": 1793780532.8617399,
+    "candidate_vmid_absent": true,
+    "seed_directory_absent": true,
+    "seed_iso_absent": true,
+    "local_seed_iso_absent": true,
+    "cleanup_state": "temporary_vm_removed",
+    "seed_material_removed": true,
+    "guard_timer": "NextElapseUSecRealtime=Wed 2026-11-04 03:23:00 EST\nActiveState=active\n",
+    "guard_service": "Result=success\nExecMainStatus=0\n"
+  },
+  "tests_passed": 15,
+  "whole_environment_accepted": false,
+  "fresh_browser_render_accepted": false,
+  "security_agent_enrollment_accepted": false,
+  "full_mon_accepted": false,
+  "unattended_window_accepted": false,
+  "overall_complete": false
+}
