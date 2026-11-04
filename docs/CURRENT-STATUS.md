@@ -1,5 +1,12 @@
 # Status
 
+## November 4 bounded appliance observation
+
+[Actual command helper/template, source-pinned native CLI, fixed fixtures, exact rebuild/activation/stop/rollback inputs and deployed evidence](../implementations/monitoring/cerberus-observer/README.md) close the recovered observer's unbounded native-command gap. Three-second command deadlines, one-second group-kill grace, a fifteen-second command budget and 196608-byte output limits now apply; exceeding a bound produces unavailable data, never a partial healthy result. Ten isolated finite native cases and a real candidate observation/four core checks pass. Later original minute cycles, strict transport, 8/8 registered health and 39 functional checks pass without any appliance service restart or configuration/authentication/network change. Thirty-two component tests bind the actual rendered/embedded source. The first Monit reader rejection is retained as a reader correction.
+
+The controller still supervises 22 contracts; MON's 21 healthy source indicators exclude the intentionally stopped Range scanner. Original three integrity findings and the unchanged 604800-second observation remain. Complete persistent appliance/bootstrap/upstream/base/MON/current-browser and isolated whole-environment restore, original security reviews and sustained/final gates remain in progress. Earlier unbounded-source statements below are dated history.
+
+
 ## November 4 restricted Cerberus receiver source recovery
 
 [The actual native PHP template, strict protected renderer/settings, original controller owner units, key-policy shape, source tests, exact reconstruction/verification/stop/rollback commands and dated proof](../implementations/monitoring/cerberus-observer/README.md) recover a formerly implicit dependency. Twelve local site bindings render byte-for-byte to the installed root0700 source on OPNsense26.7.8_2/PHP8.5.12. Native syntax passes. One source-restricted/restrict/fixed-command observer key was verified in the actual root authorized-key path; a fresh strictly pinned SSH connection requesting harmless true received the observer JSON instead. Existing minute data is fresh and all four core checks pass. No production configuration, identity, service, route, power state or observation baseline changed.
