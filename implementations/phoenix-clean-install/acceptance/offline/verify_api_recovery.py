@@ -12,6 +12,7 @@ import stat
 import subprocess
 import time
 import urllib.request
+import urllib.error
 
 TABLE = 'daemon_api_proof'
 API = 'phoenix-api.service'
@@ -105,11 +106,18 @@ def collect(run_id, commit):
     result = {'observed_at': time.time(), 'isolated_identity_accepted': True,
               'source_commit': commit, 'network_interfaces': 0, 'onboot': False,
               'wrapper_sha256': hashlib.sha256(raw.encode()).hexdigest(),
-              'verified_tls_health': True, 'production_operations': 0}
-    # Demonstrate that the previously assumed HTTP transport is wrong on this TLS build.
+              'verified_tls_health': True, 'production_operations': 0, 'verifier_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    # Preserve the existing trusted-local HTTP read boundary as diagnostic context only.
     q = command(['curl', '-fsS', '--connect-timeout', '2', '--max-time', '5',
+                 '--output', '/dev/null', '--write-out', '%{http_code}',
                  'http://127.0.0.1:9400/api/v1/health'], check=False)
-    result['old_http_transport_rejected'] = q.returncode != 0
+    result['legacy_loopback_http_liveness_supported'] = q.returncode == 0 and q.stdout == '200'
+    try:
+        with urllib.request.urlopen('https://127.0.0.1:9400/api/v1/health', context=context, timeout=3) as r:
+            denied = r.status == 401
+    except urllib.error.HTTPError as error:
+        denied = error.code == 401
+    result['detailed_https_health_requires_authentication'] = denied
     old_pid = show(API, 'MainPID')
     command(['systemctl', 'start', WATCH], timeout=30)
     result['healthy_api_not_restarted'] = show(API, 'MainPID') == old_pid and healthy(context)
@@ -145,7 +153,7 @@ def collect(run_id, commit):
     result['guardian_mode_still_observe'] = json.loads(Path('/etc/daemon/watchdog-supervision.json').read_text())['mode'] == 'observe'
     result['existing_metrics_policy_preserved'] = (json.loads(command(['nft', '-j', 'list', 'ruleset']).stdout) == baseline_rules and command(['nft', '--check', '-f', '/etc/nftables.d/daemon-controller-metrics.nft'], check=False).returncode == 0)
     result['accepted'] = all(result[k] is True for k in (
-        'old_http_transport_rejected', 'healthy_api_not_restarted', 'timer_has_future_deadline',
+        'detailed_https_health_requires_authentication', 'healthy_api_not_restarted', 'timer_has_future_deadline',
         'timer_recovered_stopped_api', 'live_process_liveness_failure_observed',
         'unresponsive_api_restarted', 'owned_failure_rule_removed', 'final_verified_tls_health',
         'watchdog_timer_restored_disabled', 'guardian_mode_still_observe', 'existing_metrics_policy_preserved'))
