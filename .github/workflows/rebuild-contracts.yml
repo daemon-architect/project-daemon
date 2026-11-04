@@ -53,3 +53,7 @@ jobs:
         run: python3 -B -m unittest discover -s implementations/phoenix-clean-install/providers/metrics -p 'test_*.py' -v
       - name: Test owned offline acceptance safety
         run: python3 -B -m unittest discover -s implementations/phoenix-clean-install/acceptance/offline -p 'test_*.py' -v
+      - name: Test scoped Wazuh repository metadata policy
+        run: python3 -B -m unittest discover -s implementations/monitoring/wazuh-metadata-cache -p 'test_*.py' -v
+      - name: Test native vendor maintenance acceptance
+        run: python3 -B -m unittest discover -s implementations/maintenance/security-onion-vendor-update -p 'test_*.py' -v

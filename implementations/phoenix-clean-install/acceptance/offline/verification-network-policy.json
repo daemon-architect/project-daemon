@@ -1,0 +1,97 @@
+{
+  "application_check_count": 13,
+  "application_contracts_passed": true,
+  "archive_sha256": "90ca5c827faf4562c8d6471b2869bcddb85f89fcdb05fd2756c02c8196541027",
+  "cleanup": {
+    "cleanup": "temporary_vm_removed",
+    "cleanup_timer_preserved": true,
+    "graceful_only": true,
+    "seed_material_removed": true,
+    "vm_absent": true
+  },
+  "factory_steps": {
+    "access-syntax": 0,
+    "base": 0,
+    "brokers": 0,
+    "guardian": 0,
+    "guardian-run": 0,
+    "inventory": 0,
+    "metrics": 0,
+    "metrics-service": 0,
+    "model": 0,
+    "observer": 0,
+    "observer-run": 0,
+    "services": 0,
+    "watchdog": 0,
+    "watchdog-run": 0
+  },
+  "guardian": {
+    "contracts": 21,
+    "policy": {
+      "agent_restarts_allowed": false,
+      "cooldown_seconds": 900,
+      "disabled_or_stopped_timers_held": true,
+      "interval_seconds": 60,
+      "max_attempts_per_24h": 3,
+      "reboots_allowed": false,
+      "recovery_enabled": false
+    },
+    "refreshes_queued": 0
+  },
+  "host_packages_installed": false,
+  "metrics_native_cases_passed": true,
+  "native_firewall_and_service_acceptance": {
+    "loopback_listener_reachable": true,
+    "native_rule_objects": 6,
+    "native_ruleset_read_rc": 0,
+    "nft_syntax_rc": 0,
+    "no_policy_bypass": true,
+    "units": {
+      "daemon-control-exporter.service": {
+        "ActiveState": "active",
+        "ExecMainStatus": "0",
+        "Result": "success"
+      },
+      "daemon-controller-metrics-access.service": {
+        "ActiveState": "active",
+        "ExecMainStatus": "0",
+        "Result": "success"
+      }
+    }
+  },
+  "network_interfaces": 0,
+  "observed_at": 1793791689.2385793,
+  "observer": {
+    "action": null,
+    "available": true,
+    "healthy_observation_seconds": 0,
+    "observation_target_seconds": 604800,
+    "observation_window_met": false,
+    "policy": null,
+    "reason": null,
+    "state": "attention",
+    "unavailable_hosts": 0,
+    "workflow_issue_count": 1
+  },
+  "onboot": false,
+  "original_history_preserved": true,
+  "packages_authenticated": 27,
+  "private_runtime_material_exported": false,
+  "remaining_missing": [
+    "Deliberately NIC-free OS wait-online failure remains visible",
+    "Native API-watchdog liveness and complete activation",
+    "All upstream producers, full MON and remote receiver/authority enrollment",
+    "Independent base-image signature, immutable image URL and new-host cache/lease provisioning",
+    "Isolated whole-environment rebuild/recovery and fresh browser render",
+    "Original historical security authorization and production seven-day acceptance"
+  ],
+  "runtime_source_matches": {
+    "automation": true,
+    "freshness": true,
+    "metrics": true,
+    "watchdog": true
+  },
+  "schema": "daemon.offline-network-policy-acceptance.v1",
+  "source_commit": "56e39c94a41c1c0968af0a9ed216930ec379aecf",
+  "whole_environment_accepted": false
+}

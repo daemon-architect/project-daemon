@@ -1,0 +1,13 @@
+{
+  "files": {
+    "README.md": "7c5f4317f843a9daf4c597e714d4eb5c45e12464b25af4e9c44fc2fae5b5d582",
+    "test_verify_native.py": "67e99ae6296d068b0aefb8ba7adfebe2a5527ef2c25eed2625d172c172ffada8",
+    "verification-in-progress.json": "63bbaa7769b8e4b774a22449fd00e57345732b1addd9dbdf00ee02182af481e1",
+    "verify_native.py": "c285f2ba75b61dfe6358bd44c72b8d3719e0afc31265449e3adafbeee03a7c0b"
+  },
+  "reviewed_installed_updater_before_sha256": "9d6292aff0e162985f733db54be8a41ddf11690597d5fa1830239aa48b7f500a",
+  "reviewed_official_updated_updater_sha256": "d9aabef484c28d4a8624c53861dde8e8daf0695e9dbc5dac34c2b27bfea4b1dd",
+  "schema": "daemon.security-onion-vendor-acceptance-source.v1",
+  "scope": "Read-only native snapshot acceptance and actual one-time maintenance commands; not whole appliance/environment rebuilding",
+  "vendor_source_excluded": "Use supported upstream vendor distribution; no native credential-bearing backups or raw logs are included."
+}

@@ -2,6 +2,21 @@
 
 The pass through all three phases continues the existing six gates. A blocked or missed objective is retained for later finish; it does not stop independent work or become a fabricated pass.
 
+## Later November 4 pass
+
+| Phase/gate | Current result at this pass | Evidence and remaining limit |
+|---|---|---|
+| 1/1 | In progress | [Actual Wazuh metadata failure repaired](../../implementations/monitoring/wazuh-metadata-cache/README.md): HTTPS mirror selection, native six-minute deadline/retry budget, real forced download and normal job success, active timer/three dependencies and zero failed units. Original integrity reviews, legacy Cerberus aggregate SSH-authentication check and sustained capture/security acceptance remain. |
+| 1/2 | In progress | Actual metadata source/installer/units/tests/commands/rollback and [native vendor acceptance reader](../../implementations/maintenance/security-onion-vendor-update/README.md) are provided. Prepared cache now has 27 authenticated Debian packages. Full upstream/MON/receiver-authority/base provisioning and whole-environment reconstruction remain. |
+| 2/3 | Vendor transaction running; not accepted | Specific request now authorized one-time maintenance. Healthy native preflight, reviewed official source and protected validated configuration recovery copy passed. Vendor self-update succeeded. The next detached pass installed a 3.4.0 marker and index 9.4.8, but retained the old resume marker and lacked completion. Native readiness and fresh Zeek/Suricata indexing returned after a transient writable-layer snapshot error; intermediate reader correctly returned 2. No production reboot or automatic appliance-policy change. |
+| 2/4 | Native updater denied | Fresh reads correct the prior permission assumption: reboot right is present, policy-change right is absent, and actual check-for-updates returns not enough permissions. Installed 7.24.2 / staged 7.25.1 observed. No firmware/permission change or reboot; do not activate the staged package through an unrelated reboot. |
+| 3/5 | Expanded component proof | [Later native factory run](../../implementations/phoenix-clean-install/acceptance/offline/verification-network-policy.json): all 14 steps, real nftables/access/metrics service activation, 13 application contracts, four runtime source pins and six metrics cases passed from the exact published Git archive. Owned guest/seed/ISOs removed gracefully. No-NIC wait failure/zero fixture counter and unconfigured upstreams remain. API-watchdog/base/browser/full receiver/MON/restore/whole-environment acceptance remains MISSING. |
+| 3/6 | Running | Existing 604800-second observer target and separate security/restore acceptance remain. No production counter/baseline reset. Actual Phoenix desktop/mobile Coverage, Records E317 and all three in-progress tasks passed without overflow/JavaScript errors before publication. The final whole-environment audit is still pending sustained acceptance. |
+
+The earlier pass below remains identifiable as historical. Its vendor approval hold and missing-nftables result are superseded only by the later evidence above; they were not silently rewritten into successes.
+
+## Earlier November 4 pass
+
 | Phase/gate | Status at this dated pass | Verified progress and remaining objective |
 |---|---|---|
 | 1/1 — operational/security gaps | In progress | Current guardian/watchdog and deployed metrics/MON flow verified. Original three integrity-authorization reviews and the legacy Cerberus aggregate SSH-authentication check remain. A brief 37-pass functional snapshot later returned to 39 without intervention; its exact per-check cause was not retained in the sampled current file and remains unverified. |

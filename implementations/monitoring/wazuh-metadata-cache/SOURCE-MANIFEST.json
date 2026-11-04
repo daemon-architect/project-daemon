@@ -1,0 +1,12 @@
+{
+  "files": {
+    "README.md": "bdfbaeecf673067734a6f6e8a4f51fca49aad3850b2e2e85ba8889e862ec9628",
+    "cache-bounds.conf": "b90ffe5144809a0e3a1c4873cdf79e13771a6721e0d66c0ee7b9fac4f73ee14f",
+    "install.py": "080218027465de84b086aedeeadef9e49f24455a547282823b3223bb86eabd3a",
+    "repository_policy.py": "a25b3d095a243f219b6ee7e0ccf59b2c623c4792645d3c5725771a2cf8c09594",
+    "test_repository_policy.py": "a99972ddc19d53c00aada881b44deaa7c4329ce3bed42ea1ec784ebd929ecd24",
+    "verification.json": "e7b4d44ace5fae68b7246b2ff610343739494b552b9d8242b5ffbc72f9eb7248"
+  },
+  "schema": "daemon.wazuh-metadata-source.v1",
+  "scope": "Existing Rocky 9 metadata-maintenance component; not a whole Wazuh build"
+}
