@@ -121,3 +121,15 @@ Never repurpose the leased guest. Stop if the nonce/source/archive, attachments,
 Fifteen focused tests cover wrong nonce/source/archive/VM identity, attached network/persistent state/foreign volumes, authenticated-index byte parsing (including a corrected bytes/string candidate error), failed-step continuation, embedded shell syntax, pin structure and checker compilation. Actual native cache, creator, guest checks and cleanup entrypoints ran; the temporary guest and seed material are absent. The complete source/receipt index supplies hashes, not raw console logs, user-data, credentials or guest disks.
 
 Whole-environment reconstruction remains in progress under the [existing six gates](../../../../docs/runbooks/autonomy-acceptance.md). Missed objectives are recorded in the [dated phase ledger](../../../../docs/runbooks/autonomy-phase-results-20261104.md). The live seven-day observer was not reset, shortened or replaced by this fixture's zero counter.
+
+## Candidate API/watchdog failure checks
+
+The factory writes a root-private owned marker containing its exact lease identity/commit/deadline. It explicitly selects the TLS watchdog transport; installation itself does not activate the schedule. After the normal factory/API checks and host-side lease/no-NIC/onboot=0 checks, execute only in that guest:
+
+```bash
+python3 /root/rebuild-checkout/implementations/phoenix-clean-install/acceptance/offline/verify_api_recovery.py \
+  --run-id '<ACTUAL_OWNED_RUN_ID>' --source-commit '<EXACT_SOURCE_COMMIT>' \
+  --confirm-isolated-failure-tests
+```
+
+This intentionally stops the owned candidate API and temporarily blocks only its loopback health flow. It must reject any networked/unowned/expired/wrong-host/wrong-source guest before control. Existing disabled timer state is required. A real scheduled activation must recover the API, a separate unresponsive-process case must change its PID, and verified TLS/no-op healthy behavior must pass. The CLI removes its own nft table, retains existing policy and disables the candidate timer. Do not bypass the original no-NIC wait-online failure or seed the fixture's observation counter. Host cleanup remains `cleanup_owned.py` with exact receipt/run/commit/archive arguments; no production VM or service is targeted. [Actual native result](verification-api-recovery-20261104.json) verifies the scoped candidate cases and both graceful cleanups. The candidate API/watchdog/runtime source was Git `60301e3a11be51de03a352b2c889de8f32f51826`; the corrected verifier was Git `be32a1a6fde688f65359bfa112341c56699d9f1d`. The runtime was unchanged when the verifier corrected its disproved legacy-HTTP expectation. The initial 401 guard rejection and later diagnostic rejection are retained. The actual source masthead/JavaScript version and production interface are R69.14; clean-OS browser/runtime acceptance is separate. The old R69.12 source-index label was stale and is corrected.

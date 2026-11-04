@@ -1,6 +1,6 @@
 # Version-matched Phoenix source
 
-Primary interface: R69.12. API/provider source revisions are identified by Git and exact provenance. Worker files are recovered deployed implementations; copying a worker does not configure its external providers or enable its schedule. Runtime state, identities, private configuration, databases and keys are supplied separately.
+Primary interface: R69.14. API/provider source revisions are identified by Git and exact provenance. Worker files are recovered deployed implementations; copying a worker does not configure its external providers or enable its schedule. Runtime state, identities, private configuration, databases and keys are supplied separately.
 
 | Source | Purpose |
 |---|---|
@@ -145,3 +145,7 @@ The current browser payload includes the [recurring native integrity context](..
 ## Fresh-OS component acceptance from Git
 
 [Executable offline case](acceptance/offline/README.md): actual full-hierarchy archive, authenticated package cache, isolated creation, real local session/denial checks, four current source placements, metrics proof, scoped cleanup, tests and explicit missing objectives. This is not complete production data/key/authority rebuilding.
+
+## Fresh API recovery acceptance — November 4
+
+[Transport source and activation/rollback](providers/watchdog/README.md) and [actual isolated receipt](acceptance/offline/verification-api-recovery-20261104.json) cover verified TLS liveness, healthy no-op, real minute-timer recovery and live-but-unresponsive API recovery on the exact-Git NIC-free candidate. The existing local HTTP read boundary is intentional and remains; an incorrect rejection expectation was corrected transparently. Original failed receipts, graceful guest/seed cleanup, unchanged production API/source/observer and full-rebuild limits are explicit. Source masthead/JavaScript declares R69.14, matching production; the stale R69.12 index label is corrected. Complete clean-OS browser/runtime acceptance is not certified by this API proof.
