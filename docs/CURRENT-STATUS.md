@@ -2,7 +2,7 @@
 
 ## November 4 native vendor-maintenance acceptance
 
-[Real vendor command order, protected recovery prerequisites, source-pinned native acceptance reader, eight failure tests and an actual withheld result](../implementations/maintenance/security-onion-vendor-update/README.md). The requested one-time update is running; a 3.4.0 marker and green 9.4.8 index do not close the gate while the old resume marker remains. RelayX's current native updater refusal and staged-package boundary are recorded accurately. The [current six-gate ledger](runbooks/autonomy-phase-results-20261104.md) supersedes older held/missing-prerequisite statements without rewriting their dated receipts.
+[Real vendor command order, protected recovery prerequisites, source-pinned native acceptance reader, eight failure tests and an actual withheld result](../implementations/maintenance/security-onion-vendor-update/README.md). [The completed native result](../implementations/maintenance/security-onion-vendor-update/verification.json) accepts the 3.4.0 application transaction and green 9.4.8 indexing, with current Fleet/delivery and actual deployed views verified. Kernel activation remains explicitly pending: running 207, installed/default 208, native reboot advice 1. Automatic approval review blocked the sensor reboot; no reboot occurred and specific approval was requested. The full maintenance gate stays open. RelayX's current native updater refusal and staged-package boundary are recorded accurately. The [current six-gate ledger](runbooks/autonomy-phase-results-20261104.md) supersedes older held/missing-prerequisite statements without rewriting their dated receipts.
 
 ## November 4 metadata recovery and firewall-enabled factory proof
 

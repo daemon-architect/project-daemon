@@ -1,0 +1,233 @@
+{
+  "activation": {
+    "approval_review_blocked": true,
+    "explicit_approval_requested": true,
+    "full_maintenance_accepted": false,
+    "initramfs_present": true,
+    "installed_default_kernel": "6.12.0-208.112.5.el9uek.x86_64",
+    "kernel_present": true,
+    "manual_crypttab_unlock_required": false,
+    "mounts": {
+      "/": {
+        "filesystem": "xfs",
+        "read_write": true
+      },
+      "/nsm": {
+        "filesystem": "xfs",
+        "read_write": true
+      }
+    },
+    "native_reboot_advisory_exit": 1,
+    "reboot_executed": false,
+    "running_kernel": "6.12.0-207.111.5.6.el9uek.x86_64"
+  },
+  "automation_observation": {
+    "healthy_observation_seconds": 3144.5629217624664,
+    "observation_target_seconds": 604800,
+    "observation_window_met": false,
+    "security_finding_count": 3,
+    "unavailable_hosts": 0,
+    "workflow_issue_count": 0
+  },
+  "deployed_ui": {
+    "browser_tls_validation_claimed": false,
+    "overflow_or_javascript_errors": false,
+    "record": "E318",
+    "records_tasks_soc_verified": true,
+    "release": "R69.14",
+    "widths": [
+      1440,
+      390
+    ]
+  },
+  "failed_native_units": 0,
+  "fleet_and_current_host_scope": {
+    "functional_state": "healthy",
+    "functional_status_counts": {
+      "pass": 39
+    },
+    "observed_at": 1793795869.2516716,
+    "running_hosts": 12,
+    "running_hosts_with_any_offline_registration": 0,
+    "running_virtual_hosts": 11,
+    "running_virtual_hosts_with_online_agent": 11,
+    "running_virtual_hosts_without_online_agent": 0,
+    "soc_observed_at": 1793795824.9538596,
+    "stopped_host_count": 4
+  },
+  "native_application_acceptance": {
+    "cluster": {
+      "nodes": 1,
+      "query_ok": true,
+      "status": "green",
+      "unassigned_shards": 0
+    },
+    "expected_version": "3.4.0",
+    "index_versions": [
+      "9.4.8"
+    ],
+    "installed_version": "3.4.0",
+    "limits": [
+      "Recent aggregate indexing is not every-source delivery, sustained capture-loss or malware acceptance.",
+      "A native vendor snapshot does not establish rollback/restore readiness or complete appliance rebuilding."
+    ],
+    "native_cli_exit": 0,
+    "native_status_rc": 0,
+    "observed_at": 1793795115.9183128,
+    "recent_indexing": {
+      "failed_shards": 0,
+      "query_ok": true,
+      "suricata_records": 235,
+      "timed_out": false,
+      "total": 178098,
+      "total_relation": "eq",
+      "zeek_records": 11872
+    },
+    "resume_marker_absent": true,
+    "vendor_application_snapshot_accepted": true,
+    "vendor_completion_marker_after_start": true,
+    "vendor_ready_message": true,
+    "whole_environment_accepted": false
+  },
+  "native_dependency_units": {
+    "containerd.service": {
+      "ActiveState": "active",
+      "ExecMainStatus": "0",
+      "Result": "success",
+      "SubState": "running"
+    },
+    "crond.service": {
+      "ActiveState": "active",
+      "ExecMainStatus": "0",
+      "Result": "success",
+      "SubState": "running"
+    },
+    "daemon-argus-detection-normalizer.service": {
+      "ActiveState": "inactive",
+      "ExecMainStatus": "0",
+      "Result": "success",
+      "SubState": "dead"
+    },
+    "daemon-argus-detection-normalizer.timer": {
+      "ActiveState": "active",
+      "Result": "success",
+      "SubState": "waiting"
+    },
+    "daemon-argus-metrics.service": {
+      "ActiveState": "activating",
+      "ExecMainStatus": "0",
+      "Result": "success",
+      "SubState": "start"
+    },
+    "daemon-argus-metrics.timer": {
+      "ActiveState": "active",
+      "Result": "success",
+      "SubState": "running"
+    },
+    "daemon-argus-ownership-check.service": {
+      "ActiveState": "inactive",
+      "ExecMainStatus": "0",
+      "Result": "success",
+      "SubState": "dead"
+    },
+    "daemon-argus-ownership-check.timer": {
+      "ActiveState": "active",
+      "Result": "success",
+      "SubState": "waiting"
+    },
+    "docker.service": {
+      "ActiveState": "active",
+      "ExecMainStatus": "0",
+      "Result": "success",
+      "SubState": "running"
+    },
+    "salt-master.service": {
+      "ActiveState": "active",
+      "ExecMainStatus": "0",
+      "Result": "success",
+      "SubState": "running"
+    },
+    "salt-minion.service": {
+      "ActiveState": "active",
+      "ExecMainStatus": "0",
+      "Result": "success",
+      "SubState": "running"
+    }
+  },
+  "platform": {
+    "docker_cli": "29.8.1",
+    "os": {
+      "ID": "ol",
+      "VERSION_ID": "9.8"
+    },
+    "updater_sha256": "d9aabef484c28d4a8624c53861dde8e8daf0695e9dbc5dac34c2b27bfea4b1dd"
+  },
+  "privacy": "Aggregate results only; raw native logs, configuration, recovery archives, agent identities, secrets and event bodies stay inside the lab.",
+  "recovery_copy": {
+    "archive_structure_and_copy_hash_verified": true,
+    "file_by_file_premigration_freshness_established": false,
+    "full_data_restore_tested": false,
+    "native_directory_root_private": true
+  },
+  "schema": "daemon.security-onion-vendor-result.v1",
+  "soc_summary": {
+    "agent_items": 21,
+    "agent_status_counts": {
+      "offline": 7,
+      "online": 14
+    },
+    "agent_versions": {
+      "9.4.5": 19,
+      "9.4.8": 2
+    },
+    "fleet_available": true,
+    "fleet_total": 21,
+    "fleet_truncated": false,
+    "host_count": 20,
+    "host_state_counts": {
+      "Inventory member": 4,
+      "online": 1,
+      "running": 11,
+      "stopped": 4
+    },
+    "host_type_counts": {
+      "infrastructure": 5,
+      "virtual machine": 15
+    },
+    "ingest_available": true
+  },
+  "source_delivery": {
+    "available": true,
+    "hosts_count": 10,
+    "summary": {
+      "identity-review": 0,
+      "not-submitted": 0,
+      "pending": 0,
+      "query-failed": 0,
+      "stale": 0,
+      "unverified": 0,
+      "verified": 10
+    }
+  },
+  "storage_headroom": {
+    "/": {
+      "free": 117649944576,
+      "total": 173978624000
+    },
+    "/nsm": {
+      "free": 105058947072,
+      "total": 349797650432
+    }
+  },
+  "vendor_final_reconciliations": [
+    {
+      "failed": 0,
+      "states": 1956
+    },
+    {
+      "failed": 0,
+      "states": 1396
+    }
+  ],
+  "whole_environment_accepted": false
+}

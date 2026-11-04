@@ -1,8 +1,9 @@
 {
   "files": {
-    "README.md": "7c5f4317f843a9daf4c597e714d4eb5c45e12464b25af4e9c44fc2fae5b5d582",
+    "README.md": "88a831fca78f54e05f1366dd227f6e81edbc0bf58370f2799bc60a7b8196dc5b",
     "test_verify_native.py": "67e99ae6296d068b0aefb8ba7adfebe2a5527ef2c25eed2625d172c172ffada8",
     "verification-in-progress.json": "63bbaa7769b8e4b774a22449fd00e57345732b1addd9dbdf00ee02182af481e1",
+    "verification.json": "4f56b6e2dee1383dee574f639934b0ba1b4bcbec1feb98f708c24da3eefd8c7d",
     "verify_native.py": "c285f2ba75b61dfe6358bd44c72b8d3719e0afc31265449e3adafbeee03a7c0b"
   },
   "reviewed_installed_updater_before_sha256": "9d6292aff0e162985f733db54be8a41ddf11690597d5fa1830239aa48b7f500a",
