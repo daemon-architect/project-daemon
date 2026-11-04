@@ -85,7 +85,7 @@ From this directory on the prepared host:
 
 ```sh
 python3 -B -m unittest discover -s . -p 'test_*.py'
-sudo python3 create_guest.py --archive /protected/phoenix-source.tar --archive-sha256 '<REVIEWED_ARCHIVE_SHA256>' --commit '<REVIEWED_FULL_GIT_COMMIT>' --credential-file /root/acceptance-credential.json --package-manifest cached-packages.json
+sudo python3 create_guest.py --archive /protected/phoenix-source.tar --archive-sha256 '<REVIEWED_ARCHIVE_SHA256>' --commit '<REVIEWED_FULL_GIT_COMMIT>' --credential-file /root/acceptance-credential.json --package-manifest cached-packages-network-policy.json
 sudo install -m 0600 /var/lib/daemon/phoenix-clean-acceptance/lease.json /root/started-acceptance-lease.json
 ```
 
@@ -97,7 +97,7 @@ The guest agent can be unavailable during initial cloud boot. Wait for normal bo
 sudo qm guest exec 9911 --timeout 150 -- python3 /root/rebuild-checkout/implementations/phoenix-clean-install/acceptance/offline/verify_guest.py
 ```
 
-The dated archive preceded publication of this checker; the exact same reviewed checker bytes were submitted through guest-exec and are now provided here. Its login credential remains inside the owned guest's protected bootstrap data; output contains only checks/counts/status/hash evidence. A valid test TLS root establishes local test trust, not Enterprise PKI enrollment. The current guest had a deliberate no-network wait failure and missing nftables; keep those results visible.
+The dated archive preceded publication of this checker; the exact same reviewed checker bytes were submitted through guest-exec and are now provided here. Its login credential remains inside the owned guest's protected bootstrap data; output contains only checks/counts/status/hash evidence. A valid test TLS root establishes local test trust, not Enterprise PKI enrollment. The earlier thirteen-package guest had a deliberate no-network wait failure and missing nftables. The later twenty-seven-package result activates the actual firewall/service; the no-network failure remains visible. Keep both dated receipts distinct.
 
 ## Release the exact owned lease
 

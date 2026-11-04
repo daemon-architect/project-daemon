@@ -1,8 +1,14 @@
 # Controlled Security Onion vendor maintenance
 
-This is the one-time native maintenance procedure and read-only acceptance reader used for the November 4 update from Security Onion 3.3.0 with hotfix 20260911 toward 3.4.0. It is not an automatic firmware policy or a clean Security Onion installer. The final dated receipt, when available, determines what completed; a written release number alone never establishes success.
+This is the one-time native maintenance procedure and read-only acceptance reader used for the November 4 update from Security Onion 3.3.0 with hotfix 20260911 to 3.4.0. It is not an automatic firmware policy or a clean Security Onion installer. The dated result separates completed application maintenance from pending kernel activation; a written release number alone never establishes success.
 
-[Native acceptance reader](verify_native.py) · [Failure/partial-result tests](test_verify_native.py) · [Intermediate result that correctly withheld acceptance](verification-in-progress.json)
+[Native acceptance reader](verify_native.py) · [Failure/partial-result tests](test_verify_native.py) · [Intermediate result that correctly withheld acceptance](verification-in-progress.json) · [Final native result and remaining activation](verification.json)
+
+## Final native result and activation boundary
+
+[Actual completed transaction and dependency/delivery proof](verification.json): new completion timestamp, no resume marker, native readiness and green Elasticsearch 9.4.8 passed. Two final reconciliations passed 1,956 and 1,396 states with zero failures. Current-source queries returned fresh Zeek and Suricata records; 10/10 delivery checks and 39/39 functional checks pass. All 11 currently running virtual hosts represented by this workbench have a matching online Fleet registration. Fleet totals, stopped/older registrations and remaining endpoint versions are separate in the receipt; not every endpoint agent was upgraded.
+
+**Kernel activation is still pending.** The running UEK kernel is `6.12.0-207.111.5.6.el9uek.x86_64`; the installed/default kernel is `6.12.0-208.112.5.el9uek.x86_64`. Native reboot advice returns 1. Boot/initramfs and read-write root/data mounts passed preflight with no manual crypttab unlock. Automatic approval review blocked the proposed production sensor reboot, so no reboot was executed and specific approval was requested. The application snapshot passes; the full maintenance gate does not. After an approved graceful restart, verify a changed boot ID, selected running kernel, native reboot advice, vendor/engine/Fleet/delivery checks, ordinary schedules and current Phoenix/Git evidence. Do not fabricate an activation receipt or schedule a global reboot to bypass this hold.
 
 ## Prerequisites and dependency review
 
@@ -29,6 +35,31 @@ A resume marker is an unfinished transaction, not permission to start an unrelat
 ```bash
 sudo so-config-backup
 ```
+
+For a maintenance-specific protected copy, choose the exact locally reviewed native archive and an unused checkpoint name. This is the structure/hash check used before this transaction; it never extracts files or prints member names:
+
+```bash
+backup_file='/nsm/backup/so-config-backup-<REVIEWED_DATE>.tar'
+checkpoint_dir='/var/backups/daemon/security-onion-<APPROVED_UNIQUE_RUN>'
+sudo python3 - "$backup_file" "$checkpoint_dir" <<'PYCODE'
+from pathlib import Path
+import hashlib,os,shutil,stat,sys,tarfile
+source=Path(sys.argv[1]);checkpoint=Path(sys.argv[2])
+assert source.parent==Path('/nsm/backup') and source.name.startswith('so-config-backup-') and source.suffix=='.tar'
+st=source.lstat();assert stat.S_ISREG(st.st_mode) and st.st_uid==0 and not st.st_mode&0o022 and st.st_size>1024
+assert checkpoint.parent==Path('/var/backups/daemon') and checkpoint.name.startswith('security-onion-')
+checkpoint.mkdir(mode=0o700)
+with tarfile.open(source) as archive:
+ members=archive.getnames()
+ assert any(n.startswith('opt/so/saltstack/local') for n in members)
+ assert any(n.startswith('etc/pki') for n in members)
+copy=checkpoint/'pre-maintenance-config.tar';shutil.copyfile(source,copy);copy.chmod(0o600)
+assert hashlib.sha256(source.read_bytes()).digest()==hashlib.sha256(copy.read_bytes()).digest()
+print('Protected archive copy and required configuration/trust structure verified; no data-restore claim.')
+PYCODE
+```
+
+The native daily backup may reuse today's archive; validate its timestamp against relevant configuration changes before claiming recovery freshness. The dated receipt validates structure/copy integrity, not file-by-file pre-update freshness or a complete restore.
 
 The native backup tool has its own seven-copy rotation. Keep the maintenance-specific recovery copy protected and distinct from that rotation. Original configuration, updater bytes and failure evidence remain local; do not include secrets, native tar files or raw logs in a repository.
 
@@ -59,11 +90,11 @@ The intermediate native run had green Elasticsearch 9.4.8, recent Zeek/Suricata 
 python3 -B -m unittest discover -s implementations/maintenance/security-onion-vendor-update -p 'test_*.py' -v
 ```
 
-Recent records are evidence of current indexing, not proof of every source, every VLAN, sustained capture capacity, threat-free endpoints or complete restore readiness. Verify matching Fleet registrations/current host evidence, parser identity, loaded rules/capture counters, Phoenix producer freshness, HTTPS/services, native schedules and protected access separately. A kernel/library activation that still needs reboot remains pending; this procedure did not request a production reboot.
+Recent records are evidence of current indexing, not proof of every source, every VLAN, sustained capture capacity, threat-free endpoints or complete restore readiness. Verify matching Fleet registrations/current host evidence, parser identity, loaded rules/capture counters, Phoenix producer freshness, HTTPS/services, native schedules and protected access separately. A kernel/library activation that still needs reboot remains pending; no production reboot was executed in this receipt; the necessary kernel activation is explicitly held for approval.
 
 ## Failure and recovery
 
-The actual run reported a failed Salt command during container convergence and a temporary missing Docker writable-layer snapshot. The failure and intermediate rejection were retained; no container, volume or snapshot was manually deleted to manufacture readiness. A later probe no longer reproduced that reference and native service readiness returned while post-upgrade work was still running. The final receipt must establish the eventual result.
+The actual run reported a failed Salt command during container convergence and a temporary missing Docker writable-layer snapshot. The failure and intermediate rejection were retained; no container, volume or snapshot was manually deleted to manufacture readiness. A later probe no longer reproduced that reference and native service readiness returned while post-upgrade work was still running. The final receipt establishes native application acceptance and retains the separate pending kernel activation.
 
 If the vendor process is active, inspect its progress and prerequisites before intervening. If it fails or leaves a resume marker, keep the current release, marker, complete local error and recovery copy intact. Diagnose the exact failed state, preserve authoritative data mounts and follow the vendor's supported resume procedure. Do not downgrade Elasticsearch containers against upgraded data, erase a state marker, substitute old credentials, force-stop the host, or claim a configuration tar proves rollback. Manual recovery through the vendor and a separately verified data/VM restore remain stop conditions when safe resumption is not established.
 
