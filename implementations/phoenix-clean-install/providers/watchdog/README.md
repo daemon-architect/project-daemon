@@ -49,7 +49,7 @@ chmod 0600 /root/phoenix-provision/watchdog.json
 Replace the input-directory placeholder locally and keep `mode` as `observe`. The installer rejects existing watchdog/profile/evidence, unknown shared helper bytes and unsafe destination metadata. It copies exact existing units and does not create healthy history.
 
 ```sh
-sudo python3 install.py --profile /root/phoenix-provision/watchdog.json
+sudo python3 install.py --profile /root/phoenix-provision/watchdog.json --api-transport tls
 sudo systemd-analyze verify /etc/systemd/system/phoenix-watchdog.service /etc/systemd/system/phoenix-watchdog.timer
 sudo systemctl daemon-reload
 ```
@@ -100,6 +100,14 @@ The CLI installs into an empty owned component prefix. Two actual live guardian 
 The nine native cases passed on the existing Debian controller. Wrapper tests use temporary fake commands to prove that API failure still runs supervision and supervisor failure still permits the existing API branch. They do not fail the live API. Thirty-eight tests also cover input metadata, timestamps, unsafe budget state, atomic-write failure, profile constraints, fixed commands, source pins and migration preflight. Two deployment-preflight defects were caught before source replacement: an installer variable error and a historical root-readable lock mode. The variable was corrected with regression coverage; the upgrader now tightens that known root-owned private lock to 0600 without changing its contents/history.
 
 Native prefix proof is not fresh-OS, full API-recovery failure injection, independent candidate watchdog on a rebuilt OS, complete exporter provisioning or whole-environment acceptance. Remaining six-gate work stays [in progress](../../../../docs/runbooks/autonomy-acceptance.md).
+
+## Fresh API transport and isolated recovery acceptance
+
+The fresh controller serves TLS directly on loopback. Its watchdog installer now defaults to `--api-transport tls`, renders the fixed `https://127.0.0.1:9400/api/v1/health` route and requires the installed local root CA. Two/five-second curl bounds and the same fixed API service remain. It never uses `--insecure`, accepts an arbitrary URL or expands authority. The existing production wrapper uses a working local HTTP backend; its bytes and schedule remain unchanged. `--api-transport legacy-http` is explicit compatibility for that independently accepted arrangement, not a TLS fallback. Fresh placement still starts/enables nothing and keeps guardian recovery observe-only.
+
+The [isolated API recovery CLI](../../acceptance/offline/verify_api_recovery.py) requires the owned guest marker, exact run ID/commit, no NIC, expected hostname and future expiry before any control. It checks trusted TLS and no healthy-process restart, enables the candidate's real minute timer and tests recovery after stopping only its API. An owned nft rule then blocks only that NIC-free guest's loopback API flow; the real wrapper must restart the still-running unresponsive API. Its `finally` removes only its own table and restores the initially disabled timer. Original nft rules, TLS health and observe-only guardian mode are checked. Failure diagnostics stay private, and the lease's host guard remains independent.
+
+This CLI is intentionally disruptive inside the candidate; never run it on production. Use the host-side exact lease/no-NIC/onboot/description checks described in [offline acceptance](../../acceptance/offline/README.md). Native acceptance of the new transport/recovery path is pending the actual dated receipt; component tests do not establish it.
 
 ## Existing known-source migration
 

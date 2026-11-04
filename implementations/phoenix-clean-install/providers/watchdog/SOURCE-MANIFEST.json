@@ -47,9 +47,9 @@
     }
   },
   "files": {
-    "README.md": "bb8749e856b6137719c919555c4445c5bb1382b214b32e2132f825394fd01e70",
+    "README.md": "a6527f0fd20b38a86538caf6f223293eee48d57d2c0d746c5fad26bbe053f640",
     "accept_native.py": "f89f47c34abd3bdfcde32007376be25f232444f99510558bd33c9f1ad3ab8c70",
-    "install.py": "256f9dfec81b979d7d36a3aea2f0e7467ed67856029d0fe08b8fbea943657324",
+    "install.py": "60ef7561f73dff4120b345ac2236a2930327db16d3b7f626bee75ac6004811ce",
     "phoenix-watchdog.sh": "0ae47230315f27872407488a9882df1528eb7cbd4fe63c4ecf3ecf59f36d5861",
     "settings.example.json": "af52340a908fe8e52a5a0d1451231edfaebc738b2d7ffaa03ab72fb4ae4fa6eb",
     "test_watchdog.py": "c365c46b6a98fdd39ac98ef64e37d367dde0373f8a4761438a371f814c56b5b1",
@@ -59,6 +59,7 @@
     "units/phoenix-watchdog.timer.d/90-reliable-calendar.conf": "b963b62c4c5fc9505ee7fdc80dfa82010c3a5b780b19d7f103e7abf5893c21e8",
     "upgrade_existing.py": "69edea675848da347bf742f09bfec74ca74b5730d2dd7c6381b4cc3732d875ba",
     "verification.json": "00b9977baf66f35161078d86bb8ca85131ae91b15d1b565feadc180d09945d0c",
-    "watchdog_supervision.py": "fae02ce2927df2ac8e169d0a87ee78b88b851500b95a6fc0866e6aa1848a2199"
+    "watchdog_supervision.py": "fae02ce2927df2ac8e169d0a87ee78b88b851500b95a6fc0866e6aa1848a2199",
+    "test_transport.py": "62544280e582d37920afff6d228e0e104790bbcfbabee7d5398d641a9f9bf048"
   }
 }
