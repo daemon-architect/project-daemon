@@ -1,0 +1,170 @@
+{
+  "observed_at": 1793778644.2109575,
+  "packages_expected": 13,
+  "packages_authenticated": 13,
+  "all_cached_packages_authenticated": true,
+  "authenticated_packages": [
+    {
+      "package": "python3-aiohttp",
+      "version": "3.11.16-1+deb13u1",
+      "sha256": "bfd26da23cb1d797121644a62c88deb9dc3c48bbf2dd1024facde12711aae845",
+      "release": "deb.debian.org_debian_dists_trixie_InRelease",
+      "index": "main/binary-amd64/Packages"
+    },
+    {
+      "package": "python3-aiohappyeyeballs",
+      "version": "2.6.1-1",
+      "sha256": "b61208f9ef38dd86a9ed5c24c8a37b75a77925fe927651284fbb1b978b15b9f5",
+      "release": "deb.debian.org_debian_dists_trixie_InRelease",
+      "index": "main/binary-amd64/Packages"
+    },
+    {
+      "package": "python3-aiosignal",
+      "version": "1.3.2-1",
+      "sha256": "8a2072d8753991ef49d85ae31b6547e0e04353c8b037f3dc84bc1fb02b228ae0",
+      "release": "deb.debian.org_debian_dists_trixie_InRelease",
+      "index": "main/binary-amd64/Packages"
+    },
+    {
+      "package": "python3-frozenlist",
+      "version": "1.6.0-1",
+      "sha256": "2c1f022873a051df7f199130cad2215f7dfdb42daa434308011cd646aa15f2ea",
+      "release": "deb.debian.org_debian_dists_trixie_InRelease",
+      "index": "main/binary-amd64/Packages"
+    },
+    {
+      "package": "liburing2",
+      "version": "2.9-1",
+      "sha256": "4b589c00c7a51172aace2cb2fb3d3ff32daf86c644023126dcfcaa840cc941ea",
+      "release": "deb.debian.org_debian_dists_trixie_InRelease",
+      "index": "main/binary-amd64/Packages"
+    },
+    {
+      "package": "libnuma1",
+      "version": "2.0.19-1",
+      "sha256": "e578583f73f8208564e5035b18aa729c441fc7ecb389c666923552e123f4d655",
+      "release": "deb.debian.org_debian_dists_trixie_InRelease",
+      "index": "main/binary-amd64/Packages"
+    },
+    {
+      "package": "python3-async-timeout",
+      "version": "5.0.1-1",
+      "sha256": "502ded6fbff18c66ef1e5a8dff69b8e1dc8e61b4df9b496e396f20bb8928b6df",
+      "release": "deb.debian.org_debian_dists_trixie_InRelease",
+      "index": "main/binary-amd64/Packages"
+    },
+    {
+      "package": "python3-attr",
+      "version": "25.3.0-1",
+      "sha256": "72cee7fff9e57e8410956e3071ffe910d9de14ddedf14d598a616319428b369c",
+      "release": "deb.debian.org_debian_dists_trixie_InRelease",
+      "index": "main/binary-amd64/Packages"
+    },
+    {
+      "package": "python3-idna",
+      "version": "3.10-1+deb13u1",
+      "sha256": "5cf05020b0e5c523ace373a4feac7e074de3e95df30b5a2d584842accba6e60b",
+      "release": "deb.debian.org_debian_dists_trixie_InRelease",
+      "index": "main/binary-amd64/Packages"
+    },
+    {
+      "package": "python3-multidict",
+      "version": "6.4.3-1",
+      "sha256": "8bc102844ac2f648b74d7ca758b97ec6984f306255324dfd4ad149694ab20c5e",
+      "release": "deb.debian.org_debian_dists_trixie_InRelease",
+      "index": "main/binary-amd64/Packages"
+    },
+    {
+      "package": "python3-propcache",
+      "version": "0.3.1-1",
+      "sha256": "56882efac031febde7d7d202e52e685d340b88c433025efefc758564974767aa",
+      "release": "deb.debian.org_debian_dists_trixie_InRelease",
+      "index": "main/binary-amd64/Packages"
+    },
+    {
+      "package": "qemu-guest-agent",
+      "version": "1:10.0.13+ds-0+deb13u1",
+      "sha256": "7d7d6be6a52d6ea21eabdb78f686e4bb886f933171d33f5f3cf3cf2390343abd",
+      "release": "deb.debian.org_debian_dists_trixie_InRelease",
+      "index": "main/binary-amd64/Packages"
+    },
+    {
+      "package": "python3-yarl",
+      "version": "1.19.0-1",
+      "sha256": "ad6ebe1877eceb74615d6c5abf9e1f72a44d8d5de2e97b605a0fd2237d0e4841",
+      "release": "deb.debian.org_debian_dists_trixie_InRelease",
+      "index": "main/binary-amd64/Packages"
+    }
+  ],
+  "signed_sources": [
+    {
+      "release": "deb.debian.org_debian_dists_trixie-updates_InRelease",
+      "signature_valid": true,
+      "indexes": [
+        {
+          "index": "main/binary-amd64/Packages",
+          "release_sha256": "f11dc066868a4a595e364dd24cab9eaa2c6cca758bd855a7bbe3ea4c320911fb",
+          "decompressed_sha256": "f11dc066868a4a595e364dd24cab9eaa2c6cca758bd855a7bbe3ea4c320911fb",
+          "hash_matches_release": true,
+          "matching_packages": 0
+        }
+      ]
+    },
+    {
+      "release": "security.debian.org_debian-security_dists_trixie-security_InRelease",
+      "signature_valid": true,
+      "indexes": [
+        {
+          "index": "contrib/binary-amd64/Packages",
+          "release_sha256": "7fd8b35aa5c8c61e6918820be8410cccb855f11afd24842c6e07b6dd0219c4b0",
+          "decompressed_sha256": "7fd8b35aa5c8c61e6918820be8410cccb855f11afd24842c6e07b6dd0219c4b0",
+          "hash_matches_release": true,
+          "matching_packages": 0
+        },
+        {
+          "index": "main/binary-amd64/Packages",
+          "release_sha256": "9a04ddd74d691464f2174dee69cf64fb873cf8b63c314d6872efa8b96d402f6b",
+          "decompressed_sha256": "9a04ddd74d691464f2174dee69cf64fb873cf8b63c314d6872efa8b96d402f6b",
+          "hash_matches_release": true,
+          "matching_packages": 1
+        },
+        {
+          "index": "non-free-firmware/binary-amd64/Packages",
+          "release_sha256": "365a16864bdd378f61fed57e03b2e5bca7384f28f20889e19d81ea2d27cacc86",
+          "decompressed_sha256": "365a16864bdd378f61fed57e03b2e5bca7384f28f20889e19d81ea2d27cacc86",
+          "hash_matches_release": true,
+          "matching_packages": 0
+        }
+      ]
+    },
+    {
+      "release": "deb.debian.org_debian_dists_trixie_InRelease",
+      "signature_valid": true,
+      "indexes": [
+        {
+          "index": "contrib/binary-amd64/Packages",
+          "release_sha256": "7caa0758db6572a94396df37dd362b77e30ba32502c01ca9ea186e0998225118",
+          "decompressed_sha256": "7caa0758db6572a94396df37dd362b77e30ba32502c01ca9ea186e0998225118",
+          "hash_matches_release": true,
+          "matching_packages": 0
+        },
+        {
+          "index": "main/binary-amd64/Packages",
+          "release_sha256": "4f2c68d67001d595fbd343f6dbad44468953a51c4d9dec3a4803249f6e295940",
+          "decompressed_sha256": "4f2c68d67001d595fbd343f6dbad44468953a51c4d9dec3a4803249f6e295940",
+          "hash_matches_release": true,
+          "matching_packages": 13
+        },
+        {
+          "index": "non-free-firmware/binary-amd64/Packages",
+          "release_sha256": "6cd52d1cb96289773562d805d874c8f91e34cf351bedfeb885911c2b749a7c14",
+          "decompressed_sha256": "6cd52d1cb96289773562d805d874c8f91e34cf351bedfeb885911c2b749a7c14",
+          "hash_matches_release": true,
+          "matching_packages": 0
+        }
+      ]
+    }
+  ],
+  "network_requests": 0,
+  "temporary_release_outputs_removed": true
+}

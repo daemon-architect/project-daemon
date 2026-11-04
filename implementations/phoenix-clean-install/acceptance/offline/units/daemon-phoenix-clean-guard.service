@@ -1,0 +1,8 @@
+[Unit]
+Description=Expiry guard for owned clean Phoenix acceptance guest
+After=pve-cluster.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/daemon-phoenix-clean-guard
+TimeoutStartSec=240
+UMask=0077
