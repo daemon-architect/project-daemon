@@ -1,0 +1,63 @@
+{
+  "clean_wazuh_build_accepted": false,
+  "credentials_changed": false,
+  "failed_units": 0,
+  "failure": "Native DNF metadata transfer reset at selected HTTP mirrors; selector HTTPS alone did not require HTTPS mirror downloads.",
+  "forced_metadata_created": true,
+  "forced_refresh_error_lines": 0,
+  "global_dnf_and_wazuh_repository_unchanged": true,
+  "live_rollback_tested": false,
+  "native_unit": {
+    "ActiveState": "inactive",
+    "ExecMainExitTimestamp": "Wed 2026-11-04 11:17:07 UTC",
+    "ExecMainStartTimestamp": "Wed 2026-11-04 11:17:07 UTC",
+    "ExecMainStatus": "0",
+    "RestartUSec": "2min",
+    "Result": "success",
+    "StartLimitBurst": "3",
+    "SubState": "dead",
+    "TimeoutStartUSec": "6min"
+  },
+  "observed_at": 1793791610.4875164,
+  "official_mirror_probe": [
+    {
+      "https_only": true,
+      "repo": "baseos",
+      "request_ok": true,
+      "returned_mirrors": 38
+    },
+    {
+      "https_only": true,
+      "repo": "appstream",
+      "request_ok": true,
+      "returned_mirrors": 38
+    }
+  ],
+  "original_baselines_and_observation_history_preserved": true,
+  "original_error_journal_preserved": true,
+  "packages_installed": false,
+  "policy_tests_passed": 11,
+  "privacy": "Aggregate only; source logs/configuration/checkpoints remain inside the lab.",
+  "rollback_copy_retained_locally": true,
+  "schema": "daemon.wazuh-metadata-acceptance.v1",
+  "source_sha256": {
+    "cache-bounds.conf": "b90ffe5144809a0e3a1c4873cdf79e13771a6721e0d66c0ee7b9fac4f73ee14f",
+    "repository_policy.py": "a25b3d095a243f219b6ee7e0ccf59b2c623c4792645d3c5725771a2cf8c09594"
+  },
+  "standalone_check_cli": {
+    "changed": false,
+    "installed_sources_match": true,
+    "repository_policy_matches": true
+  },
+  "target": {
+    "architecture": "x86_64",
+    "os_family": "Rocky Linux 9",
+    "role": "existing Wazuh server"
+  },
+  "timer_active": true,
+  "wazuh_services_active": {
+    "wazuh-dashboard.service": true,
+    "wazuh-indexer.service": true,
+    "wazuh-manager.service": true
+  }
+}

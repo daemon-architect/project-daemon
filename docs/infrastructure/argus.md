@@ -4,6 +4,10 @@
 
 Argus is the Enterprise network-detection, search and Fleet platform. Phoenix exposes its operational evidence and supported investigation workflows. [Security overview](security.md), [RelayX capture transport](relayx.md), [Phoenix workbench](../showcase/security-workbench.md).
 
+## November 4 controlled vendor maintenance
+
+[Actual native command order, recovery boundaries, source-pinned acceptance reader, eight failure tests and genuine intermediate receipt](../../implementations/maintenance/security-onion-vendor-update/README.md). The installed marker and index reached 3.4.0 / 9.4.8 during the one-time vendor transaction; an unfinished resume marker still withheld completion at collection. Recent Zeek/Suricata indexing and native readiness returned after transient container convergence. Read the [dated phase ledger](../runbooks/autonomy-phase-results-20261104.md) for scope and unfinished gates. This does not claim every source, sustained capture capacity, whole-appliance rebuilding or completed vendor acceptance.
+
 ## Platform and placement
 
 The 24–25 October guest inventory records ARGUS-01 on Forge-01 with 16 vCPU and about 62.6 GiB configured memory, on a recorded Oracle Linux 9.8 Security Onion appliance base. Appliance release and base OS are separate versions. [Guest resource/OS evidence](../../implementations/proxmox/rebuild-inventory/GUESTS.md). These are allocations at collection, not dedicated physical cores or current available memory.
@@ -49,4 +53,4 @@ Before an upgrade or storage operation, preserve native configuration and scoped
 
 ## October 28: native Argus ownership and reconciliation
 
-[Implementation, exact prepared-base commands, native proof, scheduled guard and rollback](../../implementations/monitoring/argus-native-ownership/README.md). The corrected 1,927-state compile enforces root ownership on all 35 administrative file states. Native file-only preview/apply corrected ownership on 193 paths while preserving content, modes, types and paths; one residual helper received a separate metadata-only correction. Twenty current-source overlays preserve vendor files and original source/Fleet/NIDS roots. A five-minute native guard passed its real scheduled tick. A genuine later 1,942-state full run and fresh mine update justify clearing the superseded boot-failure markers; no failed units remained. Fifty-one isolated tests pass. No new reboot/full highstate was initiated, and full environment/Forge-02 acceptance remains open.
+[Implementation, exact prepared-base commands, native proof, scheduled guard and rollback](../../implementations/monitoring/argus-native-ownership/README.md). The corrected 1,927-state compile enforces root ownership on all 35 administrative file states. Native file-only preview/apply corrected ownership on 193 paths while preserving content, modes, types and paths; one residual helper received a separate metadata-only correction. Twenty current-source overlays preserve vendor files and original source/Fleet/NIDS roots. A five-minute native guard passed its real scheduled tick. A genuine later 1,942-state full run and fresh mine update justify clearing the superseded boot-failure markers; no failed units remained. Fifty-one isolated tests pass. No new reboot/full highstate was initiated, and full environment acceptance remains open.

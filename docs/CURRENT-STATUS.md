@@ -1,6 +1,16 @@
 # Status
 
-## November 4 fresh-OS component proof and phase ledger
+## November 4 native vendor-maintenance acceptance
+
+[Real vendor command order, protected recovery prerequisites, source-pinned native acceptance reader, eight failure tests and an actual withheld result](../implementations/maintenance/security-onion-vendor-update/README.md). The requested one-time update is running; a 3.4.0 marker and green 9.4.8 index do not close the gate while the old resume marker remains. RelayX's current native updater refusal and staged-package boundary are recorded accurately. The [current six-gate ledger](runbooks/autonomy-phase-results-20261104.md) supersedes older held/missing-prerequisite statements without rewriting their dated receipts.
+
+## November 4 metadata recovery and firewall-enabled factory proof
+
+[Wazuh native source, finite cache policy, installer, tests, exact commands and rollback](../implementations/monitoring/wazuh-metadata-cache/README.md) repair actual HTTP mirror transfer failures while preserving official sources and GPG checks. Real metadata download, normal native service, active timer, three Wazuh dependencies and zero failed units passed. No packages or credentials changed.
+
+[The later fresh-OS acceptance](../implementations/phoenix-clean-install/acceptance/offline/README.md#later-november-4-run-real-firewallservice-activation) authenticates the full 27-package cache and passes all fourteen factory steps, including real firewall/access/metrics startup, thirteen application contracts, four runtime source hashes and six metrics cases. The owned guest/seeds were removed gracefully. The deliberate no-NIC wait failure, upstream/authority/base/API-watchdog/browser/whole-environment and seven-day limits remain explicit. [Current six-gate ledger](runbooks/autonomy-phase-results-20261104.md) separates later vendor progress from older held work.
+
+## Earlier November 4 fresh-OS component proof and phase ledger
 
 [Actual creation, signed-cache verification, guest checks, owned cleanup, tests and limitations](../implementations/phoenix-clean-install/acceptance/offline/README.md). Exact current Git source rebuilt the read-only base and four new providers on a NIC-free Debian 13 guest: 13 application contracts and six metrics cases passed. Runtime source pins match. Missing nftables and a correctly detected no-network wait failure remain visible; no complete environment or seven-day pass is claimed. The guest/seeds were removed gracefully. [All-six-gate results and missed objectives](runbooks/autonomy-phase-results-20261104.md) retain vendor/authority, other reconstruction and recovery limits.
 

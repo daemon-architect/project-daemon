@@ -4,7 +4,15 @@ This is the executable procedure used to rebuild the current Phoenix base and ne
 
 [Create the owned guest](create_guest.py) · [Authenticate cached packages](verify_cache.py) · [Pinned package cache](cached-packages.json) · [Guest checks](verify_guest.py) · [Owned cleanup](cleanup_owned.py) · [Existing expiry owner](guard.py) · [Tests](test_offline.py) · [Exact source pins](SOURCE-MANIFEST.json) · [Dated evidence](verification.json)
 
-## What the dated run established
+## Later November 4 run: real firewall/service activation
+
+The [current 27-file package manifest](cached-packages-network-policy.json), [signed-index verification](cache-verification-network-policy.json) and [actual repeated fresh-OS result](verification-network-policy.json) supersede the earlier missing-nftables objective below. Fourteen official Debian dependency packages were cached without host package installation; every cached byte matched authenticated complete package indexes. The creator and guest checker ran from the unchanged published Git source; the selected cache manifest is a separately pinned input.
+
+All fourteen factory steps now pass, including actual nftables syntax and metrics service/access startup. The installed ruleset, both active required services and loopback listener passed native inspection. Thirteen application contracts, four runtime source pins and six metrics cases also pass. Graceful owned guest/seed/ISO cleanup and preservation of the guard passed. This is a component result: the NIC-free wait-online failure and fixture zero observer counter remain, with profiles observe-only and missing producers unconfigured. API-watchdog, complete receiver/authority/MON/base/browser/restore and whole-environment acceptance remain MISSING.
+
+For a repeat using this complete prepared cache, use `--package-manifest cached-packages-network-policy.json` in the creation command below. Keep the prior thirteen-package manifest and receipt as historical evidence; they no longer describe the current cache. The creator's verifier requires an exact set match and refuses a mixed or incomplete cache. Package acquisition occurred separately through the native official Debian repositories before offline verification; creation still fetches no inputs and installs no host packages.
+
+## Earlier November 4 run: thirteen-package cache
 
 | Objective | Result |
 |---|---|
@@ -35,7 +43,7 @@ The installed prefix has no implicit production-library fallback. The base API i
 
 The tested target is the prepared `forge-01` Proxmox host on Debian 13, with root, `qm`, `pvesh`, QEMU guest-agent support, `genisoimage`, `openssl`, Python 3 standard library, `/usr/bin/sqv`, `/usr/lib/apt/apt-helper` and the trusted Debian archive keyring. The host needs at least 3 GiB guest RAM and 16 GiB local thin-storage headroom plus its existing workload reserve. The VMID must be unused. The source is intentionally tied to this fixed acceptance identity, node and local storage; it is not an arbitrary VM deletion tool.
 
-The private working root is `/var/lib/daemon/phoenix-clean-acceptance`, mode 0700. It must contain the cached image `debian-13-genericcloud-amd64.qcow2`, exact 13 package cache, pinned browser-asset cache and an existing completed lease with seed removal verified. The creator refuses a pending prior lease/guest, changed image/package/assets or a missing/inactive guard. It writes a new deadline before secret-bearing seed creation. The guard's maximum lease is 90 minutes; manual release uses the same serialized oneshot owner as its timer, avoiding a concurrent direct guard process.
+The private working root is `/var/lib/daemon/phoenix-clean-acceptance`, mode 0700. It must contain the cached image `debian-13-genericcloud-amd64.qcow2`, exact selected package manifest (current 27, earlier 13), pinned browser-asset cache and an existing completed lease with seed removal verified. The creator refuses a pending prior lease/guest, changed image/package/assets or a missing/inactive guard. It writes a new deadline before secret-bearing seed creation. The guard's maximum lease is 90 minutes; manual release uses the same serialized oneshot owner as its timer, avoiding a concurrent direct guard process.
 
 The cached image's SHA-512 is pinned in the creator and matched the official HTTPS checksum when originally prepared. **MISSING:** an immutable image download URL and independent image-signature acceptance. Do not silently replace the pin or treat this cache-dependent helper as a fresh-hypervisor bootstrap. The host package-index verifier uses authenticated existing indexes; if an old package version is no longer present, retain the missing objective rather than execute unmatched bytes. This procedure installs no new host packages and performs no network fetch of package/image inputs. Browser assets require the complete matching local cache before the helper is called.
 
