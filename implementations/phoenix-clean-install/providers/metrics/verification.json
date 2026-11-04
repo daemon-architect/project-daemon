@@ -1,0 +1,184 @@
+{
+  "date": "2026-11-04",
+  "scope": "Existing-controller component-prefix proof plus deployed worker/sandbox and current MON consumer; fresh OS/complete MON/whole environment remain separate.",
+  "runtime_source_sha256": {
+    "exporter": {
+      "source": "control_exporter.py",
+      "destination": "opt/daemon/scripts/daemon-control-exporter.py",
+      "mode": "0755",
+      "sha256": "86c7914809226491f369c64175f9e0a2ca09f0de329f8a76cc0861480d343308"
+    },
+    "config": {
+      "source": "exporter_config.py",
+      "destination": "opt/daemon/scripts/exporter_config.py",
+      "mode": "0644",
+      "sha256": "72e89d759af06c408ac9d3cbfb59209c71303eb2634a160f80739a836acec4ce"
+    },
+    "metrics": {
+      "source": "monitoring_metrics.py",
+      "destination": "opt/daemon/scripts/monitoring_metrics.py",
+      "mode": "0644",
+      "sha256": "054c5cb8c6cd989d79f8b3db36b790d709f12fefbb17574c976c743baa312e87"
+    },
+    "bounded": {
+      "source": "daemon_bounded_state.py",
+      "destination": "opt/daemon/scripts/daemon_bounded_state.py",
+      "mode": "0644",
+      "sha256": "0b807e6e1915c391457b3016ec56f4cb7077f1142800a8e188f6a7f1e1a96799"
+    },
+    "registry": {
+      "source": "../freshness/monitoring_contracts.py",
+      "destination": "usr/local/lib/daemon/monitoring_contracts.py",
+      "mode": "0644",
+      "sha256": "f84ec563c8c443afd38033853d451dd3e2256befbc7ade9b6f6fd176b9101bf4"
+    },
+    "daemon-controller-metrics-access.service": {
+      "source": "units/daemon-controller-metrics-access.service",
+      "destination": "etc/systemd/system/daemon-controller-metrics-access.service",
+      "mode": "0644",
+      "sha256": "8609024ae00813e8b5eed20ee53d20f4555e229c8fb0e28d9b4429691550154a"
+    },
+    "daemon-control-exporter.service": {
+      "source": "units/daemon-control-exporter.service",
+      "destination": "etc/systemd/system/daemon-control-exporter.service",
+      "mode": "0644",
+      "sha256": "21293b2cdf282b6f7981abb0406f6ad784f1e009e5fa07527b898f9d85d00d0a"
+    },
+    "05-metrics-access.conf": {
+      "source": "units/daemon-control-exporter.service.d/05-metrics-access.conf",
+      "destination": "etc/systemd/system/daemon-control-exporter.service.d/05-metrics-access.conf",
+      "mode": "0644",
+      "sha256": "8a20c9e6b95d105db0f0adffd4ad53c80a240683866aac9e106d7244323487d3"
+    },
+    "90-reader-hardening.conf": {
+      "source": "units/daemon-control-exporter.service.d/90-reader-hardening.conf",
+      "destination": "etc/systemd/system/daemon-control-exporter.service.d/90-reader-hardening.conf",
+      "mode": "0644",
+      "sha256": "f2438594d90f329b0c8af6c8aef1023d120f30e3939b70e2a58cd783855b496b"
+    },
+    "bounded-analytics.conf": {
+      "source": "units/daemon-control-exporter.service.d/bounded-analytics.conf",
+      "destination": "etc/systemd/system/daemon-control-exporter.service.d/bounded-analytics.conf",
+      "mode": "0644",
+      "sha256": "74e95cc02402364ae498a247f2209c3a9d385c79751fe4a415ea8a04c17d8a27"
+    },
+    "write_helper": {
+      "source": "../freshness/freshness_policy.py",
+      "destination": "usr/local/lib/daemon/freshness_policy.py",
+      "mode": "0750",
+      "sha256": "90ae420a7b60d608f8e1070f28bed1b72c00548d92ba8845fab7f5b6146dcf01"
+    }
+  },
+  "tests_passed": 36,
+  "native_cases": {
+    "cases": [
+      {
+        "case": "live_prefix_render",
+        "passed": true,
+        "findings": 3,
+        "contracts": 21,
+        "production_controls": 0
+      },
+      {
+        "case": "owned_loopback_http",
+        "passed": true,
+        "status": 200,
+        "production_listener_changes": 0
+      },
+      {
+        "case": "unknown_route404",
+        "passed": true
+      },
+      {
+        "case": "malformed_health_not_healthy",
+        "passed": true
+      },
+      {
+        "case": "future_observation_invalid_findings_retained",
+        "passed": true,
+        "findings": 3
+      },
+      {
+        "case": "unrelated_schema_failure_retains_findings",
+        "passed": true,
+        "findings": 3
+      }
+    ],
+    "owned_prefix_removed": true,
+    "owned_listener_closed": true,
+    "production_controls": 0,
+    "fresh_os_accepted": false,
+    "new_monitor_acl_applied": false,
+    "whole_environment_accepted": false
+  },
+  "source_staging_removed": true,
+  "production_metrics": {
+    "daemon_monitoring_supervisor_available": "1",
+    "daemon_monitoring_supervisor_timestamp_seconds": "1793777823.8274446",
+    "daemon_monitoring_supervisor_attention": "0",
+    "daemon_monitoring_supervisor_fresh": "1",
+    "daemon_control_summary_input_available{input=\"health\"}": "1",
+    "daemon_control_summary_input_available{input=\"freshness\"}": "1"
+  },
+  "retained_findings": 3,
+  "access_source_sha256": "a366ac7b198cbcc914704fa84b7a1e273afdd9249c6c8c2d9c1c2e78fabef9df",
+  "mon_consumer": {
+    "observed_at": 1793777908.4385817,
+    "up_values": [
+      "1"
+    ],
+    "target_health": [
+      "up"
+    ],
+    "durations": [
+      0.295402867
+    ],
+    "last_errors_empty": true,
+    "latest_scrapes": [
+      "2026-11-04T02:38:21.913420976-05:00"
+    ],
+    "supervisor_fresh": [
+      "1"
+    ],
+    "findings": [
+      "3"
+    ]
+  },
+  "mon_native_validation": {
+    "observed_at": 1793777741.8393364,
+    "job_name": "daemon_ctrl",
+    "job_keys": [
+      "environment",
+      "hostname",
+      "labels",
+      "role",
+      "static_configs"
+    ],
+    "static_target_count": 1,
+    "native_validator_available": true,
+    "checks": {
+      "config": {
+        "returncode": 0
+      },
+      "rules": {
+        "returncode": 0
+      }
+    },
+    "parse_scope": "Extracted existing fixed job block, not a replacement YAML parser",
+    "target_count": 1,
+    "target_health": [
+      "up"
+    ],
+    "intervals": [
+      "15s"
+    ],
+    "timeouts": [
+      "10s"
+    ]
+  },
+  "legacy_cerberus_health_failure_retained": true,
+  "fresh_os_accepted": false,
+  "full_mon_rebuild_accepted": false,
+  "whole_environment_accepted": false,
+  "overall_complete": false
+}

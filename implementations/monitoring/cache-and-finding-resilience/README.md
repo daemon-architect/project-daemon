@@ -1,5 +1,7 @@
 # Cache recovery and simultaneous security findings
 
+> **November 4 current metrics:** [Actual worker/adapter, protected fresh bootstrap, fixed MON consumer and executable native proof](../../phoenix-clean-install/providers/metrics/README.md) supersede dated metrics source/placement below. Other MON and producer rebuilding stays separate.
+
 > **November 4 current watchdog:** [Actual source, independent supervision, operator-hold/history repair, fresh bootstrap and executable acceptance](../../phoenix-clean-install/providers/watchdog/README.md) supersede dated watchdog source/placement below. Historical receipts keep their original dates. Complete exporter and whole-environment acceptance remain separate.
 
 > **November 4 current guardian:** [Source, actual 21-contract registry, safe fresh placement, bounded recovery/sandbox, executable acceptance and rollback](../../phoenix-clean-install/providers/freshness/README.md) supersede the dated guardian source/placement below. Earlier measurements retain their original dates; full environment acceptance remains unfinished.

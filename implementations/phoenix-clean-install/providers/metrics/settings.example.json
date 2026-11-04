@@ -1,0 +1,7 @@
+{
+  "schema": "daemon.control-metrics.v1",
+  "bind_address": "127.0.0.1",
+  "port": 9124,
+  "state_dir": "<ABSOLUTE_LOCAL_STATE_DIRECTORY>",
+  "max_json_bytes": 1048576
+}

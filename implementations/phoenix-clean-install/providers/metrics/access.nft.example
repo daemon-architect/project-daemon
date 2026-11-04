@@ -1,0 +1,8 @@
+table inet daemon_controller_metrics {
+ chain input {
+ type filter hook input priority 0; policy accept;
+ iifname "lo" tcp dport 9124-9130 accept
+ ip saddr <MONITOR_IPV4_ADDRESS> tcp dport 9124-9130 accept
+ tcp dport 9124-9130 counter drop
+ }
+}
