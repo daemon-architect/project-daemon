@@ -1,0 +1,187 @@
+{
+  "schema": "daemon.cerberus-observer-bounds.v1",
+  "scope": "Bounded fixed native command execution and actual scheduled consumer; not whole-environment or complete PHP/filesystem execution acceptance.",
+  "installed_source_sha256": "d47933dbb01d85d90b3e4155c23cf1aae3a5c3580ff2c9d160658b690736eafc",
+  "original_source_sha256": "6471d6cd41c5a4cc667989e433d4840e286085328e0e16932aa1b2185305b620",
+  "normal_candidate": {
+    "native_rc": 0,
+    "available": true,
+    "limits_available": true,
+    "limits": {
+      "command_seconds": 3,
+      "command_budget_seconds": 15,
+      "command_output_bytes": 196608,
+      "kill_grace_seconds": 1,
+      "available": true,
+      "failures": []
+    },
+    "expected_identity": true,
+    "core_checks_passed": 4,
+    "monit_available": true,
+    "elapsed_seconds": 1.813,
+    "vpn_available": true,
+    "vpn_ready": true
+  },
+  "isolated_native_cases": {
+    "cases": {
+      "healthy_output": true,
+      "normal_failure_preserved": true,
+      "exact_output_boundary": true,
+      "output_exceeded": true,
+      "deadline_exceeded": true,
+      "child_group_terminated": true,
+      "kill_after_grace": true,
+      "preexisting_unavailable_preserved": true,
+      "partial_observation_unavailable": true,
+      "expired_global_budget_never_starts": true
+    },
+    "accepted": true,
+    "elapsed_samples": {
+      "deadline_seconds": 0.157,
+      "child_tree_seconds": 0.157,
+      "kill_grace_seconds": 1.169
+    },
+    "owned_child_still_running": false
+  },
+  "standalone_native_cli": {
+    "observed_at": 1793829219,
+    "exit_code": 0,
+    "native": {
+      "accepted": true,
+      "observed_at": 1793829219.0700097,
+      "native": {
+        "cases": {
+          "healthy_output": true,
+          "normal_failure_preserved": true,
+          "exact_output_boundary": true,
+          "output_exceeded": true,
+          "deadline_exceeded": true,
+          "child_group_terminated": true,
+          "kill_after_grace": true,
+          "preexisting_unavailable_preserved": true,
+          "partial_observation_unavailable": true,
+          "expired_global_budget_never_starts": true
+        },
+        "accepted": true,
+        "elapsed_samples": {
+          "deadline_seconds": 0.162,
+          "child_tree_seconds": 0.157,
+          "kill_grace_seconds": 1.156
+        },
+        "owned_child_still_running": false
+      },
+      "fixture_cleanup_verified": true,
+      "source_sha256": {
+        "observed_command.php": "fba81a1fb7185d059af50e2a2973a92b76c716fd5382ebfc67e21a31c78f749c",
+        "fixture_cases.php": "67b3f89d86bf17babd932c183d762122b0b7afeaed3ee9f419332e63408fb049"
+      },
+      "production_controls_submitted": 0,
+      "network_requests_submitted": 0,
+      "scope": "Isolated finite command/output/deadline fixtures; not a production outage or complete environment acceptance."
+    },
+    "cli_sha256": "3c4a9fa20bc414377a3b23b289776f5c282d4c13731a2feffb828edafae9ea1e",
+    "source_staging_removed": true,
+    "private_failure_scope": null
+  },
+  "deployed": {
+    "observed_at": 1793829112,
+    "deployed": true,
+    "source_sha256": "d47933dbb01d85d90b3e4155c23cf1aae3a5c3580ff2c9d160658b690736eafc",
+    "root_mode_preserved": true,
+    "configuration_and_authorization_unchanged": true,
+    "appliance_services_restarted": false,
+    "firewall_or_vpn_reload": false,
+    "original_observation_or_baseline_reset": false
+  },
+  "later_scheduled_consumer": {
+    "observed_at": 1793829271.6980288,
+    "post_deployment_scheduled_source": true,
+    "source_age_seconds": 12.69803237915039,
+    "available": true,
+    "expected_identity": true,
+    "observation_limits": {
+      "command_seconds": 3,
+      "command_budget_seconds": 15,
+      "command_output_bytes": 196608,
+      "kill_grace_seconds": 1,
+      "available": true,
+      "failures": []
+    },
+    "native_core_checks_passed": 4,
+    "registered_health": 8,
+    "registered_unhealthy": 0,
+    "timer": {
+      "NextElapseUSecMonotonic": "2d 2h 22min 30.982083s",
+      "ActiveState": "active",
+      "SubState": "waiting"
+    },
+    "collector_sha256": "155507c4f62e9ea5fd990364eadcfd84be49ba055a2af85d27afd0df8154c28e",
+    "guardian_contracts": 22,
+    "guardian_state": "healthy",
+    "functional_passed": 39,
+    "automation": {
+      "workflow_issue_count": 0,
+      "unavailable_hosts": 0,
+      "security_finding_count": 3,
+      "healthy_observation_seconds": 2509.991865873337,
+      "observation_target_seconds": 604800
+    },
+    "vpn_available": true,
+    "vpn_ready": true
+  },
+  "independent_mon": {
+    "observed_at": 1793829272.2956276,
+    "queries": {
+      "daemon_control_health": [
+        "1"
+      ],
+      "daemon_control_hosts_unhealthy": [
+        "0"
+      ],
+      "daemon_monitoring_supervisor_available": [
+        "1"
+      ],
+      "sum(daemon_monitoring_source_healthy)": [
+        "21"
+      ]
+    }
+  },
+  "expected_offline_source": "Range scanner",
+  "original_security_findings": 3,
+  "observation_target_seconds": 604800,
+  "original_history_or_baseline_reset": false,
+  "local_tests": 32,
+  "production_failure_injection": false,
+  "services_restarted": false,
+  "new_network_requests_in_fixture": 0,
+  "accepted_scope": "Native bounds plus current transport/consumer",
+  "whole_environment_accepted": false,
+  "native_installer": {
+    "observed_at": 1793829559,
+    "accepted": true,
+    "native_rc": 0,
+    "result": {
+      "changed": false,
+      "source_sha256": "d47933dbb01d85d90b3e4155c23cf1aae3a5c3580ff2c9d160658b690736eafc",
+      "services_restarted": false
+    },
+    "installer_sha256": "7f5d264e44acbb8622fbd77ac6bc9b490d8c7508a2053a0527e9ad80266d0de4",
+    "source_unchanged": true,
+    "private_settings_and_staging_removed": true
+  },
+  "contract_classification": {
+    "observed_at": 1793829584.6230104,
+    "contract_states": {
+      "healthy": 20,
+      "expected_offline": 1,
+      "findings": 1
+    },
+    "scanner_expected_offline": true
+  },
+  "rejected_scratch_cleanup": {
+    "observed_at": 1793829584,
+    "owned_rejected_scratch_removed": true,
+    "files_removed": 5,
+    "production_source_or_rollback_changed": false
+  }
+}

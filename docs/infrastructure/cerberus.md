@@ -93,3 +93,7 @@ The old aggregate Ansible root login is superseded by [restricted native applian
 ## Native observer rebuild inputs — November 4
 
 [Recovered receiver source and command-level reconstruction](../../implementations/monitoring/cerberus-observer/README.md) now capture the installed fixed PHP program with twelve explicit local bindings, strict renderer, original minute owner units, authorization shape, actual source/syntax/forced-command acceptance and rollback/stop limits. It supplies native LLDP/Monit/Wake inventory, local Wazuh counters, WAN counters, provider path/location/exit and two-rule/seven-route evidence. Existing restricted key authority and native freshness were checked without a production change. Output is trusted local administration data; complete new-appliance persistent user/policy/plugin/helper bootstrap remains separate.
+
+## Native command bounds — November 4
+
+[Bounded observer source and native acceptance](../../implementations/monitoring/cerberus-observer/README.md) supersede the original unbounded execution helper. The same fixed observer now limits native commands/output, terminates their process groups and makes incomplete evidence unavailable. The exact tested source was atomically placed with a protected rollback checkpoint; existing fixed-key restrictions, OPNsense configuration, routing/VPN/firewall policies and minute schedule are unchanged. Ten isolated finite cases, a normal candidate and later scheduled consumer/four core checks pass. No whole-PHP/filesystem or complete-appliance rebuild claim follows from this boundary.
