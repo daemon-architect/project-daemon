@@ -1,0 +1,13 @@
+{
+  "files": {
+    "README.md": "8bfd1f911fe701322a7f470ac00de18efcd2d18077d2ebe1b2f0d43ea4e39987",
+    "capture_switch.py": "b8b3ca4157cc9d3c9b587c59bd14c8c157bf38521eb4ae42c1415f720b7d8112",
+    "compare_switch.py": "7b9ffb5133bb7c4cbf3d1eebc7b92d7b07f014d09ca79b38b62959861341e3b0",
+    "test_compare_switch.py": "6b683441df3d9b7d528ca991363290c7dacea836aed8721993eb47a04cd9e5e7",
+    "test_verify_argus_boot.py": "d14d1f4b6e38dfc58731bdf14e6f4eff20cc0bf946258c4cab638b8ef27469ea",
+    "verification.json": "c51bf9cfcfb7d177e85c743d268502350beafb7d8ba10b555dd1e23593f860a3",
+    "verify_argus_boot.py": "d3b02d789155abf650a61434588c835e93b44efe56cbfe9a8ffa902b0ceceec7"
+  },
+  "schema": "daemon.vendor-activation-source.v1",
+  "scope": "One-time approved activation and read-only existing-installation evidence, not automatic updates or full environment rebuild"
+}
