@@ -84,7 +84,7 @@
   "runtime_fixture_units_removed": true,
   "source_staging_removed": true,
   "production": {
-    "ordinary_scheduled_successes": 5,
+    "ordinary_scheduled_successes": 10,
     "watchdog_observed_after_deployment": true,
     "guardian_state": "healthy",
     "contracts": 21,
@@ -93,8 +93,8 @@
     "unavailable": 0,
     "target_seconds": 604800,
     "window_met": false,
-    "functional_state": "checking",
-    "functional_passes": 38
+    "functional_state": "healthy",
+    "functional_passes": 39
   },
   "watchdog_policy": {
     "interval_seconds": 60,
@@ -111,5 +111,11 @@
   "preflight_candidates_stopped_before_source_replacement": 2,
   "fresh_os_accepted": false,
   "whole_environment_accepted": false,
-  "overall_autonomy_complete": false
+  "overall_autonomy_complete": false,
+  "earlier_indexing_grace": {
+    "functional_state": "checking",
+    "functional_passes": 38,
+    "context": "A CA-to-Security-Onion source marker was inside its normal indexing grace; later completed observation passed all39 checks."
+  },
+  "production_observed_at": 1793775514.7689567
 }

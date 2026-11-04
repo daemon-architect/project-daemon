@@ -58,7 +58,7 @@
     "units/phoenix-watchdog.timer": "6e26a44373b991203d66ce36f0276118a956765cd01b398b90e1d049542794b6",
     "units/phoenix-watchdog.timer.d/90-reliable-calendar.conf": "b963b62c4c5fc9505ee7fdc80dfa82010c3a5b780b19d7f103e7abf5893c21e8",
     "upgrade_existing.py": "69edea675848da347bf742f09bfec74ca74b5730d2dd7c6381b4cc3732d875ba",
-    "verification.json": "e73fb572bac8805a619211c1097d1c4de106ae52fdb83dfda245a63bff2ea1da",
+    "verification.json": "00b9977baf66f35161078d86bb8ca85131ae91b15d1b565feadc180d09945d0c",
     "watchdog_supervision.py": "fae02ce2927df2ac8e169d0a87ee78b88b851500b95a6fc0866e6aa1848a2199"
   }
 }
