@@ -1,0 +1,1 @@
+from="<CONTROLLER_MANAGEMENT_IPV4>/32",restrict,command="/usr/local/bin/php /usr/local/sbin/daemon-phoenix-observe.php" ssh-ed25519 <EXISTING_OBSERVER_PUBLIC_KEY> <OBSERVER_KEY_COMMENT>

@@ -1,0 +1,15 @@
+{
+  "schema": "daemon.cerberus-observer-source.v1",
+  "template_sha256": "c625357fde270731d419efcc8058ce019ce44c58bf15c6bc9e6e9fd26ff57c1e",
+  "files": {
+    "README.md": "3e76fe5fc5b6633be5a204e3fcd29d9ef29a5f4c7e9e3df957f58208559e2d3c",
+    "authorized-key.example": "a955874546d23bc3b2ce43d1a83965ecd1d5860becf40880418b980f8a827685",
+    "daemon-phoenix-observe.php.in": "c625357fde270731d419efcc8058ce019ce44c58bf15c6bc9e6e9fd26ff57c1e",
+    "render.py": "416acbe2bc87e9dcc9b5c964911d023a9984c9e4820034ec8f9729f6f2022627",
+    "settings.example.json": "6a6a46dcdc2545e7cd38aadb9ffa4bc683bfc3238672911e469f480616307882",
+    "test_render.py": "0be14285c5ad14651bcc7c216f52f37878e27e73a1848a1aea64ae7e63e71ca8",
+    "units/phoenix-cerberus-observer.service": "5637c41ed9bb52372e2a2f7de757e20eac78c6b4a500b7dc1823eb0ba2df24e5",
+    "units/phoenix-cerberus-observer.timer": "6225d11ec2e90af9fa8818c6e4a875a79a43c34e9323aabb32a62d515eb3fb44",
+    "verification.json": "97908854fe5a0211a7883daa33b27bdb432bfab90ebbcff222471ea52819d55a"
+  }
+}
