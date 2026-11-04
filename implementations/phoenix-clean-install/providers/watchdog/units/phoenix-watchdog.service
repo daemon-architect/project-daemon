@@ -1,0 +1,8 @@
+[Unit]
+Description=PHOENIX Control Plane Watchdog
+After=phoenix-api.service
+Wants=phoenix-api.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/phoenix-watchdog.sh

@@ -133,3 +133,7 @@ The current browser payload includes the [recurring native integrity context](..
 ## Freshness guardian producer
 
 [Current guardian source and exact rebuild inputs](providers/freshness/README.md) include the shared 21-contract registry, profile, units/sandbox, native owned-unit acceptance and rollback. No runtime history, credentials or old healthy state is a source input.
+
+## Guardian watchdog
+
+[Current watchdog implementation and commands](providers/watchdog/README.md) include deliberate activation, supervisor/API authority distinction, native owned-unit proof and preserved recovery history.

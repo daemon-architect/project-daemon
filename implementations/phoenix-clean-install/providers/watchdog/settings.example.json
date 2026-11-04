@@ -1,0 +1,5 @@
+{
+  "schema": "daemon.watchdog-supervision.v1",
+  "mode": "observe",
+  "input_state_dir": "<ABSOLUTE_LOCAL_PRODUCER_STATE_DIRECTORY>"
+}
