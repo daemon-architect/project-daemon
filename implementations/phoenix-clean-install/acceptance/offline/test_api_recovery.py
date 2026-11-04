@@ -35,3 +35,24 @@ class Liveness(unittest.TestCase):
     def test_incomplete_or_privileged_session_refused(self):
         for body in [{},{'authenticated':True,'actions_enabled':False},{'authenticated':False,'actions_enabled':True}]:self.assertFalse(self.response(body))
     def test_unauthorized_status_refused(self):self.assertFalse(self.response({'authenticated':False,'actions_enabled':False},401))
+
+class Deadline(unittest.TestCase):
+    def test_future_and_past_native_epochs(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        import verify_api_recovery as v
+        for stamp,expected in [('2000',True),('999',False),('unknown',False)]:
+            with patch.object(v,'show',side_effect=['native-date','active']),patch.object(v,'command',return_value=SimpleNamespace(returncode=0,stdout=stamp)),patch.object(v.time,'time',return_value=1000):self.assertEqual(v.timer_deadline_future(),expected)
+    def test_transient_empty_deadline_is_waited_for(self):
+        from unittest.mock import patch
+        import verify_api_recovery as v
+        with patch.object(v,'timer_deadline_future',side_effect=[False,True]) as check,patch.object(v.time,'sleep'):
+            self.assertTrue(v.wait_timer_deadline());self.assertEqual(check.call_count,2)
+    def test_inactive_timer_is_not_current(self):
+        from unittest.mock import patch
+        import verify_api_recovery as v
+        with patch.object(v,'show',side_effect=['native-date','inactive']):self.assertFalse(v.timer_deadline_future())
+    def test_absent_deadline_stays_false(self):
+        from unittest.mock import patch
+        import verify_api_recovery as v
+        with patch.object(v,'show',return_value=''):self.assertFalse(v.timer_deadline_future())

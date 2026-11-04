@@ -57,6 +57,23 @@ def wait_health(context, before_pid, timeout=80):
     return False
 
 
+def timer_deadline_future():
+    raw = show(TIMER, 'NextElapseUSecRealtime')
+    if not raw or show(TIMER, 'ActiveState') != 'active':
+        return False
+    q = command(['date', '--date='+raw, '+%s'], check=False)
+    return q.returncode == 0 and q.stdout.strip().isdigit() and int(q.stdout.strip()) > time.time()
+
+
+def wait_timer_deadline(timeout=15):
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        if timer_deadline_future():
+            return True
+        time.sleep(.2)
+    return False
+
+
 def collect(run_id, commit):
     if os.geteuid() != 0:
         raise PermissionError('Isolated guest root required')
@@ -125,12 +142,12 @@ def collect(run_id, commit):
     created_table = False
     try:
         command(['systemctl', 'enable', '--now', TIMER])
-        result['timer_has_future_deadline'] = bool(show(TIMER, 'NextElapseUSecRealtime'))
         old_pid = show(API, 'MainPID')
         started = time.monotonic()
         command(['systemctl', 'stop', API], timeout=30)
         result['timer_recovered_stopped_api'] = wait_health(context, old_pid)
         result['timer_recovery_seconds'] = round(time.monotonic() - started, 3)
+        result['timer_has_future_deadline'] = wait_timer_deadline()
         command(['systemctl', 'disable', '--now', TIMER])
         if not result['timer_recovered_stopped_api']:
             raise ValueError('Natural watchdog timer did not recover API')
