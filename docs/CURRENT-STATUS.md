@@ -1,5 +1,10 @@
 # Status
 
+## November 4 freshness guardian recovery policy and rebuild
+
+[Actual source, fresh observe-only placement, known-source migration, sandbox, standalone native acceptance, commands and rollback](../implementations/phoenix-clean-install/providers/freshness/README.md). The guardian now holds disabled/masked/stopped schedules instead of re-enabling them; shared budgets remain, malformed sources stay independent and corrupt budget state fails closed. Native proof covers 21 real freshness contracts without production controls plus owned-unit recovery/cooldown/limit cases. Current sandboxed cycles and 39 functional checks pass with three integrity reviews retained. The source registry was recovered, not expanded. Other producer/authority, fresh-OS, whole-environment and seven-day acceptance remain open.
+
+
 ## November 3 automation provider reconstruction
 
 [Actual source, fresh placement, explicit transport, receiver dependency, tests, commands and rollback](../implementations/phoenix-clean-install/providers/automation/README.md) reconstruct the existing 12-system observer. Two native runs from an empty component prefix passed; production's natural schedule retained its existing counter, all three security findings and 39 functional passes. SSH now uses explicit existing identity/host-key files without agent/global fallback. Invalid clocks cannot manufacture seven-day acceptance, and state writes are durable/private/atomic. The existing timer and sandbox remain. This is component-prefix proof on the existing controller, not fresh-OS or whole-environment acceptance; the six gates remain open.

@@ -1,0 +1,59 @@
+{
+  "base_commit": "4a34eda76463906b2e8e45f6beab0f586b0f1d35",
+  "runtime": {
+    "guardian": {
+      "source": "freshness_guardian.py",
+      "sha256": "e7a5d632fc5a0b3ae78c0a3f18973f0f8e256f6c54afa9206916dd131b41996c"
+    },
+    "policy": {
+      "source": "freshness_policy.py",
+      "sha256": "90ae420a7b60d608f8e1070f28bed1b72c00548d92ba8845fab7f5b6146dcf01"
+    },
+    "registry": {
+      "source": "monitoring_contracts.py",
+      "sha256": "f84ec563c8c443afd38033853d451dd3e2256befbc7ade9b6f6fd176b9101bf4"
+    },
+    "service": {
+      "source": "units/daemon-coverage-freshness.service",
+      "sha256": "a8d7dd385d82ca3963f5edaeab5c3596e295e3559d279b624162fb865f263d12"
+    },
+    "timer": {
+      "source": "units/daemon-coverage-freshness.timer",
+      "sha256": "2b9873c066fb32ee590dd72b893c704c5ba03a3c3d24c42e22c6d1ccf1aebd10"
+    },
+    "completion": {
+      "source": "units/daemon-coverage-freshness.timer.d/70-completion-schedule.conf",
+      "sha256": "09326e13b246d0e00af21f9ed8de19781a6e085e5dc9ae42780228ceca51824b"
+    },
+    "calendar": {
+      "source": "units/daemon-coverage-freshness.timer.d/90-reliable-calendar.conf",
+      "sha256": "b963b62c4c5fc9505ee7fdc80dfa82010c3a5b780b19d7f103e7abf5893c21e8"
+    },
+    "classifier": {
+      "source": "../../../monitoring/collector-autonomy/source/automation_outcomes.py",
+      "sha256": "967eb0201d1f6a9dc6c0ecb053ca70fda18791b857d0dac6b26ddf357756bb45"
+    },
+    "hardening": {
+      "source": "units/daemon-coverage-freshness.service.d/95-guardian-sandbox.conf",
+      "sha256": "8f1b4de16194e909a2f89419b274ab290e31d94b4f939fd9c00605040ae914c4"
+    }
+  },
+  "scope": "Current21-contract guardian registry and bounded source/authority; private source snapshots, histories and site configuration are supplied separately.",
+  "files": {
+    "README.md": "4c823f918726bcb1fe8773b2827acb82038ea7f9de75a172999848e5d609154f",
+    "accept_native.py": "3203813e126a411bc36e1419a37eea9d0a76e6f939515f644d6fddef220707f7",
+    "freshness_guardian.py": "e7a5d632fc5a0b3ae78c0a3f18973f0f8e256f6c54afa9206916dd131b41996c",
+    "freshness_policy.py": "90ae420a7b60d608f8e1070f28bed1b72c00548d92ba8845fab7f5b6146dcf01",
+    "install.py": "ce7a9ea298f09cbc450e5a5647447da9d7b56d98934404c276fa0582e0926d48",
+    "monitoring_contracts.py": "f84ec563c8c443afd38033853d451dd3e2256befbc7ade9b6f6fd176b9101bf4",
+    "settings.example.json": "141cc6515970613ef86ff414775470e4baafb0384e8c29362c113c27d73baaba",
+    "test_guardian.py": "590e4f98f2fe885ba4d27b944bd74187b2f3affd437a8b9819dd94c377be3ecf",
+    "units/daemon-coverage-freshness.service": "a8d7dd385d82ca3963f5edaeab5c3596e295e3559d279b624162fb865f263d12",
+    "units/daemon-coverage-freshness.service.d/95-guardian-sandbox.conf": "8f1b4de16194e909a2f89419b274ab290e31d94b4f939fd9c00605040ae914c4",
+    "units/daemon-coverage-freshness.timer": "2b9873c066fb32ee590dd72b893c704c5ba03a3c3d24c42e22c6d1ccf1aebd10",
+    "units/daemon-coverage-freshness.timer.d/70-completion-schedule.conf": "09326e13b246d0e00af21f9ed8de19781a6e085e5dc9ae42780228ceca51824b",
+    "units/daemon-coverage-freshness.timer.d/90-reliable-calendar.conf": "b963b62c4c5fc9505ee7fdc80dfa82010c3a5b780b19d7f103e7abf5893c21e8",
+    "upgrade_existing.py": "e4bb7648bf124d7d82bec0813351b9fc0cc61dd67d0683195b4fac8f2a419233",
+    "verification.json": "0df4d09ed579e5a9854a156213b7d8522e705b61a1c302d6a4ff68517d6b7a72"
+  }
+}

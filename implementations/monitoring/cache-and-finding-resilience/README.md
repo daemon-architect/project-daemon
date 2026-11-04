@@ -1,5 +1,7 @@
 # Cache recovery and simultaneous security findings
 
+> **November 4 current guardian:** [Source, actual 21-contract registry, safe fresh placement, bounded recovery/sandbox, executable acceptance and rollback](../../phoenix-clean-install/providers/freshness/README.md) supersede the dated guardian source/placement below. Earlier measurements retain their original dates; full environment acceptance remains unfinished.
+
 A final independent check found a real DNF metadata-transfer timeout on Media Download. The observer correctly reported a workflow failure, but the guardian then omitted three fresh integrity findings from its exporter row. This follow-up repairs the cache's missing retry/deadline and preserves both kinds of attention together.
 
 [Actual implementation](source/) · [Deployment and rollback](RUNBOOK.md) · [Source hashes](source-index.json) · [Dated native acceptance](acceptance.json) · [Earlier service activation](../auxiliary-library-activation/README.md)

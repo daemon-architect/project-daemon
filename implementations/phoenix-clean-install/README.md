@@ -142,3 +142,7 @@ The current browser payload includes the [recurring native integrity context](..
 ## Reconstruct scheduled-workflow observation
 
 [Automation provider](providers/automation/README.md): exact native worker, pinned shared probe/classifier, target templates, explicit SSH/receiver boundaries, fresh placement, known-source migration, tests, native component-prefix proof and rollback. Fresh OS/receiver enrollment and whole-environment acceptance retain their separate limits.
+
+## Reconstruct collector freshness and bounded recovery
+
+[Freshness guardian](providers/freshness/README.md): current source/registry, observe-only fresh bootstrap, guarded recovery profile, sandbox, known-source migration, actual standalone native acceptance, precise dependencies and rollback. Upstream producer and independent-watchdog rebuilding remain separate.
