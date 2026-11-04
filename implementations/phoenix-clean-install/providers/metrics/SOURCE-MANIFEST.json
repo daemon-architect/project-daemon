@@ -31,7 +31,7 @@
       "source": "../freshness/monitoring_contracts.py",
       "destination": "usr/local/lib/daemon/monitoring_contracts.py",
       "mode": "0644",
-      "sha256": "f84ec563c8c443afd38033853d451dd3e2256befbc7ade9b6f6fd176b9101bf4"
+      "sha256": "c7fd0ef08b07bff354a73ef20ff6104acdbea681edce27918661bc9800385e15"
     },
     "daemon-controller-metrics-access.service": {
       "source": "units/daemon-controller-metrics-access.service",
@@ -72,7 +72,7 @@
   },
   "previous_access_sha256": "a366ac7b198cbcc914704fa84b7a1e273afdd9249c6c8c2d9c1c2e78fabef9df",
   "files": {
-    "README.md": "cecc6bb53af05f1b163f2d3135d8e6d991119c5e714867121cfbe147a0f595b5",
+    "README.md": "9a111a619266d2ac2cac7441322ac0f842014e92594c642a17cbae36a0997a41",
     "accept_native.py": "b094e5d8d0a24b745979c73b01d087056faafb85dd76dcc3f442d3f36f2a7ab1",
     "access.nft.example": "767e6905efda272798658b52c45a6c35a56bdef5df74a66b572bfb1ef9ab3b7e",
     "control_exporter.py": "86c7914809226491f369c64175f9e0a2ca09f0de329f8a76cc0861480d343308",
@@ -83,7 +83,7 @@
     "mon/scrape.example.yml": "879654c781f0d2b38dc19a79c4db9952f181e73066efabbf4275bde51e7b3e93",
     "monitoring_metrics.py": "054c5cb8c6cd989d79f8b3db36b790d709f12fefbb17574c976c743baa312e87",
     "settings.example.json": "253de7172d3bde4212ffb9222085f883211e8ea295478c6e50e091022ea91ba8",
-    "test_metrics.py": "43c446ac3ec8a6c82b964140851efa92293272a31ce3991d91e2e88f941c665d",
+    "test_metrics.py": "b7902ee5721ab6becba86f3572df7188054da47bedd48c24564e12fd078183c7",
     "units/daemon-control-exporter.service": "21293b2cdf282b6f7981abb0406f6ad784f1e009e5fa07527b898f9d85d00d0a",
     "units/daemon-control-exporter.service.d/05-metrics-access.conf": "8a20c9e6b95d105db0f0adffd4ad53c80a240683866aac9e106d7244323487d3",
     "units/daemon-control-exporter.service.d/90-reader-hardening.conf": "f2438594d90f329b0c8af6c8aef1023d120f30e3939b70e2a58cd783855b496b",

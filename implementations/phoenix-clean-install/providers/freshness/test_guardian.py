@@ -150,10 +150,43 @@ class Worker(unittest.TestCase):
     def test_original_timestamp_is_not_replaced_by_file_time(self):
         self.mode='observe';self.input({'observed_at':999000});result=self.execute();self.assertEqual(result['checks'][0]['observed_at'],999000);self.assertEqual(result['checks'][0]['state'],'attention')
 
+    def test_liveness_retry_never_starts_broad_pipeline(self):
+        guardian.TARGETS=[('Host liveness','input.json','daemon-control-cycle',90,[])]
+        self.execute()
+        self.assertEqual(self.mutate(),[['systemctl','start','--no-block','daemon-host-liveness.service']])
+    def test_liveness_stranded_parent_is_not_rearmed(self):
+        guardian.TARGETS=[('Host liveness','input.json','daemon-control-cycle',90,[])]
+        self.substate='elapsed';self.execute()
+        self.assertEqual(self.mutate(),[['systemctl','start','--no-block','daemon-host-liveness.service']])
+    def test_liveness_failed_parent_is_not_rearmed(self):
+        guardian.TARGETS=[('Host liveness','input.json','daemon-control-cycle',90,[])]
+        self.active='failed';self.execute()
+        self.assertEqual(self.mutate(),[['systemctl','start','--no-block','daemon-host-liveness.service']])
+    def test_fresh_liveness_failure_remains_visible_without_retry(self):
+        guardian.TARGETS=[('Host liveness','input.json','daemon-control-cycle',90,[])]
+        self.input({'observed_at':1000000,'available':True,'state':'attention','expected_host_count':1,'healthy_count':0,'unhealthy_count':1,'overall':'degraded','ansible_rc':1,'results':[{'host':'owned','status':'FAILED','reason':'connection_timed_out'}]});result=self.execute()
+        self.assertEqual(self.mutate(),[]);self.assertEqual(result['checks'][0]['state'],'attention')
+    def test_liveness_disabled_parent_holds_retry(self):
+        guardian.TARGETS=[('Host liveness','input.json','daemon-control-cycle',90,[])]
+        self.enabled='disabled';self.execute();self.assertEqual(self.mutate(),[])
+    def test_liveness_only_exact_identity_has_special_route(self):
+        self.assertEqual(guardian.recovery_unit('Host liveness','other'),'other')
+        self.assertEqual(guardian.recovery_unit('other','daemon-control-cycle'),'daemon-control-cycle')
+
+    def test_liveness_timestamp_alone_is_not_a_healthy_result(self):
+        guardian.TARGETS=[('Host liveness','input.json','daemon-control-cycle',90,[])]
+        self.input({'observed_at':1000000,'available':True});result=self.execute()
+        self.assertEqual(result['checks'][0]['state'],'attention')
+        self.assertEqual(self.mutate(),[['systemctl','start','--no-block','daemon-host-liveness.service']])
+    def test_liveness_duplicate_and_wrong_counts_are_invalid(self):
+        d={'expected_host_count':2,'healthy_count':2,'unhealthy_count':0,'overall':'healthy','state':'healthy','ansible_rc':0,'results':[{'host':'same','status':'SUCCESS'},{'host':'same','status':'SUCCESS'}]}
+        self.assertFalse(guardian.valid_liveness(d));d['results'][1]['host']='other';self.assertTrue(guardian.valid_liveness(d))
+        d['healthy_count']=1;self.assertFalse(guardian.valid_liveness(d))
+
 class Rebuild(unittest.TestCase):
     def test_source_manifest_matches_actual_runtime(self):self.assertEqual(set(install.bundle()),set(install.DESTINATIONS))
-    def test_actual_registry_has21_unique_contract_names_and18_producers(self):
-        self.assertEqual(len(guardian.TARGETS)+1,21);self.assertEqual(len({x[0] for x in guardian.TARGETS}),20);self.assertEqual(len({x[2] for x in guardian.TARGETS}),18)
+    def test_actual_registry_has22_unique_contract_names_and19_producers(self):
+        self.assertEqual(len(guardian.TARGETS)+1,22);self.assertEqual(len({x[0] for x in guardian.TARGETS}),21);self.assertEqual(len({x[2] for x in guardian.TARGETS}),19)
     def test_native_acceptance_embedded_barrier_compiles(self):
         import ast
         tree=ast.parse((BASE/'accept_native.py').read_text())

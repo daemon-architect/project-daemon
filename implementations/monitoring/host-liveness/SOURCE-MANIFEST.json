@@ -1,0 +1,48 @@
+{
+  "schema": "daemon.host-liveness-source.v1",
+  "runtime": {
+    "worker": {
+      "source": "host_liveness.py",
+      "sha256": "9583d631a9384a0a11dc012e5b4417d18021b0ed2ec29b1ca90bbc4dbe8e04bf",
+      "mode": "0755"
+    },
+    "entrypoint": {
+      "source": "daemon-health-check.sh",
+      "sha256": "8759d6df658cf64915f2e6b10647c8ec3bb88aa2283d65cce3afb6b3019d0e3a",
+      "mode": "0755"
+    },
+    "service": {
+      "source": "units/daemon-host-liveness.service",
+      "sha256": "8d8df1008692597a2bc269a0e1d2ddf681b4dffbeef2e339330755a6f9651699",
+      "mode": "0644"
+    }
+  },
+  "files": {
+    "README.md": "a134fe4666c9803516d2546422f8059fa9cf9b40490562e3d89fa032e218fd64",
+    "ansible.cfg.example": "c67c3aa8115e7a26b7edb4804651bbc7d7456074e52e23672ed2610abbba6f30",
+    "daemon-health-check.sh": "8759d6df658cf64915f2e6b10647c8ec3bb88aa2283d65cce3afb6b3019d0e3a",
+    "enforce_ansible_trust.py": "5333b857342dd1612fb57d43e3d2984e8637d51fc898fec4250bc887f493cfa3",
+    "host_liveness.py": "9583d631a9384a0a11dc012e5b4417d18021b0ed2ec29b1ca90bbc4dbe8e04bf",
+    "hosts.example.yml": "3cf05bca4e92662dbca364333099c1b26f2a9a002e74c75b269fea9221638cca",
+    "install.py": "4cc587fca1f9e643449f742bfbbe443fec802eaee2291da9d0e6f8f67a63de9d",
+    "settings.example.json": "f29ce3c200dd3e2b142178a03fed8817b5d6953c4d89584431f20026d75bc509",
+    "test_host_liveness.py": "50fa4b381d0a04f074d9ca62cddfdf51f6b7de325ad01a822a55a6e336a30142",
+    "test_install.py": "9fd5b049e77ded1d20a820add9697210a0f5ab7eae2d2c722208b4615fbaffcc",
+    "test_trust.py": "2097ad14628a7b353a571cd2bb0346439a8388b564dad3339928ca164493cb8c",
+    "units/daemon-control-cycle.service": "7c0c6af0a210c80ac949effa409cd733749c84d8b78491ac730afceffe2ec8e1",
+    "units/daemon-control-cycle.timer": "c5d122e6eada3494f7af35f1dc1bec0c4f1354ef39bcad77db8ada6e8bae29d2",
+    "units/daemon-host-liveness.service": "8d8df1008692597a2bc269a0e1d2ddf681b4dffbeef2e339330755a6f9651699",
+    "upgrade_monitoring.py": "a41a2876f6898f703936ed391a8e79b3791ece8132ab655a706fa6987bee1b39",
+    "verification.json": "38ccbc1627c99ebbe5f422c73430dc1ad553c7ad7064f47e38a59c1f6b74f76c"
+  },
+  "monitoring": {
+    "guardian": {
+      "source": "../../phoenix-clean-install/providers/freshness/freshness_guardian.py",
+      "sha256": "0f339e5190ae33cbcc656754b940cc1f53a5c580552c59cdb7ccb2b8ec9fb620"
+    },
+    "registry": {
+      "source": "../../phoenix-clean-install/providers/freshness/monitoring_contracts.py",
+      "sha256": "c7fd0ef08b07bff354a73ef20ff6104acdbea681edce27918661bc9800385e15"
+    }
+  }
+}

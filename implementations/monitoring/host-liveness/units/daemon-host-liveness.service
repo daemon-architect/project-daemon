@@ -1,0 +1,20 @@
+[Unit]
+Description=Registered host liveness evidence refresh
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+ExecStart=/usr/bin/python3 /usr/local/lib/daemon/host_liveness.py --profile /etc/daemon/host-liveness.json
+Environment=PYTHONDONTWRITEBYTECODE=1
+TimeoutStartSec=100
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/daemon/state/health /opt/daemon/state/phoenix /var/lib/daemon/host-liveness
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+UMask=0077

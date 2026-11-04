@@ -77,6 +77,26 @@ def producer_attempts(history,targets,unit,now):
    if type(stamp) in [int,float] and math.isfinite(stamp) and 0<=now-stamp<86400:values.add(stamp)
  return sorted(values)
 
+def valid_liveness(data):
+ if not isinstance(data,dict):return False
+ count=data.get('expected_host_count');good=data.get('healthy_count');bad=data.get('unhealthy_count');rows=data.get('results')
+ if type(count)is not int or not 1<=count<=64 or type(good)is not int or type(bad)is not int or good<0 or bad<0 or good+bad!=count:return False
+ if not isinstance(rows,list) or len(rows)!=count:return False
+ names=[];passed=0
+ for row in rows:
+  if not isinstance(row,dict) or not isinstance(row.get('host'),str) or not row['host'] or len(row['host'])>128 or row.get('status') not in ['SUCCESS','FAILED']:return False
+  names.append(row['host']);passed+=row['status']=='SUCCESS'
+ if len(set(names))!=count or passed!=good:return False
+ if data.get('overall')!=('healthy' if bad==0 and data.get('ansible_rc')==0 else 'degraded'):return False
+ return data.get('state')==('healthy' if data['overall']=='healthy' else 'attention')
+
+
+def recovery_unit(name, unit):
+ # This shared parent cycle also builds action proposals. A liveness retry must
+ # refresh only its read-only data producer, never invoke that whole pipeline.
+ return 'daemon-host-liveness' if name=='Host liveness' and unit=='daemon-control-cycle' else unit
+
+
 def main():
  global STATE
  profile=load_profile(CONFIG);STATE=pathlib.Path(profile['input_state_dir'])
@@ -91,8 +111,17 @@ def main():
     rows.append({'name':name,'unit':unit,'observed_at':epoch(d.get('observed_at')),'max_age_seconds':ttl,'issues':[],'state':'expected_offline','action':'Range scanner is stopped; no current scan coverage claimed and no power action permitted'});continue
    issues=problems(d,ttl,nested,now)
    source_current=not issues
-   outcome_attention=name in ['functional','restore_assurance'] and not issues and d.get('state') in ['attention','unavailable']
-   if outcome_attention:issues.append({'source':'functional_result','reason':'Fresh application or restore acceptance requires attention; inspect the functional evidence in Jobs & recovery'})
+   if name=='Host liveness' and source_current and not valid_liveness(d):issues.append({'source':'liveness_schema','reason':'Registered host evidence is incomplete or inconsistent'})
+   outcome_attention=name in ['functional','restore_assurance','Host liveness'] and not issues and d.get('state') in ['attention','unavailable']
+   if outcome_attention:
+    if name=='Host liveness':
+     descriptions={'ssh_host_key_changed':'SSH host key changed; verify identity before updating trust','ssh_host_key_untrusted':'SSH host key is not trusted; identity verification required','ssh_authentication_rejected':'Existing SSH identity was rejected','dns_resolution_failed':'Registered hostname did not resolve','connection_timed_out':'Connection timed out','connection_refused':'Connection was refused','local_ssh_permission_failure':'Local SSH execution was denied','probe_dependency_missing':'A probe dependency is missing','native_source_stale_or_invalid':'Restricted appliance observation expired or has an invalid clock','native_source_unavailable':'Restricted appliance observer is unavailable','native_monit_unavailable':'Native Monit result is unavailable','native_identity_mismatch':'Appliance evidence identity does not match','native_core_check_failed':'A required appliance core check failed','required_native_check_missing':'A required appliance core check is missing','expected_inventory_mismatch':'Inventory differs from the configured reachability cohort','local_identity_mismatch':'Local controller identity does not match','missing_result':'No matching probe result was returned','collector_dependency_failed':'Collector prerequisite failed'}
+     issues.append({'source':'functional_result','reason':'Fresh registered host checks need attention; no application or authentication change submitted'})
+     for result in d.get('results',[])[:64]:
+      if isinstance(result,dict) and result.get('status')!='SUCCESS':
+       host=result.get('host','unknown');host=host if isinstance(host,str) and len(host)<=128 else 'unknown'
+       issues.append({'source':host,'reason':descriptions.get(result.get('reason'),'Registered host probe failed; inspect local health evidence')})
+    else:issues.append({'source':'functional_result','reason':'Fresh application or restore acceptance requires attention; inspect the functional evidence in Jobs & recovery'})
    workflow_result=classify(d.get('hosts')) if name=='automation' else None
    workflow_attention=name=='automation' and not issues and not workflow_result['workflow_healthy']
    if workflow_attention:issues.append({'source':'workflows','reason':str(d.get('issue_count',0))+' recorded workflow or integrity findings; '+str(d.get('unavailable_hosts',0))+' hosts unavailable'})
@@ -104,12 +133,13 @@ def main():
    stranded=timer_state=='elapsed' and service_state not in ['active','activating','reloading']
    if stranded:issues.append({'source':'schedule','reason':'timer elapsed without a running collector'})
    row={'name':name,'unit':unit,'observed_at':epoch(d.get('observed_at')),'max_age_seconds':ttl,'issues':issues,'state':'healthy' if not issues else 'attention','action':'none'}
+   if name=='Host liveness' and not issues:row['action']=str(d['healthy_count'])+' of '+str(d['expected_host_count'])+' registered reachability checks pass; application and security checks are separate'
    if name=='automation' and source_current:row['finding_count']=workflow_result['security_finding_count']
    if name=='automation' and not issues and workflow_result['workflow_healthy'] and workflow_result['security_finding_count']:
     row.update(state='findings',finding_count=workflow_result['security_finding_count'],action='Current schedules and service checks; '+str(workflow_result['security_finding_count'])+' security findings remain under review; baseline unchanged')
    attempts=history.get(name,[]);attempts=[t for t in attempts if 0<=now-t<86400];history[name]=attempts
    shared_attempts=producer_attempts(history,TARGETS,unit,now)
-   if outcome_attention and not any(x['source']!='functional_result' for x in issues):
+   if outcome_attention and (name=='Host liveness' and not any(x['source']=='schedule' for x in issues) or not any(x['source']!='functional_result' for x in issues)):
     row['action']='Fresh result needs review; no application restart, restore or baseline action submitted'
    elif workflow_attention and not any(x['source']!='workflows' for x in issues):
     row['action']='Fresh inspection reports findings; no service restart or baseline acceptance attempted'
@@ -118,15 +148,17 @@ def main():
     if hold:row['action']=hold
     elif not permitted(shared_attempts,now):row['action']='recovery cooldown or daily limit'
     else:
-     _,running=command(['systemctl','is-active',unit+'.service'])
+     refresh_unit=recovery_unit(name,unit)
+     _,running=command(['systemctl','is-active',refresh_unit+'.service'])
      if running in ['active','activating','reloading']:row['action']='collector already running; no restart'
      else:
       attempts.append(now);write(PRIVATE/'attempts.json',history)
       timer_rc=0
-      if stranded:timer_rc,_=command(['systemctl','restart',unit+'.timer'])
+      if name=='Host liveness':pass # Respect parent schedule; never rearm its broader pipeline here.
+      elif stranded:timer_rc,_=command(['systemctl','restart',unit+'.timer'])
       elif active=='failed':timer_rc,_=command(['systemctl','start',unit+'.timer'])
       service_rc=timer_rc
-      if timer_rc==0:service_rc,_=command(['systemctl','start','--no-block',unit+'.service'])
+      if timer_rc==0:service_rc,_=command(['systemctl','start','--no-block',refresh_unit+'.service'])
       row['action']='refresh queued; awaiting fresh evidence' if timer_rc==service_rc==0 else 'refresh submission failed'
    rows.append(row)
   rows.append(supervision_row(read(STATE/'watchdog-supervision-current.json'),now))

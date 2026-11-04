@@ -1,0 +1,84 @@
+{
+  "schema": "daemon.host-liveness-acceptance.v1",
+  "observed_at": 1793825487.6565452,
+  "scope": "Deployed registered reachability producer, strict trust and data-only supervision; whole-environment acceptance remains in progress.",
+  "runtime_sha256": {
+    "worker": "9583d631a9384a0a11dc012e5b4417d18021b0ed2ec29b1ca90bbc4dbe8e04bf",
+    "entrypoint": "8759d6df658cf64915f2e6b10647c8ec3bb88aa2283d65cce3afb6b3019d0e3a"
+  },
+  "monitoring_sha256": {
+    "guardian": "0f339e5190ae33cbcc656754b940cc1f53a5c580552c59cdb7ccb2b8ec9fb620",
+    "registry": "c7fd0ef08b07bff354a73ef20ff6104acdbea681edce27918661bc9800385e15"
+  },
+  "sandboxed_read_only_service_rc": 0,
+  "native_unit_syntax_passed": true,
+  "legacy_cohort": 8,
+  "healthy": 8,
+  "unhealthy": 0,
+  "required_appliance_native_checks": 4,
+  "linux_remote_strict_ssh_probes": 6,
+  "local_runtime_checks": 1,
+  "global_strict_ssh_default": true,
+  "self_host_identity_verified": true,
+  "self_login_granted": false,
+  "existing_authorization_preserved": true,
+  "keys_copied": false,
+  "source_contracts": 22,
+  "data_targets": 21,
+  "producer_owners": 19,
+  "guardian_read_only_refresh_target": "daemon-host-liveness.service",
+  "broader_control_cycle_started_for_retry": false,
+  "existing_budget_and_profile_preserved": true,
+  "independent_mon": {
+    "observed_at": 1793825516.6613727,
+    "independent_mon": {
+      "daemon_control_health": {
+        "status": "success",
+        "samples": [
+          "1"
+        ]
+      },
+      "daemon_control_hosts_healthy": {
+        "status": "success",
+        "samples": [
+          "8"
+        ]
+      },
+      "daemon_control_hosts_unhealthy": {
+        "status": "success",
+        "samples": [
+          "0"
+        ]
+      },
+      "daemon_monitoring_supervisor_available": {
+        "status": "success",
+        "samples": [
+          "1"
+        ]
+      },
+      "daemon_monitoring_source_healthy{source=\"Host liveness\"}": {
+        "status": "success",
+        "samples": [
+          "1"
+        ]
+      }
+    }
+  },
+  "functional_passed": 39,
+  "workflow_issue_count": 0,
+  "unavailable_hosts": 0,
+  "original_security_findings": 3,
+  "observation_target_seconds": 604800,
+  "observation_origin_reset": false,
+  "reboot_executed": false,
+  "application_restarted": false,
+  "producer_tests": 36,
+  "guardian_tests": 41,
+  "metrics_tests": 36,
+  "limitations": [
+    "Earlier 21-contract native guardian/metrics receipts remain historical; current 22-contract runtime and MON were checked.",
+    "Final helper-only atomic-directory-sync/concurrent-trust failure refinements are source-tested; do not repeat accepted production changes to manufacture a new migration receipt.",
+    "Clean-OS receiver/upstream/MON/current-browser assembly, isolated whole-environment restore, original integrity reviews and sustained capture/security acceptance remain open.",
+    "Seven-day acceptance and final complete live-to-Phoenix/Git audit are not claimed."
+  ]
+}

@@ -1,5 +1,6 @@
 """Shared collector contracts for recovery and independent metrics consumers."""
 TARGETS = [
+    ('Host liveness', 'host-liveness-current.json', 'daemon-control-cycle', 600, []),
     ('functional', 'functional-health-current.json', 'daemon-functional-assurance', 360, []),
     ('restore_assurance', 'restore-assurance-current.json', 'phoenix-inventory', 180, []),
     ('hypervisor_updates', 'hypervisor-updates-current.json', 'daemon-hypervisor-update-observer', 900, []),

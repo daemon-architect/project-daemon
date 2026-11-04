@@ -20,7 +20,7 @@ def snapshot():return {'available':True,'observed_at':1000,'checks':[{'name':nam
 
 class MetricsTests(unittest.TestCase):
     def render(self,d,now=1100):return '\n'.join(mm.metrics(d,now))
-    def test_actual_registry_has21contracts(self):self.assertEqual(len(registry.NAMES),21)
+    def test_actual_registry_has22contracts(self):self.assertEqual(len(registry.NAMES),22)
     def test_complete_current_snapshot_passes(self):self.assertIn('daemon_monitoring_supervisor_fresh 1',self.render(snapshot()))
     def test_future_clock_does_not_pass(self):
         d=snapshot();d['observed_at']=1101;self.assertIn('daemon_monitoring_supervisor_available 0',self.render(d))

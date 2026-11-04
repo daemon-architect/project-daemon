@@ -1,0 +1,5 @@
+[defaults]
+inventory = /opt/daemon/inventory/hosts.yml
+remote_user = root
+host_key_checking = True
+retry_files_enabled = False

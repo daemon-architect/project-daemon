@@ -3,7 +3,7 @@
   "runtime": {
     "guardian": {
       "source": "freshness_guardian.py",
-      "sha256": "e7a5d632fc5a0b3ae78c0a3f18973f0f8e256f6c54afa9206916dd131b41996c"
+      "sha256": "0f339e5190ae33cbcc656754b940cc1f53a5c580552c59cdb7ccb2b8ec9fb620"
     },
     "policy": {
       "source": "freshness_policy.py",
@@ -11,7 +11,7 @@
     },
     "registry": {
       "source": "monitoring_contracts.py",
-      "sha256": "f84ec563c8c443afd38033853d451dd3e2256befbc7ade9b6f6fd176b9101bf4"
+      "sha256": "c7fd0ef08b07bff354a73ef20ff6104acdbea681edce27918661bc9800385e15"
     },
     "service": {
       "source": "units/daemon-coverage-freshness.service",
@@ -38,16 +38,16 @@
       "sha256": "8f1b4de16194e909a2f89419b274ab290e31d94b4f939fd9c00605040ae914c4"
     }
   },
-  "scope": "Current21-contract guardian registry and bounded source/authority; private source snapshots, histories and site configuration are supplied separately.",
+  "scope": "Current 22-contract guardian registry and bounded source/authority; private source snapshots, histories and site configuration are supplied separately.",
   "files": {
-    "README.md": "4c823f918726bcb1fe8773b2827acb82038ea7f9de75a172999848e5d609154f",
+    "README.md": "66fb90687dbcf66a074bbbb74ceca7b27f71f95d6e57f587afa7d8d8607fd9ec",
     "accept_native.py": "3203813e126a411bc36e1419a37eea9d0a76e6f939515f644d6fddef220707f7",
-    "freshness_guardian.py": "e7a5d632fc5a0b3ae78c0a3f18973f0f8e256f6c54afa9206916dd131b41996c",
+    "freshness_guardian.py": "0f339e5190ae33cbcc656754b940cc1f53a5c580552c59cdb7ccb2b8ec9fb620",
     "freshness_policy.py": "90ae420a7b60d608f8e1070f28bed1b72c00548d92ba8845fab7f5b6146dcf01",
     "install.py": "ce7a9ea298f09cbc450e5a5647447da9d7b56d98934404c276fa0582e0926d48",
-    "monitoring_contracts.py": "f84ec563c8c443afd38033853d451dd3e2256befbc7ade9b6f6fd176b9101bf4",
+    "monitoring_contracts.py": "c7fd0ef08b07bff354a73ef20ff6104acdbea681edce27918661bc9800385e15",
     "settings.example.json": "141cc6515970613ef86ff414775470e4baafb0384e8c29362c113c27d73baaba",
-    "test_guardian.py": "590e4f98f2fe885ba4d27b944bd74187b2f3affd437a8b9819dd94c377be3ecf",
+    "test_guardian.py": "3adf4280e3ee7312c81195b208b5f0b008e9825e3cf092bf792a9ba3b2b76848",
     "units/daemon-coverage-freshness.service": "a8d7dd385d82ca3963f5edaeab5c3596e295e3559d279b624162fb865f263d12",
     "units/daemon-coverage-freshness.service.d/95-guardian-sandbox.conf": "8f1b4de16194e909a2f89419b274ab290e31d94b4f939fd9c00605040ae914c4",
     "units/daemon-coverage-freshness.timer": "2b9873c066fb32ee590dd72b893c704c5ba03a3c3d24c42e22c6d1ccf1aebd10",
