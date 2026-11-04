@@ -1,0 +1,84 @@
+{
+  "schema": "daemon.cerberus-observer-rebuild-proof.v1",
+  "scope": "Recovered source/template and current native transport/consumer; no new-appliance or whole-environment acceptance.",
+  "native_receiver": {
+    "observed_at": 1793826122,
+    "syntax_passed": true,
+    "source_sha256": "6471d6cd41c5a4cc667989e433d4840e286085328e0e16932aa1b2185305b620",
+    "source_mode": "700",
+    "source_uid": 0,
+    "matching_observer_keys": 1,
+    "key_restrictions": [
+      {
+        "fixed_command": true,
+        "source_restricted": true,
+        "source_count": 1,
+        "no_pty": true,
+        "no_port_forwarding": true,
+        "no_agent_forwarding": true,
+        "no_x11_forwarding": true
+      }
+    ],
+    "php_version": "8.5.12"
+  },
+  "controller_consumer": {
+    "observed_at": 1793826123.3459613,
+    "source_available": true,
+    "source_age_seconds": 10.3459632396698,
+    "source_expected_identity": true,
+    "native_monit_available": true,
+    "host_liveness_status": "SUCCESS",
+    "native_core_checks_passed": 4,
+    "collector_sha256": "155507c4f62e9ea5fd990364eadcfd84be49ba055a2af85d27afd0df8154c28e",
+    "source_schema_keys": [
+      "available",
+      "observed_at",
+      "name",
+      "address",
+      "lldp",
+      "monit",
+      "wake_targets",
+      "wake_testing",
+      "ingestion",
+      "wan_counters",
+      "vpn_egress",
+      "policy_evidence"
+    ],
+    "owner_discovery": [
+      {
+        "service": "phoenix-cerberus-observer.service",
+        "timer": {
+          "NextElapseUSecRealtime": "",
+          "NextElapseUSecMonotonic": "2d 1h 30min 4.977253s",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "waiting"
+        }
+      }
+    ]
+  },
+  "strict_transport": {
+    "observed_at": 1793826153.9416575,
+    "strict_new_connection_passed": true,
+    "harmless_requested_command_overridden": true,
+    "fixed_observer_json_returned": true,
+    "elapsed_seconds": 1.471,
+    "private_identity_copied": false,
+    "native_configuration_changed": false,
+    "original_observation_window_changed": false
+  },
+  "rendered_source_matches_native_bytes": true,
+  "opnsense_version": "26.7.8_2",
+  "renderer_tests": 17,
+  "binding_tokens": 12,
+  "production_changed": false,
+  "credentials_copied": false,
+  "original_findings_and_observation_preserved": true,
+  "full_clean_appliance_accepted": false,
+  "whole_environment_accepted": false,
+  "remaining": [
+    "Persistent new-appliance identity/bootstrap and all native policy/plugin/helper prerequisites.",
+    "Full current UI/upstream/base/MON/environment reconstruction and isolated restore.",
+    "Original integrity reviews, sustained capture/security and unchanged seven-day/final audit."
+  ]
+}

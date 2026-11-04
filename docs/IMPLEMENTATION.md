@@ -1,5 +1,12 @@
 # Build & operate
 
+## November 4 restricted Cerberus receiver source recovery
+
+[The actual native PHP template, strict protected renderer/settings, original controller owner units, key-policy shape, source tests, exact reconstruction/verification/stop/rollback commands and dated proof](../implementations/monitoring/cerberus-observer/README.md) recover a formerly implicit dependency. Twelve local site bindings render byte-for-byte to the installed root0700 source on OPNsense26.7.8_2/PHP8.5.12. Native syntax passes. One source-restricted/restrict/fixed-command observer key was verified in the actual root authorized-key path; a fresh strictly pinned SSH connection requesting harmless true received the observer JSON instead. Existing minute data is fresh and all four core checks pass. No production configuration, identity, service, route, power state or observation baseline changed.
+
+This accepts source recovery and the current fixed transport, not a fresh appliance build. Native persistent identity bootstrap, policy/plugin/helper inputs, other upstream/base/MON/current-browser assembly, isolated whole-environment restore, original security reviews and unchanged seven-day/final acceptance remain unfinished. The source explicitly documents native command-deadline limitations rather than claiming hardening that is not deployed.
+
+
 ## November 4 registered reachability repair
 
 [Actual producer, protected profile/inventory examples, read-only unit, strict-default migration, bounded supervisor registration, tests, commands, rollback and dated receipt](../implementations/monitoring/host-liveness/README.md) repair the legacy transport mismatch without granting a broader Cerberus login. Six fresh strict-SSH remote probes, the local controller runtime and Cerberus's restricted fresh native core checks pass: 8/8 in the original compatibility cohort. The controller's self-login remains unauthorized by design. Global Ansible host-key checking is now strict; existing credentials, unrelated pins and protected management paths are unchanged. Config/inventory write permissions were tightened.

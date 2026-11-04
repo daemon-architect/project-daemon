@@ -1,0 +1,19 @@
+{
+  "schema": "daemon.cerberus-observer-bindings.v1",
+  "management_ipv4": "<MANAGEMENT_IPV4>",
+  "tunnel_source_ipv4": "<TUNNEL_SOURCE_IPV4>",
+  "tunnel_probe_ipv4": "<TUNNEL_PROBE_IPV4>",
+  "policy_rule_uuids": [
+    "<PROTECTED_RULE_UUID_1>",
+    "<PROTECTED_RULE_UUID_2>"
+  ],
+  "route_targets_ipv4": [
+    "<LOCAL_ROUTE_TARGET_1>",
+    "<LOCAL_ROUTE_TARGET_2>",
+    "<LOCAL_ROUTE_TARGET_3>",
+    "<LOCAL_ROUTE_TARGET_4>",
+    "<LOCAL_ROUTE_TARGET_5>",
+    "<LOCAL_ROUTE_TARGET_6>",
+    "<LOCAL_ROUTE_TARGET_7>"
+  ]
+}

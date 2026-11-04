@@ -1,0 +1,79 @@
+<?php
+$x=simplexml_load_file('/conf/config.xml');
+function observed_command($s){$o=[];$r=0;exec($s.' 2>/dev/null',$o,$r);return ['ok'=>$r===0,'value'=>implode("\n",$o)];}
+$n=observed_command('/usr/local/sbin/lldpcli -f json0 show neighbors');$c=observed_command('/usr/local/sbin/lldpcli -f json0 show chassis');$m=observed_command('/usr/local/bin/monit -B summary');$w=[];
+foreach($x->wol->wolentry as $t)$w[]=['name'=>(string)$t->descr,'interface'=>(string)$t->interface,'mac'=>(string)$t->mac,'verification'=>'Wake untested'];
+$data=['available'=>true,'observed_at'=>time(),'name'=>'CERBERUS','address'=>'@@MANAGEMENT_IPV4@@','lldp'=>['available'=>$n['ok'],'neighbors'=>json_decode($n['value'],true),'chassis'=>json_decode($c['value'],true)],'monit'=>['available'=>$m['ok'],'summary'=>$m['value'],'policy'=>'Alert only; no automatic restarts or power actions'],'wake_targets'=>$w,'wake_testing'=>'Not performed'];
+
+$agent=[];$state='/var/ossec/var/run/wazuh-agentd.state';
+if(is_readable($state))foreach(file($state,FILE_IGNORE_NEW_LINES) as $line)if(preg_match("/^(status|last_keepalive|last_ack|msg_count|msg_sent|msg_buffer)='([^']*)'/",$line,$match))$agent[$match[1]]=$match[2];
+$collector=json_decode(@file_get_contents('/var/ossec/var/run/wazuh-logcollector.state'),true);
+$files=[];$labels=['/var/ossec/logs/opnsense_syslog.log'=>'Combined firewall, DNS, DHCP and system syslog','/var/log/system/latest.log'=>'System log','/var/log/suricata/eve.json'=>'Suricata EVE','/var/ossec/logs/active-responses.log'=>'Active response (disabled)'];
+foreach(($collector['global']['files']??[]) as $file){
+ $path=$file['location'];$drops=0;foreach(($file['targets']??[]) as $target)$drops+=(int)($target['drops']??0);
+ $files[]=['label'=>$labels[$path]??'Other configured source','location'=>$path,'events'=>(int)($file['events']??0),'bytes'=>(int)($file['bytes']??0),'drops'=>$drops,'last_write'=>file_exists($path)?filemtime($path):null];
+}
+$programs=[];$unclassified=0;$f=@fopen('/var/ossec/logs/opnsense_syslog.log','rb');
+if($f){$size=fstat($f)['size'];fseek($f,max(0,$size-524288));$tail=stream_get_contents($f,524288);fclose($f);$lines=explode("\n",$tail);if($size>524288)array_shift($lines);foreach($lines as $line){if(trim($line)==='')continue;if(preg_match('/\b(filterlog|unbound|dhcpd|suricata|monit|audit|configd.py|kernel|lighttpd|pkg|pkg-static)(?:\[\d+\])?:/',$line,$match))$programs[$match[1]]=($programs[$match[1]]??0)+1;else $unclassified++;}}
+$suricata=observed_command('/usr/bin/pgrep -x suricata');
+$data['ingestion']=['available'=>is_array($collector),'agent'=>$agent,'collector_window_start'=>$collector['global']['start']??null,'collector_window_end'=>$collector['global']['end']??null,'sources'=>$files,'recent_program_counts'=>$programs,'recent_unclassified'=>$unclassified,'suricata_running'=>$suricata['ok'],'limits'=>['Collector counters prove local collection and transport, not manager decoding or indexing.','Program counts come from at most 512 KiB of recent combined syslog.','An idle Suricata EVE file can mean no alert or anomaly; ARGUS sensor coverage is separate.']];
+
+$wan=(string)$x->interfaces->wan->if;
+$net=observed_command('/usr/bin/netstat -ibdnW');$rows=explode("\n",$net['value']);$header=preg_split('/\s+/',trim(array_shift($rows)));$counters=['available'=>false,'interface'=>$wan];
+foreach($rows as $row){$parts=preg_split('/\s+/',trim($row));if(count($parts)!==count($header))continue;$r=array_combine($header,$parts);if(rtrim($r['Name'],'*')===$wan && str_starts_with($r['Network'],'<Link#') && ctype_digit($r['Ibytes']) && ctype_digit($r['Obytes'])){$counters=['available'=>true,'interface'=>$wan,'download_bytes'=>(int)$r['Ibytes'],'upload_bytes'=>(int)$r['Obytes'],'boot_id'=>trim(shell_exec('/sbin/sysctl -n kern.boottime'))];break;}}
+$address=observed_command('/sbin/ifconfig '.escapeshellarg($wan).' inet');
+if($address['ok'] && preg_match('/\binet\s+([0-9.]+)/',$address['value'],$match))$counters['public_address']=$match[1];
+$data['wan_counters']=$counters;
+
+
+$gatewayStatus=observed_command('/usr/local/sbin/configctl interface gateways status');
+$gatewayRows=$gatewayStatus['ok']?json_decode($gatewayStatus['value'],true):null;
+$protonStatus=is_array($gatewayRows)?($gatewayRows['PROTON_WG4']??null):null;
+$ispStatus=is_array($gatewayRows)?($gatewayRows['1_ISP']??null):null;
+$handshake=observed_command('/usr/bin/wg show wg4 latest-handshakes');
+$latestHandshake=0;
+if($handshake['ok'])foreach(explode("\n",$handshake['value']) as $line){$parts=preg_split('/\s+/',trim($line));if(count($parts)>1)$latestHandshake=max($latestHandshake,(int)$parts[1]);}
+$wg4Link=observed_command('/sbin/ifconfig wg4');
+$wg4Up=$wg4Link['ok'] && preg_match('/flags=[0-9a-fx]+<[^>]*\bUP\b/', $wg4Link['value'])===1;
+// Rekey starts at 120s; session keys remain usable until 180s. Verify live traffic as well.
+$handshakeAge=$latestHandshake>0 ? time()-$latestHandshake : null;
+$protonGatewayHealthy=is_array($protonStatus) && in_array(($protonStatus['status']??'down'), ['none','delay'], true);
+$protonProbe=($wg4Up && $protonGatewayHealthy) ? observed_command('/sbin/ping -n -S @@TUNNEL_SOURCE_IPV4@@ -c 2 -W 1000 -t 3 @@TUNNEL_PROBE_IPV4@@') : ['ok'=>false,'value'=>''];
+$protonReady=$wg4Up && $protonGatewayHealthy && $handshakeAge!==null && $handshakeAge>=0 && $handshakeAge<180 && $protonProbe['ok'];
+$data['vpn_egress']=['available'=>is_array($protonStatus),'proton_reachable'=>$protonReady,'gateway_status'=>$protonStatus['status_translated']??'Unknown','gateway_loss'=>$protonStatus['loss']??null,'gateway_delay'=>$protonStatus['delay']??null,'last_handshake'=>$latestHandshake?:null,'handshake_age_seconds'=>$handshakeAge,'tunnel_probe_passed'=>$protonProbe['ok'],'interface_up'=>$wg4Up,'wan_fallback_available'=>is_array($ispStatus)&&($ispStatus['status']??'down')!=='down','wan_fallback'=>'1_ISP','management_vpn'=>'WG1 private management stays local; public Internet uses Proton with ISP fallback','policy'=>'Proton first; ISP failback for selected Internet egress; media acquisition stops on Proton outage'];
+
+
+// Resolve location from the current peer and installed provider profiles.
+$locationProbe=observed_command('/usr/local/bin/python3 /usr/local/libexec/daemon-proton/location_observer.py');
+$locationResult=$locationProbe['ok']?json_decode($locationProbe['value'],true):null;
+$data['vpn_egress']['location']=is_array($locationResult)?($locationResult['location']??null):null;
+$data['vpn_egress']['peer_identity']=is_array($locationResult)?($locationResult['peer_identity']??null):null;
+
+// Fixed-scope policy observations only: no commands or targets supplied by clients.
+$policyIds=['@@POLICY_RULE_UUID_1@@','@@POLICY_RULE_UUID_2@@'];
+$policyRules=[];
+foreach($x->OPNsense->Firewall->Filter->rules->rule as $r){
+ $id=(string)$r['uuid'];if(!in_array($id,$policyIds,true))continue;
+ $iface=(string)$r->interface;
+ $policyRules[$id]=['description'=>substr((string)$r->description,0,240),'enabled'=>(string)$r->enabled==='1','action'=>(string)$r->action,'interface'=>$iface,'device'=>(string)$x->interfaces->{$iface}->if,'runtime'=>[]];
+}
+$pf=observed_command('/sbin/pfctl -vvsr');
+foreach(explode("\n",$pf['value']) as $line)foreach($policyIds as $id){
+ if(!str_contains($line,'label "'.$id.'"') || !isset($policyRules[$id]))continue;
+ if(preg_match('/^@(\d+)\s+(block|pass)\s+(?:drop\s+|return\s+)?(in|out)\b.*?\bon\s+(\S+)/',$line,$m))
+  $policyRules[$id]['runtime'][]=['number'=>(int)$m[1],'action'=>$m[2],'direction'=>$m[3],'interface'=>$m[4],'quick'=>preg_match('/\bquick\b/',$line)===1,'logged'=>preg_match('/\blog\b/',$line)===1];
+}
+$policyRoutes=[];
+foreach(['@@ROUTE_IPV4_1@@','@@ROUTE_IPV4_2@@','@@ROUTE_IPV4_3@@','@@ROUTE_IPV4_4@@','@@ROUTE_IPV4_5@@','@@ROUTE_IPV4_6@@','@@ROUTE_IPV4_7@@'] as $ip){
+ $route=observed_command('/sbin/route -n get '.escapeshellarg($ip));$entry=['available'=>$route['ok'],'target'=>$ip,'fib'=>0];
+ foreach(['destination','mask','gateway','interface','flags','fib'] as $field)if(preg_match('/^\s*'.preg_quote($field,'/').':\s*(.+)$/m',$route['value'],$m))$entry[$field]=substr(trim($m[1]),0,100);
+ $policyRoutes[$ip]=$entry;
+}
+$data['policy_evidence']=['available'=>$pf['ok'],'observed_at'=>time(),'rules'=>$policyRules,'routes'=>$policyRoutes,'scope'=>'Two named IPv4 rules and seven kernel FIB lookups. Routes do not evaluate policy routing, NAT, existing states or a complete client path.'];
+
+
+$exitProof=observed_command('/usr/local/bin/python3 /usr/local/libexec/daemon-proton-exit-state.py');
+$exitStates=$exitProof['ok']?json_decode($exitProof['value'],true):null;
+$data['vpn_egress']['exit_probe_states']=is_array($exitStates)?$exitStates:[];
+
+echo json_encode($data),"\n";

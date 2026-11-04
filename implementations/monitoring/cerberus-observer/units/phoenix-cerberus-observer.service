@@ -1,0 +1,11 @@
+[Unit]
+Description=Phoenix read-only Cerberus health collection
+After=network-online.target
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/daemon/phoenix/execution/cerberus_status_monitor.py
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/daemon/state/phoenix
+PrivateTmp=true
