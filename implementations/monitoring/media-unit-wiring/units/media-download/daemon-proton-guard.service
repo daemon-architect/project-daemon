@@ -1,0 +1,12 @@
+[Unit]
+Description=Fail-closed egress guard for media downloader UID
+After=firewalld.service
+Before=qbittorrent-nox@media-download.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-proton-guard
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

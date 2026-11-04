@@ -1,0 +1,8 @@
+[Unit]
+Description=Check failed encrypted downloads every five minutes
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=5min
+RandomizedDelaySec=20
+[Install]
+WantedBy=timers.target

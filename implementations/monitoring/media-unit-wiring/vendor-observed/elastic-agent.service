@@ -1,0 +1,25 @@
+[Unit]
+Description=Elastic Agent is a unified agent to observe, monitor and protect your system.
+ConditionFileIsExecutable=/usr/bin/elastic-agent
+
+
+[Service]
+StartLimitInterval=5
+StartLimitBurst=10
+ExecStart=/usr/bin/elastic-agent
+
+WorkingDirectory=/opt/Elastic/Agent
+
+
+
+
+
+
+Restart=always
+
+KillMode=process
+RestartSec=120
+EnvironmentFile=-/etc/sysconfig/elastic-agent
+
+[Install]
+WantedBy=multi-user.target

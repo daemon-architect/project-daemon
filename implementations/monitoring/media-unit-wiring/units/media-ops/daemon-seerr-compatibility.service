@@ -1,0 +1,7 @@
+[Unit]
+Description=Preserve Seerr navigation recovery and internal CA access
+Before=seerr.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-seerr-compatibility
+UMask=0077

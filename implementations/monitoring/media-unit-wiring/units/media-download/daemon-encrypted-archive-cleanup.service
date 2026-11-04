@@ -1,0 +1,14 @@
+[Unit]
+Description=Remove confirmed failed password-protected downloads
+After=daemon-sabnzbd.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-encrypted-archive-cleanup
+UMask=0077
+Nice=15
+MemoryMax=256M
+TimeoutStartSec=240
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/daemon/encrypted-archive-cleanup

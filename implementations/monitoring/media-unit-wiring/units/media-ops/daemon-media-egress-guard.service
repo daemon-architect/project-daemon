@@ -1,0 +1,10 @@
+[Unit]
+Description=Fail-closed outbound guard for media applications; keep local UI available
+Before=seerr.service prowlarr.service radarr.service sonarr.service daemon-media-proton-gate.service
+After=firewalld.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-media-egress-guard.py
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target

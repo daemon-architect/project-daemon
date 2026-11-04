@@ -1,0 +1,11 @@
+[Unit]
+Description=Renew Proton peer mapping and synchronize downloader securely
+After=network-online.target firewalld.service qbittorrent-nox@media-download.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-proton-port-renew
+TimeoutStartSec=90
+UMask=0077
+PrivateTmp=yes
+ProtectHome=yes

@@ -1,0 +1,1659 @@
+{
+  "schema": "daemon.media-unit-wiring.v1",
+  "recorded_source_reference": "56ee9c99934e93f2c6ef4351930ed4ef9f4a3229",
+  "scope": "Reviewed site unit fragments represented in the retained integrity cohort; not a full OS/application/user-session/cron or whole-environment build.",
+  "roles": {
+    "plex": {
+      "host": "PLEX-01",
+      "hostname": "PLEX-01",
+      "os": {
+        "ID": "rocky",
+        "VERSION_ID": "10.2"
+      },
+      "kernel": "6.12.0-211.69.1.el10_2.x86_64",
+      "logical_cpus": 16,
+      "memory_bytes": 16420933632,
+      "systemd_version": "systemd 257 (257-23.el10_2.2.rocky.0.1-gb237c67)",
+      "local_acquisition_vpn_active": false,
+      "units": [
+        {
+          "target": "/etc/systemd/system/ElasticEndpoint.service",
+          "source": "implementations/monitoring/media-unit-wiring/vendor-observed/ElasticEndpoint.service",
+          "source_sha256": "b956415e5a27740436bf5b8beb3762cbb2042c12ab8ccbe224397e1c080405cc",
+          "observed_native_sha256": "b956415e5a27740436bf5b8beb3762cbb2042c12ab8ccbe224397e1c080405cc",
+          "mode": "0644",
+          "vendor_managed_reference_only": true,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/clamav-freshclam.service.d/daemon-recovery.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/clamav-freshclam.service.d/daemon-recovery.conf",
+          "source_sha256": "3ed8f750f972fbd6f29cb60f4d0037377854b08af9f4cfe5fe2034cc0ffcb448",
+          "observed_native_sha256": "3ed8f750f972fbd6f29cb60f4d0037377854b08af9f4cfe5fe2034cc0ffcb448",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-application-recovery.service",
+          "source": "implementations/monitoring/unattended-workflows/daemon-application-recovery.service",
+          "source_sha256": "8ece2a9af7240a35763ff7645b2f3f569f64a550190153817eb6c447a91bb159",
+          "observed_native_sha256": "8ece2a9af7240a35763ff7645b2f3f569f64a550190153817eb6c447a91bb159",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-application-recovery.timer",
+          "source": "implementations/monitoring/unattended-workflows/daemon-application-recovery.timer",
+          "source_sha256": "dec565251f40d87d48eb6f1c5dd0d7c5179da33c21eeeac47fba13b9af38c646",
+          "observed_native_sha256": "dec565251f40d87d48eb6f1c5dd0d7c5179da33c21eeeac47fba13b9af38c646",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-coverage-guard.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-coverage-guard.service",
+          "source_sha256": "b8a269db9648a8bfa83e03cb9c31b6bd6fb346b3131c722a77bb1e32b04aed3a",
+          "observed_native_sha256": "b8a269db9648a8bfa83e03cb9c31b6bd6fb346b3131c722a77bb1e32b04aed3a",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-coverage-guard.timer",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-coverage-guard.timer",
+          "source_sha256": "fc02d80a9de25b3694375b105ca656644a3ddd85e3b5b896ad032fd18c7c90e1",
+          "observed_native_sha256": "fc02d80a9de25b3694375b105ca656644a3ddd85e3b5b896ad032fd18c7c90e1",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-enterprise-security-update.service.d/50-daemon-update-permit.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-enterprise-security-update.service.d/50-daemon-update-permit.conf",
+          "source_sha256": "d3d1d58c00f0745914d318d59cbabfd55931fe3be65d7f83cf7f426977d2ff7c",
+          "observed_native_sha256": "d3d1d58c00f0745914d318d59cbabfd55931fe3be65d7f83cf7f426977d2ff7c",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-integrity-triage.service",
+          "source": "implementations/monitoring/unattended-workflows/daemon-integrity-triage.service",
+          "source_sha256": "26359e87756f5a3d290199e2a1dda36c7e33ffee9d29c53a57f54b615f631463",
+          "observed_native_sha256": "26359e87756f5a3d290199e2a1dda36c7e33ffee9d29c53a57f54b615f631463",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-integrity-triage.timer",
+          "source": "implementations/monitoring/unattended-workflows/daemon-integrity-triage.timer",
+          "source_sha256": "ff4b842db39a38f36a095ce586006809e2bf2ea2da43ee248cf3b966242da149",
+          "observed_native_sha256": "ff4b842db39a38f36a095ce586006809e2bf2ea2da43ee248cf3b966242da149",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-iptv-feeds.service.d/expansion.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/plex/daemon-iptv-feeds.service.d/expansion.conf",
+          "source_sha256": "61f685a5fa0b91e13889d6718c94305745a22c03a83315005c8925413a5d19fe",
+          "observed_native_sha256": "61f685a5fa0b91e13889d6718c94305745a22c03a83315005c8925413a5d19fe",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-library-activation.service",
+          "source": "implementations/monitoring/auxiliary-library-activation/source/daemon-media-library-activation.service",
+          "source_sha256": "a12de63eafa4bc6d9123097b7c70ceab18b572c360ba2f10fcf87ff09b08fab9",
+          "observed_native_sha256": "a12de63eafa4bc6d9123097b7c70ceab18b572c360ba2f10fcf87ff09b08fab9",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-library-activation.timer",
+          "source": "implementations/monitoring/auxiliary-library-activation/source/daemon-media-library-activation.timer",
+          "source_sha256": "000149d5f9d8ccbb3f30f105ce38aeb099a26ed75a2f01d39b30a91646be5400",
+          "observed_native_sha256": "000149d5f9d8ccbb3f30f105ce38aeb099a26ed75a2f01d39b30a91646be5400",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-plex-media-watch.timer.d/90-reliable-calendar.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/plex/daemon-plex-media-watch.timer.d/90-reliable-calendar.conf",
+          "source_sha256": "78948fc23bcf2474e2d8da42b5df97fd89bcbb19bf498c6edf160687a5e7d3bd",
+          "observed_native_sha256": "78948fc23bcf2474e2d8da42b5df97fd89bcbb19bf498c6edf160687a5e7d3bd",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-plex-stable-update.service",
+          "source": "automation/internet-update-readiness/units/daemon-plex-stable-update.service",
+          "source_sha256": "5f3c135e4051e6d99481b8d66cb91e4638172a8928e368289a56034f44315f4d",
+          "observed_native_sha256": "5f3c135e4051e6d99481b8d66cb91e4638172a8928e368289a56034f44315f4d",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-plex-stable-update.timer",
+          "source": "automation/internet-update-readiness/units/daemon-plex-stable-update.timer",
+          "source_sha256": "5ed00a2db8f62bc7611235cde9a2b5c41b71d6d35fc5920f234bafa3d1527384",
+          "observed_native_sha256": "5ed00a2db8f62bc7611235cde9a2b5c41b71d6d35fc5920f234bafa3d1527384",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/dnf-makecache.service.d/90-daemon-bounded-retry.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/dnf-makecache.service.d/90-daemon-bounded-retry.conf",
+          "source_sha256": "bb7b873cde611362fafeddb1d3334b3d47e09b9fccd46cfe6c94f3be85472264",
+          "observed_native_sha256": "bb7b873cde611362fafeddb1d3334b3d47e09b9fccd46cfe6c94f3be85472264",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/elastic-agent.service",
+          "source": "implementations/monitoring/media-unit-wiring/vendor-observed/elastic-agent.service",
+          "source_sha256": "14bb3aef55bae7d3c00d9d6fbc6f927d1a1101eab81639ded92e6c15450d1cef",
+          "observed_native_sha256": "14bb3aef55bae7d3c00d9d6fbc6f927d1a1101eab81639ded92e6c15450d1cef",
+          "mode": "0600",
+          "vendor_managed_reference_only": true,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        }
+      ]
+    },
+    "media-ops": {
+      "host": "MEDIA-OPS-01",
+      "hostname": "MEDIA-OPS-01",
+      "os": {
+        "ID": "rocky",
+        "VERSION_ID": "10.2"
+      },
+      "kernel": "6.12.0-211.69.1.el10_2.x86_64",
+      "logical_cpus": 4,
+      "memory_bytes": 7981010944,
+      "systemd_version": "systemd 257 (257-23.el10_2.2.rocky.0.1-gb237c67)",
+      "local_acquisition_vpn_active": false,
+      "units": [
+        {
+          "target": "/etc/systemd/system/ElasticEndpoint.service",
+          "source": "implementations/monitoring/media-unit-wiring/vendor-observed/ElasticEndpoint.service",
+          "source_sha256": "b956415e5a27740436bf5b8beb3762cbb2042c12ab8ccbe224397e1c080405cc",
+          "observed_native_sha256": "b956415e5a27740436bf5b8beb3762cbb2042c12ab8ccbe224397e1c080405cc",
+          "mode": "0644",
+          "vendor_managed_reference_only": true,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/clamav-freshclam.service.d/daemon-recovery.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/clamav-freshclam.service.d/daemon-recovery.conf",
+          "source_sha256": "3ed8f750f972fbd6f29cb60f4d0037377854b08af9f4cfe5fe2034cc0ffcb448",
+          "observed_native_sha256": "3ed8f750f972fbd6f29cb60f4d0037377854b08af9f4cfe5fe2034cc0ffcb448",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-aide-check.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-aide-check.service",
+          "source_sha256": "34ed5fe4fa806ff1800c50afd59449261eca053002accba56d2be929b6cb720a",
+          "observed_native_sha256": "34ed5fe4fa806ff1800c50afd59449261eca053002accba56d2be929b6cb720a",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "failed",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-aide-check.timer",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-aide-check.timer",
+          "source_sha256": "fbd8b5454e24c9b9c57f138e3ba10afff8468bc8f16427f740284ca74d245df5",
+          "observed_native_sha256": "fbd8b5454e24c9b9c57f138e3ba10afff8468bc8f16427f740284ca74d245df5",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-application-recovery.service",
+          "source": "implementations/monitoring/unattended-workflows/daemon-application-recovery.service",
+          "source_sha256": "8ece2a9af7240a35763ff7645b2f3f569f64a550190153817eb6c447a91bb159",
+          "observed_native_sha256": "8ece2a9af7240a35763ff7645b2f3f569f64a550190153817eb6c447a91bb159",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-application-recovery.timer",
+          "source": "implementations/monitoring/unattended-workflows/daemon-application-recovery.timer",
+          "source_sha256": "dec565251f40d87d48eb6f1c5dd0d7c5179da33c21eeeac47fba13b9af38c646",
+          "observed_native_sha256": "dec565251f40d87d48eb6f1c5dd0d7c5179da33c21eeeac47fba13b9af38c646",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-coverage-guard.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-coverage-guard.service",
+          "source_sha256": "b8a269db9648a8bfa83e03cb9c31b6bd6fb346b3131c722a77bb1e32b04aed3a",
+          "observed_native_sha256": "b8a269db9648a8bfa83e03cb9c31b6bd6fb346b3131c722a77bb1e32b04aed3a",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-coverage-guard.timer",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-coverage-guard.timer",
+          "source_sha256": "fc02d80a9de25b3694375b105ca656644a3ddd85e3b5b896ad032fd18c7c90e1",
+          "observed_native_sha256": "fc02d80a9de25b3694375b105ca656644a3ddd85e3b5b896ad032fd18c7c90e1",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-enterprise-security-update.service.d/50-daemon-update-permit.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-enterprise-security-update.service.d/50-daemon-update-permit.conf",
+          "source_sha256": "d3d1d58c00f0745914d318d59cbabfd55931fe3be65d7f83cf7f426977d2ff7c",
+          "observed_native_sha256": "d3d1d58c00f0745914d318d59cbabfd55931fe3be65d7f83cf7f426977d2ff7c",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-integrity-triage.service",
+          "source": "implementations/monitoring/unattended-workflows/daemon-integrity-triage.service",
+          "source_sha256": "26359e87756f5a3d290199e2a1dda36c7e33ffee9d29c53a57f54b615f631463",
+          "observed_native_sha256": "26359e87756f5a3d290199e2a1dda36c7e33ffee9d29c53a57f54b615f631463",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-integrity-triage.timer",
+          "source": "implementations/monitoring/unattended-workflows/daemon-integrity-triage.timer",
+          "source_sha256": "ff4b842db39a38f36a095ce586006809e2bf2ea2da43ee248cf3b966242da149",
+          "observed_native_sha256": "ff4b842db39a38f36a095ce586006809e2bf2ea2da43ee248cf3b966242da149",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-egress-guard.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/daemon-media-egress-guard.service",
+          "source_sha256": "083e9e104d44a6a7ad2a8f23a248ee46b2327468e72816cb08126c96803fffb9",
+          "observed_native_sha256": "083e9e104d44a6a7ad2a8f23a248ee46b2327468e72816cb08126c96803fffb9",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-library-activation.service",
+          "source": "implementations/monitoring/auxiliary-library-activation/source/daemon-media-library-activation.service",
+          "source_sha256": "a12de63eafa4bc6d9123097b7c70ceab18b572c360ba2f10fcf87ff09b08fab9",
+          "observed_native_sha256": "a12de63eafa4bc6d9123097b7c70ceab18b572c360ba2f10fcf87ff09b08fab9",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-library-activation.timer",
+          "source": "implementations/monitoring/auxiliary-library-activation/source/daemon-media-library-activation.timer",
+          "source_sha256": "000149d5f9d8ccbb3f30f105ce38aeb099a26ed75a2f01d39b30a91646be5400",
+          "observed_native_sha256": "000149d5f9d8ccbb3f30f105ce38aeb099a26ed75a2f01d39b30a91646be5400",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-navigation-health.service",
+          "source": "implementations/media-navigation-recovery/daemon-media-navigation-health.service",
+          "source_sha256": "3771e070de588cfceaf3a91b85a9bb179a845cada43468d82e79640a5a20772a",
+          "observed_native_sha256": "3771e070de588cfceaf3a91b85a9bb179a845cada43468d82e79640a5a20772a",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-navigation-health.timer",
+          "source": "implementations/media-navigation-recovery/daemon-media-navigation-health.timer",
+          "source_sha256": "c9768e3bce49607cfa6f323bb719e3f67b9018842987fd41707d7f22e7b56ca9",
+          "observed_native_sha256": "c9768e3bce49607cfa6f323bb719e3f67b9018842987fd41707d7f22e7b56ca9",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-proton-gate.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-media-proton-gate.service",
+          "source_sha256": "eb82ab3f216299c4d886752e00407e5291c1f626ef9bf5da0389da2e9abf1165",
+          "observed_native_sha256": "eb82ab3f216299c4d886752e00407e5291c1f626ef9bf5da0389da2e9abf1165",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-proton-gate.service.d/40-media-egress-guard.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/daemon-media-proton-gate.service.d/40-media-egress-guard.conf",
+          "source_sha256": "e492aba2cefb0a062df188bdece8ad49b092a05460b8a4070ce4cbbebce5b0d7",
+          "observed_native_sha256": "e492aba2cefb0a062df188bdece8ad49b092a05460b8a4070ce4cbbebce5b0d7",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-proton-gate.timer",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-media-proton-gate.timer",
+          "source_sha256": "93faa1f3773aa98d9f3f3434f34e63e2ed4756a572089e4f2858f9e36fb421af",
+          "observed_native_sha256": "93faa1f3773aa98d9f3f3434f34e63e2ed4756a572089e4f2858f9e36fb421af",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-provenance.service",
+          "source": "implementations/monitoring/publisher-provenance/units/daemon-media-provenance.service",
+          "source_sha256": "f0ea44429f5457c3c3a91cd8bc9a77ca86ffbe569878a3587a909208fab6d6be",
+          "observed_native_sha256": "f0ea44429f5457c3c3a91cd8bc9a77ca86ffbe569878a3587a909208fab6d6be",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-provenance.timer",
+          "source": "implementations/monitoring/publisher-provenance/units/daemon-media-provenance.timer",
+          "source_sha256": "ac129dfe1e19becdcc0503a5030c0eab4f6caf023c2cb1445f25a1d47b70623b",
+          "observed_native_sha256": "ac129dfe1e19becdcc0503a5030c0eab4f6caf023c2cb1445f25a1d47b70623b",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-plex-library-safety.service.d/anime.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/daemon-plex-library-safety.service.d/anime.conf",
+          "source_sha256": "49b2c6518acfd298367fdfef3d69bff1c0cb0bc8e86ddb78b216c48b9a2e4cb3",
+          "observed_native_sha256": "49b2c6518acfd298367fdfef3d69bff1c0cb0bc8e86ddb78b216c48b9a2e4cb3",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-plex-library-safety.timer",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/daemon-plex-library-safety.timer",
+          "source_sha256": "6e4ab05f61b184285c3407327ad551a09394330e1df0b67d5ade353087b102d8",
+          "observed_native_sha256": "6e4ab05f61b184285c3407327ad551a09394330e1df0b67d5ade353087b102d8",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-seerr-auto-update.service",
+          "source": "implementations/seerr-guarded-updates/daemon-seerr-auto-update.service",
+          "source_sha256": "8966f00ac664c9882ec10a8c3111ea49c5d0e69ae295d679ff8c35c1f76e1011",
+          "observed_native_sha256": "8966f00ac664c9882ec10a8c3111ea49c5d0e69ae295d679ff8c35c1f76e1011",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-seerr-auto-update.service.d/50-daemon-update-permit.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/daemon-seerr-auto-update.service.d/50-daemon-update-permit.conf",
+          "source_sha256": "d3d1d58c00f0745914d318d59cbabfd55931fe3be65d7f83cf7f426977d2ff7c",
+          "observed_native_sha256": "d3d1d58c00f0745914d318d59cbabfd55931fe3be65d7f83cf7f426977d2ff7c",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-seerr-auto-update.service.d/65-runtime-dependency.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/daemon-seerr-auto-update.service.d/65-runtime-dependency.conf",
+          "source_sha256": "ed6a6df213deb04f3ad1267d009275f9a4ae014ca52098305387863ff632cecb",
+          "observed_native_sha256": "ed6a6df213deb04f3ad1267d009275f9a4ae014ca52098305387863ff632cecb",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-seerr-auto-update.timer",
+          "source": "implementations/seerr-guarded-updates/daemon-seerr-auto-update.timer",
+          "source_sha256": "48f7fecda82792aa7465c6bc48291f3c775212c076374c40e4c88f1d031e21b0",
+          "observed_native_sha256": "48f7fecda82792aa7465c6bc48291f3c775212c076374c40e4c88f1d031e21b0",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-seerr-compatibility.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/daemon-seerr-compatibility.service",
+          "source_sha256": "e0ccd4b25398d76c2c9a6718634462f0fa8e22a26fe7b6ce6165dcd950d1f96c",
+          "observed_native_sha256": "e0ccd4b25398d76c2c9a6718634462f0fa8e22a26fe7b6ce6165dcd950d1f96c",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-staging-supervisor.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/daemon-staging-supervisor.service",
+          "source_sha256": "532bea16a8658d595a4adc0be09de51e56e9bbc94d3d7d64a7a87c42723f562d",
+          "observed_native_sha256": "532bea16a8658d595a4adc0be09de51e56e9bbc94d3d7d64a7a87c42723f562d",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-staging-supervisor.timer",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/daemon-staging-supervisor.timer",
+          "source_sha256": "8807071b2d9a96b4b0fe1ee22b96cdae4daa36e7d627669c26f1a8b5240e7c57",
+          "observed_native_sha256": "8807071b2d9a96b4b0fe1ee22b96cdae4daa36e7d627669c26f1a8b5240e7c57",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-watchlist-reconcile.service",
+          "source": "implementations/maintenance/environment-update-restart/postboot-repairs/daemon-watchlist-reconcile.service",
+          "source_sha256": "70a1d997ed8235df33b08fd334e6fca48941c395bf127cce569ee3085a6789db",
+          "observed_native_sha256": "70a1d997ed8235df33b08fd334e6fca48941c395bf127cce569ee3085a6789db",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-watchlist-reconcile.timer",
+          "source": "implementations/maintenance/environment-update-restart/postboot-repairs/daemon-watchlist-reconcile.timer",
+          "source_sha256": "47e02072dff41f5680bc927e090efa24d660f5d063b42ef5a234d82383520bb4",
+          "observed_native_sha256": "47e02072dff41f5680bc927e090efa24d660f5d063b42ef5a234d82383520bb4",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/dnf-makecache.service.d/90-daemon-bounded-retry.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/dnf-makecache.service.d/90-daemon-bounded-retry.conf",
+          "source_sha256": "bb7b873cde611362fafeddb1d3334b3d47e09b9fccd46cfe6c94f3be85472264",
+          "observed_native_sha256": "bb7b873cde611362fafeddb1d3334b3d47e09b9fccd46cfe6c94f3be85472264",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/elastic-agent.service",
+          "source": "implementations/monitoring/media-unit-wiring/vendor-observed/elastic-agent.service",
+          "source_sha256": "14bb3aef55bae7d3c00d9d6fbc6f927d1a1101eab81639ded92e6c15450d1cef",
+          "observed_native_sha256": "14bb3aef55bae7d3c00d9d6fbc6f927d1a1101eab81639ded92e6c15450d1cef",
+          "mode": "0600",
+          "vendor_managed_reference_only": true,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/nginx.service.d/85-bounded-restarts.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/nginx.service.d/85-bounded-restarts.conf",
+          "source_sha256": "e4c1a1d35a1d389813a06a1b5d11ec695aa692391a3428f0b79a429b2d36b679",
+          "observed_native_sha256": "e4c1a1d35a1d389813a06a1b5d11ec695aa692391a3428f0b79a429b2d36b679",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/prowlarr.service.d/40-media-egress-guard.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/prowlarr.service.d/40-media-egress-guard.conf",
+          "source_sha256": "e492aba2cefb0a062df188bdece8ad49b092a05460b8a4070ce4cbbebce5b0d7",
+          "observed_native_sha256": "e492aba2cefb0a062df188bdece8ad49b092a05460b8a4070ce4cbbebce5b0d7",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/prowlarr.service.d/50-native-auto-update.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/prowlarr.service.d/50-native-auto-update.conf",
+          "source_sha256": "cb41f8f1afb71358f57c59d48da294054372d2a62dd5212706dc89b362e30fad",
+          "observed_native_sha256": "cb41f8f1afb71358f57c59d48da294054372d2a62dd5212706dc89b362e30fad",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/prowlarr.service.d/85-bounded-restarts.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/prowlarr.service.d/85-bounded-restarts.conf",
+          "source_sha256": "e4c1a1d35a1d389813a06a1b5d11ec695aa692391a3428f0b79a429b2d36b679",
+          "observed_native_sha256": "e4c1a1d35a1d389813a06a1b5d11ec695aa692391a3428f0b79a429b2d36b679",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/radarr.service.d/20-media-store-access.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/radarr.service.d/20-media-store-access.conf",
+          "source_sha256": "a0f9602f27203d4068cfb324d68ba1dfd9e686311148aeb184e1e2f224e37dc4",
+          "observed_native_sha256": "a0f9602f27203d4068cfb324d68ba1dfd9e686311148aeb184e1e2f224e37dc4",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/radarr.service.d/30-usenet-completed-import.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/radarr.service.d/30-usenet-completed-import.conf",
+          "source_sha256": "c4988254d1179af16a99cbd735bfb7edf93ef0a93825fa87b7db0e7956ce5562",
+          "observed_native_sha256": "c4988254d1179af16a99cbd735bfb7edf93ef0a93825fa87b7db0e7956ce5562",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/radarr.service.d/40-media-egress-guard.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/radarr.service.d/40-media-egress-guard.conf",
+          "source_sha256": "e492aba2cefb0a062df188bdece8ad49b092a05460b8a4070ce4cbbebce5b0d7",
+          "observed_native_sha256": "e492aba2cefb0a062df188bdece8ad49b092a05460b8a4070ce4cbbebce5b0d7",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/radarr.service.d/50-native-auto-update.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/radarr.service.d/50-native-auto-update.conf",
+          "source_sha256": "788122deeea5691e09db66543b987274e2c27963ba25535d08c46a3d147d88cb",
+          "observed_native_sha256": "788122deeea5691e09db66543b987274e2c27963ba25535d08c46a3d147d88cb",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/radarr.service.d/85-bounded-restarts.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/radarr.service.d/85-bounded-restarts.conf",
+          "source_sha256": "e4c1a1d35a1d389813a06a1b5d11ec695aa692391a3428f0b79a429b2d36b679",
+          "observed_native_sha256": "e4c1a1d35a1d389813a06a1b5d11ec695aa692391a3428f0b79a429b2d36b679",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/seerr.service.d/30-internal-ca.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/seerr.service.d/30-internal-ca.conf",
+          "source_sha256": "19a460887924d5654bdfe4f6dc7c90d6a9f21108304aad809bbb3ee065102988",
+          "observed_native_sha256": "19a460887924d5654bdfe4f6dc7c90d6a9f21108304aad809bbb3ee065102988",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/seerr.service.d/40-compatibility.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/seerr.service.d/40-compatibility.conf",
+          "source_sha256": "df70946503e43d4f609977b700c74cc6fbfbe1c615a55c2ef14e7ddc33bf1c86",
+          "observed_native_sha256": "df70946503e43d4f609977b700c74cc6fbfbe1c615a55c2ef14e7ddc33bf1c86",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/seerr.service.d/40-media-egress-guard.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/seerr.service.d/40-media-egress-guard.conf",
+          "source_sha256": "e492aba2cefb0a062df188bdece8ad49b092a05460b8a4070ce4cbbebce5b0d7",
+          "observed_native_sha256": "e492aba2cefb0a062df188bdece8ad49b092a05460b8a4070ce4cbbebce5b0d7",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/seerr.service.d/60-automatic-release.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/seerr.service.d/60-automatic-release.conf",
+          "source_sha256": "331317422e07ff6e6beb3745615179ad807f2175072a59e55410c5e4c4d51a7d",
+          "observed_native_sha256": "331317422e07ff6e6beb3745615179ad807f2175072a59e55410c5e4c4d51a7d",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/seerr.service.d/85-bounded-restarts.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/seerr.service.d/85-bounded-restarts.conf",
+          "source_sha256": "e4c1a1d35a1d389813a06a1b5d11ec695aa692391a3428f0b79a429b2d36b679",
+          "observed_native_sha256": "e4c1a1d35a1d389813a06a1b5d11ec695aa692391a3428f0b79a429b2d36b679",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/sonarr.service.d/20-media-store-access.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/sonarr.service.d/20-media-store-access.conf",
+          "source_sha256": "a0f9602f27203d4068cfb324d68ba1dfd9e686311148aeb184e1e2f224e37dc4",
+          "observed_native_sha256": "a0f9602f27203d4068cfb324d68ba1dfd9e686311148aeb184e1e2f224e37dc4",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/sonarr.service.d/30-usenet-completed-import.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/sonarr.service.d/30-usenet-completed-import.conf",
+          "source_sha256": "c4988254d1179af16a99cbd735bfb7edf93ef0a93825fa87b7db0e7956ce5562",
+          "observed_native_sha256": "c4988254d1179af16a99cbd735bfb7edf93ef0a93825fa87b7db0e7956ce5562",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/sonarr.service.d/40-media-egress-guard.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/sonarr.service.d/40-media-egress-guard.conf",
+          "source_sha256": "e492aba2cefb0a062df188bdece8ad49b092a05460b8a4070ce4cbbebce5b0d7",
+          "observed_native_sha256": "e492aba2cefb0a062df188bdece8ad49b092a05460b8a4070ce4cbbebce5b0d7",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/sonarr.service.d/50-native-auto-update.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/sonarr.service.d/50-native-auto-update.conf",
+          "source_sha256": "71d98be360073c7655e582b26573aad4f96e3a0721928d181441ae166484c73b",
+          "observed_native_sha256": "71d98be360073c7655e582b26573aad4f96e3a0721928d181441ae166484c73b",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/sonarr.service.d/85-bounded-restarts.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/sonarr.service.d/85-bounded-restarts.conf",
+          "source_sha256": "e4c1a1d35a1d389813a06a1b5d11ec695aa692391a3428f0b79a429b2d36b679",
+          "observed_native_sha256": "e4c1a1d35a1d389813a06a1b5d11ec695aa692391a3428f0b79a429b2d36b679",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/seerr.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-ops/seerr.service",
+          "source_sha256": "acd46b1c277b48dbac8558484f31e6cce9b5da5ad8978dc70431b03e33602b97",
+          "observed_native_sha256": "acd46b1c277b48dbac8558484f31e6cce9b5da5ad8978dc70431b03e33602b97",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        }
+      ]
+    },
+    "media-download": {
+      "host": "MEDIA-DOWNLOAD-01",
+      "hostname": "MEDIA-DOWNLOAD-01",
+      "os": {
+        "ID": "rocky",
+        "VERSION_ID": "10.2"
+      },
+      "kernel": "6.12.0-211.69.1.el10_2.x86_64",
+      "logical_cpus": 4,
+      "memory_bytes": 7981002752,
+      "systemd_version": "systemd 257 (257-23.el10_2.2.rocky.0.1-gb237c67)",
+      "local_acquisition_vpn_active": true,
+      "units": [
+        {
+          "target": "/etc/systemd/system/ElasticEndpoint.service",
+          "source": "implementations/monitoring/media-unit-wiring/vendor-observed/ElasticEndpoint.service",
+          "source_sha256": "b956415e5a27740436bf5b8beb3762cbb2042c12ab8ccbe224397e1c080405cc",
+          "observed_native_sha256": "b956415e5a27740436bf5b8beb3762cbb2042c12ab8ccbe224397e1c080405cc",
+          "mode": "0644",
+          "vendor_managed_reference_only": true,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/clamav-freshclam.service.d/daemon-recovery.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/clamav-freshclam.service.d/daemon-recovery.conf",
+          "source_sha256": "3ed8f750f972fbd6f29cb60f4d0037377854b08af9f4cfe5fe2034cc0ffcb448",
+          "observed_native_sha256": "3ed8f750f972fbd6f29cb60f4d0037377854b08af9f4cfe5fe2034cc0ffcb448",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-aide-check.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-aide-check.service",
+          "source_sha256": "34ed5fe4fa806ff1800c50afd59449261eca053002accba56d2be929b6cb720a",
+          "observed_native_sha256": "34ed5fe4fa806ff1800c50afd59449261eca053002accba56d2be929b6cb720a",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "failed",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-aide-check.timer",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-aide-check.timer",
+          "source_sha256": "fbd8b5454e24c9b9c57f138e3ba10afff8468bc8f16427f740284ca74d245df5",
+          "observed_native_sha256": "fbd8b5454e24c9b9c57f138e3ba10afff8468bc8f16427f740284ca74d245df5",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-application-recovery.service",
+          "source": "implementations/monitoring/unattended-workflows/daemon-application-recovery.service",
+          "source_sha256": "8ece2a9af7240a35763ff7645b2f3f569f64a550190153817eb6c447a91bb159",
+          "observed_native_sha256": "8ece2a9af7240a35763ff7645b2f3f569f64a550190153817eb6c447a91bb159",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-application-recovery.timer",
+          "source": "implementations/monitoring/unattended-workflows/daemon-application-recovery.timer",
+          "source_sha256": "dec565251f40d87d48eb6f1c5dd0d7c5179da33c21eeeac47fba13b9af38c646",
+          "observed_native_sha256": "dec565251f40d87d48eb6f1c5dd0d7c5179da33c21eeeac47fba13b9af38c646",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-coverage-guard.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-coverage-guard.service",
+          "source_sha256": "b8a269db9648a8bfa83e03cb9c31b6bd6fb346b3131c722a77bb1e32b04aed3a",
+          "observed_native_sha256": "b8a269db9648a8bfa83e03cb9c31b6bd6fb346b3131c722a77bb1e32b04aed3a",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-coverage-guard.timer",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-coverage-guard.timer",
+          "source_sha256": "fc02d80a9de25b3694375b105ca656644a3ddd85e3b5b896ad032fd18c7c90e1",
+          "observed_native_sha256": "fc02d80a9de25b3694375b105ca656644a3ddd85e3b5b896ad032fd18c7c90e1",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-encrypted-archive-cleanup.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-encrypted-archive-cleanup.service",
+          "source_sha256": "9dd7c3baf3bad4480396f9392d288e6b4fe30842831a1b42bb1ea8228394fcf2",
+          "observed_native_sha256": "9dd7c3baf3bad4480396f9392d288e6b4fe30842831a1b42bb1ea8228394fcf2",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-encrypted-archive-cleanup.timer",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-encrypted-archive-cleanup.timer",
+          "source_sha256": "e190407a92768bb0041c31b7cdc0462591e2b00842961a6395ba940706124d8b",
+          "observed_native_sha256": "e190407a92768bb0041c31b7cdc0462591e2b00842961a6395ba940706124d8b",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-enterprise-security-update.service.d/50-daemon-update-permit.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-enterprise-security-update.service.d/50-daemon-update-permit.conf",
+          "source_sha256": "d3d1d58c00f0745914d318d59cbabfd55931fe3be65d7f83cf7f426977d2ff7c",
+          "observed_native_sha256": "d3d1d58c00f0745914d318d59cbabfd55931fe3be65d7f83cf7f426977d2ff7c",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-integrity-triage.service",
+          "source": "implementations/monitoring/unattended-workflows/daemon-integrity-triage.service",
+          "source_sha256": "26359e87756f5a3d290199e2a1dda36c7e33ffee9d29c53a57f54b615f631463",
+          "observed_native_sha256": "26359e87756f5a3d290199e2a1dda36c7e33ffee9d29c53a57f54b615f631463",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-integrity-triage.timer",
+          "source": "implementations/monitoring/unattended-workflows/daemon-integrity-triage.timer",
+          "source_sha256": "ff4b842db39a38f36a095ce586006809e2bf2ea2da43ee248cf3b966242da149",
+          "observed_native_sha256": "ff4b842db39a38f36a095ce586006809e2bf2ea2da43ee248cf3b966242da149",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-download-cert-reload.service",
+          "source": "implementations/media-certificate-renewal/units/daemon-media-download-cert-reload.service",
+          "source_sha256": "992298b334e28f7094e64abe8292ae3582701e12d7bcb2166a1a2124bc183111",
+          "observed_native_sha256": "992298b334e28f7094e64abe8292ae3582701e12d7bcb2166a1a2124bc183111",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-download-cert-reload.timer",
+          "source": "implementations/media-certificate-renewal/units/daemon-media-download-cert-reload.timer",
+          "source_sha256": "22509bd8d304173610b42a580de21dab193bf8d018a3c26da71180155870d9e7",
+          "observed_native_sha256": "22509bd8d304173610b42a580de21dab193bf8d018a3c26da71180155870d9e7",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-download-cert-reload.timer.d/95-certificate-calendar.conf",
+          "source": "implementations/media-certificate-renewal/units/daemon-media-download-cert-reload.timer.d/95-certificate-calendar.conf",
+          "source_sha256": "216bd8b6fa742d541b69729a899eb4ba2cdbf28dce3977185cb164838a2b1183",
+          "observed_native_sha256": "216bd8b6fa742d541b69729a899eb4ba2cdbf28dce3977185cb164838a2b1183",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-library-activation.service",
+          "source": "implementations/monitoring/auxiliary-library-activation/source/daemon-media-library-activation.service",
+          "source_sha256": "a12de63eafa4bc6d9123097b7c70ceab18b572c360ba2f10fcf87ff09b08fab9",
+          "observed_native_sha256": "a12de63eafa4bc6d9123097b7c70ceab18b572c360ba2f10fcf87ff09b08fab9",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-library-activation.timer",
+          "source": "implementations/monitoring/auxiliary-library-activation/source/daemon-media-library-activation.timer",
+          "source_sha256": "000149d5f9d8ccbb3f30f105ce38aeb099a26ed75a2f01d39b30a91646be5400",
+          "observed_native_sha256": "000149d5f9d8ccbb3f30f105ce38aeb099a26ed75a2f01d39b30a91646be5400",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-proton-gate.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-media-proton-gate.service",
+          "source_sha256": "eb82ab3f216299c4d886752e00407e5291c1f626ef9bf5da0389da2e9abf1165",
+          "observed_native_sha256": "eb82ab3f216299c4d886752e00407e5291c1f626ef9bf5da0389da2e9abf1165",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-media-proton-gate.timer",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/daemon-media-proton-gate.timer",
+          "source_sha256": "93faa1f3773aa98d9f3f3434f34e63e2ed4756a572089e4f2858f9e36fb421af",
+          "observed_native_sha256": "93faa1f3773aa98d9f3f3434f34e63e2ed4756a572089e4f2858f9e36fb421af",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-proton-guard.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-proton-guard.service",
+          "source_sha256": "23ab6c10c23746db9598907d9e37ca4c8a21b2e5e8d0caaba6b9ae3fe3933291",
+          "observed_native_sha256": "23ab6c10c23746db9598907d9e37ca4c8a21b2e5e8d0caaba6b9ae3fe3933291",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-proton-policy.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-proton-policy.service",
+          "source_sha256": "fd62f236bd5e550b5725b0f6c57f6f0e4b1f2f913a3617a42c9b800adfd23add",
+          "observed_native_sha256": "fd62f236bd5e550b5725b0f6c57f6f0e4b1f2f913a3617a42c9b800adfd23add",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-proton-port-renew.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-proton-port-renew.service",
+          "source_sha256": "7d562b4af416a0ee6fe4d0b42ac67e23a75a3fd7537d022930ca674b483b6ec0",
+          "observed_native_sha256": "7d562b4af416a0ee6fe4d0b42ac67e23a75a3fd7537d022930ca674b483b6ec0",
+          "mode": "0600",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-proton-port-renew.timer",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-proton-port-renew.timer",
+          "source_sha256": "a10d8edb30338089e580c11cec340a658caa10e8a449700371e3091ad26dfe6f",
+          "observed_native_sha256": "a10d8edb30338089e580c11cec340a658caa10e8a449700371e3091ad26dfe6f",
+          "mode": "0600",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-sab-egress-lease.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-sab-egress-lease.service",
+          "source_sha256": "db8bc082ebcccf65d54a52492da563a73a0b4b5e72e129857d716b16f51f1526",
+          "observed_native_sha256": "db8bc082ebcccf65d54a52492da563a73a0b4b5e72e129857d716b16f51f1526",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-sabnzbd.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-sabnzbd.service",
+          "source_sha256": "36168649c88337a6be3c69d98768b1b115efa8730bbe60ebd5ec82c663619891",
+          "observed_native_sha256": "04aa89935a92d51bc5de269f656157f78131c9874676085a8b2a268f4fc5fcc2",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [
+            "SITE_ADDRESS_1"
+          ],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-sabnzbd.service.d/85-bounded-restarts.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-sabnzbd.service.d/85-bounded-restarts.conf",
+          "source_sha256": "e4c1a1d35a1d389813a06a1b5d11ec695aa692391a3428f0b79a429b2d36b679",
+          "observed_native_sha256": "e4c1a1d35a1d389813a06a1b5d11ec695aa692391a3428f0b79a429b2d36b679",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-sabnzbd.service.d/egress-lease.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-sabnzbd.service.d/egress-lease.conf",
+          "source_sha256": "3d9b7a14e9c9a76f8f72d19952184031306d3992e281022df0434b14b2a8495b",
+          "observed_native_sha256": "3d9b7a14e9c9a76f8f72d19952184031306d3992e281022df0434b14b2a8495b",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-sabnzbd.service.d/known-disconnects.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-sabnzbd.service.d/known-disconnects.conf",
+          "source_sha256": "9e068ade2ae38b3ab28663cc33957bc0a333cae849de88a34f9c2e88dfc48497",
+          "observed_native_sha256": "9e068ade2ae38b3ab28663cc33957bc0a333cae849de88a34f9c2e88dfc48497",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-staging-guard.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-staging-guard.service",
+          "source_sha256": "a7322f3071cddd5e878dd34c98a84fa58ab6be0160a884be1375d20712c8f306",
+          "observed_native_sha256": "a7322f3071cddd5e878dd34c98a84fa58ab6be0160a884be1375d20712c8f306",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-staging-guard.timer",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-staging-guard.timer",
+          "source_sha256": "21cfac94571df3e49d3b89a2aa72f23373b8a441b510d480eda97a616ddbab4a",
+          "observed_native_sha256": "21cfac94571df3e49d3b89a2aa72f23373b8a441b510d480eda97a616ddbab4a",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-usenet-guard.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-usenet-guard.service",
+          "source_sha256": "ee82d13b02c3fa8f9c1911eed8e61db9360bacc333ad9bc4d45b653849336a2d",
+          "observed_native_sha256": "ee82d13b02c3fa8f9c1911eed8e61db9360bacc333ad9bc4d45b653849336a2d",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/daemon-usenet-policy.service",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/daemon-usenet-policy.service",
+          "source_sha256": "9903a58b68d2a960ba4401efb42db869beda8eb197bec5a2c9b88771e63b3c15",
+          "observed_native_sha256": "9903a58b68d2a960ba4401efb42db869beda8eb197bec5a2c9b88771e63b3c15",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/dnf-makecache.service.d/90-daemon-bounded-retry.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/shared/dnf-makecache.service.d/90-daemon-bounded-retry.conf",
+          "source_sha256": "bb7b873cde611362fafeddb1d3334b3d47e09b9fccd46cfe6c94f3be85472264",
+          "observed_native_sha256": "bb7b873cde611362fafeddb1d3334b3d47e09b9fccd46cfe6c94f3be85472264",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "inactive",
+            "UnitFileState": "static",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/elastic-agent.service",
+          "source": "implementations/monitoring/media-unit-wiring/vendor-observed/elastic-agent.service",
+          "source_sha256": "14bb3aef55bae7d3c00d9d6fbc6f927d1a1101eab81639ded92e6c15450d1cef",
+          "observed_native_sha256": "14bb3aef55bae7d3c00d9d6fbc6f927d1a1101eab81639ded92e6c15450d1cef",
+          "mode": "0600",
+          "vendor_managed_reference_only": true,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "enabled",
+            "NeedDaemonReload": "no"
+          }
+        },
+        {
+          "target": "/etc/systemd/system/qbittorrent-nox@media-download.service.d/proton.conf",
+          "source": "implementations/monitoring/media-unit-wiring/units/media-download/qbittorrent-nox@media-download.service.d/proton.conf",
+          "source_sha256": "6fb79ae1a6bea93de5a4de75bb5a00ef8ce99f18317e624eee3e3879184be4fc",
+          "observed_native_sha256": "6fb79ae1a6bea93de5a4de75bb5a00ef8ce99f18317e624eee3e3879184be4fc",
+          "mode": "0644",
+          "vendor_managed_reference_only": false,
+          "binding_keys": [],
+          "observed_state": {
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "UnitFileState": "disabled",
+            "NeedDaemonReload": "no"
+          }
+        }
+      ]
+    }
+  }
+}

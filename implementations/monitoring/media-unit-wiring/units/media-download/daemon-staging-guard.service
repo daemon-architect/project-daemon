@@ -1,0 +1,23 @@
+[Unit]
+Description=Protect Plex download staging capacity
+After=network-online.target
+RequiresMountsFor=/srv/downloads
+[Service]
+Type=oneshot
+ExecStart=/opt/daemon/sabnzbd/venv/bin/python /usr/local/sbin/daemon-staging-guard
+TimeoutStartSec=60
+UMask=0077
+LoadCredential=sab-config:/var/lib/sabnzbd/sabnzbd.ini
+StateDirectory=daemon/staging-guard
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/daemon/staging-guard
+CapabilityBoundingSet=
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+MemoryMax=128M
+Nice=10

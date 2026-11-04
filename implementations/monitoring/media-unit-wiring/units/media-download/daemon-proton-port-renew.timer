@@ -1,0 +1,11 @@
+[Unit]
+Description=Maintain short-lived Proton VPN peer mappings
+
+[Timer]
+OnBootSec=90
+OnUnitActiveSec=30
+AccuracySec=1
+Unit=daemon-proton-port-renew.service
+
+[Install]
+WantedBy=timers.target

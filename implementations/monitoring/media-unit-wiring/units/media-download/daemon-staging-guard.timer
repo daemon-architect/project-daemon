@@ -1,0 +1,8 @@
+[Unit]
+Description=Check Plex download staging capacity every 30 seconds
+[Timer]
+OnBootSec=45s
+OnUnitInactiveSec=30s
+AccuracySec=2s
+[Install]
+WantedBy=timers.target

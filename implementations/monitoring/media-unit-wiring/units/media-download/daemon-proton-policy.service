@@ -1,0 +1,15 @@
+[Unit]
+Description=Route media downloader UID through Proton WireGuard
+Requires=wg-quick@proton-media.service daemon-proton-guard.service
+BindsTo=wg-quick@proton-media.service
+After=wg-quick@proton-media.service daemon-proton-guard.service
+Before=qbittorrent-nox@media-download.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-proton-policy start
+ExecStop=/usr/local/sbin/daemon-proton-policy stop
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+[Unit]
+Description=Gate media request and download services on verified Proton egress
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-media-proton-gate.py
+TimeoutStartSec=90
