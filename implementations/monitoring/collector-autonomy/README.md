@@ -1,5 +1,7 @@
 # Collector autonomy and guarded update scheduling
 
+> **November 4 current guardian:** [Source, actual 21-contract registry, safe fresh placement, bounded recovery/sandbox, executable acceptance and rollback](../../phoenix-clean-install/providers/freshness/README.md) supersede the dated guardian source/placement below. Earlier measurements retain their original dates; full environment acceptance remains unfinished.
+
 > **November 3 current observer:** [Actual fresh-install provider, explicit identity/host-key configuration, native evidence and rollback](../../phoenix-clean-install/providers/automation/README.md) supersede this dated observer source/placement. The [accepted November 2 maintenance](../../maintenance/environment-update-restart/README.md) supersedes earlier pending host/kernel activation statements; earlier roster, candidate and service measurements below retain their original dates. The existing supervision and shared classifier retain their own acceptance. No seven-day or whole-environment rebuild is claimed.
 
 > **31 October failure-path follow-up:** [Bounded cache recovery, durable native acceptance and cross-failure security counts](../cache-and-finding-resilience/README.md). Fresh integrity counts now remain exported during unrelated workflow/schedule failures. Real cache refreshes passed; no finding/baseline was suppressed.

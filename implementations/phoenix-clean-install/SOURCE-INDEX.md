@@ -129,3 +129,7 @@ The current browser payload includes the [recurring native integrity context](..
 ## Scheduled-workflow producer
 
 [Actual observer, source pins and fresh-install inputs](providers/automation/README.md) are separate from the API/UI payload. Runtime private configuration, credentials and historical health are not source inputs. The observer retains the existing seven-day target and reports security findings separately from workflow execution.
+
+## Freshness guardian producer
+
+[Current guardian source and exact rebuild inputs](providers/freshness/README.md) include the shared 21-contract registry, profile, units/sandbox, native owned-unit acceptance and rollback. No runtime history, credentials or old healthy state is a source input.

@@ -1,0 +1,8 @@
+[Unit]
+Description=Check security evidence freshness and recover bounded collectors
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/daemon-coverage-freshness
+TimeoutStartSec=120
+UMask=0027

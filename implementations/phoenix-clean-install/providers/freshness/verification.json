@@ -1,0 +1,283 @@
+{
+  "observed_date": "2026-11-04",
+  "scope": "Fresh component-prefix/native owned-unit acceptance on the existing controller, plus deployed policy/sandbox and normal-cycle checks. No fresh OS or whole-environment rebuilding accepted.",
+  "native_production": {
+    "source_sha256": "e7a5d632fc5a0b3ae78c0a3f18973f0f8e256f6c54afa9206916dd131b41996c",
+    "ordinary_scheduled_successes": 3,
+    "guardian_observed_after_deployment": true,
+    "guardian_state": "healthy",
+    "checks": 21,
+    "policy": {
+      "interval_seconds": 60,
+      "cooldown_seconds": 900,
+      "max_attempts_per_24h": 3,
+      "reboots_allowed": false,
+      "agent_restarts_allowed": false,
+      "recovery_enabled": true,
+      "disabled_or_stopped_timers_held": true
+    },
+    "queued_refreshes": 0,
+    "retained_findings": 3,
+    "workflow_issues": 0,
+    "unavailable": 0,
+    "functional_passes": 39,
+    "functional_state": "healthy",
+    "target_seconds": 604800,
+    "window_met": false
+  },
+  "registry_sha256": "f84ec563c8c443afd38033853d451dd3e2256befbc7ade9b6f6fd176b9101bf4",
+  "shared_classifier_sha256": "967eb0201d1f6a9dc6c0ecb053ca70fda18791b857d0dac6b26ddf357756bb45",
+  "standalone_native_cases": [
+    {
+      "read_commands": 76,
+      "recovery_commands": 0,
+      "forbidden_commands": 0,
+      "error_type": null,
+      "state": "healthy",
+      "checks": 21,
+      "actions": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "Range scanner is stopped; no current scan coverage claimed and no power action permitted",
+        "none",
+        "Current schedules and service checks; 3 security findings remain under review; baseline unchanged",
+        "none",
+        "none"
+      ],
+      "recovery_enabled": false,
+      "finding_count": 3,
+      "check_states": {
+        "functional": "healthy",
+        "restore_assurance": "healthy",
+        "hypervisor_updates": "healthy",
+        "witness": "healthy",
+        "wazuh": "healthy",
+        "delivery": "healthy",
+        "network": "healthy",
+        "deep": "healthy",
+        "plex_usage": "healthy",
+        "plex_health": "healthy",
+        "media_health": "healthy",
+        "media_pipeline": "healthy",
+        "inventory": "healthy",
+        "network_paths": "healthy",
+        "storage": "healthy",
+        "scanner": "expected_offline",
+        "defense_checks": "healthy",
+        "automation": "findings",
+        "updates": "healthy",
+        "services": "healthy",
+        "Watchdog supervision": "healthy"
+      },
+      "case": "live-observe-1"
+    },
+    {
+      "read_commands": 76,
+      "recovery_commands": 0,
+      "forbidden_commands": 0,
+      "error_type": null,
+      "state": "healthy",
+      "checks": 21,
+      "actions": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "Range scanner is stopped; no current scan coverage claimed and no power action permitted",
+        "none",
+        "Current schedules and service checks; 3 security findings remain under review; baseline unchanged",
+        "none",
+        "none"
+      ],
+      "recovery_enabled": false,
+      "finding_count": 3,
+      "check_states": {
+        "functional": "healthy",
+        "restore_assurance": "healthy",
+        "hypervisor_updates": "healthy",
+        "witness": "healthy",
+        "wazuh": "healthy",
+        "delivery": "healthy",
+        "network": "healthy",
+        "deep": "healthy",
+        "plex_usage": "healthy",
+        "plex_health": "healthy",
+        "media_health": "healthy",
+        "media_pipeline": "healthy",
+        "inventory": "healthy",
+        "network_paths": "healthy",
+        "storage": "healthy",
+        "scanner": "expected_offline",
+        "defense_checks": "healthy",
+        "automation": "findings",
+        "updates": "healthy",
+        "services": "healthy",
+        "Watchdog supervision": "healthy"
+      },
+      "case": "live-observe-2"
+    },
+    {
+      "read_commands": 8,
+      "recovery_commands": 0,
+      "forbidden_commands": 0,
+      "error_type": null,
+      "state": "attention",
+      "checks": 3,
+      "actions": [
+        "schedule is not enabled; automatic recovery held",
+        "schedule is not enabled; automatic recovery held"
+      ],
+      "recovery_enabled": true,
+      "finding_count": 0,
+      "check_states": {
+        "owned-a": "attention",
+        "owned-b": "attention",
+        "Watchdog supervision": "healthy"
+      },
+      "case": "disabled-held"
+    },
+    {
+      "read_commands": 8,
+      "recovery_commands": 0,
+      "forbidden_commands": 0,
+      "error_type": null,
+      "state": "attention",
+      "checks": 3,
+      "actions": [
+        "schedule inactive or unverified; automatic recovery held",
+        "schedule inactive or unverified; automatic recovery held"
+      ],
+      "recovery_enabled": true,
+      "finding_count": 0,
+      "check_states": {
+        "owned-a": "attention",
+        "owned-b": "attention",
+        "Watchdog supervision": "healthy"
+      },
+      "case": "stopped-held"
+    },
+    {
+      "read_commands": 9,
+      "recovery_commands": 1,
+      "forbidden_commands": 0,
+      "error_type": null,
+      "state": "attention",
+      "checks": 3,
+      "actions": [
+        "refresh queued; awaiting fresh evidence",
+        "recovery cooldown or daily limit"
+      ],
+      "recovery_enabled": true,
+      "finding_count": 0,
+      "check_states": {
+        "owned-a": "attention",
+        "owned-b": "attention",
+        "Watchdog supervision": "healthy"
+      },
+      "case": "bounded-refresh"
+    },
+    {
+      "read_commands": 8,
+      "recovery_commands": 0,
+      "forbidden_commands": 0,
+      "error_type": null,
+      "state": "healthy",
+      "checks": 3,
+      "actions": [
+        "none",
+        "none"
+      ],
+      "recovery_enabled": true,
+      "finding_count": 0,
+      "check_states": {
+        "owned-a": "healthy",
+        "owned-b": "healthy",
+        "Watchdog supervision": "healthy"
+      },
+      "case": "fresh-result"
+    },
+    {
+      "read_commands": 8,
+      "recovery_commands": 0,
+      "forbidden_commands": 0,
+      "error_type": null,
+      "state": "attention",
+      "checks": 3,
+      "actions": [
+        "recovery cooldown or daily limit",
+        "recovery cooldown or daily limit"
+      ],
+      "recovery_enabled": true,
+      "finding_count": 0,
+      "check_states": {
+        "owned-a": "attention",
+        "owned-b": "attention",
+        "Watchdog supervision": "healthy"
+      },
+      "case": "shared-cooldown"
+    },
+    {
+      "read_commands": 8,
+      "recovery_commands": 0,
+      "forbidden_commands": 0,
+      "error_type": null,
+      "state": "attention",
+      "checks": 3,
+      "actions": [
+        "recovery cooldown or daily limit",
+        "recovery cooldown or daily limit"
+      ],
+      "recovery_enabled": true,
+      "finding_count": 0,
+      "check_states": {
+        "owned-a": "attention",
+        "owned-b": "attention",
+        "Watchdog supervision": "healthy"
+      },
+      "case": "shared-daily-limit"
+    },
+    {
+      "read_commands": 0,
+      "recovery_commands": 0,
+      "forbidden_commands": 0,
+      "error_type": "ValueError",
+      "case": "corrupt-budget-refused"
+    }
+  ],
+  "native_fixture_service_executions": 1,
+  "no_forbidden_production_control": true,
+  "owned_standalone_prefix_removed": true,
+  "owned_runtime_units_removed": true,
+  "owned_source_staging_removed": true,
+  "older_owned_proofs_removed": 4,
+  "initial_packaging_candidate_failed_and_corrected": true,
+  "unit_tests": 33,
+  "fresh_os_accepted": false,
+  "isolated_candidate_watchdog_accepted": false,
+  "whole_environment_accepted": false,
+  "overall_autonomy_complete": false
+}
