@@ -1,0 +1,24 @@
+{
+  "schema": "daemon.reviewed-source.v1",
+  "files": {
+    "MANIFEST.json": "f4056a2bc3bbe8dcee425250decd1c4bacb2293e2b5862a8c1aef585f03bb714",
+    "README.md": "9e1899835ebc77841628ccf1de9ae2df7eac403ec89a6c367c71939d97b5aafb",
+    "check_qemu_mappings.py": "97b4c1be2b0b81685a3f6f09466e001c35f6ef6769741db74a766f2047f34add",
+    "policy/etc/audit/rules.d/65-daemon-privilege-module.rules": "c9da96f82a9d79719ddda0d1658ba8b370fcf9d102e27983df8cc6f466798f8e",
+    "policy/etc/freshclam.conf": "91174e3cf78bf4071c00c4b1dcfb0608118a9ef6564fb9ebc04bc634c5df317f",
+    "policy/etc/modprobe.d/l2tp_eth-blacklist.conf": "fa27abcd357a16ee1254ba38d1225b7f0724036c07ce3d0e83b29eb72d97c419",
+    "policy/etc/modprobe.d/l2tp_ip-blacklist.conf": "ecf5f948bfbfb726879a910b3174d139c8af6b1745c88dcc1e4a1cf532c02299",
+    "policy/etc/modprobe.d/l2tp_ip6-blacklist.conf": "f76c4ac232d5e96c57961a9f10194703b4df6d119530046f0b23eee70bfcb089",
+    "policy/etc/modprobe.d/l2tp_netlink-blacklist.conf": "5cbc958f893a599ef19437014696dd7b112cf9af6a4348830177f8a8f78aa1b3",
+    "policy/etc/modprobe.d/l2tp_ppp-blacklist.conf": "7a3d63acb49e4a69b482f26624761b5778fbd6b77be8a3f36926b379b5f965ed",
+    "policy/etc/modprobe.d/sctp-blacklist.conf": "268695dbf23bd0170ec9a95b10e8d596205fd7436617d10101907171bf004b7c",
+    "policy/etc/modprobe.d/sctp_diag-blacklist.conf": "64a8ebb0a1fd712a9aeb7aa0f0ad0b72d3277034c8bfa3b66ab063e201d6527e",
+    "policy/etc/modprobe.d/tipc_diag-blacklist.conf": "6560abcdd2cdb41e1d0fe73052298d612920d5bccb4a3a7c82bc73895128e760",
+    "policy/etc/tmpfiles.d/daemon-rpcbind-state.conf": "5e4908888a5a716c5bfb5ab4105da865946097438fce6be09ea7b92b3c3cb2e3",
+    "test_qemu_mappings.py": "3fc8215a6692e3d244dd3d81bb6c0e6fe4a624684a57872e74a21742614f50da",
+    "test_source_manifest.py": "03986d7564ad8daa1658aca5479ab3b5b5c22396fa957690b16ea1254d53028c",
+    "test_verify.py": "e2eea9a0340a73bfc90f777ab556b00ea3c2eac9529fd048bed08c49f7ab17e2",
+    "verification.json": "70df28cf18891208d745d35d876fcf2cb7c1d79adb9dd82d4dc7936685058c82",
+    "verify.py": "fc4f6cedbaa1a3a940642a284923bc0f9f1247091960dbae429c510f002dbc2f"
+  }
+}

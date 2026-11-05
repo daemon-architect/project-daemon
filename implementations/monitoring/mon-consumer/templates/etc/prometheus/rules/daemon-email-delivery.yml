@@ -1,0 +1,22 @@
+groups:
+- name: daemon-email-delivery
+  rules:
+  - alert: AlertmanagerEmailNotificationFailure
+    expr: increase(alertmanager_notifications_failed_total{integration="{{RULE_LITERAL_77}}"}[10m])
+      > 0
+    for: 0m
+    labels:
+      severity: warning
+    annotations:
+      summary: AlertmanagerEmailNotificationFailure
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: AlertmanagerMetricsUnavailable
+    expr: up{job="{{RULE_LITERAL_78}}"} == 0
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: AlertmanagerMetricsUnavailable
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.

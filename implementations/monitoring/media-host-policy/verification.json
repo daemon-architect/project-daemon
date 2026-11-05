@@ -1,0 +1,261 @@
+{
+  "schema": "daemon.media-host-policy.v1",
+  "native": {
+    "hosts": {
+      "PLEX-01": {
+        "available": true,
+        "observed_at": 1793837085.8016331,
+        "state": "accepted_scoped_policy",
+        "issues": [],
+        "native": {
+          "state": "passed",
+          "exact_files": 10,
+          "active_configuration_equivalents": 1,
+          "native_policy_changed": false,
+          "historical_changes_approved": false
+        },
+        "checks": {
+          "state": "passed",
+          "autoload_blacklists": 8,
+          "listed_modules_loaded": 0,
+          "compiled_audit_policy_current": true,
+          "kernel_audit_enabled": true,
+          "selinux_enforcing": true,
+          "explicit_root_module_loading_prevented": false
+        },
+        "staged": {
+          "state": "passed",
+          "exact_files": 10,
+          "active_configuration_equivalents": 1,
+          "native_policy_changed": false,
+          "historical_changes_approved": false
+        },
+        "owned_prefix_removed": true,
+        "source_sha256": "fc4f6cedbaa1a3a940642a284923bc0f9f1247091960dbae429c510f002dbc2f",
+        "production_changed": false,
+        "baseline_accepted": false,
+        "name": "PLEX-01"
+      },
+      "MEDIA-OPS-01": {
+        "available": true,
+        "observed_at": 1793837085.7012215,
+        "state": "accepted_scoped_policy",
+        "issues": [],
+        "native": {
+          "state": "passed",
+          "exact_files": 10,
+          "active_configuration_equivalents": 1,
+          "native_policy_changed": false,
+          "historical_changes_approved": false
+        },
+        "checks": {
+          "state": "passed",
+          "autoload_blacklists": 8,
+          "listed_modules_loaded": 0,
+          "compiled_audit_policy_current": true,
+          "kernel_audit_enabled": true,
+          "selinux_enforcing": true,
+          "explicit_root_module_loading_prevented": false
+        },
+        "staged": {
+          "state": "passed",
+          "exact_files": 10,
+          "active_configuration_equivalents": 1,
+          "native_policy_changed": false,
+          "historical_changes_approved": false
+        },
+        "owned_prefix_removed": true,
+        "source_sha256": "fc4f6cedbaa1a3a940642a284923bc0f9f1247091960dbae429c510f002dbc2f",
+        "production_changed": false,
+        "baseline_accepted": false,
+        "name": "MEDIA-OPS-01"
+      },
+      "MEDIA-DOWNLOAD-01": {
+        "available": true,
+        "observed_at": 1793837083.1937282,
+        "state": "accepted_scoped_policy",
+        "issues": [],
+        "native": {
+          "state": "passed",
+          "exact_files": 10,
+          "active_configuration_equivalents": 1,
+          "native_policy_changed": false,
+          "historical_changes_approved": false
+        },
+        "checks": {
+          "state": "passed",
+          "autoload_blacklists": 8,
+          "listed_modules_loaded": 0,
+          "compiled_audit_policy_current": true,
+          "kernel_audit_enabled": true,
+          "selinux_enforcing": true,
+          "explicit_root_module_loading_prevented": false
+        },
+        "staged": {
+          "state": "passed",
+          "exact_files": 10,
+          "active_configuration_equivalents": 1,
+          "native_policy_changed": false,
+          "historical_changes_approved": false
+        },
+        "owned_prefix_removed": true,
+        "source_sha256": "fc4f6cedbaa1a3a940642a284923bc0f9f1247091960dbae429c510f002dbc2f",
+        "production_changed": false,
+        "baseline_accepted": false,
+        "name": "MEDIA-DOWNLOAD-01"
+      }
+    }
+  },
+  "prerequisite_observation": {
+    "available": true,
+    "observed_at": 1793836113.2279785,
+    "state": "observed",
+    "issues": [],
+    "commands": {
+      "python3": {
+        "binary": "/usr/bin/python3",
+        "packages": [
+          "python3 3.12.15-1.el10_2.x86_64"
+        ],
+        "owner_query_ok": true
+      },
+      "augenrules": {
+        "binary": "/usr/sbin/augenrules",
+        "packages": [
+          "audit-rules 4.0.3-5.el10.x86_64"
+        ],
+        "owner_query_ok": true
+      },
+      "auditctl": {
+        "binary": "/usr/sbin/auditctl",
+        "packages": [
+          "audit-rules 4.0.3-5.el10.x86_64"
+        ],
+        "owner_query_ok": true
+      },
+      "modprobe": {
+        "binary": "/usr/sbin/modprobe",
+        "packages": [
+          "kmod 31-13.el10.x86_64"
+        ],
+        "owner_query_ok": true
+      },
+      "systemd-tmpfiles": {
+        "binary": "/usr/bin/systemd-tmpfiles",
+        "packages": [
+          "systemd 257-23.el10_2.2.rocky.0.1.x86_64"
+        ],
+        "owner_query_ok": true
+      },
+      "freshclam": {
+        "binary": "/usr/bin/freshclam",
+        "packages": [
+          "clamav-freshclam 1.4.6-2.el10_2.x86_64"
+        ],
+        "owner_query_ok": true
+      },
+      "getenforce": {
+        "binary": "/usr/sbin/getenforce",
+        "packages": [
+          "libselinux-utils 3.10-1.el10.x86_64"
+        ],
+        "owner_query_ok": true
+      }
+    },
+    "kernel": "6.12.0-211.69.1.el10_2.x86_64",
+    "name": "PLEX-01"
+  },
+  "selected_certificate_checks": {
+    "hosts": {
+      "PLEX-01": {
+        "available": true,
+        "observed_at": 1793834973.501992,
+        "state": "observed",
+        "issues": [],
+        "certificates": [
+          {
+            "purpose": "logging",
+            "state": "verified_current",
+            "valid_beyond_seven_days": true,
+            "chain_valid": true,
+            "private_key_metadata_protected": true,
+            "private_key_contents_read": false
+          }
+        ],
+        "trust_store_changed": false,
+        "name": "PLEX-01"
+      },
+      "MEDIA-OPS-01": {
+        "available": true,
+        "observed_at": 1793834973.5331056,
+        "state": "observed",
+        "issues": [],
+        "certificates": [
+          {
+            "purpose": "logging",
+            "state": "verified_current",
+            "valid_beyond_seven_days": true,
+            "chain_valid": true,
+            "private_key_metadata_protected": true,
+            "private_key_contents_read": false
+          },
+          {
+            "purpose": "web",
+            "state": "verified_current",
+            "valid_beyond_seven_days": true,
+            "chain_valid": true,
+            "private_key_metadata_protected": true,
+            "private_key_contents_read": false
+          }
+        ],
+        "trust_store_changed": false,
+        "name": "MEDIA-OPS-01"
+      },
+      "MEDIA-DOWNLOAD-01": {
+        "available": true,
+        "observed_at": 1793834971.097447,
+        "state": "observed",
+        "issues": [],
+        "certificates": [
+          {
+            "purpose": "logging",
+            "state": "verified_current",
+            "valid_beyond_seven_days": true,
+            "chain_valid": true,
+            "private_key_metadata_protected": true,
+            "private_key_contents_read": false
+          },
+          {
+            "purpose": "web",
+            "state": "verified_current",
+            "valid_beyond_seven_days": true,
+            "chain_valid": true,
+            "private_key_metadata_protected": true,
+            "private_key_contents_read": false
+          }
+        ],
+        "trust_store_changed": false,
+        "name": "MEDIA-DOWNLOAD-01"
+      }
+    }
+  },
+  "operations_mapping_acceptance": {
+    "observed_at": 1793835984.6064534,
+    "state": "no_replaced_code_mappings",
+    "process_started_at": 1793648200.3363862,
+    "replaced_mapping_categories": {
+      "distribution_code": 0,
+      "anonymous_device": 1,
+      "other_file_backed": 0
+    },
+    "replaced_file_backed_mappings": 0,
+    "production_changed": false,
+    "limit": "Current process mapping evidence only; not a clean boot, patch-level or whole-environment recovery assertion.",
+    "source_sha256": "97b4c1be2b0b81685a3f6f09466e001c35f6ef6769741db74a766f2047f34add"
+  },
+  "component_tests": 21,
+  "original_findings": 3,
+  "baseline_accepted": false,
+  "fresh_os_accepted": false,
+  "whole_environment_accepted": false
+}

@@ -1,0 +1,41 @@
+groups:
+- name: daemon-host
+  rules:
+  - alert: MonitoringTargetDown
+    expr: up == 0
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: MonitoringTargetDown
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: HostHighCPU
+    expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="{{RULE_LITERAL_109}}"}[5m]))
+      * 100) > 85
+    for: 10m
+    labels:
+      severity: warning
+    annotations:
+      summary: HostHighCPU
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: HostLowMemory
+    expr: (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 < 15
+    for: 10m
+    labels:
+      severity: warning
+    annotations:
+      summary: HostLowMemory
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: HostDiskSpaceLow
+    expr: (node_filesystem_avail_bytes{fstype!~"{{RULE_LITERAL_110}}"} / node_filesystem_size_bytes{fstype!~"{{RULE_LITERAL_111}}"})
+      * 100 < 15
+    for: 10m
+    labels:
+      severity: warning
+    annotations:
+      summary: HostDiskSpaceLow
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.

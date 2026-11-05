@@ -1,0 +1,28 @@
+groups:
+- name: daemon-security-onion-capacity
+  interval: 30s
+  rules:
+  - alert: SecurityOnionDataVolumeHigh
+    expr: 100 * (1 - node_filesystem_avail_bytes{job="{{RULE_LITERAL_97}}",instance="{{RULE_ADDRESS_95}}:9100",mountpoint="{{RULE_LITERAL_98}}"}
+      / node_filesystem_size_bytes{job="{{RULE_LITERAL_99}}",instance="{{RULE_ADDRESS_96}}:9100",mountpoint="{{RULE_LITERAL_100}}"})
+      > 70
+    for: 10m
+    labels:
+      severity: warning
+      environment: '{{RULE_ENVIRONMENT_18}}'
+    annotations:
+      summary: SecurityOnionDataVolumeHigh
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: SecurityOnionDataVolumeCritical
+    expr: 100 * (1 - node_filesystem_avail_bytes{job="{{RULE_LITERAL_104}}",instance="{{RULE_ADDRESS_102}}:9100",mountpoint="{{RULE_LITERAL_105}}"}
+      / node_filesystem_size_bytes{job="{{RULE_LITERAL_106}}",instance="{{RULE_ADDRESS_103}}:9100",mountpoint="{{RULE_LITERAL_107}}"})
+      > 78
+    for: 5m
+    labels:
+      severity: critical
+      environment: '{{RULE_ENVIRONMENT_19}}'
+    annotations:
+      summary: SecurityOnionDataVolumeCritical
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.

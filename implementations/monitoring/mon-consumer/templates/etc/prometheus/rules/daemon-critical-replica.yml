@@ -1,0 +1,36 @@
+groups:
+- name: daemon-critical-replica-health
+  interval: 30s
+  rules:
+  - alert: ForgeCriticalReplicaCopyFailed
+    expr: daemon_critical_replica_success{instance="{{RULE_ADDRESS_71}}:9100"} ==
+      0
+    for: 10m
+    labels:
+      severity: critical
+      environment: '{{RULE_ENVIRONMENT_6}}'
+    annotations:
+      summary: ForgeCriticalReplicaCopyFailed
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: ForgeCriticalReplicaStale
+    expr: time() - daemon_critical_replica_completed_timestamp_seconds{instance="{{RULE_ADDRESS_73}}:9100"}
+      > 129600
+    for: 10m
+    labels:
+      severity: critical
+      environment: '{{RULE_ENVIRONMENT_7}}'
+    annotations:
+      summary: ForgeCriticalReplicaStale
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: ForgeCriticalReplicaMetricsMissing
+    expr: absent(daemon_critical_replica_success{instance="{{RULE_ADDRESS_75}}:9100"})
+    for: 30m
+    labels:
+      severity: warning
+      environment: '{{RULE_ENVIRONMENT_8}}'
+    annotations:
+      summary: ForgeCriticalReplicaMetricsMissing
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.

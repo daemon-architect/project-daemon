@@ -65,3 +65,7 @@ jobs:
         run: python3 -B -m unittest discover -s implementations/monitoring/cerberus-observer -p 'test_*.py' -v
       - name: Test reviewed media unit staging
         run: python3 -B -m unittest discover -s implementations/monitoring/media-unit-wiring -p 'test_*.py' -v
+      - name: Test media host policy and process mapping acceptance
+        run: python3 -B -m unittest discover -s implementations/monitoring/media-host-policy -p 'test_*.py' -v
+      - name: Test MON consumer reconstruction and guarded identity
+        run: python3 -B -m unittest discover -s implementations/monitoring/mon-consumer -p 'test_*.py' -v

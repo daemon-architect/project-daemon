@@ -2,6 +2,21 @@
 
 The pass through all three phases continues the existing six gates. A blocked or missed objective is retained for later finish; it does not stop independent work or become a fabricated pass.
 
+## Current closing pass: policy and monitoring inputs
+
+| Closing step | Result | Remaining acceptance |
+|---|---|---|
+| 1: retained integrity reviews | Eleven non-unit policy inputs on each host: thirty byte matches and three active-configuration equivalents; enforcing SELinux, enabled audit, eight effective autoload blacklists/unloaded modules; five selected certificate chains/protected key metadata verified | Original three historical authorization reviews, older removed-library/UI artifact evidence and complete non-unit attribution remain; no baseline accepted |
+| 2: missing rebuild inputs | Actual media-policy files, observed native package prerequisites, guarded mapping checker and MON configuration/identity sources supplied | Complete application/runtime/unaffected-base/protected-site/upstream/base and persistent appliance authority inputs still incomplete |
+| 3: assembled current components | MON ten-file/13-job/23-rule semantic reconstruction passes native validators; exact two-file adapter reconstruction and protected profile saved; original controller sources preserved | Complete fresh-current Phoenix browser/base and MON/artifact/access-policy/notification bootstrap still need integrated clean-host acceptance |
+| 4: isolated restore/recovery | New policy/consumer/adapter owned-prefix proofs accepted and removed; earlier API/factory recovery proofs retained | Prefix reconstruction with existing dependencies is not an isolated whole-environment restore; that acceptance remains MISSING |
+| 5: unattended observation | Original 604800-second workflow continuity target/history preserved; ordinary scheduled checks continue | Seven days not yet met; separate security/functional/restore gates still apply |
+| 6: live/Phoenix/Git audit | Current records/views and stale completed queue entries reconciled through this publication workflow | Final complete audit follows the missing integrated/sustained acceptance; all three parent tasks stay in progress |
+
+The monitoring fix changes configuration ownership and the local adapter identity only. Five ownership/mode entries changed with ten contents and the Prometheus process preserved. Only the adapter restarted; correct `/alerts` HTTP 202 and local journal delivery pass, worker bytes unchanged. Final native validation is warning-free. Earlier rejected warning/incorrect-route attempts and rollback receipts remain historical locally. No full indexed-delivery, email, malware-free, latest-version or whole-environment completion claim.
+
+[Exact media source/commands/tests/stop/rollback](../../implementations/monitoring/media-host-policy/README.md) · [Exact MON source/commands/profiles/tests/stop/rollback](../../implementations/monitoring/mon-consumer/README.md)
+
 ## Approved restart and postboot pass — current
 
 [Source, exact commands, acceptance, dependency/host-trust handling, failure tests and rollback limits](../../implementations/maintenance/vendor-activation/README.md); [actual aggregate receipt](../../implementations/maintenance/vendor-activation/verification.json).

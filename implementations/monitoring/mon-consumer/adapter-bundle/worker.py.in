@@ -1,0 +1,38 @@
+{{LITERAL_080}}
+{{LITERAL_079}}
+import http.server,json,re,syslog
+MAX_BODY={{LITERAL_078}}
+
+def clean(value,limit={{LITERAL_077}}):
+ text=str(value if value is not None else {{LITERAL_076}})
+ text=re.sub({{LITERAL_075}},{{LITERAL_074}},text)
+ return text[:limit]
+
+class Handler(http.server.BaseHTTPRequestHandler):
+ def log_message(self,*args):pass
+ def do_POST(self):
+  if self.path!={{LITERAL_073}}:self.send_error({{LITERAL_072}});return
+  try:size=int(self.headers.get({{LITERAL_071}},{{LITERAL_070}}))
+  except ValueError:size={{LITERAL_069}}
+  if size<{{LITERAL_068}} or size>MAX_BODY:self.send_error({{LITERAL_067}});return
+  try:
+   event=json.loads(self.rfile.read(size));alerts=event.get({{LITERAL_066}},[])
+   if not isinstance(alerts,list) or len(alerts)>{{LITERAL_065}}:raise ValueError({{LITERAL_064}})
+   common=event.get({{LITERAL_063}},{})
+   for alert in alerts:
+    labels=alert.get({{LITERAL_062}},{});annotations=alert.get({{LITERAL_061}},{})
+    name=clean(labels.get({{LITERAL_060}},common.get({{LITERAL_059}},{{LITERAL_058}})),{{LITERAL_057}})
+    severity=clean(labels.get({{LITERAL_056}},common.get({{LITERAL_055}},{{LITERAL_054}})),{{LITERAL_053}})
+    node=clean(labels.get({{LITERAL_052}},labels.get({{LITERAL_051}},common.get({{LITERAL_050}},{{LITERAL_049}}))),{{LITERAL_048}})
+    state={{LITERAL_047}} if alert.get({{LITERAL_046}})=={{LITERAL_045}} else {{LITERAL_044}}
+    summary=clean(annotations.get({{LITERAL_043}},annotations.get({{LITERAL_042}},{{LITERAL_041}})),{{LITERAL_040}})
+    started=clean(alert.get({{LITERAL_039}},{{LITERAL_038}}),{{LITERAL_037}});ended=clean(alert.get({{LITERAL_036}},{{LITERAL_035}}),{{LITERAL_034}})
+    message=f'{{LITERAL_033}}{state}{{LITERAL_032}}{name}{{LITERAL_031}}{severity}{{LITERAL_030}}{node}{{LITERAL_029}}{started}'
+    if ended and state=={{LITERAL_028}}:message+=f'{{LITERAL_027}}{ended}'
+    if summary:message+=f'{{LITERAL_026}}{summary}'
+    syslog.syslog(syslog.LOG_WARNING if state=={{LITERAL_025}} else syslog.LOG_NOTICE,message)
+  except (ValueError,TypeError,AttributeError,json.JSONDecodeError):self.send_error({{LITERAL_024}});return
+  self.send_response({{LITERAL_023}});self.end_headers()
+
+syslog.openlog({{LITERAL_022}},syslog.LOG_PID,syslog.LOG_LOCAL5)
+http.server.HTTPServer(({{LITERAL_021}},{{LITERAL_020}}),Handler).serve_forever()

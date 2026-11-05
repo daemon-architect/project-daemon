@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "/etc/audit/rules.d/65-daemon-privilege-module.rules",
+      "source": "policy/etc/audit/rules.d/65-daemon-privilege-module.rules",
+      "sha256": "c9da96f82a9d79719ddda0d1658ba8b370fcf9d102e27983df8cc6f466798f8e",
+      "mode": 384
+    },
+    {
+      "path": "/etc/tmpfiles.d/daemon-rpcbind-state.conf",
+      "source": "policy/etc/tmpfiles.d/daemon-rpcbind-state.conf",
+      "sha256": "5e4908888a5a716c5bfb5ab4105da865946097438fce6be09ea7b92b3c3cb2e3",
+      "mode": 420
+    },
+    {
+      "path": "/etc/freshclam.conf",
+      "source": "policy/etc/freshclam.conf",
+      "sha256": "91174e3cf78bf4071c00c4b1dcfb0608118a9ef6564fb9ebc04bc634c5df317f",
+      "mode": 384,
+      "equivalence": "freshclam_active_directives"
+    },
+    {
+      "path": "/etc/modprobe.d/l2tp_eth-blacklist.conf",
+      "source": "policy/etc/modprobe.d/l2tp_eth-blacklist.conf",
+      "sha256": "fa27abcd357a16ee1254ba38d1225b7f0724036c07ce3d0e83b29eb72d97c419",
+      "mode": 420
+    },
+    {
+      "path": "/etc/modprobe.d/l2tp_ip-blacklist.conf",
+      "source": "policy/etc/modprobe.d/l2tp_ip-blacklist.conf",
+      "sha256": "ecf5f948bfbfb726879a910b3174d139c8af6b1745c88dcc1e4a1cf532c02299",
+      "mode": 420
+    },
+    {
+      "path": "/etc/modprobe.d/l2tp_ip6-blacklist.conf",
+      "source": "policy/etc/modprobe.d/l2tp_ip6-blacklist.conf",
+      "sha256": "f76c4ac232d5e96c57961a9f10194703b4df6d119530046f0b23eee70bfcb089",
+      "mode": 420
+    },
+    {
+      "path": "/etc/modprobe.d/l2tp_netlink-blacklist.conf",
+      "source": "policy/etc/modprobe.d/l2tp_netlink-blacklist.conf",
+      "sha256": "5cbc958f893a599ef19437014696dd7b112cf9af6a4348830177f8a8f78aa1b3",
+      "mode": 420
+    },
+    {
+      "path": "/etc/modprobe.d/l2tp_ppp-blacklist.conf",
+      "source": "policy/etc/modprobe.d/l2tp_ppp-blacklist.conf",
+      "sha256": "7a3d63acb49e4a69b482f26624761b5778fbd6b77be8a3f36926b379b5f965ed",
+      "mode": 420
+    },
+    {
+      "path": "/etc/modprobe.d/sctp-blacklist.conf",
+      "source": "policy/etc/modprobe.d/sctp-blacklist.conf",
+      "sha256": "268695dbf23bd0170ec9a95b10e8d596205fd7436617d10101907171bf004b7c",
+      "mode": 420
+    },
+    {
+      "path": "/etc/modprobe.d/sctp_diag-blacklist.conf",
+      "source": "policy/etc/modprobe.d/sctp_diag-blacklist.conf",
+      "sha256": "64a8ebb0a1fd712a9aeb7aa0f0ad0b72d3277034c8bfa3b66ab063e201d6527e",
+      "mode": 420
+    },
+    {
+      "path": "/etc/modprobe.d/tipc_diag-blacklist.conf",
+      "source": "policy/etc/modprobe.d/tipc_diag-blacklist.conf",
+      "sha256": "6560abcdd2cdb41e1d0fe73052298d612920d5bccb4a3a7c82bc73895128e760",
+      "mode": 420
+    }
+  ]
+}
