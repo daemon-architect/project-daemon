@@ -1,5 +1,7 @@
 # Phoenix / CTRL — the operator's entry point
 
+CurrentR69.18: [source-order-independent work records](../../implementations/phoenix-records-ordering/README.md) makes both latest-work views current while retaining theR69.17trust/retry andR69.16native model capabilities. Actual desktop/mobile and native default installer/rollback checks pass. Complete source and guarded reconstruction/rollback are linked directly.
+
 Current November5 follow-up: [trust-policy evidence and bounded automatic reference recovery](../../implementations/monitoring/trust-and-reference/README.md), with complete native source, exact install/operations/rollback, public-pin schema, dependency order and actual PhoenixR69.17desktop/mobile acceptance. Native Wazuh confidence is now above0.7;12per-host entities are initialized for13configured agents. Original integrity findings and remaining vendor/rebuild/observation gates remain explicit; earlier entries retain their dated context.
 
 Current November 5 follow-up: [native Enterprise Wazuh behaviour models](../../implementations/wazuh-anomaly/README.md), Phoenix R69.16 read-only model evidence and [complete 13-host package coverage](../../implementations/enterprise-package-coverage/README.md). Exact component source, versions, schemas, commands, units, acceptance, permission/training limits and rollback are linked directly. Models remain learning and isolated full-environment acceptance remains in progress.

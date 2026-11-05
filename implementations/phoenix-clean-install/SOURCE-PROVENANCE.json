@@ -1,6 +1,6 @@
 {
   "observed_at": 1793548972.6267743,
-  "ui_version": "R69.17",
+  "ui_version": "R69.18",
   "files": [
     {
       "source_host": "CTRL",
@@ -161,12 +161,12 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/command.js",
-      "source_sha256": "3b7d92e04c675403646b86b2c17ff14a09f17980c40abd4053f4c0b905e3a0b7",
+      "source_sha256": "c787ab4287ecfce9265deefa05e0e716ae776d61d99706c7e60edcafb39c763d",
       "export_path": "payload/opt/daemon/phoenix-next/web/command.js",
-      "export_sha256": "3b7d92e04c675403646b86b2c17ff14a09f17980c40abd4053f4c0b905e3a0b7",
-      "normalization": "Same reviewed trust/readiness transformation applied to existing sanitized source; native history/site substitutions stay local. See component receipt and reconstruction limits.",
+      "export_sha256": "c787ab4287ecfce9265deefa05e0e716ae776d61d99706c7e60edcafb39c763d",
+      "normalization": "Same guarded record-order transformation applied to reviewed normalized/native R69.17 assets; final hashes match. No raw production source exported.",
       "updated_at": "2026-11-05 UTC",
-      "change": "R69.17 current trust-policy and bounded reference-readiness evidence; original findings retained.",
+      "change": "R69.18 newest retained record selection in both work-record views; search/pagination/history retained.",
       "observed_date": "2026-11-05"
     },
     {
@@ -246,12 +246,12 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/index.html",
-      "source_sha256": "aca886f83d06a8932de8bde201d68a522384ade628676c753dee42634b68fc63",
+      "source_sha256": "d6bd7c8535fa2328774e571da4fa3f6745a567491385d3368f9255e551ab5e56",
       "export_path": "payload/opt/daemon/phoenix-next/web/index.html",
-      "export_sha256": "aca886f83d06a8932de8bde201d68a522384ade628676c753dee42634b68fc63",
-      "normalization": "Same reviewed trust/readiness transformation applied to existing sanitized source; native history/site substitutions stay local. See component receipt and reconstruction limits.",
+      "export_sha256": "d6bd7c8535fa2328774e571da4fa3f6745a567491385d3368f9255e551ab5e56",
+      "normalization": "Same guarded record-order transformation applied to reviewed normalized/native R69.17 assets; final hashes match. No raw production source exported.",
       "updated_at": "2026-11-05 UTC",
-      "change": "R69.17 current trust-policy and bounded reference-readiness evidence; original findings retained.",
+      "change": "R69.18 newest retained record selection in both work-record views; search/pagination/history retained.",
       "observed_date": "2026-11-05"
     },
     {
@@ -823,5 +823,5 @@
   "package_context_updated_at": "2026-11-03 UTC",
   "configuration_validation_updated_at": "2026-11-03 UTC",
   "latest_component_observed_date": "2026-11-05",
-  "current_component": "../monitoring/trust-and-reference/README.md"
+  "current_component": "../phoenix-records-ordering/README.md"
 }

@@ -1,5 +1,7 @@
 # Build & operate
 
+Current November5 follow-up: [PhoenixR69.18record selection](../implementations/phoenix-records-ordering/README.md) fixes the newest-work discrepancy between Enterprise work and Security Improvements. Both select retained record IDs in descending numeric order independently of file order. Search, pagination, original history, trust/retry evidence and native anomaly controls remain. Six installed-runtime cases, actual1440px/390pxviews and no-change install/rollback-readiness checks pass; no service restart or extra polling. Complete guarded source/commands/checkpoint/rollback are linked. Earlier entries remain dated; overall fresh reconstruction/restore, vendor fixes and sustained autonomy gates remain in progress.
+
 ## November 5: Current trust and automatic verification recovery
 
 [Trust and reference recovery](../implementations/monitoring/trust-and-reference/README.md) adds read-only native trust-policy comparison to the existing daily integrity owner, and bounded15-minute readiness checks to the existing publisher verifier. Three sandboxed media producers and actual PhoenixR69.17desktop/mobile views pass. Sonarr766, Radarr760and Prowlarr512present files match fresh official antivirus-checked references;242Prowlarr updater omissions remain visible with separate native-layout attribution. No application restart or application installation, trust mutation or AIDE-baseline acceptance was needed. Original findings remain.
