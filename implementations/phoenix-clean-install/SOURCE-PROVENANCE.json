@@ -1,6 +1,6 @@
 {
   "observed_at": 1793548972.6267743,
-  "ui_version": "R69.14",
+  "ui_version": "R69.15",
   "files": [
     {
       "source_host": "CTRL",
@@ -29,18 +29,20 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-tools/core.py",
-      "source_sha256": "038da01a99ff31dbc435b0159ab73a10e35230eb5712ded41b3cf92dec69bc1a",
+      "source_sha256": "14f41d6cea76071cac6be00332e0d76cc3ce147ae65b68b090cc56c5b4d7b9e9",
       "export_path": "payload/opt/daemon/phoenix-tools/core.py",
-      "export_sha256": "038da01a99ff31dbc435b0159ab73a10e35230eb5712ded41b3cf92dec69bc1a",
-      "normalization": null
+      "export_sha256": "33287ff4726407537f0f8003304d62f2323c5b6ac5a8e1fb2cecaccf9a7382b6",
+      "normalization": "Reviewed published source; site adapter/privacy substitutions retained. Current component and live acceptance are documented separately.",
+      "observed_date": "2026-11-04"
     },
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-tools/index.html",
-      "source_sha256": "b2b49b15ca0dc85d495326054420e7b2beb40bb294dca835a82212a050beef33",
+      "source_sha256": "9b96aa1843ec8be285e56d0cb8786549fb9e35089edfeb0d3803ed4700faa14c",
       "export_path": "payload/opt/daemon/phoenix-tools/index.html",
-      "export_sha256": "b2b49b15ca0dc85d495326054420e7b2beb40bb294dca835a82212a050beef33",
-      "normalization": null
+      "export_sha256": "9b96aa1843ec8be285e56d0cb8786549fb9e35089edfeb0d3803ed4700faa14c",
+      "normalization": "Reviewed published source; site adapter/privacy substitutions retained. Current component and live acceptance are documented separately.",
+      "observed_date": "2026-11-04"
     },
     {
       "source_host": "CTRL",
@@ -159,12 +161,13 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/command.js",
-      "source_sha256": "85cfeaef9962e856794b151618e11fdd3860f58a11d63b78cb8d37492e537b13",
+      "source_sha256": "13e9a0f8dbc8f3caa345188cbb25698a704cdc23d488314409cbf86517963141",
       "export_path": "payload/opt/daemon/phoenix-next/web/command.js",
-      "export_sha256": "85cfeaef9962e856794b151618e11fdd3860f58a11d63b78cb8d37492e537b13",
-      "normalization": null,
+      "export_sha256": "13e9a0f8dbc8f3caa345188cbb25698a704cdc23d488314409cbf86517963141",
+      "normalization": "Reviewed published source; site adapter/privacy substitutions retained. Current component and live acceptance are documented separately.",
       "updated_at": "2026-11-03 UTC",
-      "change": "R69.14 expandable current-configuration checks with retained original findings."
+      "change": "R69.14 expandable current-configuration checks with retained original findings.",
+      "observed_date": "2026-11-04"
     },
     {
       "source_host": "CTRL",
@@ -242,12 +245,13 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/index.html",
-      "source_sha256": "5c7ad630b3fce4fe065bb634997afcac32af47b18a58d4207bccda410ae7be90",
+      "source_sha256": "7979b4e2b4c47b31c7fdd18bad952572825bb15f8e90e823ec6342c3ffa3b4bb",
       "export_path": "payload/opt/daemon/phoenix-next/web/index.html",
-      "export_sha256": "5c7ad630b3fce4fe065bb634997afcac32af47b18a58d4207bccda410ae7be90",
-      "normalization": null,
+      "export_sha256": "7979b4e2b4c47b31c7fdd18bad952572825bb15f8e90e823ec6342c3ffa3b4bb",
+      "normalization": "Reviewed published source; site adapter/privacy substitutions retained. Current component and live acceptance are documented separately.",
       "updated_at": "2026-11-03 UTC",
-      "change": "R69.14 expandable current-configuration checks with retained original findings."
+      "change": "R69.14 expandable current-configuration checks with retained original findings.",
+      "observed_date": "2026-11-04"
     },
     {
       "source_host": "CTRL",
@@ -372,10 +376,11 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix/execution/cerberus_status_monitor.py",
-      "source_sha256": "155507c4f62e9ea5fd990364eadcfd84be49ba055a2af85d27afd0df8154c28e",
+      "source_sha256": "a3aeb7edf3bbdd9d1f531eaab3df7d79c46f0d91af57e41f36c8484a021f9dee",
       "export_path": "payload/opt/daemon/phoenix/execution/cerberus_status_monitor.py",
-      "export_sha256": "c9b39f3ed7c0d073e015ad145818c8ba7647478887559be55387292397d4c938",
-      "normalization": "One extra EOF blank line removed; Python AST unchanged"
+      "export_sha256": "bfe194da82a08944087ce934cdab01d9b89b3a6a6b9397f0aaf5dd2052ad6698",
+      "normalization": "Reviewed published source; site adapter/privacy substitutions retained. Current component and live acceptance are documented separately.",
+      "observed_date": "2026-11-04"
     },
     {
       "source_host": "CTRL",
@@ -492,10 +497,11 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix/api/tools_api.py",
-      "source_sha256": "476eb488b8da149d329c2a0591a4464fc6c841fde244e9c588c47a2e5882d129",
+      "source_sha256": "4d8772d2389b9803f8c9a784584380d57d1718bdc7bee866fa6e2fa158df01ff",
       "export_path": "payload/opt/daemon/phoenix/api/tools_api.py",
-      "export_sha256": "476eb488b8da149d329c2a0591a4464fc6c841fde244e9c588c47a2e5882d129",
-      "normalization": null
+      "export_sha256": "4d8772d2389b9803f8c9a784584380d57d1718bdc7bee866fa6e2fa158df01ff",
+      "normalization": "Reviewed published source; site adapter/privacy substitutions retained. Current component and live acceptance are documented separately.",
+      "observed_date": "2026-11-04"
     },
     {
       "source_host": "CTRL",
@@ -772,11 +778,49 @@
       "deployment_state": "deployed_and_verified",
       "verified_at": 1793551546.5230057,
       "change": "Restricted inventory-backed recovery observation; no additional management authority."
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-tools/tools_api.py",
+      "export_path": "payload/opt/daemon/phoenix-tools/tools_api.py",
+      "export_sha256": "4d8772d2389b9803f8c9a784584380d57d1718bdc7bee866fa6e2fa158df01ff",
+      "source_sha256": "4d8772d2389b9803f8c9a784584380d57d1718bdc7bee866fa6e2fa158df01ff",
+      "observed_date": "2026-11-04",
+      "normalization": "Reviewed published source; site adapter/privacy substitutions retained. Current component and live acceptance are documented separately."
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-tools/wireless.py",
+      "export_path": "payload/opt/daemon/phoenix-tools/wireless.py",
+      "export_sha256": "d9aa75d61aa63b70085879041b72f5dad45da393f36c67e25c9202b23fd8bc39",
+      "source_sha256": "d9aa75d61aa63b70085879041b72f5dad45da393f36c67e25c9202b23fd8bc39",
+      "observed_date": "2026-11-04",
+      "normalization": "Reviewed published source; site adapter/privacy substitutions retained. Current component and live acceptance are documented separately."
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-tools/catalog_worker.py",
+      "export_path": "payload/opt/daemon/phoenix-tools/catalog_worker.py",
+      "export_sha256": "0e8f1e1c46934f93ca58098b7ad961ad8398b1cd16f470fd3e7da19716876a00",
+      "source_sha256": "0e8f1e1c46934f93ca58098b7ad961ad8398b1cd16f470fd3e7da19716876a00",
+      "observed_date": "2026-11-04",
+      "normalization": "Reviewed published source; site adapter/privacy substitutions retained. Current component and live acceptance are documented separately."
+    },
+    {
+      "source_host": "CTRL",
+      "source_path": "/opt/daemon/phoenix-tools/worker.py",
+      "export_path": "payload/opt/daemon/phoenix-tools/worker.py",
+      "export_sha256": "7948eb9483bb8d0f4a8e974109da22df0b9580b3778b2011e97d326ce1742194",
+      "source_sha256": "7948eb9483bb8d0f4a8e974109da22df0b9580b3778b2011e97d326ce1742194",
+      "observed_date": "2026-11-04",
+      "normalization": "Reviewed published source; site adapter/privacy substitutions retained. Current component and live acceptance are documented separately."
     }
   ],
   "runtime_configuration_collected": false,
   "updated_at": 1793551546.5230057,
   "recovery_provider_acceptance": "providers/inventory/verification-recovery-deployed-20261101.json",
   "package_context_updated_at": "2026-11-03 UTC",
-  "configuration_validation_updated_at": "2026-11-03 UTC"
+  "configuration_validation_updated_at": "2026-11-03 UTC",
+  "latest_component_observed_date": "2026-11-04",
+  "current_component": "../wireless-assessment/README.md"
 }

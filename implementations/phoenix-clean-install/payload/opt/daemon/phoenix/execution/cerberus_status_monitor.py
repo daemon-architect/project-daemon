@@ -42,6 +42,11 @@ def collect(address,key,filename):
    d['coverage_notifications']=json.loads(delivery.stdout)
   except Exception:d['coverage_notifications']={'available':False,'error':'Coverage notification route unavailable'}
 
+ if filename=='cerberus-current.json':
+  sys.path.insert(0,'/opt/daemon/phoenix-tools')
+  import wireless
+  try:wireless.ingest(d.get('wireless',{}))
+  except Exception:wireless.history_failure()
  tmp=target.with_suffix('.tmp');tmp.write_text(json.dumps(d));tmp.chmod(0o640);os.replace(tmp,target)
 def main():
  collect('192.168.80.1','/opt/daemon/secrets/cerberus-observer','cerberus-current.json')

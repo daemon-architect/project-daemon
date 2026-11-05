@@ -1,5 +1,7 @@
 # Phoenix / CTRL — the operator's entry point
 
+Current November 4 follow-up: [Wi-Fi identity and operator scan assessment](../../implementations/wireless-assessment/README.md), Phoenix R69.15, and [scoped critical fixes / vendor-held NAS mitigation](../../implementations/maintenance/critical-remediation-20261104/README.md) supersede older dated snapshots for these components. Actual source, prerequisites, commands, tests, failure limits and rollback are linked directly. Full-environment acceptance remains in progress.
+
 **Current interface: R69.14, verified 3 November 2026.** [Current configuration details and complete native/collector/rebuild inputs](../../implementations/monitoring/current-configuration/README.md). Existing daily owners validate local unit definitions, official antivirus updates, account-file permissions and saved boot-entry metadata; original security findings remain.
 
 **Dated R69.13 interface acceptance, 3 November 2026.** [Recurring signed-package and updater evidence, actual source and commands](../../implementations/monitoring/package-change-context/README.md). All 39 current functional checks pass and the workflow observer reports zero failed/unavailable checks. The obsolete migration-only installation hold was released after its separate acceptance; ordinary per-run safety gates remain. Earlier release and isolated acceptance entries below retain their dated scope.

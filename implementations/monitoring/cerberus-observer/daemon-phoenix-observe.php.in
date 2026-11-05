@@ -152,4 +152,6 @@ $exitStates=$exitProof['ok']?json_decode($exitProof['value'],true):null;
 $data['vpn_egress']['exit_probe_states']=is_array($exitStates)?$exitStates:[];
 
 $data = complete_observation($data);
+require_once '/usr/local/libexec/daemon-wifi-observer.php';
+$data['wireless']=daemon_wifi_snapshot($x);
 echo json_encode($data),"\n";

@@ -1,0 +1,53 @@
+{
+  "scan_completed": true,
+  "scan_addresses": 254,
+  "responding_hosts": 13,
+  "at_scan_identity_visible": true,
+  "current_identity_visible": true,
+  "assessment_persisted": true,
+  "review_refresh_preserved": true,
+  "unauthenticated_api_denied": true,
+  "js_errors": [],
+  "schema": "daemon.wireless-assessment-acceptance.v1",
+  "observed_date": "2026-11-04",
+  "version": "R69.15",
+  "known_address_records": 19,
+  "tests": 19,
+  "desktop_width": 1440,
+  "mobile_width": 390,
+  "desktop_mobile_checks": [
+    {
+      "width": 1440,
+      "version_visible": true,
+      "wireless_rows": 19,
+      "status_current": true,
+      "overflow": false,
+      "device_dialog_open": true,
+      "identity_evidence_visible": true,
+      "selected_port_scan": true,
+      "vulnerability_profile_disabled": true,
+      "run_enabled": true,
+      "discovery_queued": true,
+      "js_errors": []
+    },
+    {
+      "width": 390,
+      "version_visible": true,
+      "wireless_rows": 19,
+      "status_current": true,
+      "overflow": false,
+      "device_dialog_open": true,
+      "identity_evidence_visible": true,
+      "selected_port_scan": true,
+      "vulnerability_profile_disabled": true,
+      "run_enabled": true,
+      "js_errors": []
+    }
+  ],
+  "source_collector_interval_seconds": 60,
+  "source_stale_seconds": 180,
+  "history_days": 90,
+  "mac_device_identities_exported": false,
+  "wan_vpn_values_exported": false,
+  "full_environment_rebuild_accepted": false
+}

@@ -1,4 +1,4 @@
-"""Bounded inventory-backed Nmap jobs. No shell, user flags, DNS or NSE."""
+"""Bounded inventory-backed Nmap jobs. No shell, user-supplied flags, reverse DNS or arbitrary NSE."""
 import ipaddress,json,time,datetime,re,xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -35,6 +35,12 @@ def catalog(inv=None,policy=None,now=None,services=None):
   if not d:return {'fresh':False,'targets':[],'networks':[],'profiles':PROFILES,'origin':'Phoenix controller','limits':'Sanitized target catalog unavailable.'}
   d['fresh']=d.get('fresh') is True and 0<=time.time()-epoch(d.get('observed_at'))<=600
   from engines import artifacts
+  from wireless import current
+  w=current()
+  for n in d.get('networks',[]):
+   if n.get('environment')=='wireless':n['identity_fresh']=w.get('fresh') is True and n.get('cidr')==w.get('cidr')
+  for t in d.get('targets',[]):
+   if t.get('environment')=='wireless':t['enabled']=t.get('enabled') is True and w.get('fresh') is True
   d['profiles']=PROFILES;d['artifacts']=artifacts();d['maintenance']={'templates':read(Path('/opt/daemon/phoenix-tools/maintenance-current.json'),{}),'artifacts':read(Path('/opt/daemon/phoenix-tools/artifact-refresh.json'),{}),'database':read(Path('/var/lib/phoenix-tools/trivy-cache/db/metadata.json'),{})}
   return d
  policy=read(POLICY,{}) if policy is None else policy
@@ -73,9 +79,15 @@ def catalog(inv=None,policy=None,now=None,services=None):
 
 def resolve(v,c=None):
  if not isinstance(v,dict) or set(v)!=({'kind','target','profile','members'} if v.get('kind')=='selection' else {'kind','target','profile'}):raise ValueError('Invalid request fields')
- if v['kind'] not in ('device','network','service','selection','artifact') or v['profile'] not in (*PROFILES,'diagnostic'):raise ValueError('Invalid profile or target type')
+ if v['kind'] not in ('device','network','service','selection','artifact','subnet') or v['profile'] not in (*PROFILES,'diagnostic'):raise ValueError('Invalid profile or target type')
  c=catalog() if c is None else c
  if not c['fresh']:raise ValueError('Inventory is stale; wait for a fresh collection')
+ if v['kind']=='subnet':
+  ns=[n for n in c['networks'] if n['id']==v['target'] and n.get('environment')=='wireless' and n.get('enabled') is True and n.get('identity_fresh') is True]
+  if len(ns)!=1 or v['profile']!='discovery':raise ValueError('Only fresh approved wireless discovery is allowed')
+  net=ipaddress.ip_network(ns[0]['cidr'],strict=True)
+  if not net.subnet_of(ipaddress.ip_network('192.168.0.0/16')) or not 24<=net.prefixlen<=30:raise ValueError('Invalid wireless scope')
+  return [str(ip) for ip in net.hosts()]
  if v['kind']=='artifact':
   from engines import artifacts
   rows=[a for a in artifacts() if a['id']==v['target'] and a.get('enabled')]
@@ -97,6 +109,7 @@ def resolve(v,c=None):
  else:
   if v['profile'] in ('services','expanded','vulnerabilities'):raise ValueError('This profile is limited to one device')
   rows=[t for t in c['targets'] if t['network']==v['target']]
+ if any(r.get('environment')=='wireless' for r in rows) and v['profile'] not in ('discovery','ports','web','administration'):raise ValueError('Wireless permits discovery and fixed connection-only port profiles')
  if not rows or any(not r['enabled'] for r in rows):raise ValueError('Target unavailable or isolated; no route is opened automatically')
  if v['profile'] in ('services','expanded','vulnerabilities') and len(rows)!=1:raise ValueError('This profile requires exactly one machine')
  addresses=sorted(set(r['address'] for r in rows))
@@ -115,7 +128,7 @@ def parse_xml(path,addresses,scripts=()):
   status=h.find('status');ports=[]
   for p in h.findall('ports/port'):
    state=p.find('state');service=p.find('service')
-   ports.append({'port':int(p.get('portid')),'protocol':p.get('protocol'),'state':state.get('state') if state is not None else 'unknown','service':service.get('name','')[:80] if service is not None else ''})
+   ports.append({'port':int(p.get('portid')),'protocol':p.get('protocol'),'state':state.get('state') if state is not None else 'unknown','service':service.get('name','')[:80] if service is not None else '', 'identification':{k:service.get(k,'')[:100] for k in ('method','conf','product','version') if service.get(k)} if service is not None else {}})
   findings=[]
   for node in h.findall('hostscript/script')+h.findall('ports/port/script'):
    ident=node.get('id')
