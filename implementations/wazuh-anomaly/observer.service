@@ -1,0 +1,28 @@
+[Unit]
+Description=Observe owned native Enterprise anomaly detectors
+After=wazuh-indexer.service
+[Service]
+Type=oneshot
+DynamicUser=yes
+LoadCredential=indexer:/etc/daemon/wazuh-anomaly/observer.json
+LoadCredential=ca:/etc/wazuh-indexer/certs/root-ca.pem
+StateDirectory=daemon-wazuh-anomaly
+StateDirectoryMode=0750
+ExecStart=/usr/bin/python3 /usr/local/libexec/daemon-wazuh-anomaly/observe.py
+TimeoutStartSec=45
+UMask=0027
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+InaccessiblePaths=/etc/wazuh-indexer /var/ossec/etc /etc/daemon/wazuh-anomaly
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/32
+MemoryMax=192M
+CPUQuota=15%

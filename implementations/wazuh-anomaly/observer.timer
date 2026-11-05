@@ -1,0 +1,8 @@
+[Unit]
+Description=Minute observation of Enterprise anomaly models
+[Timer]
+OnBootSec=90
+OnUnitActiveSec=60
+AccuracySec=5
+[Install]
+WantedBy=timers.target

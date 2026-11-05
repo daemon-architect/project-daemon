@@ -1,6 +1,6 @@
 {
   "observed_at": 1793548972.6267743,
-  "ui_version": "R69.15",
+  "ui_version": "R69.16",
   "files": [
     {
       "source_host": "CTRL",
@@ -161,13 +161,13 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/command.js",
-      "source_sha256": "13e9a0f8dbc8f3caa345188cbb25698a704cdc23d488314409cbf86517963141",
+      "source_sha256": "a61baea5a942d56548cea49b7234bf404aa87e2d067e52369c9c71c3e0d41866",
       "export_path": "payload/opt/daemon/phoenix-next/web/command.js",
-      "export_sha256": "13e9a0f8dbc8f3caa345188cbb25698a704cdc23d488314409cbf86517963141",
-      "normalization": "Reviewed published source; site adapter/privacy substitutions retained. Current component and live acceptance are documented separately.",
+      "export_sha256": "a61baea5a942d56548cea49b7234bf404aa87e2d067e52369c9c71c3e0d41866",
+      "normalization": "Same reviewed anomaly bundle transformation applied to existing sanitized source; native history/site substitutions remain local. See component receipt and explicit rebuild limits.",
       "updated_at": "2026-11-03 UTC",
       "change": "R69.14 expandable current-configuration checks with retained original findings.",
-      "observed_date": "2026-11-04"
+      "observed_date": "2026-11-05"
     },
     {
       "source_host": "CTRL",
@@ -196,10 +196,11 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/command.css",
-      "source_sha256": "defe22c4c1b0399aeb8be4d8af425d3befaacd7e5cb1967eee657a34a99d4725",
+      "source_sha256": "e1a69769978b5b163096fc2c464233d6b26fe4aa109cf79969945d7a2c472b3a",
       "export_path": "payload/opt/daemon/phoenix-next/web/command.css",
-      "export_sha256": "defe22c4c1b0399aeb8be4d8af425d3befaacd7e5cb1967eee657a34a99d4725",
-      "normalization": null
+      "export_sha256": "e1a69769978b5b163096fc2c464233d6b26fe4aa109cf79969945d7a2c472b3a",
+      "normalization": "Same reviewed anomaly bundle transformation applied to existing sanitized source; native history/site substitutions remain local. See component receipt and explicit rebuild limits.",
+      "observed_date": "2026-11-05"
     },
     {
       "source_host": "CTRL",
@@ -245,13 +246,13 @@
     {
       "source_host": "CTRL",
       "source_path": "/opt/daemon/phoenix-next/web/index.html",
-      "source_sha256": "7979b4e2b4c47b31c7fdd18bad952572825bb15f8e90e823ec6342c3ffa3b4bb",
+      "source_sha256": "fbf193209a0d05ee66924ad6efd852f1016681c5d1a86d715b07d85ca42bb4d8",
       "export_path": "payload/opt/daemon/phoenix-next/web/index.html",
-      "export_sha256": "7979b4e2b4c47b31c7fdd18bad952572825bb15f8e90e823ec6342c3ffa3b4bb",
-      "normalization": "Reviewed published source; site adapter/privacy substitutions retained. Current component and live acceptance are documented separately.",
+      "export_sha256": "fbf193209a0d05ee66924ad6efd852f1016681c5d1a86d715b07d85ca42bb4d8",
+      "normalization": "Same reviewed anomaly bundle transformation applied to existing sanitized source; native history/site substitutions remain local. See component receipt and explicit rebuild limits.",
       "updated_at": "2026-11-03 UTC",
       "change": "R69.14 expandable current-configuration checks with retained original findings.",
-      "observed_date": "2026-11-04"
+      "observed_date": "2026-11-05"
     },
     {
       "source_host": "CTRL",
@@ -821,6 +822,6 @@
   "recovery_provider_acceptance": "providers/inventory/verification-recovery-deployed-20261101.json",
   "package_context_updated_at": "2026-11-03 UTC",
   "configuration_validation_updated_at": "2026-11-03 UTC",
-  "latest_component_observed_date": "2026-11-04",
-  "current_component": "../wireless-assessment/README.md"
+  "latest_component_observed_date": "2026-11-05",
+  "current_component": "../wazuh-anomaly/README.md"
 }

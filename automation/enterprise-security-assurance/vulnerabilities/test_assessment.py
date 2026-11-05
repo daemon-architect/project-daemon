@@ -1,3 +1,7 @@
+import pathlib,importlib.util,sys
+_repo=pathlib.Path(__file__).resolve().parents[3]
+for _name,_source in [('daemon_kernel_applicability',_repo/'implementations/kernel-applicability/kernel_applicability.py'),('daemon_package_observers',_repo/'implementations/enterprise-package-coverage/observer_transport.py')]:
+ _spec=importlib.util.spec_from_file_location(_name,_source);_mod=importlib.util.module_from_spec(_spec);sys.modules[_name]=_mod;_spec.loader.exec_module(_mod)
 import unittest
 from scheduled_assessment import summarize,ALLOWED,TARGETS
 class AssessmentTests(unittest.TestCase):
@@ -10,4 +14,8 @@ class AssessmentTests(unittest.TestCase):
   n,f=summarize({'Results':[{'Vulnerabilities':[{'VulnerabilityID':'CVE-TEST','Secret':'not-for-export','Description':'raw data'}]}]});self.assertNotIn('Secret',f[0]);self.assertNotIn('Description',f[0])
  def test_no_credentials_or_range_targets(self):
   self.assertFalse(any('shadow' in p or '.ssh' in p for p in ALLOWED));self.assertNotIn('../etc/shadow',ALLOWED);self.assertFalse(any('SANDBOX' in n or 'RANGE' in n for n,a,v in TARGETS))
+ def test_missing_profiles_cannot_reduce_expected_scope(self):
+  from scheduled_assessment import package_observers
+  extra=package_observers.targets('/definitely-missing-site-profile')
+  self.assertEqual(len(TARGETS)+len(extra),13);self.assertEqual({x['name'] for x in extra},{'WAZUH','QUORUM-01'});self.assertTrue(all(x.get('profile_unavailable') for x in extra))
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,27 @@
+{
+  "schema": "daemon.component-source.v1",
+  "files": {
+    "test_policy.py": "68677aeceaa78f55a340f1e0fc907117a2b3f8955085b349fe576dea77afc606",
+    "patch_phoenix.py": "c1db97225c3740dda0971ab08e85c11d66c64f7ee22526cdda6d703c6264cfd2",
+    "acceptance.py": "c7e48bd6b0ec69889459f37180434731a12efa1c79e1ec6fbbf6c72117338c8c",
+    "enterprise-scope.example.json": "d6578a34aaeb0a43f8bb0008ef5cc8ddf162418edd6a76b84497326fd9f22594",
+    "policy.py": "bce65d633c15eb1701c9dba47b9adac0e211e022a18fb40bdaae8c73702ad89e",
+    "install.py": "70cd4aa73d3a9d02559e07d02a7e53856f6d83a940026ad4637b2ab49c61aad2",
+    "retention.timer": "3080a32e62fe6e125810e110e2695d0d2cd93252fa2c5ce3b337f184f6b2c7c8",
+    "README.md": "d9c7208f4fca97109ed522b8f20be9abf56d01371a4625457090765713fbc390",
+    "anomaly.js": "83453b3ead99840a2bf0825cb5f3ed0009b222b9a90bcf26e80e6262aa81f036",
+    "retention.service": "8a4a8b1006587cb9c6c8f486c73b96fbce1fbbc8b33c34dd3e02311f8485155c",
+    "test_component.py": "4a14ea22ebd32caef29ba625374f45ff4a30cb6a0c11cdbcb59c16d0006122c3",
+    "setup.py": "22b232eade541e76896dece4945642f0a05117e14a05b3287ee19685769e1ee3",
+    "integrate_receiver.py": "20688f494120442fa10614c77e2cba089f3c2b031ebcaa88062dbf02de829b82",
+    "observer.timer": "ea0ac031c1502faffad85c259c3a4ddcf0a53c16f577df98d1f773441b79eedc",
+    "rollback.py": "c7f9d7c5889390ff255f7e2df7a459aa01a1350b590a3e5765672fb044d530b0",
+    "observer.service": "8fef652b9bd51a3b7b4dd175fbbbe3b2d5c889f4ba457d80b5fee90e0ba2b73b",
+    "observe.py": "32fc75d39198746503d24c908d5582a5084aa3effbbff170acd7bdcc6f7c6417",
+    "verification.json": "cfb994933f313427d9686281438eccf603512f039591b46058a1bbd46dca2c42",
+    "anomaly.css": "3618ae8591aec206eb327058d7aee37e950fea76d5a88a4ed5cee849adc882f4",
+    "retention.py": "00d5770551aa45868efc82c0856300f9ce2ab931d07a76eec817269b531ab7d9",
+    "resume_setup.py": "f8c01c4003416b6d2feb84837b248362969862ffc4d7a475632b5bf5b8ec7d14",
+    "screenshots/behaviour-models.png": "285e47359501801d29b9475fa69b990bfc1251fd1fb38289aff40c175ee18daa"
+  }
+}

@@ -73,3 +73,7 @@ jobs:
         run: python3 -B -m unittest discover -s implementations/wireless-assessment -p 'test_*.py' -v
       - name: Test scoped critical transaction boundaries
         run: python3 -B -m unittest discover -s implementations/maintenance/critical-remediation-20261104 -p 'test_*.py' -v
+      - name: Test native anomaly policy and component boundaries
+        run: python3 -B -m unittest discover -s implementations/wazuh-anomaly -p 'test_*.py' -v
+      - name: Test restricted package observers and bounds
+        run: python3 -B -m unittest discover -s implementations/enterprise-package-coverage -p 'test_*.py' -v
