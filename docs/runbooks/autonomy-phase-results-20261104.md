@@ -1,5 +1,7 @@
 # Autonomy phase results — November 4
 
+November5 dated follow-up: [current clean-OS acceptance](../../implementations/phoenix-clean-install/acceptance/offline/verification-current-20261105.json) passes all 14 factory steps and real API recovery; the [reusable lease-bound browser tool](../../implementations/phoenix-clean-install/acceptance/offline/BROWSER-ACCEPTANCE.md) passes 28 actual desktop/mobile views for R69.18. Exact source, immutable image lock, private-input placeholders, commands and guarded cleanup are published. The NIC-free fixture keeps its original wait-online finding/zero counter and held provider policies. Fresh-host bootstrap, actual provider/authority enrollment, whole-environment reconstruction/restore, remaining integrity/vulnerability review and original sustained observation are separate unfinished gates.
+
 The pass through all three phases continues the existing six gates. A blocked or missed objective is retained for later finish; it does not stop independent work or become a fabricated pass.
 
 ## Current closing pass: policy and monitoring inputs
