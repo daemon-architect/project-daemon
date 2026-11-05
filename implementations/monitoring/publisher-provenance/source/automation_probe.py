@@ -89,6 +89,40 @@ def configuration_evidence(value,now):
   return out
  except (KeyError,TypeError,ValueError,OverflowError,AttributeError):return {'available':False,'state':'review_required'}
 
+"""Strict aggregate projections for public-trust and verification readiness."""
+import math,re
+
+def trust_evidence(value,now,report):
+ def count(n,limit=20000):return type(n) is int and 0<=n<=limit
+ def stamp(n):return type(n) in [int,float] and math.isfinite(n) and 0<=now-n<=36*3600
+ try:
+  if not isinstance(value,dict) or value.get('schema')!='daemon.trust-policy.v1' or value.get('available') is not True or not stamp(value.get('observed_at')) or value.get('baseline_accepted') is not False or value.get('system_trust_changed') is not False or value.get('baseline_unchanged') is not True:raise ValueError()
+  if value.get('state') not in ['current_policy_verified','review_required'] or value.get('source_report')!=report or not isinstance(report,str) or not re.fullmatch(r'\d{8}T\d{6}Z',report):raise ValueError()
+  keys=['unapproved_local_policy_inputs','unapproved_vendor_policy_inputs','local_anchor_count','unrecognized_local_anchor_count','derived_certificates','missing_historical_trust_paths','missing_paths_still_required','missing_paths_outside_current_policy']
+  if not all(count(value.get(k)) for k in keys) or value['missing_paths_still_required']+value['missing_paths_outside_current_policy']!=value['missing_historical_trust_paths']:raise ValueError()
+  vendor=value['vendor_sources']
+  if not count(vendor.get('checked')) or vendor['checked']<3 or not count(vendor.get('mismatches')) or vendor['mismatches']>vendor['checked'] or type(value.get('legacy_policy_link_verified')) is not bool:raise ValueError()
+  out={k:value[k] for k in keys};out.update(available=True,state=value['state'],observed_at=value['observed_at'],source_report=report,baseline_accepted=False,system_trust_changed=False,vendor_sources={k:vendor[k] for k in ['checked','mismatches']},legacy_policy_link_verified=value['legacy_policy_link_verified'])
+  for k in ['derived_export','compatibility_links']:
+   v=value[k]
+   if not isinstance(v,dict) or set(v)!={'missing','unexpected','different'} or not all(count(n) for n in v.values()):raise ValueError()
+   out[k]={n:v[n] for n in ['missing','unexpected','different']}
+  clean=out['legacy_policy_link_verified'] and not vendor['mismatches'] and not any(out[k] for k in ['unapproved_local_policy_inputs','unapproved_vendor_policy_inputs','unrecognized_local_anchor_count','missing_paths_still_required']) and not any(sum(out[k].values()) for k in ['derived_export','compatibility_links'])
+  if (out['state']=='current_policy_verified')!=clean:raise ValueError()
+  return out
+ except (KeyError,TypeError,ValueError,AttributeError,OverflowError):return {'available':False,'state':'unavailable'}
+
+def readiness_evidence(value,now):
+ states={'ready','evidence_current','blocked_security_review','waiting_signatures','waiting_resources','retry_budget','retry_cooldown'}
+ try:
+  if not isinstance(value,dict) or value.get('schema')!='daemon.reference-readiness.v1' or value.get('available') is not True or value.get('baseline_accepted') is not False or value.get('state') not in states:raise ValueError()
+  t=value.get('observed_at')
+  if type(t) not in [int,float] or not math.isfinite(t) or not 0<=now-t<=3600:raise ValueError()
+  exact={'attempt_budget_per_24h':3,'retry_cooldown_seconds':7200,'signature_age_limit_seconds':172800,'refresh_after_seconds':79200}
+  if any(type(value.get(k)) is not int or value[k]!=v for k,v in exact.items()) or type(value.get('recent_attempts')) is not int or not 0<=value['recent_attempts']<=3:raise ValueError()
+  return {'available':True,'state':value['state'],'observed_at':t,'recent_attempts':value['recent_attempts'],**exact,'check_interval_seconds':900,'jitter_seconds':120,'baseline_accepted':False}
+ except (KeyError,TypeError,ValueError,AttributeError,OverflowError):return {'available':False,'state':'unavailable'}
+
 def native_integrity_evidence(value, observed, source, now):
     """Forward only bounded aggregate validation, never private paths or tool output."""
     try:
@@ -102,7 +136,7 @@ def native_integrity_evidence(value, observed, source, now):
         assert all(valid_count(n) for n in list(value['categories'].values())+list(value['metadata'].values())) and sum(value['categories'].values())==value['entries']
         rows=value['checks'];assert isinstance(rows,list) and len(rows)==4 and all(isinstance(r,dict) for r in rows) and {r['id'] for r in rows}==checks
         assert all(r['state'] in {'pass','warning','fail','unavailable','not_applicable','observer_required'} and valid_count(r['warning_count']) and (r['state'] not in {'not_applicable','observer_required'} or r['id']=='nginx') for r in rows)
-        return {'available':True,'observed_at':at,'entries':value['entries'],'categories':value['categories'],'metadata':value['metadata'],'checks':[{k:r[k] for k in ['id','state','warning_count']} for r in rows],'baseline_changed':False,'provenance_context':provenance_context_evidence(value.get('provenance_context'),now),'configuration_validation':configuration_evidence(value['configuration_validation'],now) if 'configuration_validation' in value else None}
+        return {'available':True,'observed_at':at,'entries':value['entries'],'categories':value['categories'],'metadata':value['metadata'],'checks':[{k:r[k] for k in ['id','state','warning_count']} for r in rows],'baseline_changed':False,'provenance_context':provenance_context_evidence(value.get('provenance_context'),now),'configuration_validation':configuration_evidence(value['configuration_validation'],now) if 'configuration_validation' in value else None,'trust_policy':trust_evidence(value['trust_policy'],now,__import__('datetime').datetime.fromtimestamp(source,__import__('datetime').timezone.utc).strftime('%Y%m%dT%H%M%SZ')) if 'trust_policy' in value else None}
     except (KeyError,TypeError,ValueError,AssertionError,OverflowError):return {'available':False}
 
 def run_nginx_validation(args):
@@ -129,6 +163,9 @@ def native_integrity_findings(evidence):
     current=value.get('configuration_validation')
     if current is not None and (current.get('available') is not True or current.get('state')!='passed'):
         out.append({'unit':'daemon-integrity-triage.service','kind':'security_finding','reason':'Current configuration validation needs review; baseline unchanged'})
+    trust=value.get('trust_policy')
+    if trust is not None and (trust.get('available') is not True or trust.get('state')!='current_policy_verified'):
+        out.append({'unit':'daemon-integrity-triage.service','kind':'security_finding','reason':'Current public trust policy needs review; original baseline unchanged'})
     if value['metadata']['metadata_unavailable']:
         return out+[{'unit':'daemon-integrity-triage.service','kind':'integrity_evidence','reason':'Some integrity metadata could not be inspected; review remains incomplete'}]
     risks=sum(value['metadata'][key] for key in ['world_writable_regular_files','unowned_privileged_regular_files','unowned_capability_files','unexpected_missing_paths'])
@@ -195,6 +232,11 @@ def integrity_evidence(value, now):
                 path=pathlib.Path('/var/lib/daemon/app-provenance/current.json');s=path.lstat()
                 if not stat.S_ISREG(s.st_mode) or s.st_uid!=0 or s.st_mode&0o022 or s.st_size>65536:raise ValueError()
                 out['application_provenance']=provenance_evidence(json.loads(path.read_text()),now)
+                ready=path.parent/'readiness-current.json'
+                if ready.exists():
+                    st=ready.lstat()
+                    if not stat.S_ISREG(st.st_mode) or st.st_uid!=0 or st.st_mode&0o022 or st.st_size>65536:raise ValueError()
+                    out['application_provenance']['readiness']=readiness_evidence(json.loads(ready.read_text()),now)
             except (OSError,ValueError):out['application_provenance']={'available':False,'apps':[],'baseline_accepted':False}
         return out
     except (KeyError,TypeError,ValueError,OverflowError):

@@ -1,5 +1,13 @@
 # Build & operate
 
+## November 5: Current trust and automatic verification recovery
+
+[Trust and reference recovery](../implementations/monitoring/trust-and-reference/README.md) adds read-only native trust-policy comparison to the existing daily integrity owner, and bounded15-minute readiness checks to the existing publisher verifier. Three sandboxed media producers and actual PhoenixR69.17desktop/mobile views pass. Sonarr766, Radarr760and Prowlarr512present files match fresh official antivirus-checked references;242Prowlarr updater omissions remain visible with separate native-layout attribution. No application restart or application installation, trust mutation or AIDE-baseline acceptance was needed. Original findings remain.
+
+The existing Wazuh models now run with latest result confidence above0.7:13agents configured,12per-host entities initialized, plus the aggregate model. This supersedes earlier dated learning observations; it is not complete endpoint modeling or a compromise verdict. [Current aggregate receipts and capture](../implementations/monitoring/trust-and-reference/verification.json), complete source, exact commands, public-pin template, dependency order and guarded rollback are linked directly. Isolated clean rebuilding/restore, vendor-held fixes and sustained autonomy acceptance remain in progress. Older dated entries below are historical.
+
+
+
 ## November 5: Enterprise behaviour models and complete package assessment
 
 [Native Wazuh anomaly detection](../implementations/wazuh-anomaly/README.md) runs two bounded Random Cut Forest models against exact Enterprise agent IDs. Phoenix R69.16 shows learning/confidence, configured scope versus learned entities, actual feature/result rows, internal review-monitor state and result retention. Thirteen IDs are configured; twelve host entities initialized at the dated receipt, with real confidence still below 50%. This is runtime statistical inference, not an LLM or a compromise verdict. Twenty component/policy tests, native positive-spike preview and ordinary-index permission/readonly denials pass; desktop/mobile and fixture/grant cleanup pass. The earlier hidden-index DLS limitation is explicit; current production source settings contain no hidden indices. Existing Wazuh source history is untouched. Ordinary owned results/rollover history retain 30 days, while confident anomalies remain for review. No core Wazuh service restart was needed.

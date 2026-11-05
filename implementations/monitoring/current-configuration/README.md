@@ -1,5 +1,7 @@
 # Current configuration checks
 
+Current successor: [trust and reference recovery](../trust-and-reference/README.md) retains these checks and historical receipts, adds independently pinned native trust-policy comparison, and fixes the dependency-refresh/daily-verifier scheduling race. The canonical current collector includes that successor; the dated native hashes and acceptance below describe the earlier deployment.
+
 **Deployed 3 November 2026, Phoenix R69.14 / Records E310.** Existing daily integrity jobs now validate current configuration independently of whether AIDE reported a historical difference. The final native runs passed on Plex, Media Ops and Media Download:
 
 | Check | Measured result |

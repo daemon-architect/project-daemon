@@ -43,6 +43,20 @@ function configurationValidation(c){
  return '<details class="configuration-validation"><summary>Current configuration · '+(ok?'Checks passed':'Review required')+' · '+(Number.isFinite(c.observed_at)?esc(clock(c.observed_at)):'Observation unavailable')+'</summary><div class="table-scroll"><table><thead><tr><th>Check</th><th>Observed result</th><th>Status</th></tr></thead><tbody>'+lines+'</tbody></table></div><p>The existing daily integrity job owns these checks. Boot markers record native boot metadata; application and restore checks remain separate. Current conformance does not approve historical changes or accept an integrity baseline.</p></details>';
 }
 
+
+function trustPolicy(v){
+ if(!v)return '';
+ if(v.available!==true)return '<p class="trust-policy-summary">Current trust-policy check unavailable; original integrity review remains open.</p>';
+ const n=(v.derived_export?.missing||0)+(v.derived_export?.unexpected||0)+(v.derived_export?.different||0)+(v.compatibility_links?.missing||0)+(v.compatibility_links?.unexpected||0)+(v.compatibility_links?.different||0);
+ return '<details class="trust-policy-summary"><summary>Public trust policy · '+esc(v.state==='current_policy_verified'?'Verified current exports':'Review required')+'</summary><p>'+esc(v.derived_certificates)+' derived certificates; '+esc(v.vendor_sources?.checked)+' vendor files checked against installed RPM metadata; '+esc(n)+' export/link discrepancies. '+esc(clock(v.observed_at))+'</p><p>'+esc(v.missing_historical_trust_paths)+' historical missing paths: '+esc(v.missing_paths_still_required)+' required by current policy, '+esc(v.missing_paths_outside_current_policy)+' outside current policy. Local anchors: '+esc(v.local_anchor_count)+' present, '+esc(v.unrecognized_local_anchor_count)+' unrecognized.</p><p>Native extraction runs in a temporary directory. System trust and AIDE baseline stay unchanged; current-policy consistency does not approve historical removals.</p></details>';
+}
+function referenceReadiness(v){
+ if(!v)return '';
+ if(v.available!==true)return '<p class="reference-readiness-summary">Verification retry status unavailable or older than one hour; no successful retry inferred.</p>';
+ const labels={ready:'Verification permitted; completion requires its result',evidence_current:'Evidence current; redundant verification skipped',blocked_security_review:'Security review required; retry blocked',waiting_signatures:'Waiting for current antivirus definitions',waiting_resources:'Waiting for memory or working space',retry_budget:'Daily retry budget reached',retry_cooldown:'Waiting for retry cooldown'};
+ return '<p class="reference-readiness-summary"><strong>'+esc(labels[v.state]||'Review required')+'</strong> · '+esc(clock(v.observed_at))+'<br>Readiness checked every 15 minutes with up to 2 minutes jitter; at most 3 verification starts per 24 hours and 2 hours between retries. '+esc(v.recent_attempts)+' starts recorded in the last 24 hours. Completed evidence refreshes after 22 hours.</p>';
+}
+
 function nativeIntegrityValidation(v){
  if(v?.available!==true)return '<p>Native integrity validation is unavailable; no clean result is inferred.</p>';
  const c=v.categories,m=v.metadata,checks=Array.isArray(v.checks)?v.checks:[];
@@ -50,7 +64,7 @@ function nativeIntegrityValidation(v){
  if(!c||!m||!fields.every(k=>Number.isInteger(c[k])&&c[k]>=0))return '<p>Native integrity validation is incomplete; review the collector.</p>';
  const labels={selinux:'SELinux',nginx:'nginx configuration',accounts:'Account databases',groups:'Group database'},states={pass:'Passed',warning:'Warning',fail:'Failed',unavailable:'Unavailable',not_applicable:'Not installed',observer_required:'Awaiting management check'};
  const lines=checks.map(r=>'<li>'+esc(labels[r.id]||'Unknown check')+': '+esc(states[r.state]||'Unknown')+(r.id==='accounts'&&r.state==='warning'?' · '+esc(r.warning_count)+' missing-home warning(s)':'')+(r.observed_at?' · '+esc(clock(r.observed_at)):'')+'</li>').join('');
- return configurationValidation(v.configuration_validation)+provenanceContext(v.provenance_context)+'<div class="integrity-validation-summary"><p><strong>Current native checks</strong> · '+esc(clock(v.observed_at))+'</p><ul>'+lines+'</ul><p><strong>File evidence:</strong> '+esc(c.package_matches)+' match the installed RPM database; '+esc(c.package_configuration_differences)+' configuration differences; '+esc(c.generated_policy_differences+c.generated_conversion_cache_differences)+' differences at generated policy/cache paths; '+esc(c.other_package_differences)+' other package-content differences.</p><p><strong>Permissions:</strong> '+esc(m.world_writable_regular_files)+' world-writable regular files; '+esc(m.unowned_privileged_regular_files)+' files without a unique RPM owner with privileged modes; '+esc(m.unowned_capability_files)+' files without a unique RPM owner with capabilities.</p><p><strong>Without a unique RPM owner:</strong> '+esc(c.unowned_present)+' present paths and '+esc(c.unowned_missing)+' missing paths. No files were removed by this check.</p><p>Baseline unchanged. Configuration checks and generated-file labels do not establish change authorization, third-party code origin or a malware-free system.</p></div>';
+ return trustPolicy(v.trust_policy)+configurationValidation(v.configuration_validation)+provenanceContext(v.provenance_context)+'<div class="integrity-validation-summary"><p><strong>Current native checks</strong> · '+esc(clock(v.observed_at))+'</p><ul>'+lines+'</ul><p><strong>File evidence:</strong> '+esc(c.package_matches)+' match the installed RPM database; '+esc(c.package_configuration_differences)+' configuration differences; '+esc(c.generated_policy_differences+c.generated_conversion_cache_differences)+' differences at generated policy/cache paths; '+esc(c.other_package_differences)+' other package-content differences.</p><p><strong>Permissions:</strong> '+esc(m.world_writable_regular_files)+' world-writable regular files; '+esc(m.unowned_privileged_regular_files)+' files without a unique RPM owner with privileged modes; '+esc(m.unowned_capability_files)+' files without a unique RPM owner with capabilities.</p><p><strong>Without a unique RPM owner:</strong> '+esc(c.unowned_present)+' present paths and '+esc(c.unowned_missing)+' missing paths. No files were removed by this check.</p><p>Baseline unchanged. Configuration checks and generated-file labels do not establish change authorization, third-party code origin or a malware-free system.</p></div>';
 }
 
 
@@ -62,7 +76,7 @@ function applicationProvenance(p){
   const c=r.counts||{},version=Array.isArray(r.version_components)?r.version_components.join('.'):'';
   return '<li><strong>'+esc(r.app)+' '+esc(version)+'</strong> · '+esc(c.matches)+' matching files; '+esc(c.different)+' different, '+esc(c.missing)+' missing, '+esc(c.unreadable)+' unreadable and '+esc(c.unexpected)+' additional files. '+esc(r.aide_paths_matching_reference)+' AIDE paths match the reference. · '+esc(clock(r.observed_at))+'</li>';
  }).join('');
- return '<div class="application-provenance-summary"><p><strong>Publisher bundle verification</strong> · '+(p.available===true?'Current results':'Incomplete or unavailable evidence')+'</p><ul>'+lines+'</ul><p>Comparisons require the publisher SHA-256 and a completed antivirus scan. An unavailable result is not a clean scan. This auditor never installs or runs downloaded code. Matches establish bytes against that publisher reference; they do not authorize historical changes or prove a malware-free system. AIDE baselines remain unchanged.</p></div>';
+ return referenceReadiness(p.readiness)+'<div class="application-provenance-summary"><p><strong>Publisher bundle verification</strong> · '+(p.available===true?'Current results':'Incomplete or unavailable evidence')+'</p><ul>'+lines+'</ul><p>Comparisons require the publisher SHA-256 and a completed antivirus scan. An unavailable result is not a clean scan. This auditor never installs or runs downloaded code. Matches establish bytes against that publisher reference; they do not authorize historical changes or prove a malware-free system. AIDE baselines remain unchanged.</p></div>';
 }
 
 function autonomyPanel(a={}){
@@ -1395,7 +1409,7 @@ function command(){return commandWithoutUpdateSummary();}
 
 const queueStatuses={open:'Backlog',next:'Next',in_progress:'In progress',deferred:'Deferred',completed:'Completed',cancelled:'Cancelled'};
 let queueFilter='active',queuePage=0;
-const PHOENIX_UI_VERSION='R69.16';
+const PHOENIX_UI_VERSION='R69.17';
 function phoenixReleaseLine(snapshot){
  let text='<p class="count">Phoenix Version '+esc(PHOENIX_UI_VERSION);
  if(snapshot&&typeof snapshot.version==='string'){

@@ -1,5 +1,7 @@
 # Publisher-file verification in Phoenix
 
+Current successor: [trust and reference recovery](../trust-and-reference/README.md) retains these checks and historical receipts, adds independently pinned native trust-policy comparison, and fixes the dependency-refresh/daily-verifier scheduling race. The canonical current collector includes that successor; the dated native hashes and acceptance below describe the earlier deployment.
+
 AIDE reported many application paths without RPM ownership. That did not tell the operator whether a file belonged to the actual installed publisher release. This component compares the three native media applications with their exact official release archives, without installing the archive contents or running their code. Phoenix R69.7 exposes the dated per-application results through the existing integrity evidence path.
 
 [Source and hashes](source-index.json) · [Exact deployment, operation and rollback](RUNBOOK.md) · [Dated native/UI acceptance](acceptance.json) · [Existing integrity evidence](../integrity-validation/README.md) · [Existing collector supervision](../collector-autonomy/README.md)

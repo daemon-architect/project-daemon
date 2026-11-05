@@ -1,5 +1,7 @@
 # Version-matched Phoenix source
 
+CurrentR69.17includes [trust and reference recovery](../monitoring/trust-and-reference/README.md). The same guarded frontend transformation updates this normalized payload; complete current collector/native producer, public-pin template, exact dependency/deployment/rollback and dated existing-owner acceptance are supplied directly. Isolated full reconstruction remains an independent unfinished gate.
+
 Current R69.16 includes [native anomaly evidence](../wazuh-anomaly/README.md) in existing frontend bundles. The component supplies indexer models/principals, minute observer, retention, fixed-health-response integration, version-guarded UI bundler, units, exact operations/rollback and actual live acceptance. Existing Wazuh/transport bootstrap and isolated fresh-environment acceptance remain separate.
 
 Current R69.15 wireless scan/API/UI source is included in the payload. The [wireless component](../wireless-assessment/README.md) supplies the root observer, catalog/worker, site-setting schemas, units, exact deployment/rollback and native acceptance. Complete operational authority is still a separate acceptance gate.

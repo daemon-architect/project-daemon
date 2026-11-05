@@ -1,0 +1,36 @@
+{
+  "schema": "daemon.component-source.v1",
+  "files": {
+    "test_forwarding.py": "85014d1965a38d459079a2c6c2f2be778e29602a92278d7250f78da90cd22912",
+    "README.md": "344c711b4489243d3f223099e8850fc3d93fb71adc9cb0719e7cdb382ffe685a",
+    "test_trust_policy.py": "c632b4ad06e634e1f5e546808c42c1301be59c27c94ae4779fbb62bfdd4e621a",
+    "install_controller.py": "b70c64e3da7b64611be7c5cfff4064fbb5d20dd07fe61e386113cf64e56d2866",
+    "RUNBOOK.md": "459d9f9dab3c80b25ebebde27f12c3b061bed02531ae4ee502fd33d64de8ec32",
+    "integrity_triage.py": "0f8a9fd6167f0a499338431fe6318a1b0087c8d9b36783038d6154e6d01c1c8a",
+    "public-trust-pins.example.json": "faebead3d0d5e879ce3eb3645526d5ab3953b6157ae3ad02abf14f2a2d6871f8",
+    "test_source_manifest.py": "0d7a1e8ffe819a3f5e96a331418b59db0e096ee5e777eea16e6d731ff72104c3",
+    "verification.json": "95a1fd639cfd61cca5388a608c701849dd87a688eaa91932e875a77fb7b2c7ef",
+    "trust_policy.py": "90e2b173b1833b7ffc4e867723cbf2138b413e13c27194bff8a4c8be8025c06e",
+    "provenance_ready.py": "992c6a4e3b3f3be82c32593055d914a4317cb74ae836cb20e97f8bb4814b800b",
+    "install.py": "995558f120169d2ecc0af477b72a9259ec61eac651a92fc2852c7de28cd803c4",
+    "test_provenance_ready.py": "914027625ff1c8f965ba7025443b1f8c7397ab98e3c1aea88e971b0741c7cd21",
+    "forwarding.py": "572e73b1c5f04a2d28db8c74a690f745353ac6549f98b7adda10e035fecd3fe0",
+    "automation_probe.py": "8b050f2c000875f391f58efe7e44677b460bac0ca13bd69b134f5cc29d0154e5",
+    "patch.py": "9af452e9b829b9a1ef3e14282928a59988ee76862f44ae29a4ce51eccc65fb72",
+    "screenshots/trust-policy-desktop.png": "761afcb5d2b00a4f6cd2445e6d5531193e564b7d0bcb0932e67523622bfa61d0",
+    "units/40-dependency-recovery.service.conf": "fe183e6a0d789d90f3f5903922f22c2a8c314dba907502ccd72d8f16ce9c4b32",
+    "units/40-dependency-recovery.timer.conf": "efe2bb3ad2662422ca3c1fab177d0ac951c147c29635994f8b4c60e19fe7a024"
+  },
+  "runtime": {
+    "probe": "8b050f2c000875f391f58efe7e44677b460bac0ca13bd69b134f5cc29d0154e5",
+    "triage": "0f8a9fd6167f0a499338431fe6318a1b0087c8d9b36783038d6154e6d01c1c8a",
+    "reference_worker": "a2b4920fc2376b2fee3f2c829c351e706ed4bf8a00ff0147cb4dd4058465fd82",
+    "controller_assets": {
+      "/usr/local/lib/daemon/automation_probe.py": "8b050f2c000875f391f58efe7e44677b460bac0ca13bd69b134f5cc29d0154e5",
+      "/opt/daemon/phoenix-next/web/command.js": "3b7d92e04c675403646b86b2c17ff14a09f17980c40abd4053f4c0b905e3a0b7",
+      "/opt/daemon/phoenix-next/web/index.html": "aca886f83d06a8932de8bde201d68a522384ade628676c753dee42634b68fc63"
+    }
+  },
+  "platform": "Media Rocky Linux10.2/Python3.12; controller Debian13/Python3.13; existing native owners and protected site inputs required.",
+  "isolated_clean_rebuild_accepted": false
+}

@@ -1,0 +1,240 @@
+{
+  "schema": "daemon.trust-reference-acceptance.v1",
+  "date": "2026-11-05",
+  "scope": "Dated existing-owner deployment; isolated clean reconstruction and overall autonomy remain in progress",
+  "record_id": "E329",
+  "ui_version": "R69.17",
+  "component_tests": 46,
+  "hosts": {
+    "PLEX-01": {
+      "native_result": "success",
+      "native_exit": "0",
+      "timer_enabled": true,
+      "original_aide_entries": 2884,
+      "original_aide_findings_retained": true,
+      "configuration_state": "passed",
+      "trust": {
+        "available": true,
+        "state": "current_policy_verified",
+        "derived_certificates": 118,
+        "local_anchor_count": 0,
+        "unrecognized_local_anchor_count": 0,
+        "derived_export": {
+          "missing": 0,
+          "unexpected": 0,
+          "different": 0
+        },
+        "compatibility_links": {
+          "missing": 0,
+          "unexpected": 0,
+          "different": 0
+        },
+        "missing_historical_trust_paths": 175,
+        "missing_paths_still_required": 0,
+        "missing_paths_outside_current_policy": 175,
+        "baseline_unchanged": true,
+        "system_trust_changed": false
+      },
+      "historical_context": {
+        "certificate_retirement": "signed_package_retirement",
+        "publisher_layout": "not_applicable"
+      }
+    },
+    "MEDIA-OPS-01": {
+      "native_result": "success",
+      "native_exit": "0",
+      "timer_enabled": true,
+      "original_aide_entries": 8622,
+      "original_aide_findings_retained": true,
+      "configuration_state": "passed",
+      "trust": {
+        "available": true,
+        "state": "current_policy_verified",
+        "derived_certificates": 119,
+        "local_anchor_count": 1,
+        "unrecognized_local_anchor_count": 0,
+        "derived_export": {
+          "missing": 0,
+          "unexpected": 0,
+          "different": 0
+        },
+        "compatibility_links": {
+          "missing": 0,
+          "unexpected": 0,
+          "different": 0
+        },
+        "missing_historical_trust_paths": 175,
+        "missing_paths_still_required": 0,
+        "missing_paths_outside_current_policy": 175,
+        "baseline_unchanged": true,
+        "system_trust_changed": false
+      },
+      "historical_context": {
+        "certificate_retirement": "signed_package_retirement",
+        "publisher_layout": "native_update_layout_consistent"
+      }
+    },
+    "MEDIA-DOWNLOAD-01": {
+      "native_result": "success",
+      "native_exit": "0",
+      "timer_enabled": true,
+      "original_aide_entries": 5266,
+      "original_aide_findings_retained": true,
+      "configuration_state": "passed",
+      "trust": {
+        "available": true,
+        "state": "current_policy_verified",
+        "derived_certificates": 118,
+        "local_anchor_count": 0,
+        "unrecognized_local_anchor_count": 0,
+        "derived_export": {
+          "missing": 0,
+          "unexpected": 0,
+          "different": 0
+        },
+        "compatibility_links": {
+          "missing": 0,
+          "unexpected": 0,
+          "different": 0
+        },
+        "missing_historical_trust_paths": 175,
+        "missing_paths_still_required": 0,
+        "missing_paths_outside_current_policy": 175,
+        "baseline_unchanged": true,
+        "system_trust_changed": false
+      },
+      "historical_context": {
+        "certificate_retirement": "signed_package_retirement",
+        "publisher_layout": "not_applicable"
+      }
+    }
+  },
+  "reference_apps": [
+    {
+      "app": "Sonarr",
+      "observed_at": 1793877616.9522672,
+      "state": "matches_reference",
+      "counts": {
+        "matches": 766,
+        "different": 0,
+        "missing": 0,
+        "unreadable": 0,
+        "unexpected": 0
+      },
+      "reference_antivirus_passed": true,
+      "signature_age_seconds": 17377.163672,
+      "reason": null
+    },
+    {
+      "app": "Radarr",
+      "observed_at": 1793877719.9549522,
+      "state": "matches_reference",
+      "counts": {
+        "matches": 760,
+        "different": 0,
+        "missing": 0,
+        "unreadable": 0,
+        "unexpected": 0
+      },
+      "reference_antivirus_passed": true,
+      "signature_age_seconds": 17633.76863,
+      "reason": null
+    },
+    {
+      "app": "Prowlarr",
+      "observed_at": 1793877816.6452196,
+      "state": "review_required",
+      "counts": {
+        "matches": 512,
+        "different": 0,
+        "missing": 242,
+        "unreadable": 0,
+        "unexpected": 0
+      },
+      "reference_antivirus_passed": true,
+      "signature_age_seconds": 17736.769563,
+      "reason": null
+    }
+  ],
+  "healthy_skip": {
+    "guard_exit": 1,
+    "decision": "evidence_current",
+    "attempt_history_unchanged": true,
+    "worker_start_unchanged": true,
+    "recent_attempts": 1,
+    "calendar_retained": true
+  },
+  "application_pids_unchanged_on_deployment": true,
+  "public_ca_reference_independently_checked": true,
+  "wazuh_current_models": [
+    {
+      "state": "running",
+      "initialized_models": 12,
+      "latest_confidence": 0.78533590916341
+    },
+    {
+      "state": "running",
+      "initialized_models": 1,
+      "latest_confidence": 0.78533590916341
+    }
+  ],
+  "ui": [
+    {
+      "width": 1440,
+      "version_R69_17": true,
+      "trust_panels": 3,
+      "all_trust_verified": true,
+      "readiness_panels": 1,
+      "readiness_current": true,
+      "cadence_visible": true,
+      "baseline_limit_visible": true,
+      "js_errors": [],
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "version_R69_17": true,
+      "trust_panels": 3,
+      "all_trust_verified": true,
+      "readiness_panels": 1,
+      "readiness_current": true,
+      "cadence_visible": true,
+      "baseline_limit_visible": true,
+      "js_errors": [],
+      "overflow": false
+    }
+  ],
+  "new_daemons_or_timers": 0,
+  "application_vm_restarts": 0,
+  "system_trust_mutations": 0,
+  "whole_environment_rebuild_accepted": false,
+  "installer_default_mode": {
+    "PLEX-01": {
+      "trust_check_exit": 0,
+      "trust_no_change": {
+        "already_installed": true,
+        "changed": false
+      }
+    },
+    "MEDIA-OPS-01": {
+      "trust_check_exit": 0,
+      "trust_no_change": {
+        "already_installed": true,
+        "changed": false
+      },
+      "reference_check_exit": 0,
+      "reference_no_change": {
+        "already_installed": true,
+        "changed": false
+      }
+    },
+    "MEDIA-DOWNLOAD-01": {
+      "trust_check_exit": 0,
+      "trust_no_change": {
+        "already_installed": true,
+        "changed": false
+      }
+    }
+  },
+  "full_repository_tests_passed": 684
+}

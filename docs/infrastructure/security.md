@@ -1,5 +1,7 @@
 # Security services — collection, analysis and assurance
 
+Current November5 follow-up: [trust-policy evidence and bounded automatic reference recovery](../../implementations/monitoring/trust-and-reference/README.md), with complete native source, exact install/operations/rollback, public-pin schema, dependency order and actual PhoenixR69.17desktop/mobile acceptance. Native Wazuh confidence is now above0.7;12per-host entities are initialized for13configured agents. Original integrity findings and remaining vendor/rebuild/observation gates remain explicit; earlier entries retain their dated context.
+
 Current November 5 follow-up: [native Enterprise Wazuh behaviour models](../../implementations/wazuh-anomaly/README.md), Phoenix R69.16 read-only model evidence and [complete 13-host package coverage](../../implementations/enterprise-package-coverage/README.md). Exact component source, versions, schemas, commands, units, acceptance, permission/training limits and rollback are linked directly. Models remain learning and isolated full-environment acceptance remains in progress.
 
 Current November 4 follow-up: [Wi-Fi identity and operator scan assessment](../../implementations/wireless-assessment/README.md), Phoenix R69.15, and [scoped critical fixes / vendor-held NAS mitigation](../../implementations/maintenance/critical-remediation-20261104/README.md) supersede older dated snapshots for these components. Actual source, prerequisites, commands, tests, failure limits and rollback are linked directly. Full-environment acceptance remains in progress.
