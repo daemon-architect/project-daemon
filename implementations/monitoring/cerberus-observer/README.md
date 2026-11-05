@@ -1,5 +1,8 @@
 # Cerberus restricted observation receiver
 
+Current November 4 extension: the receiver now requires the [bounded Wi-Fi reader and explicit interface setting](../../wireless-assessment/README.md). Install that dependency before placing this rendered receiver. The older source/transport receipt remains dated historical evidence. The new extension was accepted through the existing forced minute path; it adds no listener, route, DHCP or firewall change. Missing Wi-Fi metadata is reported separately.
+
+
 ## Bounded native execution — November 4
 
 The installed receiver now uses the actual [bounded command helper](observed_command.php), embedded byte-for-byte in the [PHP template](daemon-phoenix-observe.php.in). Each fixed native command has a three-second deadline, a one-second termination grace and a 196608-byte stdout limit. One monotonic fifteen-second command budget covers the observation; an expired budget starts no further commands. Native `/bin/timeout` owns the command process group. Stderr remains discarded. Client-supplied SSH commands still cannot select a command, target or parameter.

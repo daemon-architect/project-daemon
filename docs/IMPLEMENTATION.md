@@ -1,5 +1,13 @@
 # Build & operate
 
+## November 4: critical fixes and Wi-Fi scan assessment
+
+[Wi-Fi identity and scan assessment](../implementations/wireless-assessment/README.md) adds current Cerberus DHCP/ARP/reservation/DNS evidence, bounded 90-day address history, exact-scope subnet discovery and saved operator reviews. The actual run checked 254 addresses and received 13 host responses; the contemporary inventory contained 19 known address records. Desktop/mobile views, current-versus-execution-time evidence, persistence, refresh stability and unauthenticated denial pass. Firmware/IPv6/radio/payload coverage is explicitly absent rather than guessed. Phoenix is R69.15; complete source, guarded API, units, installer/rollback, tests and a visibly redacted genuine screenshot are included.
+
+[Scoped Enterprise critical remediation](../implementations/maintenance/critical-remediation-20261104/README.md) records eight signed APT fixes, four fixed Rocky guest kernels activated and accepted, seven unused compiler packages and eight obsolete boot images retired. Both TrueNAS systems have independently accepted temporary IPv4-options mitigation while their supported vendor kernel release remains unavailable. Postboot NAS persistence is configured but not reboot-tested. Wazuh's dated index check is green/zero unassigned shards, and critical records fell from 184 to 116 after inventory refresh; remaining records are not declared fixed. No protected management path, authentication policy or automatic edge-update policy changed.
+
+This accepts the scoped deployed feature and publishes its reconstruction inputs; full isolated environment reconstruction/restore, remaining vendor-held/exposure work and the original sustained-observation/final-audit gates remain in progress. Older entries below are dated history, not current assertions where superseded here.
+
 ## November 4: non-unit policy, MON protection and consumer reconstruction
 
 [Media host policy/source and process-mapping acceptance](../implementations/monitoring/media-host-policy/README.md) add eleven exact policy files shared across the three media roles. Thirty native files match source bytes and three ClamAV configurations match the published active directives; audit/SELinux/module policy and five selected certificate chains pass. Original integrity findings/baselines remain; historical non-unit authorization and older missing artifact evidence remain unfinished.

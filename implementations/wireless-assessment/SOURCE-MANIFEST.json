@@ -1,0 +1,20 @@
+{
+  "schema": "daemon.component-source.v1",
+  "files": {
+    "wifi-device-evidence.png": "4322d183227ef2615f9bc7cc9288802a681842f85a2fd739faaf3dfccfaa4e39",
+    "wireless.py": "d9aa75d61aa63b70085879041b72f5dad45da393f36c67e25c9202b23fd8bc39",
+    "core.py": "33287ff4726407537f0f8003304d62f2323c5b6ac5a8e1fb2cecaccf9a7382b6",
+    "install.py": "93ca9441536853162df5968f4de3d93b6c91890eb6583bcd5198c46d8e0cbf17",
+    "README.md": "7b8235245e7a75947a4f4c68dd01794a180707a5010bf8028bd5784cfca1ed36",
+    "worker.py": "7948eb9483bb8d0f4a8e974109da22df0b9580b3778b2011e97d326ce1742194",
+    "settings.example.json": "8272e071a03260385a91ed6b73be749e2807e88a83e01f9fd6cbc1146940123f",
+    "test_wireless.py": "d217db91ad82a8e86245eb9852325d9669b6f4517a31a073a5387ed1a58a52fd",
+    "scope.example.json": "cacba4df428d7c323936ea158c4fb242e911f98b8fd9affc547361457a5f3d9d",
+    "catalog_worker.py": "0e8f1e1c46934f93ca58098b7ad961ad8398b1cd16f470fd3e7da19716876a00",
+    "rollback.py": "240d994d5011e5068317c542eda3d5f32380137710df1c3444b3dbc77a47b288",
+    "tools_api.py": "4d8772d2389b9803f8c9a784584380d57d1718bdc7bee866fa6e2fa158df01ff",
+    "index.html": "9b96aa1843ec8be285e56d0cb8786549fb9e35089edfeb0d3803ed4700faa14c",
+    "verification.json": "5c8268a06e144a4f62e31260609366a299d14b13f7738e48fec1a2541470c24b",
+    "wifi_observer.php": "3d0fee0cae197bf3dcf4845cce1bd1834728eeccf43388e5669db610b46d58a3"
+  }
+}

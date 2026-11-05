@@ -1,0 +1,25 @@
+{
+  "schema": "daemon.critical-remediation-acceptance.v1",
+  "observed_date": "2026-11-04",
+  "apt_fixed_hosts": 8,
+  "apt_version": "3.0.4",
+  "apt_package_upgrades": 25,
+  "rocky_kernel_activated_hosts": 4,
+  "fixed_kernels": [
+    "6.12.0-211.72.1.el10_2.x86_64",
+    "5.14.0-687.64.1.el9_8.x86_64"
+  ],
+  "kernel_package_changes": 24,
+  "unused_go_packages_removed": 7,
+  "obsolete_debian_kernel_images_removed": 8,
+  "nas_mitigated_vendor_patch_pending": 2,
+  "nas_installed": "25.10.7",
+  "nas_vendor_fix_not_offered": "25.10.8",
+  "nas_independent_management_storage_pools_accepted": true,
+  "nas_options_drop_counter_accepted": true,
+  "nas_postinit_idempotent_isolated_test": true,
+  "nas_actual_postboot_execution_tested": false,
+  "all_critical_remediated": false,
+  "whole_environment_restore_accepted": false,
+  "original_findings_retained": true
+}

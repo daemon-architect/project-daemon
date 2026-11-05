@@ -1,0 +1,16 @@
+{
+  "schema": "daemon.component-source.v1",
+  "files": {
+    "nas_ipv4_mitigation.py": "a7dc8b4d1809d7de2e50b312a7f93ed5adf344bfbf2e19973f440e31a888c9d7",
+    "retire_unused_go.py": "d62bdae3f63bbf611bed2c50da91fe49cfe76e70be2e89f7afdbb50c4287ea8e",
+    "runtime_probe.py": "d8a0fcdb94032628980e1f031aec1ce6c35ecab961497168bac003491926b2b3",
+    "test_guards.py": "609263403b2290cc5bd9b1a4fc66a16adcbd026d5da6bb429f0ea4d3d569841d",
+    "README.md": "7d8fea1c5b0baf39fc98d45b97b953724217cd260c121e09e538d2395e9f6a0d",
+    "accept_runtime.py": "86664717ed4df795bb92514e47c06be38b90cc6ab97ba18b66f8bdd31b821ea1",
+    "guarded_update.py": "e83bd31abfad819556469338b1e9c279e42f6b34b9862697fa4bcb8e3fc9fafc",
+    "media_quiesce.py": "9ca10dac5aa7d750ad3b3448f2845cee45c825305d47874ebe1c7f21439d8bfd",
+    "retire_old_debian_kernels.py": "cd911b5224af17b93fe5abbf7485b95886ccb13a2a0b2be9650ad7fdacc23c78",
+    "verification.json": "5fbb0bc4e946e9bcb8c96964092d17d7adc15468d496fe765a6fcfd6705ce7fb",
+    "activate_kernel.py": "eb9e87b2868a0cc908412798f6aab3d34442015dbf362b6c3ed7897905d183ee"
+  }
+}

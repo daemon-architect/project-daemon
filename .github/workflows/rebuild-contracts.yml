@@ -69,3 +69,7 @@ jobs:
         run: python3 -B -m unittest discover -s implementations/monitoring/media-host-policy -p 'test_*.py' -v
       - name: Test MON consumer reconstruction and guarded identity
         run: python3 -B -m unittest discover -s implementations/monitoring/mon-consumer -p 'test_*.py' -v
+      - name: Test wireless identity and scan assessment
+        run: python3 -B -m unittest discover -s implementations/wireless-assessment -p 'test_*.py' -v
+      - name: Test scoped critical transaction boundaries
+        run: python3 -B -m unittest discover -s implementations/maintenance/critical-remediation-20261104 -p 'test_*.py' -v

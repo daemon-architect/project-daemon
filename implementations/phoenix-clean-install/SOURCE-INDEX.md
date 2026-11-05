@@ -1,5 +1,7 @@
 # Version-matched Phoenix source
 
+Current R69.15 wireless scan/API/UI source is included in the payload. The [wireless component](../wireless-assessment/README.md) supplies the root observer, catalog/worker, site-setting schemas, units, exact deployment/rollback and native acceptance. Complete operational authority is still a separate acceptance gate.
+
 Primary interface: R69.14. API/provider source revisions are identified by Git and exact provenance. Worker files are recovered deployed implementations; copying a worker does not configure its external providers or enable its schedule. Runtime state, identities, private configuration, databases and keys are supplied separately.
 
 | Source | Purpose |

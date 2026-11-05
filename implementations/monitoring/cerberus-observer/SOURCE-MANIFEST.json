@@ -1,10 +1,10 @@
 {
   "schema": "daemon.cerberus-observer-source.v1",
-  "template_sha256": "e39ed615df4e87dd81fbe6be716c47d1aae4efd0f411ede3a5ce7d7a371a1ee6",
+  "template_sha256": "ce9faada3e035fffb625308141f2dbf9089af6bf205ca4042b4a7d9ef4adc675",
   "files": {
-    "README.md": "4e546e8c5e936c3538dcb799eed1dc21b31f8740183ae81d527ce0d2b562d854",
+    "README.md": "9aa3d04087c441299b3ac7fe2f9f4d83a2d5eb794e509f26a0bd80a1363f91cd",
     "authorized-key.example": "a955874546d23bc3b2ce43d1a83965ecd1d5860becf40880418b980f8a827685",
-    "daemon-phoenix-observe.php.in": "e39ed615df4e87dd81fbe6be716c47d1aae4efd0f411ede3a5ce7d7a371a1ee6",
+    "daemon-phoenix-observe.php.in": "ce9faada3e035fffb625308141f2dbf9089af6bf205ca4042b4a7d9ef4adc675",
     "fixture_cases.php": "67b3f89d86bf17babd932c183d762122b0b7afeaed3ee9f419332e63408fb049",
     "install_bounded.py": "7f5d264e44acbb8622fbd77ac6bc9b490d8c7508a2053a0527e9ad80266d0de4",
     "native_acceptance.py": "3c4a9fa20bc414377a3b23b289776f5c282d4c13731a2feffb828edafae9ea1e",

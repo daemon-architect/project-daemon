@@ -1004,7 +1004,7 @@ function environmentViewWithoutUpdates(){
 
 const navigationGroups=[
  {label:'Explore',items:[['command','Overview'],['topology','Network atlas'],['system-inventory','Systems'],['services','Services'],['availability','Availability']]},
- {label:'Investigate',items:[['security-coverage','Security coverage'],['investigations','Events & investigations'],['/soc/','Security Onion'],['/tools/','Network scans']]},
+ {label:'Investigate',items:[['security-coverage','Security coverage'],['investigations','Events & investigations'],['/soc/','Security Onion'],['/tools/','Network scans'],['/tools/?network=wifi','Wi-Fi devices']]},
  {label:'Operate',items:[['updates','Updates'],['operate','Environment controls'],['operations','Jobs & recovery'],['/range-exercises/','Range exercises']]},
  {label:'Media',items:[['plex','Plex'],['livetv','Live TV']]},
  {label:'Records',items:[['workqueue','Work queue'],['records','Changes & documentation'],['git-records','Git']]}
@@ -1372,7 +1372,7 @@ function command(){return commandWithoutUpdateSummary();}
 
 const queueStatuses={open:'Backlog',next:'Next',in_progress:'In progress',deferred:'Deferred',completed:'Completed',cancelled:'Cancelled'};
 let queueFilter='active',queuePage=0;
-const PHOENIX_UI_VERSION='R69.14';
+const PHOENIX_UI_VERSION='R69.15';
 function phoenixReleaseLine(snapshot){
  let text='<p class="count">Phoenix Version '+esc(PHOENIX_UI_VERSION);
  if(snapshot&&typeof snapshot.version==='string'){
