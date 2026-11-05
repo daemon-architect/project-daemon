@@ -1,0 +1,549 @@
+{
+  "schema": "daemon.current-clean-build-acceptance.v1",
+  "date": "2026-11-05",
+  "source_commit": "d18320d72d539620a011f0f577189a5b811597bb",
+  "archive_sha256": "44c04bc7439a80927e0e8362877ca0586dd5c890954403037a2a7d0af64aaba8",
+  "ui_version": "R69.18",
+  "resources": {
+    "vcpus": 2,
+    "memory_mib": 3072,
+    "disk_gib": 16,
+    "network_interfaces": 0,
+    "onboot": false
+  },
+  "platform": {
+    "os": {
+      "VERSION_ID": "13",
+      "VERSION_CODENAME": "trixie",
+      "ID": "debian"
+    },
+    "python_version": "3.13.5",
+    "kernel": "6.12.113+deb13-cloud-amd64",
+    "architecture": "x86_64",
+    "boot_interfaces": [
+      "lo"
+    ],
+    "packages": [
+      {
+        "name": "nftables",
+        "version": "1.1.3-1"
+      },
+      {
+        "name": "python3",
+        "version": "3.13.5-1"
+      },
+      {
+        "name": "python3-aiohttp",
+        "version": "3.11.16-1+deb13u1"
+      },
+      {
+        "name": "qemu-guest-agent",
+        "version": "1:10.0.13+ds-0+deb13u1"
+      },
+      {
+        "name": "systemd",
+        "version": "257.13-1~deb13u1"
+      }
+    ],
+    "frontend_sha256": {
+      "command.js": "c787ab4287ecfce9265deefa05e0e716ae776d61d99706c7e60edcafb39c763d",
+      "index.html": "d6bd7c8535fa2328774e571da4fa3f6745a567491385d3368f9255e551ab5e56"
+    }
+  },
+  "filesystem_and_guard": {
+    "root_filesystem": "ext4",
+    "root_total_bytes": 16694517760,
+    "root_free_bytes": 15320731648,
+    "logical_cpus": 2,
+    "memory_total_kib": 3050672,
+    "guard_sources_match_published": true,
+    "guard_timer_active": true
+  },
+  "factory_steps": {
+    "metrics-service": 0,
+    "watchdog": 0,
+    "observer": 0,
+    "inventory": 0,
+    "watchdog-run": 0,
+    "access-syntax": 0,
+    "services": 0,
+    "guardian-run": 0,
+    "metrics": 0,
+    "observer-run": 0,
+    "guardian": 0,
+    "base": 0,
+    "brokers": 0,
+    "model": 0
+  },
+  "base_contracts": [
+    {
+      "name": "Trusted TLS and anonymous session contract",
+      "passed": true
+    },
+    {
+      "name": "Anonymous protected read denied",
+      "passed": true
+    },
+    {
+      "name": "Installed protected password login succeeds",
+      "passed": true
+    },
+    {
+      "name": "Session cookie security flags",
+      "passed": true
+    },
+    {
+      "name": "UI and core evidence routes served",
+      "passed": true
+    },
+    {
+      "name": "Missing providers are not reported as available",
+      "passed": true
+    },
+    {
+      "name": "Read-only mutation denied /api/v1/operations",
+      "passed": true
+    },
+    {
+      "name": "Read-only mutation denied /api/v1/media/staging-action",
+      "passed": true
+    },
+    {
+      "name": "Read-only mutation denied /api/v1/tools/run",
+      "passed": true
+    },
+    {
+      "name": "Operational session denied /console",
+      "passed": true
+    },
+    {
+      "name": "Operational session denied /terminal",
+      "passed": true
+    },
+    {
+      "name": "Operational session denied /api/v1/ssh-launcher",
+      "passed": true
+    },
+    {
+      "name": "Unprivileged hardened service identity",
+      "passed": true
+    }
+  ],
+  "base_contracts_passed": true,
+  "factory_source_install_passed": true,
+  "runtime_source_matches": {
+    "automation": true,
+    "freshness": true,
+    "watchdog": true,
+    "metrics": true
+  },
+  "metrics_native": {
+    "cases": [
+      {
+        "case": "live_prefix_render",
+        "passed": true,
+        "findings": 0,
+        "contracts": 21,
+        "production_controls": 0
+      },
+      {
+        "case": "owned_loopback_http",
+        "passed": true,
+        "status": 200,
+        "production_listener_changes": 0
+      },
+      {
+        "case": "unknown_route404",
+        "passed": true
+      },
+      {
+        "case": "malformed_health_not_healthy",
+        "passed": true
+      },
+      {
+        "case": "future_observation_invalid_findings_retained",
+        "passed": true,
+        "findings": 0
+      },
+      {
+        "case": "unrelated_schema_failure_retains_findings",
+        "passed": true,
+        "findings": 0
+      }
+    ],
+    "owned_prefix_removed": true,
+    "owned_listener_closed": true,
+    "production_controls": 0,
+    "fresh_os_accepted": false,
+    "new_monitor_acl_applied": false,
+    "whole_environment_accepted": false
+  },
+  "metrics_native_exit": 0,
+  "api_recovery": {
+    "accepted": true,
+    "detailed_https_health_requires_authentication": true,
+    "existing_metrics_policy_preserved": true,
+    "final_verified_tls_health": true,
+    "guardian_mode_still_observe": true,
+    "healthy_api_not_restarted": true,
+    "isolated_identity_accepted": true,
+    "legacy_loopback_http_liveness_supported": true,
+    "limits": [
+      "Owned NIC-free candidate API only; no production failure injection.",
+      "This does not prove full upstream/receiver/MON/browser/whole-environment restore or seven-day autonomy."
+    ],
+    "live_process_liveness_failure_observed": true,
+    "network_interfaces": 0,
+    "observed_at": 1793888341.8977718,
+    "onboot": false,
+    "owned_failure_rule_removed": true,
+    "production_operations": 0,
+    "source_commit": "d18320d72d539620a011f0f577189a5b811597bb",
+    "timer_has_future_deadline": true,
+    "timer_recovered_stopped_api": true,
+    "timer_recovery_seconds": 60.489,
+    "unresponsive_api_restarted": true,
+    "verified_tls_health": true,
+    "verifier_sha256": "82aaab27b95d5aa5b1f9ae9ce6628e77287ba57b59bd29135b32c753026af438",
+    "watchdog_timer_restored_disabled": true,
+    "wrapper_sha256": "01383e6f9d5734fb8bfddeb0f98c6d8ff53d81bbd1f295b04ea99199dee81ab1"
+  },
+  "browser": {
+    "source_commit": "d18320d72d539620a011f0f577189a5b811597bb",
+    "archive_sha256": "44c04bc7439a80927e0e8362877ca0586dd5c890954403037a2a7d0af64aaba8",
+    "expected_ui_version": "R69.18",
+    "guest_network_interfaces": 0,
+    "guest_onboot": false,
+    "views": [
+      {
+        "page": "operations",
+        "width": 1440,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "command",
+        "width": 1440,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "topology",
+        "width": 1440,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "services",
+        "width": 1440,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "assets",
+        "width": 1440,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "investigations",
+        "width": 1440,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "security-coverage",
+        "width": 1440,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "records",
+        "width": 1440,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "updates",
+        "width": 1440,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "plex",
+        "width": 1440,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "operate",
+        "width": 1440,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "workqueue",
+        "width": 1440,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "livetv",
+        "width": 1440,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "availability",
+        "width": 1440,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "operations",
+        "width": 390,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "command",
+        "width": 390,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "topology",
+        "width": 390,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "services",
+        "width": 390,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "assets",
+        "width": 390,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "investigations",
+        "width": 390,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "security-coverage",
+        "width": 390,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "records",
+        "width": 390,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "updates",
+        "width": 390,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "plex",
+        "width": 390,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "operate",
+        "width": 390,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "workqueue",
+        "width": 390,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "livetv",
+        "width": 390,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      },
+      {
+        "page": "availability",
+        "width": 390,
+        "read_only_notice": true,
+        "expected_version": true,
+        "content_present": true,
+        "overflow": false,
+        "javascript_errors": []
+      }
+    ],
+    "production_operations": 0,
+    "screenshots_captured": false,
+    "browser_version": "153.0.8010.12",
+    "observed_at": 1793889678.7853916,
+    "qa_error_type": null,
+    "relay_failures": [],
+    "client_cancellations": [
+      {
+        "path": "/next/environment.css",
+        "category": "BrokenPipeError",
+        "native_status": 200
+      }
+    ],
+    "verified_native_responses": 75,
+    "http_server_error_count": 0,
+    "external_requests_blocked": 0,
+    "native_tls_verified": true,
+    "loopback_browser_qa_tls_only": true,
+    "raw_response_bodies_retained": false,
+    "credentials_returned": false,
+    "accepted": true
+  },
+  "browser_executed_source_sha256": "48b489c8620e601052b8389d70a5b58974f27677d4f87d505a49bbba5a68cb62",
+  "image": {
+    "schema": "daemon.image-check.v1",
+    "observed_at": 1793890483.726397,
+    "state": "verified_pinned_image",
+    "image_sha512": "3ace18e33bdd036edb49d1f79342bd01d2ab980e35194edb0b410435cd543538d286a0bd13bbb0835f7862306e3d385ce2f6a70d8ecf0bd961111166adbc1b8e",
+    "size_bytes": 341114880,
+    "virtual_size_bytes": 3221225472,
+    "official_immutable_url": "https://cloud.debian.org/images/cloud/trixie/20261026-2643/debian-13-genericcloud-amd64-20261026-2643.qcow2",
+    "structure_check_passed": true,
+    "network_requests": 0,
+    "mounted": false,
+    "system_image_changed": false,
+    "independent_signature_verified": false,
+    "malware_scan_performed": false,
+    "verifier_sha256": "0e20e5a97d1663ad1200890ec12c2e612d4405db1adc3c9a40662f3013696b74"
+  },
+  "cleanup": {
+    "cleanup": "temporary_vm_removed",
+    "seed_material_removed": true,
+    "graceful_only": true,
+    "vm_absent": true,
+    "cleanup_timer_preserved": true
+  },
+  "native_entrypoints_executed": true,
+  "production_changes": false,
+  "whole_environment_accepted": false,
+  "security_agent_enrollment_accepted": false,
+  "independent_image_signature_verified": false,
+  "image_redownload_performed": false,
+  "sustained_observation_accepted": false,
+  "remaining": [
+    "Fresh-host package/assets/guard/lease bootstrap and actual production provider/receiver/identity enrollment.",
+    "Independent image-signature acceptance and any required image malware staging.",
+    "Complete isolated environment rebuild/restore and original sustained autonomous observation.",
+    "Historical integrity authorization and supported vulnerability/retained-fallback review."
+  ],
+  "factory_observer": {
+    "workflow_issue_count": 1,
+    "healthy_observation_seconds": 0,
+    "observation_target_seconds": 604800,
+    "observation_window_met": false
+  },
+  "factory_guardian": {
+    "contracts": 22,
+    "state": "attention",
+    "recovery_enabled": false,
+    "queued_refreshes": 0
+  },
+  "activation_states": {
+    "daemon-autonomy-observer.timer": "disabled",
+    "daemon-coverage-freshness.timer": "disabled",
+    "phoenix-watchdog.timer": "disabled"
+  },
+  "factory_target_count": 1,
+  "fixture_mode_observe": true
+}

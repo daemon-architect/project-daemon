@@ -823,5 +823,20 @@
   "package_context_updated_at": "2026-11-03 UTC",
   "configuration_validation_updated_at": "2026-11-03 UTC",
   "latest_component_observed_date": "2026-11-05",
-  "current_component": "../phoenix-records-ordering/README.md"
+  "current_component": "../phoenix-records-ordering/README.md",
+  "latest_clean_component_acceptance": {
+    "observed_date": "2026-11-05",
+    "ui_version_at_test": "R69.18",
+    "source_git_commit": "d18320d72d539620a011f0f577189a5b811597bb",
+    "receipt": "acceptance/offline/verification-current-20261105.json",
+    "frontend_hashes": {
+      "command.js": "c787ab4287ecfce9265deefa05e0e716ae776d61d99706c7e60edcafb39c763d",
+      "index.html": "d6bd7c8535fa2328774e571da4fa3f6745a567491385d3368f9255e551ab5e56"
+    },
+    "read_only_fresh_base_accepted": true,
+    "fresh_browser_views": 28,
+    "whole_environment_accepted": false,
+    "fresh_host_bootstrap_accepted": false,
+    "independent_image_signature_verified": false
+  }
 }

@@ -1,0 +1,10 @@
+{
+  "schema": "daemon.debian-image-lock.v1",
+  "url": "https://cloud.debian.org/images/cloud/trixie/20261026-2643/debian-13-genericcloud-amd64-20261026-2643.qcow2",
+  "filename": "debian-13-genericcloud-amd64-20261026-2643.qcow2",
+  "size_bytes": 341114880,
+  "sha512": "3ace18e33bdd036edb49d1f79342bd01d2ab980e35194edb0b410435cd543538d286a0bd13bbb0835f7862306e3d385ce2f6a70d8ecf0bd961111166adbc1b8e",
+  "checksum_url": "https://cloud.debian.org/images/cloud/trixie/20261026-2643/SHA512SUMS",
+  "checksum_sha256": "f9e3b6d25a73706755c83d34edf9ad52e990b543169d695a8fd95037b3f6155f",
+  "independent_signature_verified": false
+}

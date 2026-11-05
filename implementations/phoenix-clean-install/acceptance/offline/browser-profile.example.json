@@ -1,0 +1,9 @@
+{
+  "ssh_host": "<PROXMOX_MANAGEMENT_SSH_HOST>",
+  "ssh_identity": "/path/to/protected/operations-identity",
+  "ssh_known_hosts": "/path/to/protected/known-hosts",
+  "browser_binary": "/path/to/approved/chromium-headless-shell",
+  "expected_ui_version": "R69.18",
+  "ld_library_path": "",
+  "fontconfig_file": ""
+}

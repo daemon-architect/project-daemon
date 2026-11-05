@@ -1,5 +1,7 @@
 # Version-matched Phoenix source
 
+Current R69.18read-only base now has [fresh-OS/native/API/browser acceptance](acceptance/offline/verification-current-20261105.json), including28 actual desktop/mobile views, exact source identities and owned cleanup. [Reusable QA commands and authority boundaries](acceptance/offline/BROWSER-ACCEPTANCE.md) and a [dated Debian image lock](acceptance/offline/image-source/README.md) are supplied directly. This proves the current scoped base on a prepared host; whole-environment reconstruction and fresh-host/receiver/identity bootstrap remain separate.
+
 CurrentR69.18includes [current work record selection](../phoenix-records-ordering/README.md), built from the same guarded transform applied to normalized and native assets. Both record views show the newest retained IDs; complete source, exact commands, native cases, actual desktop/mobile and rollback evidence are supplied. Existing producer/rebuild limits remain explicit.
 
 CurrentR69.17includes [trust and reference recovery](../monitoring/trust-and-reference/README.md). The same guarded frontend transformation updates this normalized payload; complete current collector/native producer, public-pin template, exact dependency/deployment/rollback and dated existing-owner acceptance are supplied directly. Isolated full reconstruction remains an independent unfinished gate.

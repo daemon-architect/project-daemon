@@ -1,5 +1,7 @@
 # Unattended-lab acceptance
 
+November5 dated follow-up: [current clean-OS acceptance](../../implementations/phoenix-clean-install/acceptance/offline/verification-current-20261105.json) passes all 14 factory steps and real API recovery; the [reusable lease-bound browser tool](../../implementations/phoenix-clean-install/acceptance/offline/BROWSER-ACCEPTANCE.md) passes 28 actual desktop/mobile views for R69.18. Exact source, immutable image lock, private-input placeholders, commands and guarded cleanup are published. The NIC-free fixture keeps its original wait-online finding/zero counter and held provider policies. Fresh-host bootstrap, actual provider/authority enrollment, whole-environment reconstruction/restore, remaining integrity/vulnerability review and original sustained observation are separate unfinished gates.
+
 The current Priority 1 work has **three phases and six acceptance gates**. These gates consolidate existing unfinished acceptance work; they are not six new features or the count of the wider project backlog. Current functional health does not close a rebuild or unattended-operation gate.
 
 | Phase | Gate | What must pass | Current boundary |

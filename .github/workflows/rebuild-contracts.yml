@@ -79,3 +79,5 @@ jobs:
         run: python3 -B -m unittest discover -s implementations/enterprise-package-coverage -p 'test_*.py' -v
       - name: Test trust-policy and bounded reference recovery
         run: python3 -B -m unittest discover -s implementations/monitoring/trust-and-reference -p 'test_*.py' -v
+      - name: Test immutable image input boundaries
+        run: python3 -B -m unittest discover -s implementations/phoenix-clean-install/acceptance/offline/image-source -p 'test_*.py' -v

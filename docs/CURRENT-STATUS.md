@@ -1,5 +1,15 @@
 # Status
 
+## November 5: Current clean-OS and browser acceptance
+
+PhoenixR69.18 was rebuilt from exact published commitd18320d72d539620a011f0f577189a5b811597bb on an empty Debian 13guest with no NIC, no automatic boot and the existing independent cleanup guard. All 14 factory steps, 13native application contracts, four runtime-source pins, six native metrics cases and real API/watchdog failure recovery pass. The scheduled watchdog recovered a stopped API in 60.5 seconds and replaced an unresponsive process; a healthy API was left alone.
+
+The [reusable real-browser verifier](../implementations/phoenix-clean-install/acceptance/offline/BROWSER-ACCEPTANCE.md) passed all 28 desktop/mobile workspace views against actual guest HTTPS responses, with 75 native responses, zero server/relay failures and one recorded client cancellation. Read-only notices, current version, actual content and no JavaScript error/overflow were checked. Guarded graceful cleanup removed the exact guest/disk/seed/ISO; the original cleanup owner remains active. [Complete aggregate receipt](../implementations/phoenix-clean-install/acceptance/offline/verification-current-20261105.json).
+
+The cached base now has a [dated official image lock and read-only native checker](../implementations/phoenix-clean-install/acceptance/offline/image-source/README.md). Exact bytes/structure pass; independent image-signature verification and image-malware staging remain explicit missing prerequisites. No new binary download or production package change occurred. The fixture's wait-online finding and zero observation counter remain; its providers stay unconfigured/observe-only. Full fresh-host bootstrap, production provider/receiver/identity enrollment, isolated whole-environment reconstruction/restore and genuine sustained autonomy remain in progress. Earlier receipts below retain their dated scope.
+
+
+
 Current November5 follow-up: [PhoenixR69.18record selection](../implementations/phoenix-records-ordering/README.md) fixes the newest-work discrepancy between Enterprise work and Security Improvements. Both select retained record IDs in descending numeric order independently of file order. Search, pagination, original history, trust/retry evidence and native anomaly controls remain. Six installed-runtime cases, actual1440px/390pxviews and no-change install/rollback-readiness checks pass; no service restart or extra polling. Complete guarded source/commands/checkpoint/rollback are linked. Earlier entries remain dated; overall fresh reconstruction/restore, vendor fixes and sustained autonomy gates remain in progress.
 
 ## November 5: Current trust and automatic verification recovery
