@@ -22,7 +22,7 @@
     },
     "probe": {
       "source": "../../../monitoring/publisher-provenance/source/automation_probe.py",
-      "sha256": "0c2d7aa8ec24587fb2e1756b5ca1c06df744a00b4ca387a66a37595414112708"
+      "sha256": "8b050f2c000875f391f58efe7e44677b460bac0ca13bd69b134f5cc29d0154e5"
     }
   },
   "scope": "Current observer and explicit transport; shared protected-value-free collector/classifier remain at their canonical Git paths.",

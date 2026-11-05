@@ -13,7 +13,7 @@
     "units/daemon-integrity-triage.timer": "ff4b842db39a38f36a095ce586006809e2bf2ea2da43ee248cf3b966242da149",
     "units/daemon-integrity-triage.service": "26359e87756f5a3d290199e2a1dda36c7e33ffee9d29c53a57f54b615f631463"
   },
-  "native_collector_sha256": "0c2d7aa8ec24587fb2e1756b5ca1c06df744a00b4ca387a66a37595414112708",
+  "native_collector_sha256": "8b050f2c000875f391f58efe7e44677b460bac0ca13bd69b134f5cc29d0154e5",
   "native_controller_before_after": {
     "probe": {
       "path": "/usr/local/lib/daemon/automation_probe.py",
@@ -34,5 +34,6 @@
   "media_before": "9d7c08d556201438ddc5aa26589245b53ef8ff3f8e04101970371766ee547cb8",
   "media_after": "37012aa59e49f2c8b722cbb0406d189a98ccf702730192cc1a1a4802795a8d7d",
   "platform": "Media Rocky Linux10.2 x86_64/Python3.12; controller Debian13/Python3.13; systemd/rpm/native existing owner prerequisites.",
-  "scope": "Read-only component accepted on existing native owners. No isolated clean-environment or whole-environment rebuild acceptance."
+  "scope": "Read-only component accepted on existing native owners. No isolated clean-environment or whole-environment rebuild acceptance.",
+  "current_collector_component": "../trust-and-reference/README.md"
 }

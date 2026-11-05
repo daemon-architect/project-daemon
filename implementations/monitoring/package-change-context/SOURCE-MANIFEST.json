@@ -15,7 +15,7 @@
     "scan_ca_reference.py": "42af51a3d76c22bb6be331eeb64c704437100776d722ffeec5d6db9169336cc7",
     "units/daemon-integrity-triage.timer": "ff4b842db39a38f36a095ce586006809e2bf2ea2da43ee248cf3b966242da149",
     "units/daemon-integrity-triage.service": "26359e87756f5a3d290199e2a1dda36c7e33ffee9d29c53a57f54b615f631463",
-    "test_probe_preservation.py": "7fa5f967acf5f35973605364e58ffbd8730095fda9b859030de6dfb2295284ee"
+    "test_probe_preservation.py": "476124c032d2f070d87aae74a6953b1069d40ded982284a8c1a20ede68121ea3"
   },
   "native_triage_before": "006eaf7f37bed93a386117b188b4975b244bd369265320798cdc8457a1029c63",
   "native_triage_after": "9d7c08d556201438ddc5aa26589245b53ef8ff3f8e04101970371766ee547cb8",
@@ -24,7 +24,7 @@
   "reconstruction_limit": "Component inputs and existing-owner installation accepted; isolated fresh component and whole-environment rebuild not exercised.",
   "current_collector": {
     "source": "../publisher-provenance/source/automation_probe.py",
-    "native_and_published_sha256": "0c2d7aa8ec24587fb2e1756b5ca1c06df744a00b4ca387a66a37595414112708",
-    "note": "Current R69.14 collector adds strict configuration evidence/review while preserving the E309 dated-finding/deduplication policy. Dated E309 acceptance remains historical."
+    "native_and_published_sha256": "8b050f2c000875f391f58efe7e44677b460bac0ca13bd69b134f5cc29d0154e5",
+    "note": "Current R69.17 collector adds independently pinned trust-policy and bounded retry evidence while retaining original findings. Dated deployment hashes remain historical."
   }
 }

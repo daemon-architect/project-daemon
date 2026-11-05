@@ -1,5 +1,7 @@
 # Wazuh behaviour anomaly detection
 
+November5 subsequent observation: both native models are running and latest confidence exceeded the configured0.7review threshold.13agents remain configured;12per-host entities plus the aggregate model initialized. Earlier learning receipts below are retained as dated observations. [Follow-up native aggregate evidence](../monitoring/trust-and-reference/verification.json). This is model confidence, not evidence of compromise or complete per-endpoint learning.
+
 Two native Random Cut Forest (RCF) detectors supplement the Enterprise Wazuh rules. Phoenix Security coverage shows what each model consumed, whether it is learning, and the actual grades, confidence and feature values behind its status. These are statistical models running in the indexer, not an LLM, and neither a high grade nor a zero-alert count establishes compromise or safety.
 
 ## Deployed pipeline

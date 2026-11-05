@@ -1,0 +1,4 @@
+{
+  "schema": "daemon.public-trust-pins.v1",
+  "expected_public_anchor_sha256": ["<INDEPENDENTLY_VERIFIED_PUBLIC_CA_CERTIFICATE_SHA256>"]
+}

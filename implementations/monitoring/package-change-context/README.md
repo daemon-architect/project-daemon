@@ -1,5 +1,7 @@
 # Explain package changes behind integrity findings
 
+Current successor: [trust and reference recovery](../trust-and-reference/README.md) retains these checks and historical receipts, adds independently pinned native trust-policy comparison, and fixes the dependency-refresh/daily-verifier scheduling race. The canonical current collector includes that successor; the dated native hashes and acceptance below describe the earlier deployment.
+
 **Current successor:** [R69.14 current-configuration source, commands and acceptance](../current-configuration/README.md). This page retains the dated E309 native worker and upgrade inputs; its shared collector follows the current pinned implementation. Use the successor guide for the complete current worker and configuration checks.
 
 **Deployed 3 November 2026, Phoenix R69.13 / record E309.** Existing daily integrity checks now distinguish two supported explanations from unresolved findings:
