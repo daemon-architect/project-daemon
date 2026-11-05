@@ -791,13 +791,22 @@ function gitRecords(tabs){
  return title('PROJECT DAEMON','Git','Source, documentation and verified publication history.')+tabs+'<section class="git-record"><div class="sectionhead"><h2>Project DAEMON repository</h2>'+status(r.private?'Private at verification':'Visibility not verified',r.private?'good':'warn')+'</div><p class="count">Publication receipt · '+clock(r.verified_at)+'. This is the last verified release, not a live GitHub status check.</p><div class="toolbar">'+link(repo,'Open repository')+link('https://github.com/users/daemon-architect/projects/1','Project board')+link(pr,'Review merged pull request')+link(commit,'Inspect commit')+'</div><div class="measurements">'+stat('Commit',String(r.commit||'').slice(0,7),'Published to main')+stat('Tests passed',r.tests,'Offline regression methods')+stat('Published files',r.files,'Explicit reviewed allowlist')+stat('Worktree',r.clean?'Clean at verification':'Not verified','Git workstation')+'</div><h3>Published work</h3><ul>'+(r.highlights||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h3>Awaiting publication</h3><ul>'+(r.pending||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p>Publication requires review of text, code, screenshots and metadata. VPN profiles, addresses, credentials and API keys are excluded. This view does not push changes or store GitHub credentials.</p></section>';
 }
 
+function orderedWorkRecords(document){
+ const number=part=>Number(part.match(/^#{2,3} E(\d+)\b/)?.[1]??-1);
+ return String(document).split(/\n(?=###? )/).filter(part=>/^#{2,3} E\d+\b/.test(part)).sort((a,b)=>number(b)-number(a));
+}
+function latestWorkSummary(document){
+ const records=orderedWorkRecords(document);
+ return records.length?records.slice(0,2).join('\n\n'):String(document).split(/\n(?=## )/).slice(0,3).join('\n');
+}
+
 function recordsWithoutUpdates(){
  const recordTabs='<div class="toolbar"><a href="https://github.com/users/daemon-architect/projects/1" target="_blank" rel="noopener noreferrer">Project board ↗</a><a href="#workqueue">Work queue ↗</a>'+Object.entries({enterprise:'Enterprise work',security:'Security Improvements',git:'Git'}).map(([id,label])=>'<button data-record-view="'+id+'" aria-pressed="'+((state.recordView||'enterprise')===id)+'">'+label+'</button>').join('')+'</div>';
  if(state.recordView==='git')return gitRecords(recordTabs);
- if(state.recordView==="security")return title("SECURITY ENGINEERING","Security Improvements","Verified changes, retained evidence and remaining limits.")+recordTabs+(state.cache.improvements?.document?'<article class="prose">'+prose(String(state.cache.improvements.document).split(/\n(?=## )/).slice(0,3).join("\n"))+'</article><p class="count">Latest summary shown. Completed changes are indexed in Enterprise work.</p>':empty("The security improvement record is unavailable."));
+ if(state.recordView==="security")return title("SECURITY ENGINEERING","Security Improvements","Verified changes, retained evidence and remaining limits.")+recordTabs+(state.cache.improvements?.document?'<article class="prose">'+prose(latestWorkSummary(state.cache.improvements.document))+'</article><p class="count">Latest summary shown. Completed changes are indexed in Enterprise work.</p>':empty("The security improvement record is unavailable."));
  const doc=state.cache.enterprise?.documents?.enterprise_record||state.cache.improvements?.document;
  if(!doc)return title("INSTITUTIONAL MEMORY","Work & security record","Verified changes and the evidence behind them.")+empty("Documentation is unavailable from the current source.");
- const parts=String(doc).split(/\n(?=###? )/),all=parts.filter(p=>/^#{2,3} E\d+/.test(p)).reverse().filter(p=>p.toLowerCase().includes(state.recordSearch.toLowerCase()));
+ const parts=String(doc).split(/\n(?=###? )/),all=orderedWorkRecords(doc).filter(p=>p.toLowerCase().includes(state.recordSearch.toLowerCase()));
  const total=Math.max(1,Math.ceil(all.length/10));state.recordPage=Math.min(state.recordPage,total-1);
  const pending=parts.find(p=>/^## Current pending queue/.test(p));
  return title("INSTITUTIONAL MEMORY","Work & security record","The latest verified changes first. Open a record for implementation, evidence, and limitations.")+recordTabs+
@@ -1409,7 +1418,7 @@ function command(){return commandWithoutUpdateSummary();}
 
 const queueStatuses={open:'Backlog',next:'Next',in_progress:'In progress',deferred:'Deferred',completed:'Completed',cancelled:'Cancelled'};
 let queueFilter='active',queuePage=0;
-const PHOENIX_UI_VERSION='R69.17';
+const PHOENIX_UI_VERSION='R69.18';
 function phoenixReleaseLine(snapshot){
  let text='<p class="count">Phoenix Version '+esc(PHOENIX_UI_VERSION);
  if(snapshot&&typeof snapshot.version==='string'){

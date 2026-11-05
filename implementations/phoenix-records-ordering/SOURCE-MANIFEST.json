@@ -1,0 +1,11 @@
+{
+  "schema": "daemon.component-source.v1",
+  "files": {
+    "README.md": "8962c4c04771e590ca0742b30a0905591a0039d1260f3e443694730c646e441e",
+    "record_order.js": "768cd24127c4fde586e4e594134fbf8fbfb78eed9873642887ce701988bde32a",
+    "verification.json": "56aeb50d2f79592cb5b9f68a3a168ea40db105712c9c6bbe6cbc423cdde6b774",
+    "rollback.py": "1186fa3b9619dcd66ddc657cca1cbadc924ff2740dbacb7ec2b49f657c14ea5c",
+    "install.py": "148c922d702a2843ba36091e2dcf73ab4e65827dee7520d2e28439af127a55f4",
+    "patch.py": "61c2682d428fafdab7817a2e99028a14b2fe33530acb33e3e7c5681037297d17"
+  }
+}
