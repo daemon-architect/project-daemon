@@ -1,0 +1,58 @@
+groups:
+- name: daemon-capture-health
+  rules:
+  - alert: ArgusCaptureLoss
+    expr: (rate(daemon_capture_drops_total{hostname="{{RULE_LITERAL_60}}"}[5m]) /
+      clamp_min(rate(daemon_capture_packets_total{hostname="{{RULE_LITERAL_61}}"}[5m]),
+      1) > 0.001) and (increase(daemon_capture_packets_total{hostname="{{RULE_LITERAL_62}}"}[5m])
+      > 1000)
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: ArgusCaptureLoss
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: ArgusCaptureLossCritical
+    expr: (rate(daemon_capture_drops_total{hostname="{{RULE_LITERAL_63}}"}[5m]) /
+      clamp_min(rate(daemon_capture_packets_total{hostname="{{RULE_LITERAL_64}}"}[5m]),
+      1) > 0.01) and (increase(daemon_capture_packets_total{hostname="{{RULE_LITERAL_65}}"}[5m])
+      > 1000)
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: ArgusCaptureLossCritical
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: ArgusCaptureStatsStalled
+    expr: time() - daemon_capture_stats_timestamp_seconds{hostname="{{RULE_LITERAL_66}}"}
+      > 180
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: ArgusCaptureStatsStalled
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: ArgusDetectionQueueOverflow
+    expr: increase(daemon_detection_queue_overflow_total{hostname="{{RULE_LITERAL_67}}"}[5m])
+      > 0
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: ArgusDetectionQueueOverflow
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: ArgusCaptureObserverFailed
+    expr: (daemon_capture_collector_success{hostname="{{RULE_LITERAL_68}}"} == 0)
+      or (time() - daemon_capture_collector_timestamp_seconds{hostname="{{RULE_LITERAL_69}}"}
+      > 120) or absent(daemon_capture_collector_success{hostname="{{RULE_LITERAL_70}}"})
+    for: 3m
+    labels:
+      severity: warning
+    annotations:
+      summary: ArgusCaptureObserverFailed
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.

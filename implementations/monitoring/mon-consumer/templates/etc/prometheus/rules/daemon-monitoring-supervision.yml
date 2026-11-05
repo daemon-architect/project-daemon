@@ -1,0 +1,42 @@
+groups:
+- name: daemon-monitoring-supervision
+  rules:
+  - alert: PhoenixMonitoringEndpointUnavailable
+    expr: up{job="{{RULE_LITERAL_87}}"} == 0 or absent(up{job="{{RULE_LITERAL_88}}"})
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: PhoenixMonitoringEndpointUnavailable
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: PhoenixMonitoringSupervisorStale
+    expr: (time() - daemon_monitoring_supervisor_timestamp_seconds{job="{{RULE_LITERAL_89}}"}
+      > 180) or (daemon_monitoring_supervisor_timestamp_seconds{job="{{RULE_LITERAL_90}}"}
+      > time() + 5) or (daemon_monitoring_supervisor_available{job="{{RULE_LITERAL_91}}"}
+      == 0) or absent(daemon_monitoring_supervisor_timestamp_seconds{job="{{RULE_LITERAL_92}}"})
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: PhoenixMonitoringSupervisorStale
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: PhoenixMonitoringRecoveryNeedsAttention
+    expr: daemon_monitoring_supervisor_attention{job="{{RULE_LITERAL_93}}"} == 1
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: PhoenixMonitoringRecoveryNeedsAttention
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: PhoenixAutomationSecurityFindings
+    expr: sum(daemon_monitoring_source_findings{job="{{RULE_LITERAL_94}}"}) > 0
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: PhoenixAutomationSecurityFindings
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.

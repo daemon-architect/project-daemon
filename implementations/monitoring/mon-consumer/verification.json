@@ -1,0 +1,146 @@
+{
+  "schema": "daemon.mon-consumer-acceptance.v1",
+  "platform": {
+    "observed_at": 1793836113.7892883,
+    "os": {
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "VERSION_ID": "13",
+      "ID": "debian"
+    },
+    "kernel": "6.12.115+deb13.1-amd64",
+    "logical_cpus": 2,
+    "python_version": "3.13.5"
+  },
+  "consumer": {
+    "observed_at": 1793835985.5694776,
+    "rendered_files": 10,
+    "native_config_valid": true,
+    "native_config_returncode": 0,
+    "native_unit_wiring_valid_with_existing_prerequisites": true,
+    "native_unit_returncode": 0,
+    "native_unit_diagnostics": {
+      "lines": 0,
+      "unknown_directive": false,
+      "missing_executable": false,
+      "missing_dependency": false,
+      "unit_bad_setting": false,
+      "legacy_syslog": false,
+      "obsolete": false,
+      "world_inaccessible": false,
+      "permission_denied": false,
+      "candidate_named": false,
+      "access_dependency_named": false,
+      "known_words": []
+    },
+    "owned_prefix_removed": true,
+    "production_config_changed": false,
+    "service_actions_submitted": 0,
+    "live": {
+      "controller_target_count": 1,
+      "controller_target_up": true,
+      "controller_scrape_interval": "15s",
+      "loaded_rule_groups": 7,
+      "loaded_rules": 23,
+      "rules_healthy": 23
+    },
+    "operator_semantic_comparisons": 10,
+    "annotations_and_descriptions_generalized": true,
+    "staged_input_hashes": {
+      "protect_config.py": "2f1166298d051956268f784448f0c8f87dd485937efd6783c60b98bd7e5aaf84",
+      "test_adapter_bundle.py": "588dcc77de2287ff5c202fda2df5495bf54a174d30158fb7fe40acb076452274",
+      "BUNDLE.json": "7cb3ef8616d0b3cc9b72fb96f98dcaae2ffb1f171ccf9eb7e38234fe9f88e392",
+      "test_protect_config.py": "e1f507b1dc601d12adf94430efdd6bc4ab7862d4e1935345576803be2fad0c8d",
+      "bindings.example.json": "fc1f2c5351e7c444fc74259f305b0446c86a5eeea9685969247caf49e15d45ca",
+      "test_render.py": "e500b40819023d324d46788d2ad1483d924bfdb4095fcc34c4a4113ba983b4be",
+      "identity_policy.py": "fbe681ff6c610048e137087b7548c48da6f10c907870bbc219dfe103a76eda8f",
+      "install_identity.py": "d1bc4f9a65b87d010cdcafc202d2b7d705604b3e3ed52c2593766c86733eebb9",
+      "render.py": "436b7ad760d26a5450073465e943f1ea69f2da326143b67d405e6488f4e0d895",
+      "test_identity_policy.py": "0f25539c92c472c687df64a5df08416bfd5fb1edeb2d6a269d9ed78166791f40",
+      "adapter-bundle/worker.py.in": "80246bc8a8b59d7d74ea88a1b012e3b09e28acacfe556f82c4623b2354920904",
+      "adapter-bundle/BUNDLE.json": "3cd03aee7b269a85b234d61c9e900df0907d86c53504c3985c2d7d1630e46b39",
+      "adapter-bundle/render_adapter.py": "e7d887d733926a37e3e32bfc007e963585821bc6024ab91fc5e9e5db0e8d6473",
+      "adapter-bundle/profile.example.json": "f3b7faa7ab2b82662acee98de4802caf970c620ded3dc5e3c5e11373e652124d",
+      "adapter-bundle/unit.service.in": "18b79e1d803cee0c80dfc7d9b2575f35d45244749b8fe1366d1cbbd9c3e62b83",
+      "templates/etc/prometheus/prometheus.yml": "edc903c46c162e456d66319bacedc13a171b22da3ab48eb2c1b60d2698c752f1",
+      "templates/etc/prometheus/rules/daemon-monitoring-supervision.yml": "a6aeee31d0c1b44832c1043e769a82eed7708a2628947173d2d542226ff78e06",
+      "templates/etc/prometheus/rules/daemon-capture-health.yml": "6ceef04d296cfa9d69456a35cba8b2b11a44c427011116d8e2d0489d58ba7cb8",
+      "templates/etc/prometheus/rules/daemon-forge-backup.yml": "7647c683e8ae22ed2851082328675b8aab78cfee3bb36bb6c0a0fbca69b63369",
+      "templates/etc/prometheus/rules/daemon-security-onion.yml": "f84277cecd770187964e7cf51eed70b46a7449a33dbafc085dec07d73c560cb6",
+      "templates/etc/prometheus/rules/daemon-email-delivery.yml": "c0268c67db7eea1e988f8bb2a04a96b85beb11d807dd844e7942d153e185370b",
+      "templates/etc/prometheus/rules/daemon.yml": "21d7a6d4b39eed1fef0deaa40eb70255220cf08afd195537f4cc08fb68684f6b",
+      "templates/etc/prometheus/rules/daemon-critical-replica.yml": "5a11ee65f6cb1c7690b319db3aae733107c3d860d2f04dbd38214500e0df0755",
+      "templates/etc/systemd/system/prometheus.service": "3d539657d35c4cb855e57f1fca53a13a5d1c68ce76764f6e0f9dbdee3cbe54bb",
+      "templates/etc/systemd/system/prometheus.service.d/05-access-control.conf": "0a7e05556082790a75080fd633de4cc5e58117a5f2f6be0fe8667fad6c90832a"
+    },
+    "hash_scope": "Files copied into the owned fixture; only the renderer ran in this subtest. Separate receipts identify the ownership/identity code actually executed."
+  },
+  "ownership_protection": {
+    "before": {
+      "state": "needs_hardening",
+      "changes_required": 5,
+      "process_active": true,
+      "configuration_valid_readable": true,
+      "applied": false
+    },
+    "result": {
+      "state": "protected",
+      "applied": true,
+      "metadata_paths_changed": 5,
+      "content_files_unchanged": 10,
+      "directories_root_owned": 2,
+      "process_unchanged": true,
+      "configuration_valid_readable": true,
+      "service_actions_submitted": 0,
+      "baseline_changed": false,
+      "observed_at": 1793834325.5354183
+    },
+    "after": {
+      "state": "protected",
+      "changes_required": 0,
+      "process_active": true,
+      "configuration_valid_readable": true,
+      "applied": false
+    },
+    "source_sha256": "2f1166298d051956268f784448f0c8f87dd485937efd6783c60b98bd7e5aaf84"
+  },
+  "identity": {
+    "observed_at": 1793835786.5000372,
+    "dynamic_dedicated_identity": true,
+    "shared_nobody_identity_removed": true,
+    "only_adapter_restarted": true,
+    "native_validation_warning_free": true,
+    "local_http_accepted": true,
+    "local_journal_delivery_verified": true,
+    "indexed_delivery_tested": false,
+    "worker_unchanged": true,
+    "base_unit_only_identity_delta": true,
+    "base_unit_sha256": "f9209f54a6f8ccf2c1dcbde626ff654fd92c26710f4bdd2d07faec0cc8482e86",
+    "production_network_changed": false,
+    "executed_source_hashes": {
+      "identity_policy.py": "fbe681ff6c610048e137087b7548c48da6f10c907870bbc219dfe103a76eda8f",
+      "install_identity.py": "d1bc4f9a65b87d010cdcafc202d2b7d705604b3e3ed52c2593766c86733eebb9"
+    }
+  },
+  "exact_adapter_reconstruction": {
+    "observed_at": 1793835971.1931894,
+    "exact_native_file_matches": 2,
+    "owned_prefix_removed": true,
+    "protected_local_profile_saved": true,
+    "profile_values_exported": false,
+    "worker_or_service_changed": false,
+    "renderer_sha256": "e7d887d733926a37e3e32bfc007e963585821bc6024ab91fc5e9e5db0e8d6473"
+  },
+  "protected_consumer_binding_profile": {
+    "observed_at": 1793837309.59796,
+    "local_profile_saved": true,
+    "bindings": 112,
+    "root_owned_private": true,
+    "binding_values_exported": false,
+    "application_state_changed": false
+  },
+  "component_tests": 31,
+  "live_listener_or_firewall_changed": false,
+  "prometheus_restarted": false,
+  "fresh_os_or_whole_mon_accepted": false,
+  "whole_environment_accepted": false
+}

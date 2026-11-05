@@ -1,0 +1,39 @@
+groups:
+- name: daemon-forge-backup-health
+  interval: 30s
+  rules:
+  - alert: ForgeBackupObserverUnavailable
+    expr: absent(daemon_backup_observer_timestamp_seconds{instance="{{RULE_ADDRESS_79}}:9100"})
+      or time() - daemon_backup_observer_timestamp_seconds{instance="{{RULE_ADDRESS_80}}:9100"}
+      > 1800 or daemon_backup_observer_success{instance="{{RULE_ADDRESS_81}}:9100"}
+      == 0
+    for: 10m
+    labels:
+      severity: warning
+      environment: '{{RULE_ENVIRONMENT_11}}'
+    annotations:
+      summary: ForgeBackupObserverUnavailable
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: ForgeDailyBackupFailed
+    expr: daemon_backup_latest_scheduled_success{instance="{{RULE_ADDRESS_83}}:9100"}
+      == 0
+    for: 5m
+    labels:
+      severity: critical
+      environment: '{{RULE_ENVIRONMENT_12}}'
+    annotations:
+      summary: ForgeDailyBackupFailed
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.
+  - alert: ForgeDailyBackupStale
+    expr: time() - daemon_backup_latest_scheduled_end_timestamp_seconds{instance="{{RULE_ADDRESS_85}}:9100"}
+      > 129600
+    for: 10m
+    labels:
+      severity: critical
+      environment: '{{RULE_ENVIRONMENT_13}}'
+    annotations:
+      summary: ForgeDailyBackupStale
+      description: Inspect this alert in Phoenix and MON. A current scrape alone does
+        not establish recovery.

@@ -1,0 +1,33 @@
+{
+  "schema": "daemon.reviewed-source.v1",
+  "files": {
+    "BUNDLE.json": "7cb3ef8616d0b3cc9b72fb96f98dcaae2ffb1f171ccf9eb7e38234fe9f88e392",
+    "README.md": "3a93899b77f49ee9ddb40ab53276a8c3ec0248b073f858c59bc5c30c24912f0d",
+    "adapter-bundle/BUNDLE.json": "3cd03aee7b269a85b234d61c9e900df0907d86c53504c3985c2d7d1630e46b39",
+    "adapter-bundle/profile.example.json": "f3b7faa7ab2b82662acee98de4802caf970c620ded3dc5e3c5e11373e652124d",
+    "adapter-bundle/render_adapter.py": "e7d887d733926a37e3e32bfc007e963585821bc6024ab91fc5e9e5db0e8d6473",
+    "adapter-bundle/unit.service.in": "18b79e1d803cee0c80dfc7d9b2575f35d45244749b8fe1366d1cbbd9c3e62b83",
+    "adapter-bundle/worker.py.in": "80246bc8a8b59d7d74ea88a1b012e3b09e28acacfe556f82c4623b2354920904",
+    "bindings.example.json": "fc1f2c5351e7c444fc74259f305b0446c86a5eeea9685969247caf49e15d45ca",
+    "identity_policy.py": "fbe681ff6c610048e137087b7548c48da6f10c907870bbc219dfe103a76eda8f",
+    "install_identity.py": "d1bc4f9a65b87d010cdcafc202d2b7d705604b3e3ed52c2593766c86733eebb9",
+    "protect_config.py": "2f1166298d051956268f784448f0c8f87dd485937efd6783c60b98bd7e5aaf84",
+    "render.py": "436b7ad760d26a5450073465e943f1ea69f2da326143b67d405e6488f4e0d895",
+    "templates/etc/prometheus/prometheus.yml": "edc903c46c162e456d66319bacedc13a171b22da3ab48eb2c1b60d2698c752f1",
+    "templates/etc/prometheus/rules/daemon-capture-health.yml": "6ceef04d296cfa9d69456a35cba8b2b11a44c427011116d8e2d0489d58ba7cb8",
+    "templates/etc/prometheus/rules/daemon-critical-replica.yml": "5a11ee65f6cb1c7690b319db3aae733107c3d860d2f04dbd38214500e0df0755",
+    "templates/etc/prometheus/rules/daemon-email-delivery.yml": "c0268c67db7eea1e988f8bb2a04a96b85beb11d807dd844e7942d153e185370b",
+    "templates/etc/prometheus/rules/daemon-forge-backup.yml": "7647c683e8ae22ed2851082328675b8aab78cfee3bb36bb6c0a0fbca69b63369",
+    "templates/etc/prometheus/rules/daemon-monitoring-supervision.yml": "a6aeee31d0c1b44832c1043e769a82eed7708a2628947173d2d542226ff78e06",
+    "templates/etc/prometheus/rules/daemon-security-onion.yml": "f84277cecd770187964e7cf51eed70b46a7449a33dbafc085dec07d73c560cb6",
+    "templates/etc/prometheus/rules/daemon.yml": "21d7a6d4b39eed1fef0deaa40eb70255220cf08afd195537f4cc08fb68684f6b",
+    "templates/etc/systemd/system/prometheus.service": "3d539657d35c4cb855e57f1fca53a13a5d1c68ce76764f6e0f9dbdee3cbe54bb",
+    "templates/etc/systemd/system/prometheus.service.d/05-access-control.conf": "0a7e05556082790a75080fd633de4cc5e58117a5f2f6be0fe8667fad6c90832a",
+    "test_adapter_bundle.py": "588dcc77de2287ff5c202fda2df5495bf54a174d30158fb7fe40acb076452274",
+    "test_identity_policy.py": "0f25539c92c472c687df64a5df08416bfd5fb1edeb2d6a269d9ed78166791f40",
+    "test_protect_config.py": "e1f507b1dc601d12adf94430efdd6bc4ab7862d4e1935345576803be2fad0c8d",
+    "test_render.py": "e500b40819023d324d46788d2ad1483d924bfdb4095fcc34c4a4113ba983b4be",
+    "test_source_manifest.py": "03986d7564ad8daa1658aca5479ab3b5b5c22396fa957690b16ea1254d53028c",
+    "verification.json": "6aba36ff4836c09824576e18bf53ab446b405e726afb85e494a229aa1d503b23"
+  }
+}

@@ -1,5 +1,14 @@
 # Status
 
+## November 4: non-unit policy, MON protection and consumer reconstruction
+
+[Media host policy/source and process-mapping acceptance](../implementations/monitoring/media-host-policy/README.md) add eleven exact policy files shared across the three media roles. Thirty native files match source bytes and three ClamAV configurations match the published active directives; audit/SELinux/module policy and five selected certificate chains pass. Original integrity findings/baselines remain; historical non-unit authorization and older missing artifact evidence remain unfinished.
+
+[MON consumer source and guarded hardening](../implementations/monitoring/mon-consumer/README.md) add actual thirteen-job/twenty-three-rule consumer templates, protected local bindings, native validators and exact adapter reconstruction. Two configuration directories and three files became root-controlled without changing content or the Prometheus process. The adapter now has a dedicated dynamic identity and verified local HTTP/journal forwarding. Both exact adapter sources reconstruct from the public template plus its required local literal profile; no original literal values were exported. Full MON/base/artifact/access-policy/notification bootstrap and clean-OS/whole-environment restore still require acceptance.
+
+Native evidence supersedes the older switch-activation and operations-QEMU replaced-code queue entries; both narrow objectives pass at the dated check. RouterOS 7.25.1 is active; RouterBOOT remains separately manual. The operations process has zero replaced code mappings; its anonymous device mapping is not a pending library activation. The same six closing steps remain in progress, including historical authorization, complete reconstruction, isolated restore, the unchanged genuine seven-day workflow observation and final audit. No new VM/host reboot, appliance update, baseline reset or protected-path change.
+
+
 ## November 4 media service wiring and integrity attribution
 
 [Actual role-specific unit/drop-in inputs, existing source links, protected bind schema, staging code/tests, exact commands/dependency/stop/rollback and native proof](../implementations/monitoring/media-unit-wiring/README.md) preserve 107 reviewed fragments represented in the retained integrity cohort. Thirty-one already matched recorded path/bytes. The rest are captured directly from the dated native state. All 101 site fragments staged into owned empty prefixes, matched current native bytes and passed systemd validation; six vendor-generated references remained excluded from staging. No service activation or production unit placement by the stager. This is component wiring with existing prerequisites, not whole-host/application rebuilding.
