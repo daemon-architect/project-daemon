@@ -1,5 +1,7 @@
 # Security services — collection, analysis and assurance
 
+Current November 5 follow-up: [native Enterprise Wazuh behaviour models](../../implementations/wazuh-anomaly/README.md), Phoenix R69.16 read-only model evidence and [complete 13-host package coverage](../../implementations/enterprise-package-coverage/README.md). Exact component source, versions, schemas, commands, units, acceptance, permission/training limits and rollback are linked directly. Models remain learning and isolated full-environment acceptance remains in progress.
+
 Current November 4 follow-up: [Wi-Fi identity and operator scan assessment](../../implementations/wireless-assessment/README.md), Phoenix R69.15, and [scoped critical fixes / vendor-held NAS mitigation](../../implementations/maintenance/critical-remediation-20261104/README.md) supersede older dated snapshots for these components. Actual source, prerequisites, commands, tests, failure limits and rollback are linked directly. Full-environment acceptance remains in progress.
 
 > **31 October readiness repair:** Wazuh manager recovered after its vendor 45-second start budget expired. A 180-second start budget and three-attempt/fifteen-minute ceiling are deployed; nine manager daemons run. Seven recurring security schedules are repaired. Three dated integrity reviews remain visible even after failed-unit history is cleared; no baseline or malware verdict was accepted. [Actual source, native units, 36 tests and verification](../../implementations/maintenance/staged-enterprise-restart/README.md).

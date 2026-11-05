@@ -1,5 +1,7 @@
 # System and application updates
 
+Current November 5 follow-up: [native Enterprise Wazuh behaviour models](../../implementations/wazuh-anomaly/README.md), Phoenix R69.16 read-only model evidence and [complete 13-host package coverage](../../implementations/enterprise-package-coverage/README.md). Exact component source, versions, schemas, commands, units, acceptance, permission/training limits and rollback are linked directly. Models remain learning and isolated full-environment acceptance remains in progress.
+
 Current November 4 follow-up: [Wi-Fi identity and operator scan assessment](../../implementations/wireless-assessment/README.md), Phoenix R69.15, and [scoped critical fixes / vendor-held NAS mitigation](../../implementations/maintenance/critical-remediation-20261104/README.md) supersede older dated snapshots for these components. Actual source, prerequisites, commands, tests, failure limits and rollback are linked directly. Full-environment acceptance remains in progress.
 
 [Home](../../README.md) · [Network](../showcase/network-map.md) · [Systems](../infrastructure/README.md) · [Services](../showcase/network-capabilities.md) · [Build & operate](../IMPLEMENTATION.md) · [Status](../CURRENT-STATUS.md)

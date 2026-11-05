@@ -1,0 +1,8 @@
+[Unit]
+Description=Daily owned anomaly-result retention
+[Timer]
+OnCalendar=*-*-* 04:35:00
+RandomizedDelaySec=300
+Persistent=yes
+[Install]
+WantedBy=timers.target

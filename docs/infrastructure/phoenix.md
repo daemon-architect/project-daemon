@@ -1,5 +1,7 @@
 # Phoenix / CTRL — the operator's entry point
 
+Current November 5 follow-up: [native Enterprise Wazuh behaviour models](../../implementations/wazuh-anomaly/README.md), Phoenix R69.16 read-only model evidence and [complete 13-host package coverage](../../implementations/enterprise-package-coverage/README.md). Exact component source, versions, schemas, commands, units, acceptance, permission/training limits and rollback are linked directly. Models remain learning and isolated full-environment acceptance remains in progress.
+
 Current November 4 follow-up: [Wi-Fi identity and operator scan assessment](../../implementations/wireless-assessment/README.md), Phoenix R69.15, and [scoped critical fixes / vendor-held NAS mitigation](../../implementations/maintenance/critical-remediation-20261104/README.md) supersede older dated snapshots for these components. Actual source, prerequisites, commands, tests, failure limits and rollback are linked directly. Full-environment acceptance remains in progress.
 
 **Current interface: R69.14, verified 3 November 2026.** [Current configuration details and complete native/collector/rebuild inputs](../../implementations/monitoring/current-configuration/README.md). Existing daily owners validate local unit definitions, official antivirus updates, account-file permissions and saved boot-entry metadata; original security findings remain.

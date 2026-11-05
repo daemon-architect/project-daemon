@@ -1,5 +1,7 @@
 # Version-matched Phoenix source
 
+Current R69.16 includes [native anomaly evidence](../wazuh-anomaly/README.md) in existing frontend bundles. The component supplies indexer models/principals, minute observer, retention, fixed-health-response integration, version-guarded UI bundler, units, exact operations/rollback and actual live acceptance. Existing Wazuh/transport bootstrap and isolated fresh-environment acceptance remain separate.
+
 Current R69.15 wireless scan/API/UI source is included in the payload. The [wireless component](../wireless-assessment/README.md) supplies the root observer, catalog/worker, site-setting schemas, units, exact deployment/rollback and native acceptance. Complete operational authority is still a separate acceptance gate.
 
 Primary interface: R69.14. API/provider source revisions are identified by Git and exact provenance. Worker files are recovered deployed implementations; copying a worker does not configure its external providers or enable its schedule. Runtime state, identities, private configuration, databases and keys are supplied separately.

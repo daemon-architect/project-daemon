@@ -1,0 +1,11 @@
+#!/usr/bin/python3
+"""Bounded deletion only for owned anomaly results normal results older than thirty days; keep confident anomalies."""
+import pathlib,os,json,ssl,urllib.request,base64,time,re
+BASE=pathlib.Path('/usr/local/libexec/daemon-wazuh-anomaly');STATE=pathlib.Path('/var/lib/daemon-wazuh-anomaly-retention')
+cfg=json.loads((BASE/'models.json').read_text());root=pathlib.Path(os.environ['CREDENTIALS_DIRECTORY']);credential=json.loads((root/'indexer').read_text());assert credential['username']=='daemon-anomaly-retention';context=ssl.create_default_context(cafile=str(root/'ca'));opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPSHandler(context=context));headers={'Content-Type':'application/json','Authorization':'Basic '+base64.b64encode((credential['username']+':'+credential['password']).encode()).decode()};out={'available':True,'observed_at':time.time(),'retention_days':30,'deleted':0,'sources':[]}
+for model in cfg['models']:
+ index=model['result_index'];assert index in ['opensearch-ad-plugin-result-daemon-enterprise-hosts','opensearch-ad-plugin-result-daemon-enterprise-severity'];assert re.fullmatch('[A-Za-z0-9_-]{8,100}',model['id'])
+ query={'query':{'bool':{'filter':[{'term':{'detector_id':model['id']}},{'range':{'data_end_time':{'lt':'now-30d'}}}], 'must_not':[{'bool':{'filter':[{'range':{'anomaly_grade':{'gte':.7}}},{'range':{'confidence':{'gte':.7}}}]}}]}}};req=urllib.request.Request('https://127.0.0.1:9200/'+index+'*/_delete_by_query?conflicts=proceed&requests_per_second=25&max_docs=10000',data=json.dumps(query).encode(),headers=headers)
+ with opener.open(req,timeout=45) as r:d=json.load(r)
+ assert not d.get('timed_out') and not d.get('failures'),'Incomplete owned-result retention';out['deleted']+=d.get('deleted',0);out['sources'].append({'index':index,'deleted':d.get('deleted',0),'version_conflicts':d.get('version_conflicts',0)})
+STATE.mkdir(parents=True,exist_ok=True);p=STATE/'current.json';t=p.with_suffix('.pending');t.write_text(json.dumps(out));t.chmod(0o640);t.replace(p);print(json.dumps({'available':True,'deleted':out['deleted'],'retention_days':30,'owned_source_patterns':2,'confident_anomalies_preserved':True}))

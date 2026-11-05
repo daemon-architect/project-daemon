@@ -1,0 +1,18 @@
+{
+  "schema": "daemon.package-coverage-acceptance.v1",
+  "observed_utc_date": "2026-11-05",
+  "expected_hosts": 13,
+  "assessed_hosts": 13,
+  "failed_hosts": 0,
+  "critical_matches": 95,
+  "critical_count_reconciliation": {
+    "previous_eleven_hosts": 87,
+    "documentation_retirement_removed_matches": 2,
+    "new_quorum_matches": 10,
+    "new_wazuh_critical_matches": 0
+  },
+  "original_default_health_protocols_accepted": true,
+  "passwords_or_keys_changed": false,
+  "schedule_changed": false,
+  "full_environment_rebuilt": false
+}
