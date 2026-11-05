@@ -17,7 +17,7 @@ Failed logins were too sparse in the inspected seven-day history to justify a se
 
 ## Prerequisites and exact source
 
-Validated against Wazuh manager/indexer/dashboard 4.14.9, shipped OpenSearch AD/Alerting/Job Scheduler/Security plugins 2.19.6.0, Rocky Linux 9, Python 3.9 and systemd. The indexer's compatibility root response says 7.10.2; it is not the installed engine/plugin version. The observed indexer has approximately 8 GiB RAM and a 1 GiB JVM heap. These models initially used approximately 6 MiB model memory; this is an observation, not a capacity guarantee. No plugin downloads or extra detection stack were needed.
+Validated against Wazuh manager/indexer/dashboard 4.14.9, shipped OpenSearch AD/Alerting/Job Scheduler/Security plugins 2.19.6.0, Rocky Linux 9, Python 3.9 and systemd. The indexer's compatibility root response says 7.10.2; it is not the installed engine/plugin version. The observed indexer has four vCPUs and approximately 8 GiB RAM and a 1 GiB JVM heap. These models initially used approximately 6 MiB model memory; this is an observation, not a capacity guarantee. No plugin downloads or extra detection stack were needed.
 
 Required upstreams: supported installed Wazuh, authenticated Enterprise agents and mapped `agent.id`, `agent.name`, `rule.id`, `rule.level`, `timestamp` fields, a green indexer, and the existing root-owned forced health receiver `/usr/local/bin/daemon-wazuh-observe` with its `red` function. The existing controller minute collector must already receive that health response over pinned SSH. This component does not bootstrap those identities, Wazuh itself, or the whole lab. Their site provisioning and complete isolated reconstruction remain separate acceptance gates.
 
@@ -57,7 +57,7 @@ Run from a reviewed checkout copied to the target host. Supply the protected sit
 3. On Wazuh:
 
    ```sh
-   sudo python3 implementations/wazuh-anomaly/install.py < /root/enterprise-anomaly-scope.json
+   sudo sh -c 'python3 implementations/wazuh-anomaly/install.py < /root/enterprise-anomaly-scope.json'
    sudo systemctl is-active daemon-wazuh-anomaly-observer.timer daemon-wazuh-anomaly-retention.timer
    sudo systemctl status daemon-wazuh-anomaly-observer.service --no-pager
    sudo python3 /usr/local/libexec/daemon-wazuh-anomaly/acceptance.py
