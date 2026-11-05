@@ -1,8 +1,12 @@
 [Unit]
 Description=Retain thirty days of normal results and preserve confident anomalies
 After=wazuh-indexer.service
+StartLimitIntervalSec=3600
+StartLimitBurst=3
 [Service]
 Type=oneshot
+Restart=on-failure
+RestartSec=300
 DynamicUser=yes
 LoadCredential=indexer:/etc/daemon/wazuh-anomaly/retention.json
 LoadCredential=ca:/etc/wazuh-indexer/certs/root-ca.pem

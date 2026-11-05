@@ -1,5 +1,9 @@
 # Status
 
+## November 5: anomaly retention failure handling
+
+The [native anomaly component](../implementations/wazuh-anomaly/README.md) now writes fresh failed receipts for retention errors and checks the actual service result and enabled/active timer before accepting cached success. Bounded five-minute retries allow at most three starts per hour. Six negative failure/schedule cases pass; native unit validation, successful owned-result retention and the existing health protocol passed without core-service restarts. This changes neither source-alert history nor the previously documented training, authorization and isolated-rebuild limits.
+
 ## November 5: Enterprise behaviour models and complete package assessment
 
 [Native Wazuh anomaly detection](../implementations/wazuh-anomaly/README.md) runs two bounded Random Cut Forest models against exact Enterprise agent IDs. Phoenix R69.16 shows learning/confidence, configured scope versus learned entities, actual feature/result rows, internal review-monitor state and result retention. Thirteen IDs are configured; twelve host entities initialized at the dated receipt, with real confidence still below 50%. This is runtime statistical inference, not an LLM or a compromise verdict. Twenty component/policy tests, native positive-spike preview and ordinary-index permission/readonly denials pass; desktop/mobile and fixture/grant cleanup pass. The earlier hidden-index DLS limitation is explicit; current production source settings contain no hidden indices. Existing Wazuh source history is untouched. Ordinary owned results/rollover history retain 30 days, while confident anomalies remain for review. No core Wazuh service restart was needed.

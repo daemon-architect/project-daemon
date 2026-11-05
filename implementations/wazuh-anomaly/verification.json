@@ -66,5 +66,13 @@
     "command.css": true,
     "index.html": true
   },
-  "ordinary_and_rollover_retention_accepted": true
+  "ordinary_and_rollover_retention_accepted": true,
+  "retention_failure_receipt_tests": 6,
+  "anomaly_tests_at_latest_source": 26,
+  "retention_failure_replaces_previous_success": true,
+  "failed_or_disabled_native_schedule_overrides_cache": true,
+  "retention_retry_maximum_starts_per_hour": 3,
+  "retention_retry_delay_seconds": 300,
+  "native_retry_unit_validation_passed": true,
+  "native_retention_and_legacy_health_receiver_accepted": true
 }
